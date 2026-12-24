@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { LevelMark } from '../components/LevelMark'
+import { TopicLink } from '../components/TopicLink'
 import { LEVELS, LEVEL_NAME, countOf, exam, paper, topicCount, topics, totalMarks, type Level } from '../lib/data'
 import { resultsIn, useProgress } from '../lib/store'
 
@@ -62,10 +63,10 @@ export function Home() {
         <ol className="divide-y divide-line rounded-lg border border-line bg-surface">
           {topics.map((t, i) => (
             <li key={t.id} id={t.id} className="scroll-mt-4 gap-x-8 px-4 py-5 target:bg-brand-soft sm:px-6 lg:grid lg:grid-cols-[1fr_27rem] lg:items-center">
-              <div className="flex gap-4">
+              <div className="relative flex gap-4">
                 <span aria-hidden className="w-5 shrink-0 text-lg font-bold text-brand tabular-nums">{i + 1}</span>
                 <div>
-                  <h3 className="text-lg font-semibold">{t.name}</h3>
+                  <h3 className="text-lg font-semibold"><TopicLink topic={t} /></h3>
                   <p className="mt-1 text-sm text-muted">
                     <span className="font-semibold text-ink">{t.weightage} marks.</span> {t.details.join(', ')}
                   </p>
