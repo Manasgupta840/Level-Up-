@@ -1,0 +1,88 @@
+import { useEffect, useState } from 'react'
+import { Link, Outlet, useLocation } from 'react-router'
+import { useAccount } from '../lib/account'
+import { accountsEnabled } from '../lib/firebaseConfig'
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme ?? 'light')
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+  }, [theme])
+  const next = theme === 'dark' ? 'light' : 'dark'
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        setTheme(next)
+        try {
+          localStorage.setItem('levelup:theme', next)
+        } catch {
+          // Storage is blocked. The theme still changes for this visit.
+        }
+      }}
+      aria-label={next === 'dark' ? 'Dark theme' : 'Light theme'}
+      className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md px-3 font-medium hover:bg-sunken"
+    >
+      <svg aria-hidden viewBox="0 0 20 20" className="size-4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        {next === 'dark' ? (
+          <path d="M16.5 12A7 7 0 0 1 8 3.5a7 7 0 1 0 8.5 8.5z" />
+        ) : (
+          <path d="M10 6.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM10 1.5v1.5M10 17v1.5M1.5 10H3M17 10h1.5M4 4l1 1M15 15l1 1M4 16l1-1M15 5l1-1" />
+        )}
+      </svg>
+      <span className="hidden sm:inline">{next === 'dark' ? 'Dark theme' : 'Light theme'}</span>
+    </button>
+  )
+}
+
+function AccountLink() {
+  const { status, user, sync } = useAccount()
+  const { pathname, search } = useLocation()
+  // While developing, the link also shows before Firebase is connected.
+  if (!accountsEnabled && !import.meta.env.DEV) return null
+  if (status === 'loading') return <span role="status" aria-label="Signing in" className="ml-1 size-9 rounded-full bg-sunken" />
+  if (user)
+    return (
+      <Link to="/account" aria-label={`Your account${sync === 'failed' ? ', some answers are not saved' : ''}`} className="relative ml-1 grid size-11 place-items-center rounded-full">
+        <span aria-hidden className="grid size-9 place-items-center rounded-full bg-brand font-bold text-on-brand">{(user.name || user.email || '?')[0].toUpperCase()}</span>
+        {sync === 'failed' && <span className="absolute top-0.5 right-0.5 size-3 rounded-full border-2 border-surface bg-wrong" />}
+      </Link>
+    )
+  return (
+    <Link to="/sign-in" state={{ from: pathname === '/sign-in' ? '/' : pathname + search }} className="ml-1 flex min-h-11 items-center rounded-md border border-control px-3 font-semibold whitespace-nowrap hover:bg-sunken">
+      Sign in
+    </Link>
+  )
+}
+
+export function Layout() {
+  const { user } = useAccount()
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-surface focus:p-3">Skip to content</a>
+      <header className="border-b border-line bg-surface">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-1.5 sm:px-6">
+          <Link to="/" className="flex min-h-11 items-center gap-2.5 text-lg font-bold">
+            <img src="/favicon.svg" alt="" className="size-7" />
+            Level Up
+          </Link>
+          <div className="flex items-center">
+            <Link to="/progress" className="flex min-h-11 items-center rounded-md px-3 font-medium hover:bg-sunken">
+              Progress
+            </Link>
+            <ThemeToggle />
+            <AccountLink />
+          </div>
+        </div>
+      </header>
+      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 outline-none sm:px-6 sm:py-10">
+        <Outlet />
+      </main>
+      <footer className="border-t border-line">
+        <p className="mx-auto max-w-6xl px-4 py-5 text-sm text-muted sm:px-6">
+          {user ? 'Your answers are saved to your account.' : 'Your answers are saved only in this browser.'} <Link to="/privacy" className="underline">Privacy</Link>. Level Up is an independent practice site and is not affiliated with SEBI.
+        </p>
+      </footer>
+    </div>
+  )
+}

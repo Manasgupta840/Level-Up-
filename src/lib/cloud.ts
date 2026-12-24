@@ -1,0 +1,159 @@
+/* Talks to Firebase. Loaded only when a student signs in or is already signed in,
+   so guests never download it. */
+import { deleteApp, initializeApp } from 'firebase/app'
+import {
+  GoogleAuthProvider, connectAuthEmulator, deleteUser, getAuth, onAuthStateChanged,
+  reauthenticateWithPopup, signInWithPopup, signOut as authSignOut, type User,
+} from 'firebase/auth'
+import {
+  Timestamp, collection, connectFirestoreEmulator, doc, getDocs, getFirestore, query,
+  serverTimestamp, where, writeBatch,
+} from 'firebase/firestore/lite'
+import { firebaseConfig, useEmulator } from './firebaseConfig'
+import { claim, forgetProgress, getState, hasUnsaved, markSaved, merge, onAnswerChange, type SetAnswers } from './store'
+
+if (!firebaseConfig) throw new Error('Firebase is not set up')
+const app = initializeApp(firebaseConfig)
+export const auth = getAuth(app)
+const db = getFirestore(app)
+if (useEmulator) {
+  connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
+  connectFirestoreEmulator(db, '127.0.0.1', 8080)
+}
+if (import.meta.hot) import.meta.hot.dispose(() => deleteApp(app))
+
+export type SyncStatus = 'saving' | 'saved' | 'failed'
+type Listener = { user: (u: User | null) => void; sync: (s: SyncStatus) => void }
+
+const SAVE_DELAY = 4000 // Groups quick answers into one save.
+const OVERLAP = 60_000 // Re-reads the last minute, in case two devices saved together.
+
+const progressOf = (uid: string) => collection(db, 'users', uid, 'progress')
+const docId = (key: string) => key.replace('/', '__')
+const keyOf = (id: string) => id.replace('__', '/')
+
+let report: (s: SyncStatus) => void = () => {}
+let timer: ReturnType<typeof setTimeout> | undefined
+let queue: Promise<void> = Promise.resolve()
+let retryDelay = 3000
+
+/** Fetches only what changed since last time, which keeps free-plan usage low. */
+async function pull(uid: string) {
+  const { syncedTo } = getState()
+  const col = progressOf(uid)
+  const snap = await getDocs(syncedTo ? query(col, where('updatedAt', '>', Timestamp.fromMillis(syncedTo - OVERLAP))) : col)
+  let newest = syncedTo
+  const sets: Record<string, Record<string, unknown>> = {}
+  snap.forEach((d) => {
+    const data = d.data()
+    sets[keyOf(d.id)] = data.answers ?? {}
+    if (data.updatedAt instanceof Timestamp) newest = Math.max(newest, data.updatedAt.toMillis())
+  })
+  merge(uid, sets, newest)
+}
+
+/** Sends only the changed answers, so devices do not overwrite each other's work. */
+async function push(uid: string) {
+  const { dirty, answers, owner } = getState()
+  if (owner !== uid || !Object.keys(dirty).length) return
+  const sent: Record<string, SetAnswers> = {}
+  const batch = writeBatch(db)
+  for (const [key, ids] of Object.entries(dirty)) {
+    sent[key] = Object.fromEntries(ids.filter((id) => answers[key]?.[id]).map((id) => [id, answers[key][id]]))
+    batch.set(doc(progressOf(uid), docId(key)), { answers: sent[key], updatedAt: serverTimestamp() }, { merge: true })
+  }
+  await batch.commit()
+  markSaved(uid, sent)
+}
+
+/** Runs one sync at a time. Resolves to false when it did not reach the server. */
+function sync(withPull: boolean): Promise<boolean> {
+  clearTimeout(timer)
+  const run = queue.then(async () => {
+    const uid = auth.currentUser?.uid
+    if (!uid || getState().owner !== uid) return true
+    report('saving')
+    try {
+      if (withPull) await pull(uid)
+      await push(uid)
+      report(hasUnsaved() ? 'saving' : 'saved')
+      retryDelay = 3000
+      return true
+    } catch (e) {
+      console.warn('Progress could not be saved to the account. It will be retried.', e)
+      report('failed')
+      // Keep trying, more and more slowly, up to once a minute.
+      clearTimeout(timer)
+      timer = setTimeout(() => void sync(true), retryDelay)
+      retryDelay = Math.min(retryDelay * 2, 60_000)
+      return false
+    }
+  })
+  queue = run.then(() => {})
+  return run
+}
+
+export function start(listener: Listener) {
+  report = listener.sync
+  let lastPull = 0
+  const pullNow = () => {
+    lastPull = Date.now()
+    void sync(true)
+  }
+  const stops = [
+    onAuthStateChanged(auth, (user) => {
+      if (user) claim(user.uid)
+      listener.user(user)
+      if (user) pullNow()
+    }),
+    onAnswerChange(() => {
+      clearTimeout(timer)
+      if (!auth.currentUser) return
+      report('saving')
+      timer = setTimeout(() => void sync(false), SAVE_DELAY)
+    }),
+  ]
+  const visibility = () => {
+    if (document.visibilityState === 'hidden') {
+      if (hasUnsaved()) void sync(false)
+    } else if (Date.now() - lastPull > 5 * 60_000) pullNow()
+  }
+  document.addEventListener('visibilitychange', visibility)
+  window.addEventListener('online', pullNow)
+  return () => {
+    stops.forEach((s) => s())
+    clearTimeout(timer)
+    document.removeEventListener('visibilitychange', visibility)
+    window.removeEventListener('online', pullNow)
+  }
+}
+
+const google = new GoogleAuthProvider()
+google.setCustomParameters({ prompt: 'select_account' })
+
+export const signIn = () => signInWithPopup(auth, google)
+export const retry = () => sync(true)
+
+/** Returns false, and stays signed in, when some answers are not saved yet. */
+export async function signOut(force = false) {
+  if (!force && hasUnsaved() && (!(await sync(false)) || hasUnsaved())) return false
+  await authSignOut(auth)
+  // The next person on this device must not inherit this progress.
+  forgetProgress()
+  return true
+}
+
+export async function deleteAccount() {
+  const user = auth.currentUser
+  if (!user) return
+  // Google asks for a recent sign-in before deleting. Do that first, so nothing is half deleted.
+  await reauthenticateWithPopup(user, google)
+  clearTimeout(timer)
+  await queue
+  const snap = await getDocs(progressOf(user.uid))
+  const batch = writeBatch(db)
+  snap.forEach((d) => batch.delete(d.ref))
+  await batch.commit()
+  await deleteUser(user)
+  forgetProgress()
+}

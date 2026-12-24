@@ -1,0 +1,24 @@
+[
+  {
+    "id": "sample-sql-queries-hard-001",
+    "detail": "Nested queries",
+    "question": "What does this query return?\n\n```\nSELECT e.name\nFROM emp e\nWHERE 2 = (SELECT COUNT(DISTINCT s.salary)\n           FROM emp s\n           WHERE s.salary > e.salary);\n```",
+    "options": [
+      {
+        "text": "Employees with the 2nd highest salary"
+      },
+      {
+        "text": "Employees with the lowest salary"
+      },
+      {
+        "text": "The top two employees"
+      },
+      {
+        "text": "Employees with the 3rd highest distinct salary"
+      }
+    ],
+    "answer": 3,
+    "solution": "For each employee, the subquery counts the distinct salaries that are higher. If exactly 2 are higher, the salary is the 3rd highest distinct salary.",
+    "sample": true
+  }
+]

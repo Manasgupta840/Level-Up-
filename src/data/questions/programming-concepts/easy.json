@@ -1,0 +1,2354 @@
+[
+  {
+    "id": "programming-concepts-1-1",
+    "detail": "Program control",
+    "question": "Which loop is guaranteed to execute its body at least once?",
+    "options": [
+      {
+        "text": "Enhanced `for`"
+      },
+      {
+        "text": "`while`"
+      },
+      {
+        "text": "`do-while`"
+      },
+      {
+        "text": "`for`"
+      },
+      {
+        "text": "None of these"
+      }
+    ],
+    "answer": 2,
+    "solution": "The condition is tested after the body."
+  },
+  {
+    "id": "programming-concepts-1-2",
+    "detail": "Program control",
+    "question": "What is the output?\n\n```c\nint i;\nfor (i = 1; i <= 3; i++)\n    printf(\"%d \", i);\nprintf(\"%d\", i);\n```",
+    "options": [
+      {
+        "text": "1 2 3 3"
+      },
+      {
+        "text": "0 1 2 3"
+      },
+      {
+        "text": "1 2 3"
+      },
+      {
+        "text": "1 2 3 0"
+      },
+      {
+        "text": "1 2 3 4"
+      }
+    ],
+    "answer": 4,
+    "solution": "The loop ends only when i becomes 4, and i is still visible after the loop."
+  },
+  {
+    "id": "programming-concepts-1-3",
+    "detail": "Program control",
+    "question": "A `break` statement placed inside nested loops terminates",
+    "options": [
+      {
+        "text": "all the enclosing loops"
+      },
+      {
+        "text": "the current function"
+      },
+      {
+        "text": "only the outermost loop"
+      },
+      {
+        "text": "only the innermost enclosing loop or switch"
+      },
+      {
+        "text": "the entire program"
+      }
+    ],
+    "answer": 3,
+    "solution": "To leave outer loops use a flag, goto (C/C++) or labelled break (Java)."
+  },
+  {
+    "id": "programming-concepts-1-4",
+    "detail": "Program control",
+    "question": "What is the output?\n\n```c\nint x = 2;\nswitch (x) {\n    case 1: printf(\"A\");\n    case 2: printf(\"B\");\n    case 3: printf(\"C\");\n    default: printf(\"D\");\n}\n```",
+    "options": [
+      {
+        "text": "ABCD"
+      },
+      {
+        "text": "BC"
+      },
+      {
+        "text": "B"
+      },
+      {
+        "text": "BD"
+      },
+      {
+        "text": "BCD"
+      }
+    ],
+    "answer": 4,
+    "solution": "With no break, control falls through every label after the match."
+  },
+  {
+    "id": "programming-concepts-1-5",
+    "detail": "Program control",
+    "question": "Which of the following is an infinite loop in C, C++ and Java?",
+    "options": [
+      {
+        "text": "`while (false) { }`"
+      },
+      {
+        "text": "`do { } while (false);`"
+      },
+      {
+        "text": "`for (int i = 5; i > 0; i--) { }`"
+      },
+      {
+        "text": "`for (int i = 0; i < 5; i++) { }`"
+      },
+      {
+        "text": "`for (;;) { }`"
+      }
+    ],
+    "answer": 4,
+    "solution": "An omitted condition in for is treated as true."
+  },
+  {
+    "id": "programming-concepts-1-6",
+    "detail": "Program control",
+    "question": "What happens when this Java code is compiled and run?\n\n```java\nint x = 0;\nif (x = 1)\n    System.out.println(\"Yes\");\nelse\n    System.out.println(\"No\");\n```",
+    "options": [
+      {
+        "text": "Prints No"
+      },
+      {
+        "text": "Prints Yes"
+      },
+      {
+        "text": "Compile-time error"
+      },
+      {
+        "text": "Runtime exception"
+      },
+      {
+        "text": "Prints nothing"
+      }
+    ],
+    "answer": 2,
+    "solution": "x = 1 has type int; Java's if needs a boolean. In C it would compile and print Yes."
+  },
+  {
+    "id": "programming-concepts-1-7",
+    "detail": "Program control",
+    "question": "In a `while` loop, `continue` transfers control to",
+    "options": [
+      {
+        "text": "the first statement after the loop"
+      },
+      {
+        "text": "the loop condition test"
+      },
+      {
+        "text": "the end of the function"
+      },
+      {
+        "text": "the first statement of the body, skipping the test"
+      },
+      {
+        "text": "the initialisation part"
+      }
+    ],
+    "answer": 1,
+    "solution": "In a for loop it goes to the update expression first."
+  },
+  {
+    "id": "programming-concepts-2-1",
+    "detail": "Recursion",
+    "question": "A recursive function without a reachable base case will normally result in",
+    "options": [
+      {
+        "text": "a syntax error"
+      },
+      {
+        "text": "a return value of 0"
+      },
+      {
+        "text": "stack overflow"
+      },
+      {
+        "text": "heap fragmentation"
+      },
+      {
+        "text": "a linker error"
+      }
+    ],
+    "answer": 2,
+    "solution": "Each call adds an activation record until the stack is exhausted."
+  },
+  {
+    "id": "programming-concepts-2-2",
+    "detail": "Recursion",
+    "question": "What is the output?\n\n```c\nint f(int n) {\n    if (n <= 1) return 1;\n    return n * f(n - 1);\n}\n\n// inside main()\nprintf(\"%d\", f(5));\n```",
+    "options": [
+      {
+        "text": "15"
+      },
+      {
+        "text": "24"
+      },
+      {
+        "text": "60"
+      },
+      {
+        "text": "120"
+      },
+      {
+        "text": "720"
+      }
+    ],
+    "answer": 3,
+    "solution": "This is factorial: 5 x 4 x 3 x 2 x 1."
+  },
+  {
+    "id": "programming-concepts-2-3",
+    "detail": "Recursion",
+    "question": "Which data structure is used internally to implement recursive calls?",
+    "options": [
+      {
+        "text": "Linked list"
+      },
+      {
+        "text": "Hash table"
+      },
+      {
+        "text": "Heap"
+      },
+      {
+        "text": "Stack"
+      },
+      {
+        "text": "Queue"
+      }
+    ],
+    "answer": 3,
+    "solution": "Activation records are pushed and popped in LIFO order."
+  },
+  {
+    "id": "programming-concepts-2-4",
+    "detail": "Recursion",
+    "question": "What is the output?\n\n```c\nint f(int n) {\n    if (n == 0) return 0;\n    return n % 10 + f(n / 10);\n}\n\n// inside main()\nprintf(\"%d\", f(1234));\n```",
+    "options": [
+      {
+        "text": "4"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "24"
+      },
+      {
+        "text": "1234"
+      },
+      {
+        "text": "4321"
+      }
+    ],
+    "answer": 1,
+    "solution": "It adds the digits: 4 + 3 + 2 + 1."
+  },
+  {
+    "id": "programming-concepts-2-5",
+    "detail": "Recursion",
+    "question": "A function is tail recursive when",
+    "options": [
+      {
+        "text": "the recursive call is the last operation performed"
+      },
+      {
+        "text": "it calls itself twice"
+      },
+      {
+        "text": "the recursive call is the first statement"
+      },
+      {
+        "text": "it has no base case"
+      },
+      {
+        "text": "it returns no value"
+      }
+    ],
+    "answer": 0,
+    "solution": "Nothing remains to be done after the call returns, so the frame can be reused."
+  },
+  {
+    "id": "programming-concepts-2-6",
+    "detail": "Recursion",
+    "question": "Function A calls B, and B calls A again. This is known as",
+    "options": [
+      {
+        "text": "direct recursion"
+      },
+      {
+        "text": "tail recursion"
+      },
+      {
+        "text": "nested recursion"
+      },
+      {
+        "text": "indirect recursion"
+      },
+      {
+        "text": "linear recursion"
+      }
+    ],
+    "answer": 3,
+    "solution": "Also called mutual recursion."
+  },
+  {
+    "id": "programming-concepts-2-7",
+    "detail": "Recursion",
+    "question": "What is the output?\n\n```c\nvoid f(int n) {\n    if (n == 0) return;\n    printf(\"%d \", n);\n    f(n - 1);\n}\n\n// inside main()\nf(4);\n```",
+    "options": [
+      {
+        "text": "0 1 2 3 4"
+      },
+      {
+        "text": "4 4 4 4"
+      },
+      {
+        "text": "4 3 2 1"
+      },
+      {
+        "text": "4 3 2 1 0"
+      },
+      {
+        "text": "1 2 3 4"
+      }
+    ],
+    "answer": 2,
+    "solution": "Printing happens before the call, so values appear in descending order."
+  },
+  {
+    "id": "programming-concepts-3-1",
+    "detail": "Functions",
+    "question": "The main purpose of a function prototype is to",
+    "options": [
+      {
+        "text": "execute the function faster"
+      },
+      {
+        "text": "define the function body"
+      },
+      {
+        "text": "make the function global"
+      },
+      {
+        "text": "tell the compiler the return type and parameter types before use"
+      },
+      {
+        "text": "allocate memory for the function body"
+      }
+    ],
+    "answer": 3,
+    "solution": "It enables type checking of calls that appear before the definition."
+  },
+  {
+    "id": "programming-concepts-3-2",
+    "detail": "Functions",
+    "question": "A function declared with return type `void`",
+    "options": [
+      {
+        "text": "cannot use the return statement"
+      },
+      {
+        "text": "cannot take any parameters"
+      },
+      {
+        "text": "returns no value"
+      },
+      {
+        "text": "returns a null pointer"
+      },
+      {
+        "text": "returns 0 by default"
+      }
+    ],
+    "answer": 2,
+    "solution": "A plain return; is still allowed."
+  },
+  {
+    "id": "programming-concepts-3-3",
+    "detail": "Functions",
+    "question": "Declaring a small C++ function `inline`",
+    "options": [
+      {
+        "text": "makes the function private"
+      },
+      {
+        "text": "requests the compiler to replace the call with the function body"
+      },
+      {
+        "text": "forces the function to run in a separate thread"
+      },
+      {
+        "text": "stores the function on the heap"
+      },
+      {
+        "text": "prevents the function from being overloaded"
+      }
+    ],
+    "answer": 1,
+    "solution": "It is only a request; the compiler may ignore it."
+  },
+  {
+    "id": "programming-concepts-3-4",
+    "detail": "Functions",
+    "question": "In C++, default arguments must be supplied",
+    "options": [
+      {
+        "text": "from right to left (trailing parameters first)"
+      },
+      {
+        "text": "only for the first parameter"
+      },
+      {
+        "text": "in any order"
+      },
+      {
+        "text": "for all parameters or for none"
+      },
+      {
+        "text": "from left to right"
+      }
+    ],
+    "answer": 0,
+    "solution": "Once a parameter has a default, every parameter to its right must have one too."
+  },
+  {
+    "id": "programming-concepts-3-5",
+    "detail": "Functions",
+    "question": "Two functions in the same scope CANNOT be overloaded if they differ only in",
+    "options": [
+      {
+        "text": "return type"
+      },
+      {
+        "text": "number and types of parameters"
+      },
+      {
+        "text": "types of parameters"
+      },
+      {
+        "text": "order of parameter types"
+      },
+      {
+        "text": "number of parameters"
+      }
+    ],
+    "answer": 0,
+    "solution": "The return type is not part of the overload signature."
+  },
+  {
+    "id": "programming-concepts-3-6",
+    "detail": "Functions",
+    "question": "A C program is run as `./prog one two`. The value of `argc` is",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      }
+    ],
+    "answer": 3,
+    "solution": "argv[0], the program name, is also counted."
+  },
+  {
+    "id": "programming-concepts-3-7",
+    "detail": "Functions",
+    "question": "What is the output?\n\n```c++\nint add(int a, int b = 5, int c = 10) {\n    return a + b + c;\n}\n\n// inside main()\ncout << add(1, 2);\n```",
+    "options": [
+      {
+        "text": "13"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "16"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "Compile-time error"
+      }
+    ],
+    "answer": 0,
+    "solution": "b = 2 is supplied and only c uses its default: 1 + 2 + 10."
+  },
+  {
+    "id": "programming-concepts-4-1",
+    "detail": "Scope of variables",
+    "question": "A variable declared inside a block is accessible",
+    "options": [
+      {
+        "text": "throughout the file"
+      },
+      {
+        "text": "in all functions called from that block"
+      },
+      {
+        "text": "throughout the program"
+      },
+      {
+        "text": "only within that block, from its declaration onward"
+      },
+      {
+        "text": "only outside that block"
+      }
+    ],
+    "answer": 3,
+    "solution": "This is block (local) scope."
+  },
+  {
+    "id": "programming-concepts-4-2",
+    "detail": "Scope of variables",
+    "question": "What is the output?\n\n```c\nint x = 10;\n\n// inside main()\nint x = 20;\nprintf(\"%d\", x);\n```",
+    "options": [
+      {
+        "text": "30"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "0"
+      },
+      {
+        "text": "20"
+      },
+      {
+        "text": "Compile-time error"
+      }
+    ],
+    "answer": 3,
+    "solution": "The local x shadows the global x."
+  },
+  {
+    "id": "programming-concepts-4-3",
+    "detail": "Scope of variables",
+    "question": "What is the output?\n\n```c\nvoid f() {\n    static int c = 0;\n    printf(\"%d \", ++c);\n}\n\n// inside main()\nf(); f(); f();\n```",
+    "options": [
+      {
+        "text": "1 2 3"
+      },
+      {
+        "text": "0 0 0"
+      },
+      {
+        "text": "3 3 3"
+      },
+      {
+        "text": "0 1 2"
+      },
+      {
+        "text": "1 1 1"
+      }
+    ],
+    "answer": 0,
+    "solution": "A static local is initialised once and keeps its value between calls."
+  },
+  {
+    "id": "programming-concepts-4-4",
+    "detail": "Scope of variables",
+    "question": "What is the output?\n\n```c++\nint x = 10;\n\n// inside main()\nint x = 20;\ncout << ::x << \" \" << x;\n```",
+    "options": [
+      {
+        "text": "20 10"
+      },
+      {
+        "text": "20 20"
+      },
+      {
+        "text": "10 20"
+      },
+      {
+        "text": "10 10"
+      },
+      {
+        "text": "Compile-time error"
+      }
+    ],
+    "answer": 2,
+    "solution": "The scope resolution operator :: selects the global x."
+  },
+  {
+    "id": "programming-concepts-4-5",
+    "detail": "Scope of variables",
+    "question": "The default initial value of an uninitialised global `int` in C is",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "a garbage value"
+      },
+      {
+        "text": "255"
+      },
+      {
+        "text": "-1"
+      }
+    ],
+    "answer": 0,
+    "solution": "Objects with static storage duration are zero-initialised."
+  },
+  {
+    "id": "programming-concepts-4-6",
+    "detail": "Scope of variables",
+    "question": "The default storage class of a local variable in C is",
+    "options": [
+      {
+        "text": "`static`"
+      },
+      {
+        "text": "`volatile`"
+      },
+      {
+        "text": "`register`"
+      },
+      {
+        "text": "`auto`"
+      },
+      {
+        "text": "`extern`"
+      }
+    ],
+    "answer": 3,
+    "solution": "Automatic variables are created on block entry and destroyed on exit."
+  },
+  {
+    "id": "programming-concepts-4-7",
+    "detail": "Scope of variables",
+    "question": "Which keyword is used to refer to a global variable defined in another source file?",
+    "options": [
+      {
+        "text": "`register`"
+      },
+      {
+        "text": "`extern`"
+      },
+      {
+        "text": "`static`"
+      },
+      {
+        "text": "`const`"
+      },
+      {
+        "text": "`auto`"
+      }
+    ],
+    "answer": 1,
+    "solution": "extern declares the variable without defining it."
+  },
+  {
+    "id": "programming-concepts-5-1",
+    "detail": "Binding of variables and functions",
+    "question": "In programming languages, binding means",
+    "options": [
+      {
+        "text": "encrypting a variable"
+      },
+      {
+        "text": "removing unused variables"
+      },
+      {
+        "text": "converting source code to an executable"
+      },
+      {
+        "text": "joining two source files"
+      },
+      {
+        "text": "associating an entity with an attribute such as type, value or address"
+      }
+    ],
+    "answer": 4,
+    "solution": "Example: linking a function call to the code that will run."
+  },
+  {
+    "id": "programming-concepts-5-2",
+    "detail": "Binding of variables and functions",
+    "question": "Early (static) binding of a function call takes place at",
+    "options": [
+      {
+        "text": "garbage collection"
+      },
+      {
+        "text": "compile time"
+      },
+      {
+        "text": "program exit"
+      },
+      {
+        "text": "run time"
+      },
+      {
+        "text": "load time of the operating system"
+      }
+    ],
+    "answer": 1,
+    "solution": "The compiler fixes the target using declared types."
+  },
+  {
+    "id": "programming-concepts-5-3",
+    "detail": "Binding of variables and functions",
+    "question": "Which keyword enables late binding of member functions in C++?",
+    "options": [
+      {
+        "text": "`static`"
+      },
+      {
+        "text": "`virtual`"
+      },
+      {
+        "text": "`explicit`"
+      },
+      {
+        "text": "`inline`"
+      },
+      {
+        "text": "`friend`"
+      }
+    ],
+    "answer": 1,
+    "solution": "Calls through a base pointer or reference are then resolved at run time."
+  },
+  {
+    "id": "programming-concepts-5-4",
+    "detail": "Binding of variables and functions",
+    "question": "In Java, ordinary (non-static, non-final, non-private) instance methods are bound",
+    "options": [
+      {
+        "text": "statically, at compile time"
+      },
+      {
+        "text": "at class design time"
+      },
+      {
+        "text": "at link time"
+      },
+      {
+        "text": "only when declared virtual"
+      },
+      {
+        "text": "dynamically, at run time"
+      }
+    ],
+    "answer": 4,
+    "solution": "Java has no virtual keyword because this is the default."
+  },
+  {
+    "id": "programming-concepts-5-5",
+    "detail": "Binding of variables and functions",
+    "question": "Function overloading is an example of",
+    "options": [
+      {
+        "text": "static binding"
+      },
+      {
+        "text": "late binding"
+      },
+      {
+        "text": "storage binding"
+      },
+      {
+        "text": "dynamic binding"
+      },
+      {
+        "text": "no binding"
+      }
+    ],
+    "answer": 0,
+    "solution": "The overload is chosen at compile time from the argument types."
+  },
+  {
+    "id": "programming-concepts-5-6",
+    "detail": "Binding of variables and functions",
+    "question": "In which language is a variable's type bound dynamically, at run time?",
+    "options": [
+      {
+        "text": "Pascal"
+      },
+      {
+        "text": "C++"
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "Java"
+      },
+      {
+        "text": "Python"
+      }
+    ],
+    "answer": 4,
+    "solution": "In Python the type belongs to the object currently assigned to the name."
+  },
+  {
+    "id": "programming-concepts-5-7",
+    "detail": "Binding of variables and functions",
+    "question": "Which kind of Java method uses static binding?",
+    "options": [
+      {
+        "text": "Interface default methods that are overridden"
+      },
+      {
+        "text": "Abstract methods"
+      },
+      {
+        "text": "Overridden protected methods"
+      },
+      {
+        "text": "Overridden public methods"
+      },
+      {
+        "text": "`private`, `static` and `final` methods"
+      }
+    ],
+    "answer": 4,
+    "solution": "They cannot be overridden, so the target is known at compile time."
+  },
+  {
+    "id": "programming-concepts-6-1",
+    "detail": "Parameter passing",
+    "question": "The default parameter passing mechanism in C is",
+    "options": [
+      {
+        "text": "call by name"
+      },
+      {
+        "text": "call by value-result"
+      },
+      {
+        "text": "call by reference"
+      },
+      {
+        "text": "call by value"
+      },
+      {
+        "text": "call by need"
+      }
+    ],
+    "answer": 3,
+    "solution": "Passing a pointer is also by value: the address is copied."
+  },
+  {
+    "id": "programming-concepts-6-2",
+    "detail": "Parameter passing",
+    "question": "What is the output?\n\n```c\nvoid swap(int a, int b) { int t = a; a = b; b = t; }\n\n// inside main()\nint x = 5, y = 10;\nswap(x, y);\nprintf(\"%d %d\", x, y);\n```",
+    "options": [
+      {
+        "text": "10 5"
+      },
+      {
+        "text": "5 5"
+      },
+      {
+        "text": "10 10"
+      },
+      {
+        "text": "5 10"
+      },
+      {
+        "text": "Compile-time error"
+      }
+    ],
+    "answer": 3,
+    "solution": "Only the copies are swapped."
+  },
+  {
+    "id": "programming-concepts-6-3",
+    "detail": "Parameter passing",
+    "question": "What is the output?\n\n```c\nvoid swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }\n\n// inside main()\nint x = 5, y = 10;\nswap(&x, &y);\nprintf(\"%d %d\", x, y);\n```",
+    "options": [
+      {
+        "text": "5 5"
+      },
+      {
+        "text": "10 5"
+      },
+      {
+        "text": "10 10"
+      },
+      {
+        "text": "5 10"
+      },
+      {
+        "text": "Compile-time error"
+      }
+    ],
+    "answer": 1,
+    "solution": "The pointers give access to the caller's variables."
+  },
+  {
+    "id": "programming-concepts-6-4",
+    "detail": "Parameter passing",
+    "question": "Which declaration receives an int by reference in C++?",
+    "options": [
+      {
+        "text": "`void f(int &x)`"
+      },
+      {
+        "text": "`void f(int *x)`"
+      },
+      {
+        "text": "`void f(int x)`"
+      },
+      {
+        "text": "`void f(&int x)`"
+      },
+      {
+        "text": "`void f(ref int x)`"
+      }
+    ],
+    "answer": 0,
+    "solution": "int *x passes an address, which is a pointer parameter and not a reference."
+  },
+  {
+    "id": "programming-concepts-6-5",
+    "detail": "Parameter passing",
+    "question": "How are arguments passed to methods in Java?",
+    "options": [
+      {
+        "text": "Always by reference"
+      },
+      {
+        "text": "Primitives by value, objects by reference"
+      },
+      {
+        "text": "By name"
+      },
+      {
+        "text": "By value-result"
+      },
+      {
+        "text": "Always by value"
+      }
+    ],
+    "answer": 4,
+    "solution": "For objects, the value that is copied is the reference itself."
+  },
+  {
+    "id": "programming-concepts-6-6",
+    "detail": "Parameter passing",
+    "question": "When an array is passed to a function in C, what is actually passed?",
+    "options": [
+      {
+        "text": "The last element's address"
+      },
+      {
+        "text": "A copy of all elements"
+      },
+      {
+        "text": "The size of the array"
+      },
+      {
+        "text": "Only the first element's value"
+      },
+      {
+        "text": "The address of its first element"
+      }
+    ],
+    "answer": 4,
+    "solution": "The array decays to a pointer, so changes affect the original."
+  },
+  {
+    "id": "programming-concepts-6-7",
+    "detail": "Parameter passing",
+    "question": "The variables listed in a function definition that receive values are called",
+    "options": [
+      {
+        "text": "global parameters"
+      },
+      {
+        "text": "actual parameters"
+      },
+      {
+        "text": "static parameters"
+      },
+      {
+        "text": "formal parameters"
+      },
+      {
+        "text": "return parameters"
+      }
+    ],
+    "answer": 3,
+    "solution": "Actual parameters (arguments) appear in the function call."
+  },
+  {
+    "id": "programming-concepts-7-1",
+    "detail": "Functional programming",
+    "question": "A pure function is one that",
+    "options": [
+      {
+        "text": "gives the same output for the same input and has no side effects"
+      },
+      {
+        "text": "is declared inside a class"
+      },
+      {
+        "text": "always returns void"
+      },
+      {
+        "text": "modifies only global variables"
+      },
+      {
+        "text": "takes no parameters"
+      }
+    ],
+    "answer": 0,
+    "solution": "It neither reads nor changes external mutable state."
+  },
+  {
+    "id": "programming-concepts-7-2",
+    "detail": "Functional programming",
+    "question": "Which of the following is a purely functional programming language?",
+    "options": [
+      {
+        "text": "Haskell"
+      },
+      {
+        "text": "Java"
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "Pascal"
+      },
+      {
+        "text": "C++"
+      }
+    ],
+    "answer": 0,
+    "solution": "Lisp, Scheme and ML are functional too, but not purely functional."
+  },
+  {
+    "id": "programming-concepts-7-3",
+    "detail": "Functional programming",
+    "question": "Functions are said to be \"first-class citizens\" when they can be",
+    "options": [
+      {
+        "text": "called only once"
+      },
+      {
+        "text": "assigned to variables, passed as arguments and returned"
+      },
+      {
+        "text": "compiled faster than others"
+      },
+      {
+        "text": "declared only inside classes"
+      },
+      {
+        "text": "executed before main"
+      }
+    ],
+    "answer": 1,
+    "solution": "They are treated like any other value."
+  },
+  {
+    "id": "programming-concepts-7-4",
+    "detail": "Functional programming",
+    "question": "A function that takes another function as an argument or returns one is called a",
+    "options": [
+      {
+        "text": "inline function"
+      },
+      {
+        "text": "friend function"
+      },
+      {
+        "text": "pure function"
+      },
+      {
+        "text": "higher-order function"
+      },
+      {
+        "text": "recursive function"
+      }
+    ],
+    "answer": 3,
+    "solution": "map, filter and reduce are typical examples."
+  },
+  {
+    "id": "programming-concepts-7-5",
+    "detail": "Functional programming",
+    "question": "In Java 8, a lambda expression provides an implementation of",
+    "options": [
+      {
+        "text": "a static nested class"
+      },
+      {
+        "text": "any interface with several abstract methods"
+      },
+      {
+        "text": "an abstract class"
+      },
+      {
+        "text": "a constructor"
+      },
+      {
+        "text": "a functional interface"
+      }
+    ],
+    "answer": 4,
+    "solution": "A functional interface has exactly one abstract method."
+  },
+  {
+    "id": "programming-concepts-7-6",
+    "detail": "Functional programming",
+    "question": "Which feature is a characteristic of functional programming?",
+    "options": [
+      {
+        "text": "Shared mutable state"
+      },
+      {
+        "text": "Immutable data"
+      },
+      {
+        "text": "Control flow mainly through goto"
+      },
+      {
+        "text": "Heavy use of assignment"
+      },
+      {
+        "text": "Dependence on side effects"
+      }
+    ],
+    "answer": 1,
+    "solution": "Values are not modified; new values are created."
+  },
+  {
+    "id": "programming-concepts-7-7",
+    "detail": "Functional programming",
+    "question": "Which operation selects only those elements of a collection that satisfy a condition?",
+    "options": [
+      {
+        "text": "fold"
+      },
+      {
+        "text": "reduce"
+      },
+      {
+        "text": "zip"
+      },
+      {
+        "text": "map"
+      },
+      {
+        "text": "filter"
+      }
+    ],
+    "answer": 4,
+    "solution": "map transforms each element and reduce combines all into one."
+  },
+  {
+    "id": "programming-concepts-8-1",
+    "detail": "Logic programming",
+    "question": "In logic programming, a program mainly consists of",
+    "options": [
+      {
+        "text": "classes and objects"
+      },
+      {
+        "text": "threads and locks"
+      },
+      {
+        "text": "pointers and arrays"
+      },
+      {
+        "text": "loops and assignments"
+      },
+      {
+        "text": "facts and rules"
+      }
+    ],
+    "answer": 4,
+    "solution": "The programmer states what is true; the system works out how to answer queries."
+  },
+  {
+    "id": "programming-concepts-8-2",
+    "detail": "Logic programming",
+    "question": "Which language is most closely associated with logic programming?",
+    "options": [
+      {
+        "text": "Haskell"
+      },
+      {
+        "text": "Prolog"
+      },
+      {
+        "text": "Fortran"
+      },
+      {
+        "text": "COBOL"
+      },
+      {
+        "text": "Smalltalk"
+      }
+    ],
+    "answer": 1,
+    "solution": "The name comes from \"Programming in Logic\"."
+  },
+  {
+    "id": "programming-concepts-8-3",
+    "detail": "Logic programming",
+    "question": "In Prolog, the symbol `:-` is read as",
+    "options": [
+      {
+        "text": "and"
+      },
+      {
+        "text": "if"
+      },
+      {
+        "text": "then"
+      },
+      {
+        "text": "not"
+      },
+      {
+        "text": "or"
+      }
+    ],
+    "answer": 1,
+    "solution": "head :- body means the head is true if the body is true."
+  },
+  {
+    "id": "programming-concepts-8-4",
+    "detail": "Logic programming",
+    "question": "In a Prolog rule body, a comma (`,`) between goals represents",
+    "options": [
+      {
+        "text": "assignment"
+      },
+      {
+        "text": "logical OR"
+      },
+      {
+        "text": "logical AND"
+      },
+      {
+        "text": "end of clause"
+      },
+      {
+        "text": "negation"
+      }
+    ],
+    "answer": 2,
+    "solution": "A semicolon represents OR."
+  },
+  {
+    "id": "programming-concepts-8-5",
+    "detail": "Logic programming",
+    "question": "In Prolog, which of these is a variable?",
+    "options": [
+      {
+        "text": "`student`"
+      },
+      {
+        "text": "`'Student'`"
+      },
+      {
+        "text": "`123`"
+      },
+      {
+        "text": "`\"Student\"`"
+      },
+      {
+        "text": "`Student`"
+      }
+    ],
+    "answer": 4,
+    "solution": "Variables begin with an uppercase letter or an underscore; quoted 'Student' is an atom."
+  },
+  {
+    "id": "programming-concepts-8-6",
+    "detail": "Logic programming",
+    "question": "The process of making two terms identical by finding suitable variable substitutions is called",
+    "options": [
+      {
+        "text": "compilation"
+      },
+      {
+        "text": "resolution"
+      },
+      {
+        "text": "unification"
+      },
+      {
+        "text": "backtracking"
+      },
+      {
+        "text": "currying"
+      }
+    ],
+    "answer": 2,
+    "solution": "It is Prolog's pattern matching mechanism."
+  },
+  {
+    "id": "programming-concepts-8-7",
+    "detail": "Logic programming",
+    "question": "Prolog searches for solutions using",
+    "options": [
+      {
+        "text": "random search"
+      },
+      {
+        "text": "breadth-first search"
+      },
+      {
+        "text": "binary search"
+      },
+      {
+        "text": "best-first search"
+      },
+      {
+        "text": "depth-first search with backtracking"
+      }
+    ],
+    "answer": 4,
+    "solution": "Clauses are tried top to bottom and goals left to right."
+  },
+  {
+    "id": "programming-concepts-9-1",
+    "detail": "OOPS concepts",
+    "question": "Wrapping data and the functions that operate on it into a single unit is called",
+    "options": [
+      {
+        "text": "overloading"
+      },
+      {
+        "text": "dynamic binding"
+      },
+      {
+        "text": "encapsulation"
+      },
+      {
+        "text": "inheritance"
+      },
+      {
+        "text": "polymorphism"
+      }
+    ],
+    "answer": 2,
+    "solution": "A class is the unit of encapsulation."
+  },
+  {
+    "id": "programming-concepts-9-2",
+    "detail": "OOPS concepts",
+    "question": "Showing only essential features while hiding implementation details is known as",
+    "options": [
+      {
+        "text": "inheritance"
+      },
+      {
+        "text": "instantiation"
+      },
+      {
+        "text": "association"
+      },
+      {
+        "text": "overriding"
+      },
+      {
+        "text": "abstraction"
+      }
+    ],
+    "answer": 4,
+    "solution": "Achieved with abstract classes and interfaces."
+  },
+  {
+    "id": "programming-concepts-9-3",
+    "detail": "OOPS concepts",
+    "question": "Which of the following is NOT one of the four pillars of OOP?",
+    "options": [
+      {
+        "text": "Inheritance"
+      },
+      {
+        "text": "Abstraction"
+      },
+      {
+        "text": "Encapsulation"
+      },
+      {
+        "text": "Compilation"
+      },
+      {
+        "text": "Polymorphism"
+      }
+    ],
+    "answer": 3,
+    "solution": "The pillars are encapsulation, abstraction, inheritance and polymorphism."
+  },
+  {
+    "id": "programming-concepts-9-4",
+    "detail": "OOPS concepts",
+    "question": "The ability of the same operation to behave differently for different objects is called",
+    "options": [
+      {
+        "text": "encapsulation"
+      },
+      {
+        "text": "polymorphism"
+      },
+      {
+        "text": "modularity"
+      },
+      {
+        "text": "persistence"
+      },
+      {
+        "text": "data hiding"
+      }
+    ],
+    "answer": 1,
+    "solution": "From Greek: \"many forms\"."
+  },
+  {
+    "id": "programming-concepts-9-5",
+    "detail": "OOPS concepts",
+    "question": "Data hiding in C++ and Java is mainly achieved using",
+    "options": [
+      {
+        "text": "the `new` operator"
+      },
+      {
+        "text": "global variables"
+      },
+      {
+        "text": "the `static` keyword"
+      },
+      {
+        "text": "the `public` access specifier"
+      },
+      {
+        "text": "the `private` access specifier"
+      }
+    ],
+    "answer": 4,
+    "solution": "Private members are accessible only inside the class (and to friends in C++)."
+  },
+  {
+    "id": "programming-concepts-9-6",
+    "detail": "OOPS concepts",
+    "question": "C++ is not considered a purely object-oriented language because",
+    "options": [
+      {
+        "text": "it is an interpreted language"
+      },
+      {
+        "text": "it does not support inheritance"
+      },
+      {
+        "text": "code can be written without using any class"
+      },
+      {
+        "text": "it has no objects"
+      },
+      {
+        "text": "it does not support polymorphism"
+      }
+    ],
+    "answer": 2,
+    "solution": "It also has primitive types and global functions."
+  },
+  {
+    "id": "programming-concepts-9-7",
+    "detail": "OOPS concepts",
+    "question": "\"A car has an engine\" is best modelled using",
+    "options": [
+      {
+        "text": "overloading"
+      },
+      {
+        "text": "polymorphism"
+      },
+      {
+        "text": "composition"
+      },
+      {
+        "text": "inheritance"
+      },
+      {
+        "text": "friendship"
+      }
+    ],
+    "answer": 2,
+    "solution": "HAS-A means composition or aggregation; IS-A means inheritance."
+  },
+  {
+    "id": "programming-concepts-10-1",
+    "detail": "Class and object",
+    "question": "Which statement is correct?",
+    "options": [
+      {
+        "text": "A class occupies heap memory for each declaration"
+      },
+      {
+        "text": "An object can exist without any class in C++ and Java"
+      },
+      {
+        "text": "A class is a blueprint and an object is its instance"
+      },
+      {
+        "text": "An object is a blueprint and a class is its instance"
+      },
+      {
+        "text": "Class and object mean the same thing"
+      }
+    ],
+    "answer": 2,
+    "solution": "Memory for data members is allocated when objects are created."
+  },
+  {
+    "id": "programming-concepts-10-2",
+    "detail": "Class and object",
+    "question": "In C++, members of a `class` are by default",
+    "options": [
+      {
+        "text": "protected"
+      },
+      {
+        "text": "friend"
+      },
+      {
+        "text": "public"
+      },
+      {
+        "text": "static"
+      },
+      {
+        "text": "private"
+      }
+    ],
+    "answer": 4,
+    "solution": "Members of a struct are public by default."
+  },
+  {
+    "id": "programming-concepts-10-3",
+    "detail": "Class and object",
+    "question": "What is the main difference between `struct` and `class` in C++?",
+    "options": [
+      {
+        "text": "struct cannot have functions"
+      },
+      {
+        "text": "struct cannot have constructors"
+      },
+      {
+        "text": "class cannot have public data"
+      },
+      {
+        "text": "struct cannot be inherited"
+      },
+      {
+        "text": "Default access: public in struct, private in class"
+      }
+    ],
+    "answer": 4,
+    "solution": "Default inheritance mode differs in the same way."
+  },
+  {
+    "id": "programming-concepts-10-4",
+    "detail": "Class and object",
+    "question": "In Java, objects created with `new` are stored in the",
+    "options": [
+      {
+        "text": "CPU registers"
+      },
+      {
+        "text": "heap"
+      },
+      {
+        "text": "stack"
+      },
+      {
+        "text": "constant pool"
+      },
+      {
+        "text": "code segment"
+      }
+    ],
+    "answer": 1,
+    "solution": "The local reference variable is on the stack."
+  },
+  {
+    "id": "programming-concepts-10-5",
+    "detail": "Class and object",
+    "question": "A `static` data member of a class",
+    "options": [
+      {
+        "text": "cannot be modified"
+      },
+      {
+        "text": "is shared by all objects of the class"
+      },
+      {
+        "text": "can be accessed only by constructors"
+      },
+      {
+        "text": "is created separately for every object"
+      },
+      {
+        "text": "is destroyed when any object is destroyed"
+      }
+    ],
+    "answer": 1,
+    "solution": "Only one copy exists, even if no object has been created."
+  },
+  {
+    "id": "programming-concepts-10-6",
+    "detail": "Class and object",
+    "question": "Inside a non-static member function, `this` refers to",
+    "options": [
+      {
+        "text": "the first object created"
+      },
+      {
+        "text": "the class itself"
+      },
+      {
+        "text": "the parent class"
+      },
+      {
+        "text": "the current object"
+      },
+      {
+        "text": "the previous object"
+      }
+    ],
+    "answer": 3,
+    "solution": "In C++ it is a pointer, in Java a reference."
+  },
+  {
+    "id": "programming-concepts-10-7",
+    "detail": "Class and object",
+    "question": "The default value of an uninitialised object reference field in Java is",
+    "options": [
+      {
+        "text": "false"
+      },
+      {
+        "text": "an empty object"
+      },
+      {
+        "text": "0"
+      },
+      {
+        "text": "undefined garbage"
+      },
+      {
+        "text": "null"
+      }
+    ],
+    "answer": 4,
+    "solution": "Calling a method on it throws NullPointerException."
+  },
+  {
+    "id": "programming-concepts-11-1",
+    "detail": "Constructors and destructors",
+    "question": "Which statement about a constructor is correct?",
+    "options": [
+      {
+        "text": "It must always be private"
+      },
+      {
+        "text": "It is inherited like a normal method in Java"
+      },
+      {
+        "text": "It must return void"
+      },
+      {
+        "text": "It can be called only once per program"
+      },
+      {
+        "text": "It has the same name as the class and no return type"
+      }
+    ],
+    "answer": 4,
+    "solution": "It runs automatically when an object is created."
+  },
+  {
+    "id": "programming-concepts-11-2",
+    "detail": "Constructors and destructors",
+    "question": "A constructor that takes no arguments is called a",
+    "options": [
+      {
+        "text": "virtual constructor"
+      },
+      {
+        "text": "default constructor"
+      },
+      {
+        "text": "copy constructor"
+      },
+      {
+        "text": "conversion constructor"
+      },
+      {
+        "text": "parameterised constructor"
+      }
+    ],
+    "answer": 1,
+    "solution": "A constructor whose parameters all have default values also counts in C++."
+  },
+  {
+    "id": "programming-concepts-11-3",
+    "detail": "Constructors and destructors",
+    "question": "Which statement about a C++ destructor is correct?",
+    "options": [
+      {
+        "text": "It must be called explicitly for local objects"
+      },
+      {
+        "text": "It can take one argument"
+      },
+      {
+        "text": "It can be overloaded many times"
+      },
+      {
+        "text": "It takes no arguments and cannot be overloaded"
+      },
+      {
+        "text": "It returns an int"
+      }
+    ],
+    "answer": 3,
+    "solution": "So a class has exactly one destructor, named ~ClassName."
+  },
+  {
+    "id": "programming-concepts-11-4",
+    "detail": "Constructors and destructors",
+    "question": "The parameter of a C++ copy constructor must be passed",
+    "options": [
+      {
+        "text": "by reference"
+      },
+      {
+        "text": "by pointer only"
+      },
+      {
+        "text": "as a static variable"
+      },
+      {
+        "text": "as void"
+      },
+      {
+        "text": "by value"
+      }
+    ],
+    "answer": 0,
+    "solution": "Passing by value would need a copy, calling the copy constructor endlessly."
+  },
+  {
+    "id": "programming-concepts-11-5",
+    "detail": "Constructors and destructors",
+    "question": "In Java, one constructor calls another constructor of the same class using",
+    "options": [
+      {
+        "text": "`new()`"
+      },
+      {
+        "text": "`super()`"
+      },
+      {
+        "text": "`this()`"
+      },
+      {
+        "text": "`self()`"
+      },
+      {
+        "text": "`call()`"
+      }
+    ],
+    "answer": 2,
+    "solution": "super() calls the parent class constructor."
+  },
+  {
+    "id": "programming-concepts-11-6",
+    "detail": "Constructors and destructors",
+    "question": "What is the result of this code?\n\n```c++\nclass A {\npublic:\n    A(int x) { cout << x; }\n};\n\n// inside main()\nA a;\n```",
+    "options": [
+      {
+        "text": "Prints 0"
+      },
+      {
+        "text": "Prints a garbage value"
+      },
+      {
+        "text": "Compile-time error"
+      },
+      {
+        "text": "Prints nothing"
+      },
+      {
+        "text": "Runtime error"
+      }
+    ],
+    "answer": 2,
+    "solution": "Once any constructor is written, the compiler no longer supplies the default one."
+  },
+  {
+    "id": "programming-concepts-11-7",
+    "detail": "Constructors and destructors",
+    "question": "Having several constructors with different parameter lists in one class is called",
+    "options": [
+      {
+        "text": "constructor overriding"
+      },
+      {
+        "text": "constructor inheritance"
+      },
+      {
+        "text": "constructor chaining"
+      },
+      {
+        "text": "constructor hiding"
+      },
+      {
+        "text": "constructor overloading"
+      }
+    ],
+    "answer": 4,
+    "solution": "Constructors can be overloaded but never overridden."
+  },
+  {
+    "id": "programming-concepts-12-1",
+    "detail": "Functions in OOP",
+    "question": "Method overriding requires that the subclass method has",
+    "options": [
+      {
+        "text": "a different name but the same parameters"
+      },
+      {
+        "text": "the static keyword"
+      },
+      {
+        "text": "the same name but different parameters"
+      },
+      {
+        "text": "the same name and parameter list as the superclass method"
+      },
+      {
+        "text": "the private access specifier"
+      }
+    ],
+    "answer": 3,
+    "solution": "The same name with different parameters is overloading."
+  },
+  {
+    "id": "programming-concepts-12-2",
+    "detail": "Functions in OOP",
+    "question": "Which is the correct syntax for a pure virtual function in C++?",
+    "options": [
+      {
+        "text": "`virtual void f();`"
+      },
+      {
+        "text": "`virtual void f() = 0;`"
+      },
+      {
+        "text": "`pure virtual void f();`"
+      },
+      {
+        "text": "`abstract void f();`"
+      },
+      {
+        "text": "`void f() = 0;`"
+      }
+    ],
+    "answer": 1,
+    "solution": "In Java the equivalent is abstract void f();"
+  },
+  {
+    "id": "programming-concepts-12-3",
+    "detail": "Functions in OOP",
+    "question": "A C++ class containing at least one pure virtual function is called",
+    "options": [
+      {
+        "text": "a template class"
+      },
+      {
+        "text": "a final class"
+      },
+      {
+        "text": "a friend class"
+      },
+      {
+        "text": "a static class"
+      },
+      {
+        "text": "an abstract class"
+      }
+    ],
+    "answer": 4,
+    "solution": "It cannot be instantiated."
+  },
+  {
+    "id": "programming-concepts-12-4",
+    "detail": "Functions in OOP",
+    "question": "Run-time polymorphism in Java is achieved through",
+    "options": [
+      {
+        "text": "overridden methods"
+      },
+      {
+        "text": "static methods"
+      },
+      {
+        "text": "private methods"
+      },
+      {
+        "text": "overloaded methods"
+      },
+      {
+        "text": "constructors"
+      }
+    ],
+    "answer": 0,
+    "solution": "Known as dynamic method dispatch."
+  },
+  {
+    "id": "programming-concepts-12-5",
+    "detail": "Functions in OOP",
+    "question": "A Java method that must not be changed by subclasses is declared",
+    "options": [
+      {
+        "text": "`protected`"
+      },
+      {
+        "text": "`final`"
+      },
+      {
+        "text": "`static`"
+      },
+      {
+        "text": "`volatile`"
+      },
+      {
+        "text": "`abstract`"
+      }
+    ],
+    "answer": 1,
+    "solution": "A final class cannot be extended at all."
+  },
+  {
+    "id": "programming-concepts-12-6",
+    "detail": "Functions in OOP",
+    "question": "Which keyword is used to define an overloaded operator in C++?",
+    "options": [
+      {
+        "text": "`operator`"
+      },
+      {
+        "text": "`virtual`"
+      },
+      {
+        "text": "`overload`"
+      },
+      {
+        "text": "`op`"
+      },
+      {
+        "text": "`friend`"
+      }
+    ],
+    "answer": 0,
+    "solution": "Example: Complex operator+(const Complex &c);"
+  },
+  {
+    "id": "programming-concepts-12-7",
+    "detail": "Functions in OOP",
+    "question": "In Java, the `@Override` annotation",
+    "options": [
+      {
+        "text": "makes the method static"
+      },
+      {
+        "text": "makes the method faster"
+      },
+      {
+        "text": "allows overriding of final methods"
+      },
+      {
+        "text": "is compulsory for overriding"
+      },
+      {
+        "text": "makes the compiler check that a method really overrides another"
+      }
+    ],
+    "answer": 4,
+    "solution": "It is optional, but catches spelling and signature mistakes."
+  },
+  {
+    "id": "programming-concepts-13-1",
+    "detail": "Inheritance",
+    "question": "Class C is derived from B, and B is derived from A. This is",
+    "options": [
+      {
+        "text": "multilevel inheritance"
+      },
+      {
+        "text": "single inheritance only"
+      },
+      {
+        "text": "hybrid inheritance"
+      },
+      {
+        "text": "multiple inheritance"
+      },
+      {
+        "text": "hierarchical inheritance"
+      }
+    ],
+    "answer": 0,
+    "solution": "The classes form a chain: A to B to C."
+  },
+  {
+    "id": "programming-concepts-13-2",
+    "detail": "Inheritance",
+    "question": "Which keyword is used to inherit a class in Java?",
+    "options": [
+      {
+        "text": "`inherits`"
+      },
+      {
+        "text": "`import`"
+      },
+      {
+        "text": "`super`"
+      },
+      {
+        "text": "`implements`"
+      },
+      {
+        "text": "`extends`"
+      }
+    ],
+    "answer": 4,
+    "solution": "implements is used by a class for an interface."
+  },
+  {
+    "id": "programming-concepts-13-3",
+    "detail": "Inheritance",
+    "question": "Which type of inheritance is NOT supported by Java using classes?",
+    "options": [
+      {
+        "text": "Multiple"
+      },
+      {
+        "text": "Multilevel"
+      },
+      {
+        "text": "Single"
+      },
+      {
+        "text": "Hierarchical"
+      },
+      {
+        "text": "All of these are supported"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is possible only through interfaces."
+  },
+  {
+    "id": "programming-concepts-13-4",
+    "detail": "Inheritance",
+    "question": "In C++, if no access specifier is written in `class D : B { };`, the inheritance is",
+    "options": [
+      {
+        "text": "an error"
+      },
+      {
+        "text": "private"
+      },
+      {
+        "text": "protected"
+      },
+      {
+        "text": "virtual"
+      },
+      {
+        "text": "public"
+      }
+    ],
+    "answer": 1,
+    "solution": "For struct D : B the default is public."
+  },
+  {
+    "id": "programming-concepts-13-5",
+    "detail": "Inheritance",
+    "question": "Protected members of a base class are accessible in",
+    "options": [
+      {
+        "text": "any function in the program"
+      },
+      {
+        "text": "the base class and its derived classes"
+      },
+      {
+        "text": "only friend functions"
+      },
+      {
+        "text": "the base class only"
+      },
+      {
+        "text": "the main function only"
+      }
+    ],
+    "answer": 1,
+    "solution": "They are not accessible through an object from unrelated code."
+  },
+  {
+    "id": "programming-concepts-13-6",
+    "detail": "Inheritance",
+    "question": "Several classes derived from one common base class is known as",
+    "options": [
+      {
+        "text": "multiple inheritance"
+      },
+      {
+        "text": "virtual inheritance"
+      },
+      {
+        "text": "cyclic inheritance"
+      },
+      {
+        "text": "hierarchical inheritance"
+      },
+      {
+        "text": "multilevel inheritance"
+      }
+    ],
+    "answer": 3,
+    "solution": "Example: Shape with Circle, Square and Triangle."
+  },
+  {
+    "id": "programming-concepts-13-7",
+    "detail": "Inheritance",
+    "question": "The root class of all classes in Java is",
+    "options": [
+      {
+        "text": "`Main`"
+      },
+      {
+        "text": "`Class`"
+      },
+      {
+        "text": "`Object`"
+      },
+      {
+        "text": "`Super`"
+      },
+      {
+        "text": "`System`"
+      }
+    ],
+    "answer": 2,
+    "solution": "It belongs to java.lang and provides equals, hashCode, toString and others."
+  },
+  {
+    "id": "programming-concepts-14-1",
+    "detail": "Exception handling",
+    "question": "Which set of keywords is used for exception handling in C++?",
+    "options": [
+      {
+        "text": "`try`, `except`, `raise`"
+      },
+      {
+        "text": "`begin`, `rescue`, `end`"
+      },
+      {
+        "text": "`try`, `catch`, `throws`"
+      },
+      {
+        "text": "`try`, `catch`, `finally`"
+      },
+      {
+        "text": "`try`, `catch`, `throw`"
+      }
+    ],
+    "answer": 4,
+    "solution": "C++ has no finally; clean-up is done by destructors (RAII)."
+  },
+  {
+    "id": "programming-concepts-14-2",
+    "detail": "Exception handling",
+    "question": "In Java, the `finally` block normally executes",
+    "options": [
+      {
+        "text": "before the try block"
+      },
+      {
+        "text": "only if catch is absent"
+      },
+      {
+        "text": "only when no exception occurs"
+      },
+      {
+        "text": "whether or not an exception occurs"
+      },
+      {
+        "text": "only when an exception occurs"
+      }
+    ],
+    "answer": 3,
+    "solution": "An exception to this: System.exit() called inside try or catch."
+  },
+  {
+    "id": "programming-concepts-14-3",
+    "detail": "Exception handling",
+    "question": "The superclass of all exceptions and errors in Java is",
+    "options": [
+      {
+        "text": "`Exception`"
+      },
+      {
+        "text": "`IOException`"
+      },
+      {
+        "text": "`Throwable`"
+      },
+      {
+        "text": "`Error`"
+      },
+      {
+        "text": "`RuntimeException`"
+      }
+    ],
+    "answer": 2,
+    "solution": "Exception and Error are its two main subclasses."
+  },
+  {
+    "id": "programming-concepts-14-4",
+    "detail": "Exception handling",
+    "question": "Which C++ handler catches an exception of any type?",
+    "options": [
+      {
+        "text": "`catch (...)`"
+      },
+      {
+        "text": "`catch (all)`"
+      },
+      {
+        "text": "`catch (Exception)`"
+      },
+      {
+        "text": "`catch (void)`"
+      },
+      {
+        "text": "`catch (*)`"
+      }
+    ],
+    "answer": 0,
+    "solution": "It must be the last handler."
+  },
+  {
+    "id": "programming-concepts-14-5",
+    "detail": "Exception handling",
+    "question": "In Java, the `throws` keyword is used",
+    "options": [
+      {
+        "text": "to catch an exception"
+      },
+      {
+        "text": "to raise an exception explicitly"
+      },
+      {
+        "text": "to ignore an exception"
+      },
+      {
+        "text": "to define a new exception class"
+      },
+      {
+        "text": "in a method signature to declare possible exceptions"
+      }
+    ],
+    "answer": 4,
+    "solution": "throw raises one exception object inside the method body."
+  },
+  {
+    "id": "programming-concepts-14-6",
+    "detail": "Exception handling",
+    "question": "In Java, integer division by zero (`5 / 0`) throws",
+    "options": [
+      {
+        "text": "`ArithmeticException`"
+      },
+      {
+        "text": "`IllegalArgumentException`"
+      },
+      {
+        "text": "`DivideByZeroException`"
+      },
+      {
+        "text": "`NullPointerException`"
+      },
+      {
+        "text": "`NumberFormatException`"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is an unchecked exception."
+  },
+  {
+    "id": "programming-concepts-14-7",
+    "detail": "Exception handling",
+    "question": "A `try` block in Java must be followed by",
+    "options": [
+      {
+        "text": "a throws clause"
+      },
+      {
+        "text": "exactly one catch block"
+      },
+      {
+        "text": "a throw statement"
+      },
+      {
+        "text": "both catch and finally blocks"
+      },
+      {
+        "text": "at least one catch or a finally block (or use resources)"
+      }
+    ],
+    "answer": 4,
+    "solution": "try with only finally is legal."
+  }
+]

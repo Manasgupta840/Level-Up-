@@ -1,0 +1,25 @@
+{
+  "exam": "SEBI Grade A",
+  "paper": "Phase I, Paper 2: Information Technology",
+  "topics": [
+    { "id": "database-concepts", "name": "Database Concepts", "weightage": 10,
+      "details": ["ER model", "Relational algebra", "Tuple calculus", "Integrity constraints", "Normal forms", "File organization", "Indexing (B and B+ trees)", "Transactions", "Concurrency control"] },
+    { "id": "sql-queries", "name": "SQL Queries", "weightage": 10,
+      "details": ["Select", "View", "Truncate, delete, update, alter", "Inner join", "Outer joins", "Aggregate functions", "Union, intersection, except", "In and exists clauses", "Nested queries"] },
+    { "id": "programming-concepts", "name": "Programming Concepts (Java / C / C++)", "weightage": 30,
+      "details": ["Program control", "Recursion", "Functions", "Scope of variables", "Binding of variables and functions", "Parameter passing", "Functional programming", "Logic programming", "OOPS concepts", "Class and object", "Constructors and destructors", "Functions in OOP", "Inheritance", "Exception handling"],
+      "note": "Needed headers, imports and `using namespace std;` are assumed. Lines after `// inside main()`, and short fragments shown alone, are the body of `main`. Answers assume C11, C++11 or later, Java 8 or later, and a 4-byte `int`, unless stated otherwise." },
+    { "id": "data-analytics-languages", "name": "Data Analytics Languages (Python / R)", "weightage": 10,
+      "details": ["Regex", "Slicing", "Data reshaping", "Dataframes", "Dictionaries and sets", "File management", "Classes and functions", "Data mining", "Lists", "Importing and exporting data", "Charts and graphs"] },
+    { "id": "algorithms", "name": "Algorithms for Problem Solving", "weightage": 10,
+      "details": ["Tree and graph traversals", "Connected components", "Spanning trees", "Shortest paths", "Hashing", "Sorting", "Searching", "Greedy", "Dynamic programming", "Divide and conquer"] },
+    { "id": "networking-concepts", "name": "Networking Concepts", "weightage": 10,
+      "details": ["ISO/OSI stack", "LAN technologies (Ethernet, Token ring)", "TCP/UDP", "IP", "Switches, gateways and routers", "Application layer protocols (DNS, SMTP, POP, FTP, HTTP)", "Firewalls"] },
+    { "id": "cyber-security", "name": "Information & Cyber Security Concepts", "weightage": 10,
+      "details": ["Cyber attacks", "Software development security", "Network security", "Authentication", "CIA: confidentiality, integrity, availability", "Network audit", "Systems audit"] },
+    { "id": "data-warehousing", "name": "Data Warehousing", "weightage": 5,
+      "details": ["Data extraction", "Data cleaning", "Data transformation", "Data loading", "Metadata", "Data cube", "Data mart", "Data models"] },
+    { "id": "shell-programming", "name": "Shell Programming", "weightage": 5,
+      "details": ["Shell scripting basics", "Shell variables", "Shell script arguments", "If statement", "Loop", "Return", "Basic UNIX commands"] }
+  ]
+}

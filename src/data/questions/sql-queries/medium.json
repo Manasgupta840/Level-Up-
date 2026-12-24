@@ -1,0 +1,68 @@
+[
+  {
+    "id": "sample-sql-queries-medium-001",
+    "detail": "In and exists clauses",
+    "question": "The subquery below returns the values 10, 20 and `NULL`. How many rows does the outer query return?\n\n```\nSELECT * FROM emp\nWHERE dept_id NOT IN (SELECT dept_id FROM closed_depts);\n```",
+    "options": [
+      {
+        "text": "All rows not in 10 or 20"
+      },
+      {
+        "text": "No rows"
+      },
+      {
+        "text": "Only rows where `dept_id` is `NULL`"
+      },
+      {
+        "text": "All rows"
+      }
+    ],
+    "answer": 1,
+    "solution": "`NOT IN` compares the value with every item. The comparison with `NULL` is unknown, so the whole condition can never be true and no row is returned. `NOT EXISTS` avoids this problem.",
+    "sample": true
+  },
+  {
+    "id": "sample-sql-queries-medium-002",
+    "detail": "Outer joins",
+    "question": "Table A has ids 1, 2, 3. Table B has ids 2, 3, 4. How many rows does `A FULL OUTER JOIN B ON A.id = B.id` return?",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "6"
+      }
+    ],
+    "answer": 2,
+    "solution": "Ids 2 and 3 match (2 rows), id 1 appears only in A (1 row) and id 4 only in B (1 row). The total is 4.",
+    "sample": true
+  },
+  {
+    "id": "sample-sql-queries-medium-003",
+    "detail": "Nested queries",
+    "question": "Which query finds the second highest distinct salary?",
+    "options": [
+      {
+        "text": "`SELECT MAX(salary) FROM emp WHERE salary < (SELECT MAX(salary) FROM emp);`"
+      },
+      {
+        "text": "`SELECT MAX(salary) - 1 FROM emp;`"
+      },
+      {
+        "text": "`SELECT salary FROM emp WHERE salary = 2;`"
+      },
+      {
+        "text": "`SELECT MIN(salary) FROM emp;`"
+      }
+    ],
+    "answer": 0,
+    "solution": "The inner query finds the highest salary. The outer query then finds the highest salary below it.",
+    "sample": true
+  }
+]

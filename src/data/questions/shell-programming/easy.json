@@ -1,0 +1,24 @@
+[
+  {
+    "id": "sample-shell-programming-easy-001",
+    "detail": "Shell script arguments",
+    "question": "In a shell script, what does `$#` hold?",
+    "options": [
+      {
+        "text": "The script name"
+      },
+      {
+        "text": "The number of arguments"
+      },
+      {
+        "text": "The exit status of the last command"
+      },
+      {
+        "text": "The process ID"
+      }
+    ],
+    "answer": 1,
+    "solution": "`$#` is the number of arguments. `$0` is the script name, `$?` is the last exit status and `$$` is the process ID.",
+    "sample": true
+  }
+]

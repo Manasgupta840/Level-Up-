@@ -1,0 +1,46 @@
+[
+  {
+    "id": "sample-database-concepts-easy-001",
+    "detail": "Normal forms",
+    "question": "A relation is in first normal form (1NF) when:",
+    "options": [
+      {
+        "text": "it has no foreign keys"
+      },
+      {
+        "text": "every attribute holds only atomic values"
+      },
+      {
+        "text": "it has only one candidate key"
+      },
+      {
+        "text": "it has no `NULL` values"
+      }
+    ],
+    "answer": 1,
+    "solution": "1NF requires each attribute value to be atomic, which means no repeating groups or lists inside a cell.",
+    "sample": true
+  },
+  {
+    "id": "sample-database-concepts-easy-002",
+    "detail": "Integrity constraints",
+    "question": "Which constraint says that a primary key cannot be `NULL`?",
+    "options": [
+      {
+        "text": "Entity integrity"
+      },
+      {
+        "text": "Referential integrity"
+      },
+      {
+        "text": "Domain integrity"
+      },
+      {
+        "text": "User-defined integrity"
+      }
+    ],
+    "answer": 0,
+    "solution": "Entity integrity requires primary key values to be unique and not `NULL`. Referential integrity is about foreign keys.",
+    "sample": true
+  }
+]

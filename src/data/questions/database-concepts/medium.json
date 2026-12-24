@@ -1,0 +1,48 @@
+[
+  {
+    "id": "sample-database-concepts-medium-001",
+    "detail": "Indexing (B and B+ trees)",
+    "question": "In the B+ tree below, how many leaf nodes are read to find all keys from 20 to 40, both included?",
+    "image": "/images/database-concepts/medium-001.svg",
+    "imageAlt": "B+ tree. The root holds keys 20 and 40. Three linked leaves hold 5 and 10, then 20 and 30, then 40 and 50.",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "4"
+      }
+    ],
+    "answer": 2,
+    "solution": "The search goes from the root to the leaf that contains 20 and 30. The next leaf, reached through the leaf link, contains 40 and 50. So 2 leaf nodes are read. The scan stops at 50 because it is past the range.",
+    "sample": true
+  },
+  {
+    "id": "sample-database-concepts-medium-002",
+    "detail": "Normal forms",
+    "question": "R(A, B, C) has the dependencies A → B and B → C. The only key is A. What is the highest normal form of R?",
+    "options": [
+      {
+        "text": "1NF"
+      },
+      {
+        "text": "2NF"
+      },
+      {
+        "text": "3NF"
+      },
+      {
+        "text": "BCNF"
+      }
+    ],
+    "answer": 1,
+    "solution": "The key A is a single attribute, so there is no partial dependency and R is in 2NF. B → C is a transitive dependency on a non-key attribute, so R is not in 3NF.",
+    "sample": true
+  }
+]
