@@ -1,0 +1,842 @@
+[
+  {
+    "id": "shell-programming-1-8",
+    "detail": "Shell variables",
+    "question": "What is the output?\n\n```bash\nx=5\necho '$x' \"$x\"\n```",
+    "options": [
+      {
+        "text": "5 5"
+      },
+      {
+        "text": "x 5"
+      },
+      {
+        "text": "$x 5"
+      },
+      {
+        "text": "5 $x"
+      },
+      {
+        "text": "$x $x"
+      }
+    ],
+    "answer": 2,
+    "solution": "Single quotes prevent expansion; double quotes allow it."
+  },
+  {
+    "id": "shell-programming-1-9",
+    "detail": "Shell variables",
+    "question": "What is the output?\n\n```bash\na=5\nb=3\necho $a+$b $((a + b))\n```",
+    "options": [
+      {
+        "text": "8 8"
+      },
+      {
+        "text": "5+3 8"
+      },
+      {
+        "text": "a+b 8"
+      },
+      {
+        "text": "5+3 5+3"
+      },
+      {
+        "text": "53 8"
+      }
+    ],
+    "answer": 1,
+    "solution": "Arithmetic needs $(( )); otherwise the values are plain text."
+  },
+  {
+    "id": "shell-programming-1-10",
+    "detail": "Shell variables",
+    "question": "What is the output?\n\n```bash\nf=data\necho \"$file ${f}file\"\n```",
+    "options": [
+      {
+        "text": "data datafile"
+      },
+      {
+        "text": "data file"
+      },
+      {
+        "text": "file datafile"
+      },
+      {
+        "text": "$file datafile"
+      },
+      {
+        "text": "datafile"
+      }
+    ],
+    "answer": 4,
+    "solution": "$file is an undefined variable, so it expands to nothing (only a space is printed before datafile)."
+  },
+  {
+    "id": "shell-programming-1-11",
+    "detail": "Shell variables",
+    "question": "Which syntax stores the output of the `date` command in a variable?",
+    "options": [
+      {
+        "text": "`d=(date)`"
+      },
+      {
+        "text": "`d=\"date\"`"
+      },
+      {
+        "text": "`d=date`"
+      },
+      {
+        "text": "`d=$(date)`"
+      },
+      {
+        "text": "`$d=date`"
+      }
+    ],
+    "answer": 3,
+    "solution": "This is command substitution; backquotes are the older form."
+  },
+  {
+    "id": "shell-programming-1-12",
+    "detail": "Shell variables",
+    "question": "What does the `export` command do?",
+    "options": [
+      {
+        "text": "Makes a variable available to child processes"
+      },
+      {
+        "text": "Deletes a variable"
+      },
+      {
+        "text": "Sends a file to another computer"
+      },
+      {
+        "text": "Writes a variable to a file"
+      },
+      {
+        "text": "Prints all files"
+      }
+    ],
+    "answer": 0,
+    "solution": "Without it, a variable is visible only in the current shell."
+  },
+  {
+    "id": "shell-programming-1-13",
+    "detail": "Shell variables",
+    "question": "What is the output?\n\n```bash\necho $((17 / 5)) $((17 % 5))\n```",
+    "options": [
+      {
+        "text": "3.4 2"
+      },
+      {
+        "text": "3 2"
+      },
+      {
+        "text": "2 3"
+      },
+      {
+        "text": "4 2"
+      },
+      {
+        "text": "3 3"
+      }
+    ],
+    "answer": 1,
+    "solution": "Shell arithmetic is integer only; use bc for decimals."
+  },
+  {
+    "id": "shell-programming-1-14",
+    "detail": "Shell scripting basics",
+    "question": "Which command shows the list of login shells available on a system?",
+    "options": [
+      {
+        "text": "`echo $SHELLS`"
+      },
+      {
+        "text": "`cat /etc/passwords`"
+      },
+      {
+        "text": "`cat /etc/shells`"
+      },
+      {
+        "text": "`which all`"
+      },
+      {
+        "text": "`ls /bin/list`"
+      }
+    ],
+    "answer": 2,
+    "solution": "echo $SHELL shows the user's default login shell."
+  },
+  {
+    "id": "shell-programming-2-8",
+    "detail": "Shell script arguments",
+    "question": "A script is run with the arguments a b c. What is the output?\n\n```bash\nshift\necho $1 $#\n```",
+    "options": [
+      {
+        "text": "a 2"
+      },
+      {
+        "text": "b 2"
+      },
+      {
+        "text": "a 3"
+      },
+      {
+        "text": "c 1"
+      },
+      {
+        "text": "b 3"
+      }
+    ],
+    "answer": 1,
+    "solution": "shift drops the first argument and moves the others down."
+  },
+  {
+    "id": "shell-programming-2-9",
+    "detail": "Functions, return and exit status",
+    "question": "What is the output?\n\n```bash\nadd() {\n    echo $(($1 + $2))\n}\nr=$(add 4 6)\necho \"Sum $r\"\n```",
+    "options": [
+      {
+        "text": "Sum 10"
+      },
+      {
+        "text": "10 Sum"
+      },
+      {
+        "text": "Sum 0"
+      },
+      {
+        "text": "Sum 4 6"
+      },
+      {
+        "text": "Sum"
+      }
+    ],
+    "answer": 0,
+    "solution": "Functions normally pass results through output; return gives only a status."
+  },
+  {
+    "id": "shell-programming-2-10",
+    "detail": "Functions, return and exit status",
+    "question": "What is the output?\n\n```bash\nf() { return 7; }\nf\necho $?\necho $?\n```",
+    "options": [
+      {
+        "text": "7 0"
+      },
+      {
+        "text": "7 1"
+      },
+      {
+        "text": "0 0"
+      },
+      {
+        "text": "0 7"
+      },
+      {
+        "text": "7 7"
+      }
+    ],
+    "answer": 0,
+    "solution": "The second $? is the status of the first echo."
+  },
+  {
+    "id": "shell-programming-2-11",
+    "detail": "Functions, return and exit status",
+    "question": "What is the output?\n\n```bash\nx=1\nf() { local x=5; y=9; }\nf\necho $x $y\n```",
+    "options": [
+      {
+        "text": "5 9"
+      },
+      {
+        "text": "1 9"
+      },
+      {
+        "text": "1 5"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "5"
+      }
+    ],
+    "answer": 1,
+    "solution": "Without local, variables set in a function are global."
+  },
+  {
+    "id": "shell-programming-2-12",
+    "detail": "Functions, return and exit status",
+    "question": "The range of values that a shell function can return with `return` is",
+    "options": [
+      {
+        "text": "0 to 65535"
+      },
+      {
+        "text": "−128 to 127"
+      },
+      {
+        "text": "0 to 1"
+      },
+      {
+        "text": "any integer"
+      },
+      {
+        "text": "0 to 255"
+      }
+    ],
+    "answer": 4,
+    "solution": "Larger values are reduced modulo 256."
+  },
+  {
+    "id": "shell-programming-2-13",
+    "detail": "Shell script arguments",
+    "question": "How is the tenth argument of a script accessed?",
+    "options": [
+      {
+        "text": "`$[10]`"
+      },
+      {
+        "text": "`${10}`"
+      },
+      {
+        "text": "`$(10)`"
+      },
+      {
+        "text": "`$#10`"
+      },
+      {
+        "text": "`$10`"
+      }
+    ],
+    "answer": 1,
+    "solution": "$10 is read as $1 followed by 0."
+  },
+  {
+    "id": "shell-programming-2-14",
+    "detail": "Shell script arguments",
+    "question": "A script is run with the arguments 5 8. What is the output?\n\n```bash\necho $(($1 * $2)) $0 | cut -d' ' -f1\n```",
+    "options": [
+      {
+        "text": "13"
+      },
+      {
+        "text": "40 s.sh"
+      },
+      {
+        "text": "5 8"
+      },
+      {
+        "text": "58"
+      },
+      {
+        "text": "40"
+      }
+    ],
+    "answer": 4,
+    "solution": "cut keeps only the first field."
+  },
+  {
+    "id": "shell-programming-3-8",
+    "detail": "If statement",
+    "question": "What is the output?\n\n```bash\nx=7\nif [ $x -gt 5 ] && [ $x -lt 7 ]; then echo A\nelif [ $x -eq 7 ]; then echo B\nelse echo C\nfi\n```",
+    "options": [
+      {
+        "text": "A"
+      },
+      {
+        "text": "B"
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "A B"
+      },
+      {
+        "text": "No output"
+      }
+    ],
+    "answer": 1,
+    "solution": "7 is not less than 7, so the elif branch runs."
+  },
+  {
+    "id": "shell-programming-3-9",
+    "detail": "Loop",
+    "question": "What is the output?\n\n```bash\ni=1\nwhile [ $i -le 3 ]; do\n    echo -n \"$((i * i)) \"\n    i=$((i + 1))\ndone\n```",
+    "options": [
+      {
+        "text": "1 4 9"
+      },
+      {
+        "text": "1 4"
+      },
+      {
+        "text": "1 2 3"
+      },
+      {
+        "text": "1 4 9 16"
+      },
+      {
+        "text": "0 1 4 9"
+      }
+    ],
+    "answer": 0,
+    "solution": "The loop runs while i is at most 3."
+  },
+  {
+    "id": "shell-programming-3-10",
+    "detail": "Loop",
+    "question": "What is the output?\n\n```bash\ni=3\nuntil [ $i -eq 0 ]; do\n    echo -n \"$i \"\n    i=$((i - 1))\ndone\n```",
+    "options": [
+      {
+        "text": "3 2 1 0"
+      },
+      {
+        "text": "1 2 3"
+      },
+      {
+        "text": "3 2 1"
+      },
+      {
+        "text": "0"
+      },
+      {
+        "text": "No output"
+      }
+    ],
+    "answer": 2,
+    "solution": "until repeats while the condition is FALSE."
+  },
+  {
+    "id": "shell-programming-3-11",
+    "detail": "Loop",
+    "question": "What is the output?\n\n```bash\nfor i in {1..5}; do\n    [ $i -eq 3 ] && continue\n    [ $i -eq 5 ] && break\n    echo -n \"$i \"\ndone\n```",
+    "options": [
+      {
+        "text": "1 2 3 4 5"
+      },
+      {
+        "text": "1 2"
+      },
+      {
+        "text": "1 2 3 4"
+      },
+      {
+        "text": "1 2 4 5"
+      },
+      {
+        "text": "1 2 4"
+      }
+    ],
+    "answer": 4,
+    "solution": "3 is skipped and the loop stops at 5."
+  },
+  {
+    "id": "shell-programming-3-12",
+    "detail": "If statement",
+    "question": "The test `[ -z \"$s\" ]` is true when",
+    "options": [
+      {
+        "text": "s is zero as a number"
+      },
+      {
+        "text": "the string s is empty"
+      },
+      {
+        "text": "s is a file"
+      },
+      {
+        "text": "the string s is not empty"
+      },
+      {
+        "text": "s is equal to z"
+      }
+    ],
+    "answer": 1,
+    "solution": "-n is true for a non-empty string."
+  },
+  {
+    "id": "shell-programming-3-13",
+    "detail": "If statement",
+    "question": "What is the output?\n\n```bash\nf=\"photo.jpg\"\ncase $f in\n    *.txt) echo Text ;;\n    *.jpg|*.png) echo Image ;;\n    *) echo Other ;;\nesac\n```",
+    "options": [
+      {
+        "text": "Image"
+      },
+      {
+        "text": "Image Other"
+      },
+      {
+        "text": "Other"
+      },
+      {
+        "text": "Text"
+      },
+      {
+        "text": "No output"
+      }
+    ],
+    "answer": 0,
+    "solution": "| separates alternative patterns, and * is the default branch."
+  },
+  {
+    "id": "shell-programming-3-14",
+    "detail": "If statement",
+    "question": "What is wrong with this line? `if [$x -eq 5]; then`",
+    "options": [
+      {
+        "text": "Spaces are missing after [ and before ]"
+      },
+      {
+        "text": "if needs round brackets"
+      },
+      {
+        "text": "-eq cannot be used with numbers"
+      },
+      {
+        "text": "x must be in single quotes"
+      },
+      {
+        "text": "then must be on the next line"
+      }
+    ],
+    "answer": 0,
+    "solution": "[ is a command, so its arguments must be separated by spaces."
+  },
+  {
+    "id": "shell-programming-4-8",
+    "detail": "Basic UNIX commands",
+    "question": "The numeric form of the permission `rwxr-x--x` is",
+    "options": [
+      {
+        "text": "651"
+      },
+      {
+        "text": "715"
+      },
+      {
+        "text": "741"
+      },
+      {
+        "text": "751"
+      },
+      {
+        "text": "755"
+      }
+    ],
+    "answer": 3,
+    "solution": "r = 4, w = 2, x = 1 for owner, group and others."
+  },
+  {
+    "id": "shell-programming-4-9",
+    "detail": "Basic UNIX commands",
+    "question": "What does `cp dir1 dir2` do if dir1 is a directory and no option is given?",
+    "options": [
+      {
+        "text": "It deletes dir1"
+      },
+      {
+        "text": "It moves the directory"
+      },
+      {
+        "text": "It creates an empty dir2"
+      },
+      {
+        "text": "It copies the directory with all files"
+      },
+      {
+        "text": "It does not copy the directory and prints a message"
+      }
+    ],
+    "answer": 4,
+    "solution": "Use cp -r (or -R) for directories."
+  },
+  {
+    "id": "shell-programming-4-10",
+    "detail": "Basic UNIX commands",
+    "question": "Which command displays running processes?",
+    "options": [
+      {
+        "text": "`wc`"
+      },
+      {
+        "text": "`du`"
+      },
+      {
+        "text": "`df`"
+      },
+      {
+        "text": "`ls`"
+      },
+      {
+        "text": "`ps`"
+      }
+    ],
+    "answer": 4,
+    "solution": "top shows them live. df shows disk space and du shows directory sizes."
+  },
+  {
+    "id": "shell-programming-4-11",
+    "detail": "Basic UNIX commands",
+    "question": "Which command sends a termination signal to a process?",
+    "options": [
+      {
+        "text": "`kill`"
+      },
+      {
+        "text": "`exit`"
+      },
+      {
+        "text": "`end`"
+      },
+      {
+        "text": "`rm`"
+      },
+      {
+        "text": "`stop`"
+      }
+    ],
+    "answer": 0,
+    "solution": "kill PID sends SIGTERM (15); kill -9 sends SIGKILL, which cannot be ignored."
+  },
+  {
+    "id": "shell-programming-4-12",
+    "detail": "Basic UNIX commands",
+    "question": "What is the output?\n\n```bash\nmkdir -p a/b\ntouch a/x a/b/y a/.h\nls a | wc -l\n```",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      }
+    ],
+    "answer": 2,
+    "solution": "ls shows b and x; .h is hidden and y is inside b."
+  },
+  {
+    "id": "shell-programming-4-13",
+    "detail": "Basic UNIX commands",
+    "question": "Which command follows a growing log file as new lines are added?",
+    "options": [
+      {
+        "text": "`more -n app.log`"
+      },
+      {
+        "text": "`cat -f app.log`"
+      },
+      {
+        "text": "`head -f app.log`"
+      },
+      {
+        "text": "`less -w app.log`"
+      },
+      {
+        "text": "`tail -f app.log`"
+      }
+    ],
+    "answer": 4,
+    "solution": "Press Ctrl+C to stop."
+  },
+  {
+    "id": "shell-programming-4-14",
+    "detail": "Basic UNIX commands",
+    "question": "The `&` at the end of a command",
+    "options": [
+      {
+        "text": "repeats it"
+      },
+      {
+        "text": "runs it in the background"
+      },
+      {
+        "text": "hides its errors"
+      },
+      {
+        "text": "runs it as administrator"
+      },
+      {
+        "text": "runs it only if the previous command succeeded"
+      }
+    ],
+    "answer": 1,
+    "solution": "&& is the operator for running on success."
+  },
+  {
+    "id": "shell-programming-5-8",
+    "detail": "Pipes, redirection and text processing",
+    "question": "What is the output?\n\n```bash\nprintf \"10\\n9\\n100\\n\" | sort | tr '\\n' ' '\n```",
+    "options": [
+      {
+        "text": "9 10 100"
+      },
+      {
+        "text": "10 100 9"
+      },
+      {
+        "text": "100 10 9"
+      },
+      {
+        "text": "9 100 10"
+      },
+      {
+        "text": "10 9 100"
+      }
+    ],
+    "answer": 1,
+    "solution": "Without -n, sort compares text character by character."
+  },
+  {
+    "id": "shell-programming-5-9",
+    "detail": "Pipes, redirection and text processing",
+    "question": "What is the output?\n\n```bash\nprintf \"a\\nb\\na\\na\\n\" | uniq | wc -l\n```",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      }
+    ],
+    "answer": 3,
+    "solution": "uniq removes only adjacent duplicates; use sort first (or sort -u)."
+  },
+  {
+    "id": "shell-programming-5-10",
+    "detail": "Pipes, redirection and text processing",
+    "question": "What is the output?\n\n```bash\necho \"ravi:x:1001:IT\" | cut -d: -f1,4\n```",
+    "options": [
+      {
+        "text": "ravi IT"
+      },
+      {
+        "text": "ravi:IT"
+      },
+      {
+        "text": "x:IT"
+      },
+      {
+        "text": "ravi:x"
+      },
+      {
+        "text": "ravi:x:1001:IT"
+      }
+    ],
+    "answer": 1,
+    "solution": "-d sets the delimiter and -f selects fields."
+  },
+  {
+    "id": "shell-programming-5-11",
+    "detail": "Pipes, redirection and text processing",
+    "question": "What is the output?\n\n```bash\necho \"one two two\" | sed 's/two/2/'\n```",
+    "options": [
+      {
+        "text": "2 two two"
+      },
+      {
+        "text": "one 2 two"
+      },
+      {
+        "text": "one two two"
+      },
+      {
+        "text": "one 2 2"
+      },
+      {
+        "text": "one two 2"
+      }
+    ],
+    "answer": 1,
+    "solution": "Without the g flag, only the first match on each line is replaced."
+  },
+  {
+    "id": "shell-programming-5-12",
+    "detail": "Pipes, redirection and text processing",
+    "question": "What is the output?\n\n```bash\nprintf \"a 5\\nb 7\\nc 8\\n\" | awk '{ s += $2 } END { print s }'\n```",
+    "options": [
+      {
+        "text": "5 7 8"
+      },
+      {
+        "text": "20"
+      },
+      {
+        "text": "15"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "8"
+      }
+    ],
+    "answer": 1,
+    "solution": "$2 is the second field, and END runs after the last line."
+  },
+  {
+    "id": "shell-programming-5-13",
+    "detail": "Pipes, redirection and text processing",
+    "question": "What is the output?\n\n```bash\nprintf \"cat\\ndog\\nCat\\ncow\\n\" | grep -c '^c'\n```",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      }
+    ],
+    "answer": 2,
+    "solution": "^c matches lines starting with a small c: cat and cow."
+  },
+  {
+    "id": "shell-programming-5-14",
+    "detail": "Pipes, redirection and text processing",
+    "question": "Which command finds all .log files under /var modified in the last 7 days?",
+    "options": [
+      {
+        "text": "`find \"*.log\" /var -days 7`"
+      },
+      {
+        "text": "`grep /var \"*.log\" -7`"
+      },
+      {
+        "text": "`find /var -name \"*.log\" -mtime -7`"
+      },
+      {
+        "text": "`ls /var/*.log -7`"
+      },
+      {
+        "text": "`find /var -name \"*.log\" -mtime +7`"
+      }
+    ],
+    "answer": 2,
+    "solution": "-7 means less than 7 days ago; +7 means more than 7 days ago."
+  }
+]

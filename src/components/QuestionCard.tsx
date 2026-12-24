@@ -1,5 +1,6 @@
+import type { ReactNode } from 'react'
 import { InlineText, RichText } from './RichText'
-import type { Question } from '../lib/data'
+import type { Question, Topic } from '../lib/data'
 import type { Answer } from '../lib/store'
 
 const LETTERS = 'ABCDEFGH'
@@ -9,30 +10,62 @@ function Figure({ src, alt }: { src: string; alt?: string }) {
   return <img src={src} alt={alt ?? 'Diagram for this question'} loading="lazy" className="h-auto max-w-full rounded-md border border-line bg-white p-2" />
 }
 
+function SaveButton({ number, saved, onSave }: { number: number; saved: boolean; onSave: (saved: boolean) => void }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={saved}
+      aria-label={`Save question ${number} for later`}
+      onClick={() => onSave(!saved)}
+      className={`-my-2.5 -mr-2 flex min-h-11 shrink-0 items-center gap-1.5 rounded-md px-2 text-sm font-semibold hover:bg-brand-soft hover:text-brand ${saved ? 'text-brand' : 'text-muted'}`}
+    >
+      <svg aria-hidden viewBox="0 0 20 20" className="size-5" fill={saved ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+        <path d="M5 2.5h10v15l-5-4-5 4z" />
+      </svg>
+      {saved ? 'Saved' : 'Save'}
+    </button>
+  )
+}
+
 type Props = {
   q: Question
   number: number
+  /** Shared data for questions marked `tables`. */
+  topic?: Topic
+  /** Replaces the sub-topic beside the question number. */
+  label?: ReactNode
+  saved?: boolean
+  onSave?: (saved: boolean) => void
   answer?: Pick<Answer, 's' | 'c'>
   onChange?: (a: { s: number; c: boolean; r: boolean } | null) => void
   /** exam: no checking and no hints. review: results only, nothing can be changed. */
   mode?: 'practice' | 'exam' | 'review'
 }
 
-export function QuestionCard({ q, number, answer, onChange, mode = 'practice' }: Props) {
+export function QuestionCard({ q, number, topic, label, saved = false, onSave, answer, onChange, mode = 'practice' }: Props) {
   const checked = answer?.c ?? false
   const right = checked && answer?.s === q.answer
   const blank = checked && answer?.s === -1
 
   return (
     <article id={`q${number}`} tabIndex={-1} aria-labelledby={`q${number}-title`} className="scroll-mt-4 rounded-lg border border-line bg-surface p-4 sm:p-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <h2 id={`q${number}-title`} className="font-bold text-brand">Question {number}</h2>
-        {q.detail && mode !== 'exam' && <span className="text-sm text-muted">{q.detail}</span>}
+      <div className="flex items-start justify-between gap-x-4">
+        <div className="flex min-w-0 flex-wrap items-baseline gap-x-4">
+          <h2 id={`q${number}-title`} className="font-bold text-brand">Question {number}</h2>
+          {mode !== 'exam' && (label ?? (q.detail && <span className="text-sm text-muted">{q.detail}</span>))}
+        </div>
+        {onSave && <SaveButton number={number} saved={saved} onSave={onSave} />}
       </div>
       <div id={`q${number}-text`} className="mt-2 max-w-[70ch] space-y-4 text-lg">
         <RichText text={q.question} />
         {q.image && <Figure src={q.image} alt={q.imageAlt} />}
       </div>
+      {q.tables && topic?.tables && (
+        <details className="mt-4 rounded-md border border-line px-4">
+          <summary className="min-h-11 cursor-pointer content-center font-semibold">{topic.tablesTitle ?? 'Tables used here'}</summary>
+          <div className="pb-4"><RichText text={topic.tables} /></div>
+        </details>
+      )}
 
       <fieldset disabled={checked} aria-labelledby={`q${number}-text`} className="mt-4 grid gap-2">
         {q.options.map((o, i) => {

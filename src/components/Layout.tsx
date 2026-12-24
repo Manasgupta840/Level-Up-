@@ -73,6 +73,7 @@ export function Layout() {
           <nav aria-label="Main" className="order-last flex w-full items-center gap-1 sm:order-none sm:mr-1 sm:ml-auto sm:w-auto">
             <NavLink to="/" end className={tab}>Home</NavLink>
             <NavLink to="/mock-test" className={tab}>Mock test</NavLink>
+            <NavLink to="/saved" className={tab}>Saved</NavLink>
             <NavLink to="/progress" className={tab}>Progress</NavLink>
           </nav>
           <div className="flex items-center">
@@ -86,7 +87,7 @@ export function Layout() {
       </main>
       <footer className="border-t border-line">
         <p className="mx-auto max-w-6xl px-4 py-5 text-sm text-muted sm:px-6">
-          {user ? 'Your answers are saved to your account.' : 'Your answers are saved only in this browser.'} <Link to="/privacy" className="underline">Privacy</Link>. Level Up is an independent practice site and is not affiliated with SEBI.
+          {user ? 'Your answers and saved questions are kept in your account.' : 'Your answers and saved questions are kept only in this browser.'} <Link to="/privacy" className="underline">Privacy</Link>. Level Up is an independent practice site and is not affiliated with SEBI.
         </p>
       </footer>
     </div>

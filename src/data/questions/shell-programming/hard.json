@@ -1,0 +1,722 @@
+[
+  {
+    "id": "shell-programming-1-15",
+    "detail": "Shell variables",
+    "question": "What is the output?\n\n```bash\nx=1\n(x=2; echo $x)\necho $x\n```",
+    "options": [
+      {
+        "text": "1 2"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "1 1"
+      },
+      {
+        "text": "2 1"
+      },
+      {
+        "text": "2 2"
+      }
+    ],
+    "answer": 3,
+    "solution": "Round brackets start a subshell, so its changes are lost."
+  },
+  {
+    "id": "shell-programming-1-16",
+    "detail": "Shell variables",
+    "question": "What is the output?\n\n```bash\ns=\"programming\"\necho ${#s} ${s:0:4}\n```",
+    "options": [
+      {
+        "text": "11 prog"
+      },
+      {
+        "text": "10 prog"
+      },
+      {
+        "text": "11 progr"
+      },
+      {
+        "text": "11 ramm"
+      },
+      {
+        "text": "4 prog"
+      }
+    ],
+    "answer": 0,
+    "solution": "${#s} is the length and ${s:0:4} is a substring of 4 characters from index 0."
+  },
+  {
+    "id": "shell-programming-1-17",
+    "detail": "Shell variables",
+    "question": "What is the output?\n\n```bash\nunset v\necho ${v:-10} $v ${v:=20} $v\n```",
+    "options": [
+      {
+        "text": "10 10 10 10"
+      },
+      {
+        "text": "10 10 20 20"
+      },
+      {
+        "text": "20 20 20"
+      },
+      {
+        "text": "10 20 20"
+      },
+      {
+        "text": "10 20"
+      }
+    ],
+    "answer": 3,
+    "solution": ":- only substitutes a default, := also assigns it. The first plain $v is empty."
+  },
+  {
+    "id": "shell-programming-1-18",
+    "detail": "Shell variables",
+    "question": "What is the output?\n\n```bash\nf=\"report.tar.gz\"\necho ${f%.*} ${f%%.*} ${f##*.}\n```",
+    "options": [
+      {
+        "text": "report report gz"
+      },
+      {
+        "text": "gz report.tar report"
+      },
+      {
+        "text": "report.tar report gz"
+      },
+      {
+        "text": "report.tar report tar.gz"
+      },
+      {
+        "text": "report report.tar gz"
+      }
+    ],
+    "answer": 2,
+    "solution": "% removes the shortest match from the end, %% the longest, ## the longest from the start."
+  },
+  {
+    "id": "shell-programming-1-19",
+    "detail": "Shell variables",
+    "question": "What is the output?\n\n```bash\nx=5\nx+=3\nlet y=5\nlet y+=3\necho $x $y\n```",
+    "options": [
+      {
+        "text": "8 8"
+      },
+      {
+        "text": "5 5"
+      },
+      {
+        "text": "53 53"
+      },
+      {
+        "text": "53 8"
+      },
+      {
+        "text": "8 53"
+      }
+    ],
+    "answer": 3,
+    "solution": "Shell variables are strings by default, so += joins text; let does arithmetic."
+  },
+  {
+    "id": "shell-programming-1-20",
+    "detail": "Shell variables",
+    "question": "What is the output?\n\n```bash\nn=0\necho \"a b c\" | while read x y z; do n=5; done\necho $n\n```",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "a"
+      }
+    ],
+    "answer": 0,
+    "solution": "In bash, each part of a pipeline runs in a subshell, so n in the main shell does not change."
+  },
+  {
+    "id": "shell-programming-2-15",
+    "detail": "Shell script arguments",
+    "question": "A script is run with the arguments \"a b\" c. What is the output?\n\n```bash\nfor i in \"$@\"; do echo -n \"[$i]\"; done\nfor i in \"$*\"; do echo -n \"[$i]\"; done\n```",
+    "options": [
+      {
+        "text": "[a][b][c][a b c]"
+      },
+      {
+        "text": "[a b c][a b][c]"
+      },
+      {
+        "text": "[a b][c][a b c]"
+      },
+      {
+        "text": "[a][b][c][a][b][c]"
+      },
+      {
+        "text": "[a b][c][a b][c]"
+      }
+    ],
+    "answer": 2,
+    "solution": "\"$@\" keeps each argument separate; \"$*\" joins all of them into one word."
+  },
+  {
+    "id": "shell-programming-2-16",
+    "detail": "Functions, return and exit status",
+    "question": "What is the output?\n\n```bash\nf() { return 300; }\nf\necho $?\n```",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "44"
+      },
+      {
+        "text": "255"
+      },
+      {
+        "text": "300"
+      }
+    ],
+    "answer": 2,
+    "solution": "300 mod 256 = 44."
+  },
+  {
+    "id": "shell-programming-2-17",
+    "detail": "Functions, return and exit status",
+    "question": "What is the output?\n\n```bash\nfact() {\n    if [ $1 -le 1 ]; then echo 1\n    else echo $(( $1 * $(fact $(($1 - 1))) ))\n    fi\n}\nfact 5\n```",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "24"
+      },
+      {
+        "text": "60"
+      },
+      {
+        "text": "120"
+      }
+    ],
+    "answer": 4,
+    "solution": "Each call captures the output of the next recursive call."
+  },
+  {
+    "id": "shell-programming-2-18",
+    "detail": "Functions, return and exit status",
+    "question": "What is the output?\n\n```bash\nfalse || echo A && echo B\ntrue && false || echo C\n```",
+    "options": [
+      {
+        "text": "A B C"
+      },
+      {
+        "text": "A C"
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "A B"
+      },
+      {
+        "text": "B C"
+      }
+    ],
+    "answer": 0,
+    "solution": "&& and || have equal precedence and are evaluated from left to right."
+  },
+  {
+    "id": "shell-programming-2-19",
+    "detail": "Functions, return and exit status",
+    "question": "What is the output?\n\n```bash\nf() { echo \"in $#\"; }\nset -- p q r\nf x\necho \"out $#\"\n```",
+    "options": [
+      {
+        "text": "in 0 out 3"
+      },
+      {
+        "text": "in 1 out 1"
+      },
+      {
+        "text": "in 4 out 3"
+      },
+      {
+        "text": "in 1 out 3"
+      },
+      {
+        "text": "in 3 out 3"
+      }
+    ],
+    "answer": 3,
+    "solution": "A function has its own positional parameters; set -- replaces those of the script."
+  },
+  {
+    "id": "shell-programming-2-20",
+    "detail": "Shell script arguments",
+    "question": "What is the output?\n\n```bash\nset -- 3 9 4\nm=$1\nwhile [ $# -gt 0 ]; do\n    [ $1 -gt $m ] && m=$1\n    shift\ndone\necho $m $#\n```",
+    "options": [
+      {
+        "text": "3 0"
+      },
+      {
+        "text": "9 0"
+      },
+      {
+        "text": "9 3"
+      },
+      {
+        "text": "9 1"
+      },
+      {
+        "text": "4 0"
+      }
+    ],
+    "answer": 1,
+    "solution": "It finds the largest argument; after all shifts, no arguments are left."
+  },
+  {
+    "id": "shell-programming-3-15",
+    "detail": "If statement",
+    "question": "What is the output?\n\n```bash\na=10\nb=9\n[ $a -gt $b ] && echo -n \"N \"\n[[ $a > $b ]] && echo -n \"S \"\necho E\n```",
+    "options": [
+      {
+        "text": "N S"
+      },
+      {
+        "text": "N S E"
+      },
+      {
+        "text": "E"
+      },
+      {
+        "text": "S E"
+      },
+      {
+        "text": "N E"
+      }
+    ],
+    "answer": 4,
+    "solution": "Inside [[ ]], > compares strings, and \"10\" comes before \"9\"."
+  },
+  {
+    "id": "shell-programming-3-16",
+    "detail": "Loop",
+    "question": "What is the output?\n\n```bash\ns=0\nfor ((i = 1; i <= 10; i += 3)); do\n    s=$((s + i))\ndone\necho $s $i\n```",
+    "options": [
+      {
+        "text": "55 11"
+      },
+      {
+        "text": "22 12"
+      },
+      {
+        "text": "22 13"
+      },
+      {
+        "text": "12 13"
+      },
+      {
+        "text": "22 10"
+      }
+    ],
+    "answer": 2,
+    "solution": "1 + 4 + 7 + 10 = 22; the loop ends when i becomes 13."
+  },
+  {
+    "id": "shell-programming-3-17",
+    "detail": "Loop",
+    "question": "What is the output?\n\n```bash\nfor i in 1 2 3; do\n    for j in 1 2 3; do\n        [ $j -eq 2 ] && continue 2\n        echo -n \"$i$j \"\n    done\ndone\n```",
+    "options": [
+      {
+        "text": "11"
+      },
+      {
+        "text": "11 12 13"
+      },
+      {
+        "text": "11 21 31"
+      },
+      {
+        "text": "11 22 33"
+      },
+      {
+        "text": "11 13 21 23 31 33"
+      }
+    ],
+    "answer": 2,
+    "solution": "continue 2 moves on to the next step of the outer loop."
+  },
+  {
+    "id": "shell-programming-3-18",
+    "detail": "Loop",
+    "question": "What is the output?\n\n```bash\nn=153\ns=0\nt=$n\nwhile [ $t -gt 0 ]; do\n    d=$((t % 10))\n    s=$((s + d * d * d))\n    t=$((t / 10))\ndone\n[ $s -eq $n ] && echo \"Yes $s\" || echo \"No $s\"\n```",
+    "options": [
+      {
+        "text": "Yes 153"
+      },
+      {
+        "text": "Yes 9"
+      },
+      {
+        "text": "No 9"
+      },
+      {
+        "text": "No 351"
+      },
+      {
+        "text": "No 153"
+      }
+    ],
+    "answer": 0,
+    "solution": "1 + 125 + 27 = 153, an Armstrong number."
+  },
+  {
+    "id": "shell-programming-3-19",
+    "detail": "If statement",
+    "question": "What is the output?\n\n```bash\nx=\"\"\nif [ -n $x ]; then echo -n \"A \"; fi\nif [ -n \"$x\" ]; then echo -n \"B \"; fi\necho C\n```",
+    "options": [
+      {
+        "text": "A B"
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "B C"
+      },
+      {
+        "text": "A C"
+      },
+      {
+        "text": "A B C"
+      }
+    ],
+    "answer": 3,
+    "solution": "Unquoted, the test becomes [ -n ], which is true for a one-word test. Always quote variables."
+  },
+  {
+    "id": "shell-programming-3-20",
+    "detail": "Loop",
+    "question": "What is the output?\n\n```bash\ni=0\nwhile true; do\n    i=$((i + 1))\n    if (( i % 2 )); then continue; fi\n    if (( i > 6 )); then break; fi\n    echo -n \"$i \"\ndone\n```",
+    "options": [
+      {
+        "text": "1 2 3 4 5 6"
+      },
+      {
+        "text": "1 3 5"
+      },
+      {
+        "text": "2 4 6"
+      },
+      {
+        "text": "2 4"
+      },
+      {
+        "text": "2 4 6 8"
+      }
+    ],
+    "answer": 2,
+    "solution": "In (( )), a non-zero result is true, so odd numbers are skipped."
+  },
+  {
+    "id": "shell-programming-4-15",
+    "detail": "Basic UNIX commands",
+    "question": "With `umask 027`, a new directory and a new regular file get which permissions?",
+    "options": [
+      {
+        "text": "750 and 750"
+      },
+      {
+        "text": "755 and 644"
+      },
+      {
+        "text": "640 and 750"
+      },
+      {
+        "text": "750 and 640"
+      },
+      {
+        "text": "777 and 666"
+      }
+    ],
+    "answer": 3,
+    "solution": "Directories start from 777 and files from 666, with the umask bits removed."
+  },
+  {
+    "id": "shell-programming-4-16",
+    "detail": "Basic UNIX commands",
+    "question": "What is the output?\n\n```bash\necho hi > f\nln f h\nln -s f s\nrm f\ncat h\ncat s 2> /dev/null || echo broken\n```",
+    "options": [
+      {
+        "text": "hi broken"
+      },
+      {
+        "text": "broken hi"
+      },
+      {
+        "text": "hi"
+      },
+      {
+        "text": "hi hi"
+      },
+      {
+        "text": "broken broken"
+      }
+    ],
+    "answer": 0,
+    "solution": "A hard link still points to the data; a symbolic link only stores the name."
+  },
+  {
+    "id": "shell-programming-4-17",
+    "detail": "Basic UNIX commands",
+    "question": "What is the output?\n\n```bash\ntouch f\nchmod 640 f\nchmod g+w,o+r f\nls -l f | cut -c1-10\n```",
+    "options": [
+      {
+        "text": "-rw-r--r--"
+      },
+      {
+        "text": "drw-rw-r--"
+      },
+      {
+        "text": "-rw-rw-r--"
+      },
+      {
+        "text": "-rwxrw-r--"
+      },
+      {
+        "text": "-rw-rw----"
+      }
+    ],
+    "answer": 2,
+    "solution": "640 is rw-r-----; adding g+w and o+r gives 664."
+  },
+  {
+    "id": "shell-programming-4-18",
+    "detail": "Basic UNIX commands",
+    "question": "The setuid bit on an executable file means that",
+    "options": [
+      {
+        "text": "it runs with the permissions of the file's owner"
+      },
+      {
+        "text": "only root can run it"
+      },
+      {
+        "text": "it runs only once"
+      },
+      {
+        "text": "it runs in the background"
+      },
+      {
+        "text": "it cannot be deleted"
+      }
+    ],
+    "answer": 0,
+    "solution": "The passwd command is an example. The sticky bit on /tmp restricts deletion instead."
+  },
+  {
+    "id": "shell-programming-4-19",
+    "detail": "Basic UNIX commands",
+    "question": "What is the output?\n\n```bash\nls nofile > out.txt 2>&1\n[ -s out.txt ] && echo error saved || echo empty\n```",
+    "options": [
+      {
+        "text": "error saved empty"
+      },
+      {
+        "text": "error saved"
+      },
+      {
+        "text": "nofile"
+      },
+      {
+        "text": "empty"
+      },
+      {
+        "text": "No output"
+      }
+    ],
+    "answer": 1,
+    "solution": "2>&1 sends standard error to the same place as standard output; -s is true for a non-empty file."
+  },
+  {
+    "id": "shell-programming-4-20",
+    "detail": "Basic UNIX commands",
+    "question": "Which cron entry runs a script at 2:30 AM every Monday?",
+    "options": [
+      {
+        "text": "`30 2 1 * * /s.sh`"
+      },
+      {
+        "text": "`* * 2 30 1 /s.sh`"
+      },
+      {
+        "text": "`2 30 * * 1 /s.sh`"
+      },
+      {
+        "text": "`30 2 * * 1 /s.sh`"
+      },
+      {
+        "text": "`30 2 * 1 * /s.sh`"
+      }
+    ],
+    "answer": 3,
+    "solution": "Fields: minute, hour, day of month, month, day of week."
+  },
+  {
+    "id": "shell-programming-5-15",
+    "detail": "Pipes, redirection and text processing",
+    "question": "What is the output?\n\n```bash\nprintf \"b\\na\\nb\\nc\\nb\\na\\n\" | sort | uniq -c | sort -rn | head -1 | awk '{ print $2, $1 }'\n```",
+    "options": [
+      {
+        "text": "b 1"
+      },
+      {
+        "text": "b 3"
+      },
+      {
+        "text": "3 b"
+      },
+      {
+        "text": "a 2"
+      },
+      {
+        "text": "c 1"
+      }
+    ],
+    "answer": 1,
+    "solution": "A classic pipeline for finding the most frequent line."
+  },
+  {
+    "id": "shell-programming-5-16",
+    "detail": "Pipes, redirection and text processing",
+    "question": "What is the output?\n\n```bash\nprintf \"x,10\\ny,40\\nz,25\\n\" | awk -F, '$2 > 20 { n++; print $1 } END { print NR, n }' | tr '\\n' ' '\n```",
+    "options": [
+      {
+        "text": "y z 3 2"
+      },
+      {
+        "text": "y 3 1"
+      },
+      {
+        "text": "y z 3 3"
+      },
+      {
+        "text": "x y z 3 2"
+      },
+      {
+        "text": "y z 2 3"
+      }
+    ],
+    "answer": 0,
+    "solution": "-F sets the field separator, and NR is the total number of lines read."
+  },
+  {
+    "id": "shell-programming-5-17",
+    "detail": "Pipes, redirection and text processing",
+    "question": "What is the output?\n\n```bash\nprintf \"1\\n2\\n3\\n4\\n5\\n\" | sed -n '2,4p' | sed '2d' | tr '\\n' ' '\n```",
+    "options": [
+      {
+        "text": "3 4"
+      },
+      {
+        "text": "1 3 5"
+      },
+      {
+        "text": "2 3"
+      },
+      {
+        "text": "2 4"
+      },
+      {
+        "text": "2 3 4"
+      }
+    ],
+    "answer": 3,
+    "solution": "-n with p prints lines 2 to 4; then the second of these (3) is deleted."
+  },
+  {
+    "id": "shell-programming-5-18",
+    "detail": "Pipes, redirection and text processing",
+    "question": "What is the output?\n\n```bash\necho \"Hello World\" | tr 'a-z' 'A-Z' | tr -d 'L' | tr -s 'O'\n```",
+    "options": [
+      {
+        "text": "HEO WRD"
+      },
+      {
+        "text": "HEO WORLD"
+      },
+      {
+        "text": "HEO WORD"
+      },
+      {
+        "text": "heo word"
+      },
+      {
+        "text": "HELLO WORLD"
+      }
+    ],
+    "answer": 2,
+    "solution": "tr converts to capitals, -d deletes every L, and -s squeezes repeated letters."
+  },
+  {
+    "id": "shell-programming-5-19",
+    "detail": "Pipes, redirection and text processing",
+    "question": "What is the output?\n\n```bash\nprintf \"error 1\\nok\\nError 2\\nerror 3\\n\" > l\ngrep -v error l | wc -l\ngrep -E -c 'error [12]' l\n```",
+    "options": [
+      {
+        "text": "2 1"
+      },
+      {
+        "text": "2 2"
+      },
+      {
+        "text": "1 2"
+      },
+      {
+        "text": "1 1"
+      },
+      {
+        "text": "3 2"
+      }
+    ],
+    "answer": 0,
+    "solution": "-v keeps \"ok\" and \"Error 2\" (case matters); only \"error 1\" matches the second pattern."
+  },
+  {
+    "id": "shell-programming-5-20",
+    "detail": "Pipes, redirection and text processing",
+    "question": "What is the output?\n\n```bash\ncat << 'END' | wc -w\n$HOME is home\nbye\nEND\n```",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      }
+    ],
+    "answer": 2,
+    "solution": "A here-document supplies 3 + 1 words. The quoted END also stops variable expansion."
+  }
+]

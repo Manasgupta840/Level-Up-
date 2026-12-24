@@ -1,0 +1,674 @@
+[
+  {
+    "id": "data-warehousing-1-8",
+    "detail": "Warehouse basics",
+    "question": "Which statement correctly compares OLTP and OLAP?",
+    "options": [
+      {
+        "text": "OLTP queries usually scan millions of rows"
+      },
+      {
+        "text": "OLTP stores mainly historical summarised data"
+      },
+      {
+        "text": "OLAP is used for ATM transactions"
+      },
+      {
+        "text": "OLAP handles many short update transactions"
+      },
+      {
+        "text": "OLTP databases are highly normalised, OLAP models are often denormalised"
+      }
+    ],
+    "answer": 4,
+    "solution": "Denormalisation reduces joins for analysis queries."
+  },
+  {
+    "id": "data-warehousing-1-9",
+    "detail": "Data mart",
+    "question": "A data mart built directly from operational sources, without a central warehouse, is",
+    "options": [
+      {
+        "text": "virtual"
+      },
+      {
+        "text": "federated"
+      },
+      {
+        "text": "hybrid"
+      },
+      {
+        "text": "independent"
+      },
+      {
+        "text": "dependent"
+      }
+    ],
+    "answer": 3,
+    "solution": "A dependent data mart gets its data from the enterprise warehouse."
+  },
+  {
+    "id": "data-warehousing-1-10",
+    "detail": "Warehouse basics",
+    "question": "\"Time-variant\" means that the warehouse",
+    "options": [
+      {
+        "text": "deletes data at the end of the day"
+      },
+      {
+        "text": "stores only the current value"
+      },
+      {
+        "text": "keeps historical data identified with time periods"
+      },
+      {
+        "text": "changes its structure daily"
+      },
+      {
+        "text": "works only at certain times"
+      }
+    ],
+    "answer": 2,
+    "solution": "Typically 5 to 10 years of data are kept."
+  },
+  {
+    "id": "data-warehousing-1-11",
+    "detail": "Metadata",
+    "question": "Details of source systems, table structures and load schedules are",
+    "options": [
+      {
+        "text": "business metadata"
+      },
+      {
+        "text": "master data"
+      },
+      {
+        "text": "transaction data"
+      },
+      {
+        "text": "technical metadata"
+      },
+      {
+        "text": "fact data"
+      }
+    ],
+    "answer": 3,
+    "solution": "Business metadata gives definitions that users understand, such as \"net revenue\"."
+  },
+  {
+    "id": "data-warehousing-1-12",
+    "detail": "Warehouse basics",
+    "question": "The staging area in a data warehouse is used to",
+    "options": [
+      {
+        "text": "show reports to managers"
+      },
+      {
+        "text": "store user passwords"
+      },
+      {
+        "text": "keep permanent summary tables"
+      },
+      {
+        "text": "hold and clean extracted data before loading"
+      },
+      {
+        "text": "run OLTP transactions"
+      }
+    ],
+    "answer": 3,
+    "solution": "End users normally do not query it."
+  },
+  {
+    "id": "data-warehousing-1-13",
+    "detail": "Warehouse basics",
+    "question": "In a three-tier data warehouse architecture, the middle tier is the",
+    "options": [
+      {
+        "text": "OLAP server"
+      },
+      {
+        "text": "reporting tool"
+      },
+      {
+        "text": "warehouse database server"
+      },
+      {
+        "text": "web browser"
+      },
+      {
+        "text": "source system"
+      }
+    ],
+    "answer": 0,
+    "solution": "Bottom = warehouse database, middle = OLAP server, top = front-end tools."
+  },
+  {
+    "id": "data-warehousing-1-14",
+    "detail": "Warehouse basics",
+    "question": "Integration in a data warehouse is shown by",
+    "options": [
+      {
+        "text": "converting M/F, 1/0 and Male/Female into one common code"
+      },
+      {
+        "text": "deleting all old records"
+      },
+      {
+        "text": "storing each source in its own format"
+      },
+      {
+        "text": "allowing users to update facts"
+      },
+      {
+        "text": "keeping only one table"
+      }
+    ],
+    "answer": 0,
+    "solution": "Names, units, formats and codes are made consistent."
+  },
+  {
+    "id": "data-warehousing-2-8",
+    "detail": "Data extraction",
+    "question": "Extracting only the rows changed since the last run is",
+    "options": [
+      {
+        "text": "logical modelling"
+      },
+      {
+        "text": "incremental extraction"
+      },
+      {
+        "text": "full extraction"
+      },
+      {
+        "text": "data masking"
+      },
+      {
+        "text": "roll-up"
+      }
+    ],
+    "answer": 1,
+    "solution": "It reduces the load on the source and the network."
+  },
+  {
+    "id": "data-warehousing-2-9",
+    "detail": "Data extraction",
+    "question": "Change data capture (CDC) is used to",
+    "options": [
+      {
+        "text": "identify inserts, updates and deletes in source data"
+      },
+      {
+        "text": "draw charts"
+      },
+      {
+        "text": "design dimension tables"
+      },
+      {
+        "text": "encrypt backups"
+      },
+      {
+        "text": "compress the warehouse"
+      }
+    ],
+    "answer": 0,
+    "solution": "It can use timestamps, triggers or the database log."
+  },
+  {
+    "id": "data-warehousing-2-10",
+    "detail": "Data cleaning",
+    "question": "Replacing a missing age with the average age is an example of",
+    "options": [
+      {
+        "text": "imputation"
+      },
+      {
+        "text": "indexing"
+      },
+      {
+        "text": "normal form decomposition"
+      },
+      {
+        "text": "partitioning"
+      },
+      {
+        "text": "aggregation"
+      }
+    ],
+    "answer": 0,
+    "solution": "The median is preferred when there are outliers."
+  },
+  {
+    "id": "data-warehousing-2-11",
+    "detail": "Data cleaning",
+    "question": "A salary is recorded as 5,00,00,000 in place of 50,000. Such an unusual value is",
+    "options": [
+      {
+        "text": "an outlier"
+      },
+      {
+        "text": "a duplicate"
+      },
+      {
+        "text": "a dimension"
+      },
+      {
+        "text": "a surrogate key"
+      },
+      {
+        "text": "a NULL value"
+      }
+    ],
+    "answer": 0,
+    "solution": "It can be found with box plots, z-scores or range checks."
+  },
+  {
+    "id": "data-warehousing-2-12",
+    "detail": "Data transformation",
+    "question": "Scaling values to the range 0 to 1 is",
+    "options": [
+      {
+        "text": "hashing"
+      },
+      {
+        "text": "binning"
+      },
+      {
+        "text": "min-max normalisation"
+      },
+      {
+        "text": "sampling"
+      },
+      {
+        "text": "z-score standardisation"
+      }
+    ],
+    "answer": 2,
+    "solution": "(x − min) / (max − min)."
+  },
+  {
+    "id": "data-warehousing-2-13",
+    "detail": "Data cleaning",
+    "question": "Examining source data to find its structure, patterns and quality before ETL is",
+    "options": [
+      {
+        "text": "data mining"
+      },
+      {
+        "text": "data profiling"
+      },
+      {
+        "text": "data archiving"
+      },
+      {
+        "text": "data slicing"
+      },
+      {
+        "text": "data loading"
+      }
+    ],
+    "answer": 1,
+    "solution": "It shows value ranges, NULL counts and uniqueness."
+  },
+  {
+    "id": "data-warehousing-2-14",
+    "detail": "Data transformation",
+    "question": "A surrogate key in a warehouse dimension is",
+    "options": [
+      {
+        "text": "the original key of the source system"
+      },
+      {
+        "text": "a composite of all columns"
+      },
+      {
+        "text": "a foreign key in the source"
+      },
+      {
+        "text": "a password"
+      },
+      {
+        "text": "a system-generated key with no business meaning"
+      }
+    ],
+    "answer": 4,
+    "solution": "It isolates the warehouse from source key changes and supports history."
+  },
+  {
+    "id": "data-warehousing-3-8",
+    "detail": "Data models",
+    "question": "Which measure is additive across all dimensions?",
+    "options": [
+      {
+        "text": "Profit percentage"
+      },
+      {
+        "text": "Sales amount"
+      },
+      {
+        "text": "Temperature"
+      },
+      {
+        "text": "Account balance"
+      },
+      {
+        "text": "Unit price"
+      }
+    ],
+    "answer": 1,
+    "solution": "Balance is semi-additive (not over time); ratios are non-additive."
+  },
+  {
+    "id": "data-warehousing-3-9",
+    "detail": "Data models",
+    "question": "In SCD Type 1, when a customer's city changes, the old value is",
+    "options": [
+      {
+        "text": "kept in a new row"
+      },
+      {
+        "text": "overwritten"
+      },
+      {
+        "text": "kept in a history table"
+      },
+      {
+        "text": "moved to the fact table"
+      },
+      {
+        "text": "kept in an extra column"
+      }
+    ],
+    "answer": 1,
+    "solution": "No history is kept."
+  },
+  {
+    "id": "data-warehousing-3-10",
+    "detail": "Data models",
+    "question": "In SCD Type 2, a change in a dimension attribute is handled by",
+    "options": [
+      {
+        "text": "adding a new column"
+      },
+      {
+        "text": "overwriting the old value"
+      },
+      {
+        "text": "deleting the old row"
+      },
+      {
+        "text": "adding a new row with a new surrogate key"
+      },
+      {
+        "text": "ignoring the change"
+      }
+    ],
+    "answer": 3,
+    "solution": "Full history is kept using effective dates or a current flag."
+  },
+  {
+    "id": "data-warehousing-3-11",
+    "detail": "Data models",
+    "question": "SCD Type 3 stores",
+    "options": [
+      {
+        "text": "values in a separate database"
+      },
+      {
+        "text": "only deleted values"
+      },
+      {
+        "text": "no previous value"
+      },
+      {
+        "text": "the previous value in an additional column"
+      },
+      {
+        "text": "all previous values in new rows"
+      }
+    ],
+    "answer": 3,
+    "solution": "Only limited history is available."
+  },
+  {
+    "id": "data-warehousing-3-12",
+    "detail": "Data models",
+    "question": "The primary key of a fact table is usually",
+    "options": [
+      {
+        "text": "the largest measure"
+      },
+      {
+        "text": "the sales amount"
+      },
+      {
+        "text": "always a single natural key"
+      },
+      {
+        "text": "the product name"
+      },
+      {
+        "text": "a combination of foreign keys to the dimensions"
+      }
+    ],
+    "answer": 4,
+    "solution": "Its columns together define the grain."
+  },
+  {
+    "id": "data-warehousing-3-13",
+    "detail": "Data models",
+    "question": "A dimension shared with the same meaning by several fact tables or data marts is a",
+    "options": [
+      {
+        "text": "role-playing dimension"
+      },
+      {
+        "text": "snowflaked dimension"
+      },
+      {
+        "text": "conformed dimension"
+      },
+      {
+        "text": "degenerate dimension"
+      },
+      {
+        "text": "junk dimension"
+      }
+    ],
+    "answer": 2,
+    "solution": "It allows results from different marts to be compared."
+  },
+  {
+    "id": "data-warehousing-3-14",
+    "detail": "Data models",
+    "question": "The first decision in Kimball's design process, after choosing the business process, is to",
+    "options": [
+      {
+        "text": "create indexes"
+      },
+      {
+        "text": "choose the hardware"
+      },
+      {
+        "text": "declare the grain"
+      },
+      {
+        "text": "define user passwords"
+      },
+      {
+        "text": "choose the colour of reports"
+      }
+    ],
+    "answer": 2,
+    "solution": "Then identify the dimensions, and finally the facts."
+  },
+  {
+    "id": "data-warehousing-4-8",
+    "detail": "Data cube and OLAP",
+    "question": "Selecting a sub-cube with conditions on two or more dimensions is called",
+    "options": [
+      {
+        "text": "roll-up"
+      },
+      {
+        "text": "pivot"
+      },
+      {
+        "text": "dice"
+      },
+      {
+        "text": "drill-across"
+      },
+      {
+        "text": "slice"
+      }
+    ],
+    "answer": 2,
+    "solution": "Example: city in (Delhi, Pune) and quarter in (Q1, Q2)."
+  },
+  {
+    "id": "data-warehousing-4-9",
+    "detail": "Data cube and OLAP",
+    "question": "Which type of OLAP stores data in multidimensional arrays?",
+    "options": [
+      {
+        "text": "HOLAP"
+      },
+      {
+        "text": "DOLAP only"
+      },
+      {
+        "text": "OLTP"
+      },
+      {
+        "text": "ROLAP"
+      },
+      {
+        "text": "MOLAP"
+      }
+    ],
+    "answer": 4,
+    "solution": "It is fast for queries, but large sparse cubes can waste space."
+  },
+  {
+    "id": "data-warehousing-4-10",
+    "detail": "Data cube and OLAP",
+    "question": "ROLAP uses",
+    "options": [
+      {
+        "text": "text files"
+      },
+      {
+        "text": "hash files only"
+      },
+      {
+        "text": "spreadsheets only"
+      },
+      {
+        "text": "relational tables and SQL queries"
+      },
+      {
+        "text": "multidimensional arrays only"
+      }
+    ],
+    "answer": 3,
+    "solution": "It handles large volumes well but may be slower than MOLAP."
+  },
+  {
+    "id": "data-warehousing-4-11",
+    "detail": "Data cube and OLAP",
+    "question": "HOLAP combines",
+    "options": [
+      {
+        "text": "ROLAP for detailed data and MOLAP for summaries"
+      },
+      {
+        "text": "ETL and ELT"
+      },
+      {
+        "text": "two separate firewalls"
+      },
+      {
+        "text": "OLTP and email"
+      },
+      {
+        "text": "star and snowflake schemas"
+      }
+    ],
+    "answer": 0,
+    "solution": "H stands for hybrid."
+  },
+  {
+    "id": "data-warehousing-4-12",
+    "detail": "Data cube and OLAP",
+    "question": "Ignoring hierarchies, the number of cuboids in a cube with 4 dimensions is",
+    "options": [
+      {
+        "text": "4"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "16"
+      },
+      {
+        "text": "24"
+      },
+      {
+        "text": "32"
+      }
+    ],
+    "answer": 2,
+    "solution": "Each dimension is either included or aggregated away: 2^{4}."
+  },
+  {
+    "id": "data-warehousing-4-13",
+    "detail": "Data cube and OLAP",
+    "question": "The cuboid that holds the most summarised value (the grand total) is the",
+    "options": [
+      {
+        "text": "base cuboid"
+      },
+      {
+        "text": "leaf cuboid"
+      },
+      {
+        "text": "apex cuboid"
+      },
+      {
+        "text": "fact cuboid"
+      },
+      {
+        "text": "lattice"
+      }
+    ],
+    "answer": 2,
+    "solution": "The base cuboid holds the most detailed data."
+  },
+  {
+    "id": "data-warehousing-4-14",
+    "detail": "Data cube and OLAP",
+    "question": "Removing a dimension completely while aggregating the measure is a form of",
+    "options": [
+      {
+        "text": "roll-up"
+      },
+      {
+        "text": "drill-down"
+      },
+      {
+        "text": "drill-through"
+      },
+      {
+        "text": "pivot"
+      },
+      {
+        "text": "dice"
+      }
+    ],
+    "answer": 0,
+    "solution": "For example, from sales by (city, item) to sales by city."
+  }
+]

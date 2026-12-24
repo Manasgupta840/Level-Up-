@@ -1,24 +1,1178 @@
 [
   {
-    "id": "sample-algorithms-medium-001",
-    "detail": "Divide and conquer",
-    "question": "Merge sort follows the recurrence \\(T(n) = 2T(n/2) + O(n)\\). What is its time complexity?",
+    "id": "algorithms-1-8",
+    "detail": "Complexity analysis",
+    "question": "What is the time complexity?\n\n```c\nfor (i = 1; i <= n; i++)\n    for (j = 1; j <= n; j = j * 2)\n        sum++;\n```",
     "options": [
       {
-        "text": "\\(O(n)\\)"
+        "text": "O(n)"
       },
       {
-        "text": "\\(O(n^2)\\)"
+        "text": "O(2^{n})"
       },
       {
-        "text": "\\(O(\\log n)\\)"
+        "text": "O(n log n)"
       },
       {
-        "text": "\\(O(n \\log n)\\)"
+        "text": "O(log n)"
+      },
+      {
+        "text": "O(n^{2})"
+      }
+    ],
+    "answer": 2,
+    "solution": "The inner loop runs about log2 n times."
+  },
+  {
+    "id": "algorithms-1-9",
+    "detail": "Searching",
+    "question": "The maximum number of comparisons of binary search on a sorted array of 1000 elements is",
+    "options": [
+      {
+        "text": "9"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "11"
+      },
+      {
+        "text": "500"
+      },
+      {
+        "text": "1000"
+      }
+    ],
+    "answer": 1,
+    "solution": "ceil(log2(1001)) = 10."
+  },
+  {
+    "id": "algorithms-1-10",
+    "detail": "Searching",
+    "question": "The average number of comparisons in a successful linear search over n equally likely positions is",
+    "options": [
+      {
+        "text": "n / 4"
+      },
+      {
+        "text": "(n + 1) / 2"
+      },
+      {
+        "text": "log n"
+      },
+      {
+        "text": "n"
+      },
+      {
+        "text": "n − 1"
+      }
+    ],
+    "answer": 1,
+    "solution": "(1 + 2 + ... + n) / n."
+  },
+  {
+    "id": "algorithms-1-11",
+    "detail": "Complexity analysis",
+    "question": "The solution of T(n) = 2T(n/2) + n is",
+    "options": [
+      {
+        "text": "O(n^{2})"
+      },
+      {
+        "text": "O(2^{n})"
+      },
+      {
+        "text": "O(log n)"
+      },
+      {
+        "text": "O(n)"
+      },
+      {
+        "text": "O(n log n)"
+      }
+    ],
+    "answer": 4,
+    "solution": "This is the recurrence of merge sort."
+  },
+  {
+    "id": "algorithms-1-12",
+    "detail": "Complexity analysis",
+    "question": "The solution of T(n) = T(n/2) + 1 is",
+    "options": [
+      {
+        "text": "O(log n)"
+      },
+      {
+        "text": "O(n log n)"
+      },
+      {
+        "text": "O(1)"
+      },
+      {
+        "text": "O(n)"
+      },
+      {
+        "text": "O(√n)"
+      }
+    ],
+    "answer": 0,
+    "solution": "This is the recurrence of binary search."
+  },
+  {
+    "id": "algorithms-1-13",
+    "detail": "Complexity analysis",
+    "question": "If f(n) = 3n^{2} + 10n + 50, then f(n) is",
+    "options": [
+      {
+        "text": "Θ(n^{2})"
+      },
+      {
+        "text": "O(n)"
+      },
+      {
+        "text": "Ω(n^{3})"
+      },
+      {
+        "text": "Θ(n)"
+      },
+      {
+        "text": "Θ(n log n)"
+      }
+    ],
+    "answer": 0,
+    "solution": "Keep the fastest growing term and drop constants."
+  },
+  {
+    "id": "algorithms-1-14",
+    "detail": "Complexity analysis",
+    "question": "What is the time complexity?\n\n```c\nfor (i = 0; i < n; i++)\n    for (j = 0; j < i; j++)\n        sum++;\n```",
+    "options": [
+      {
+        "text": "O(n^{2})"
+      },
+      {
+        "text": "O(n)"
+      },
+      {
+        "text": "O(n^{3})"
+      },
+      {
+        "text": "O(log n)"
+      },
+      {
+        "text": "O(n log n)"
+      }
+    ],
+    "answer": 0,
+    "solution": "0 + 1 + ... + (n − 1) = n(n − 1)/2."
+  },
+  {
+    "id": "algorithms-2-8",
+    "detail": "Sorting",
+    "question": "How many swaps does bubble sort make on this array (ascending order)?\n\n```data\n5  1  4  2  8\n```",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "10"
+      }
+    ],
+    "answer": 2,
+    "solution": "Swaps = number of inversions: (5,1), (5,4), (5,2), (4,2)."
+  },
+  {
+    "id": "algorithms-2-9",
+    "detail": "Sorting",
+    "question": "What is the array after the FIRST pass of bubble sort (ascending)?\n\n```data\n7  3  9  2  5\n```",
+    "options": [
+      {
+        "text": "3 7 9 2 5"
+      },
+      {
+        "text": "2 3 5 7 9"
+      },
+      {
+        "text": "3 2 7 5 9"
+      },
+      {
+        "text": "3 7 2 5 9"
+      },
+      {
+        "text": "2 3 9 7 5"
       }
     ],
     "answer": 3,
-    "solution": "The array is halved about \\(\\log_2 n\\) times, and each level does \\(O(n)\\) work to merge. The total is \\(O(n \\log n)\\).",
-    "sample": true
+    "solution": "The largest element, 9, moves to the end."
+  },
+  {
+    "id": "algorithms-2-10",
+    "detail": "Sorting",
+    "question": "What is the array after two passes of selection sort (smallest first)?\n\n```data\n29  10  14  37  13\n```",
+    "options": [
+      {
+        "text": "13 10 14 37 29"
+      },
+      {
+        "text": "10 29 14 37 13"
+      },
+      {
+        "text": "10 13 14 37 29"
+      },
+      {
+        "text": "10 13 14 29 37"
+      },
+      {
+        "text": "10 14 29 13 37"
+      }
+    ],
+    "answer": 2,
+    "solution": "Pass 1 swaps 29 and 10; pass 2 swaps 29 and 13."
+  },
+  {
+    "id": "algorithms-2-11",
+    "detail": "Sorting",
+    "question": "Which algorithm is the best choice for an almost sorted array?",
+    "options": [
+      {
+        "text": "Quick sort with the first element as pivot"
+      },
+      {
+        "text": "Insertion sort"
+      },
+      {
+        "text": "Selection sort"
+      },
+      {
+        "text": "Merge sort without any check"
+      },
+      {
+        "text": "Heap sort"
+      }
+    ],
+    "answer": 1,
+    "solution": "It runs in O(n) when the data is already sorted."
+  },
+  {
+    "id": "algorithms-2-12",
+    "detail": "Sorting",
+    "question": "Which of these sorting algorithms is NOT stable in its usual form?",
+    "options": [
+      {
+        "text": "Heap sort"
+      },
+      {
+        "text": "Insertion sort"
+      },
+      {
+        "text": "Counting sort"
+      },
+      {
+        "text": "Bubble sort"
+      },
+      {
+        "text": "Merge sort"
+      }
+    ],
+    "answer": 0,
+    "solution": "Quick sort and selection sort are also not stable."
+  },
+  {
+    "id": "algorithms-2-13",
+    "detail": "Sorting",
+    "question": "Which sorting algorithm does NOT compare elements with each other?",
+    "options": [
+      {
+        "text": "Radix sort"
+      },
+      {
+        "text": "Shell sort"
+      },
+      {
+        "text": "Quick sort"
+      },
+      {
+        "text": "Merge sort"
+      },
+      {
+        "text": "Heap sort"
+      }
+    ],
+    "answer": 0,
+    "solution": "Counting sort and radix sort use digit or key values, so they can beat O(n log n)."
+  },
+  {
+    "id": "algorithms-2-14",
+    "detail": "Sorting",
+    "question": "The main disadvantage of merge sort on arrays is that it",
+    "options": [
+      {
+        "text": "needs O(n) extra memory"
+      },
+      {
+        "text": "takes O(n^{2}) time in the worst case"
+      },
+      {
+        "text": "works only for integers"
+      },
+      {
+        "text": "is not stable"
+      },
+      {
+        "text": "cannot sort linked lists"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is preferred for linked lists and external sorting."
+  },
+  {
+    "id": "algorithms-3-8",
+    "detail": "Hashing",
+    "question": "Keys 12, 22, 32, 5 are inserted into a table of size 10 with h(k) = k mod 10 and linear probing. Key 32 is stored in slot",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      }
+    ],
+    "answer": 2,
+    "solution": "12 takes slot 2, 22 takes 3, 32 takes 4."
+  },
+  {
+    "id": "algorithms-3-9",
+    "detail": "Hashing",
+    "question": "The main drawback of linear probing is",
+    "options": [
+      {
+        "text": "the need for pointers"
+      },
+      {
+        "text": "unbounded table size"
+      },
+      {
+        "text": "secondary clustering only"
+      },
+      {
+        "text": "primary clustering"
+      },
+      {
+        "text": "inability to search"
+      }
+    ],
+    "answer": 3,
+    "solution": "Long runs of filled slots form and slow down later operations."
+  },
+  {
+    "id": "algorithms-3-10",
+    "detail": "Hashing",
+    "question": "In double hashing, the i-th probe for key k is",
+    "options": [
+      {
+        "text": "h1(h2(k)) mod m"
+      },
+      {
+        "text": "(h1(k) × h2(k)) mod m"
+      },
+      {
+        "text": "(h1(k) + i²) mod m"
+      },
+      {
+        "text": "(h1(k) + i) mod m"
+      },
+      {
+        "text": "(h1(k) + i × h2(k)) mod m"
+      }
+    ],
+    "answer": 4,
+    "solution": "h2(k) must never be 0."
+  },
+  {
+    "id": "algorithms-3-11",
+    "detail": "Hashing",
+    "question": "A hash table with 50 slots uses chaining and holds 200 keys. The average chain length is",
+    "options": [
+      {
+        "text": "4"
+      },
+      {
+        "text": "150"
+      },
+      {
+        "text": "200"
+      },
+      {
+        "text": "50"
+      },
+      {
+        "text": "0.25"
+      }
+    ],
+    "answer": 0,
+    "solution": "It equals the load factor, 200 / 50."
+  },
+  {
+    "id": "algorithms-3-12",
+    "detail": "Hashing",
+    "question": "Why is a deleted slot marked with a special \"deleted\" marker in open addressing?",
+    "options": [
+      {
+        "text": "To sort the keys"
+      },
+      {
+        "text": "To save memory"
+      },
+      {
+        "text": "To allow duplicate keys"
+      },
+      {
+        "text": "So that searches for other keys do not stop too early"
+      },
+      {
+        "text": "To reduce the load factor"
+      }
+    ],
+    "answer": 3,
+    "solution": "An empty slot ends a search, so real emptying would hide keys placed after it."
+  },
+  {
+    "id": "algorithms-3-13",
+    "detail": "Hashing",
+    "question": "Which operation is NOT supported efficiently by a hash table?",
+    "options": [
+      {
+        "text": "Listing keys in sorted order"
+      },
+      {
+        "text": "Exact match search"
+      },
+      {
+        "text": "Insertion"
+      },
+      {
+        "text": "Checking whether a key exists"
+      },
+      {
+        "text": "Deletion"
+      }
+    ],
+    "answer": 0,
+    "solution": "Use a balanced search tree or a B+ tree for ordered data and ranges."
+  },
+  {
+    "id": "algorithms-3-14",
+    "detail": "Hashing",
+    "question": "In the division method h(k) = k mod m, a good choice of m is",
+    "options": [
+      {
+        "text": "a power of 10"
+      },
+      {
+        "text": "any even number"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "a power of 2"
+      },
+      {
+        "text": "a prime not close to a power of 2"
+      }
+    ],
+    "answer": 4,
+    "solution": "With m = 2^{p}, only the lowest p bits of the key matter."
+  },
+  {
+    "id": "algorithms-4-8",
+    "detail": "Tree and graph traversals",
+    "question": "Keys 50, 30, 70, 20, 40, 60 are inserted into an empty BST. The preorder traversal is",
+    "options": [
+      {
+        "text": "50 70 60 30 40 20"
+      },
+      {
+        "text": "50 30 20 40 70 60"
+      },
+      {
+        "text": "20 30 40 50 60 70"
+      },
+      {
+        "text": "20 40 30 60 70 50"
+      },
+      {
+        "text": "50 30 70 20 40 60"
+      }
+    ],
+    "answer": 1,
+    "solution": "Root, then the whole left subtree, then the right subtree."
+  },
+  {
+    "id": "algorithms-4-9",
+    "detail": "Trees and heaps",
+    "question": "The worst-case time to search in an ordinary (unbalanced) BST with n nodes is",
+    "options": [
+      {
+        "text": "O(1)"
+      },
+      {
+        "text": "O(n)"
+      },
+      {
+        "text": "O(n log n)"
+      },
+      {
+        "text": "O(n^{2})"
+      },
+      {
+        "text": "O(log n)"
+      }
+    ],
+    "answer": 1,
+    "solution": "Inserting sorted keys produces a chain."
+  },
+  {
+    "id": "algorithms-4-10",
+    "detail": "Trees and heaps",
+    "question": "In an array-based heap with the root at index 1, the children of the node at index i are at",
+    "options": [
+      {
+        "text": "i / 2 and i / 2 + 1"
+      },
+      {
+        "text": "2i − 1 and 2i"
+      },
+      {
+        "text": "2i and 2i + 1"
+      },
+      {
+        "text": "i + 1 and i + 2"
+      },
+      {
+        "text": "2i + 1 and 2i + 2"
+      }
+    ],
+    "answer": 2,
+    "solution": "With the root at index 0, they are at 2i + 1 and 2i + 2."
+  },
+  {
+    "id": "algorithms-4-11",
+    "detail": "Trees and heaps",
+    "question": "A full binary tree (each node has 0 or 2 children) has 10 leaves. The number of internal nodes is",
+    "options": [
+      {
+        "text": "5"
+      },
+      {
+        "text": "9"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "11"
+      },
+      {
+        "text": "19"
+      }
+    ],
+    "answer": 1,
+    "solution": "Leaves = internal nodes + 1."
+  },
+  {
+    "id": "algorithms-4-12",
+    "detail": "Trees and heaps",
+    "question": "In an AVL tree, the balance factor of every node must be",
+    "options": [
+      {
+        "text": "between −2 and 2"
+      },
+      {
+        "text": "0 or 1"
+      },
+      {
+        "text": "0 only"
+      },
+      {
+        "text": "−1, 0 or 1"
+      },
+      {
+        "text": "a positive number"
+      }
+    ],
+    "answer": 3,
+    "solution": "Balance factor = height of left subtree − height of right subtree."
+  },
+  {
+    "id": "algorithms-4-13",
+    "detail": "Tree and graph traversals",
+    "question": "The postorder traversal of the expression tree for (a + b) * c gives",
+    "options": [
+      {
+        "text": "a + b * c"
+      },
+      {
+        "text": "a b c + *"
+      },
+      {
+        "text": "* + a b c"
+      },
+      {
+        "text": "+ a b * c"
+      },
+      {
+        "text": "a b + c *"
+      }
+    ],
+    "answer": 4,
+    "solution": "Postorder gives postfix notation, preorder gives prefix."
+  },
+  {
+    "id": "algorithms-4-14",
+    "detail": "Tree and graph traversals",
+    "question": "Which pair of traversals is NOT enough to construct a unique binary tree?",
+    "options": [
+      {
+        "text": "Preorder and postorder"
+      },
+      {
+        "text": "Inorder and postorder"
+      },
+      {
+        "text": "All pairs are enough"
+      },
+      {
+        "text": "Inorder and preorder"
+      },
+      {
+        "text": "Inorder and level order"
+      }
+    ],
+    "answer": 0,
+    "solution": "Inorder is needed to separate the left and right subtrees."
+  },
+  {
+    "id": "algorithms-5-8",
+    "detail": "Tree and graph traversals",
+    "question": "BFS from A, visiting neighbours in alphabetical order, gives\n\n```data\nUndirected edges: A-B, A-C, B-D, C-D, C-E, D-F\n```",
+    "options": [
+      {
+        "text": "A B D F C E"
+      },
+      {
+        "text": "A B C D E F"
+      },
+      {
+        "text": "A C B D E F"
+      },
+      {
+        "text": "A B D C E F"
+      },
+      {
+        "text": "A B C E D F"
+      }
+    ],
+    "answer": 1,
+    "solution": "Level 1 is B, C; level 2 is D, E; level 3 is F."
+  },
+  {
+    "id": "algorithms-5-9",
+    "detail": "Tree and graph traversals",
+    "question": "DFS from A, visiting neighbours in alphabetical order, gives\n\n```data\nUndirected edges: A-B, A-C, B-D, C-D, C-E, D-F\n```",
+    "options": [
+      {
+        "text": "A B D F C E"
+      },
+      {
+        "text": "A C D B F E"
+      },
+      {
+        "text": "A B C D E F"
+      },
+      {
+        "text": "A B D C E F"
+      },
+      {
+        "text": "A B D C F E"
+      }
+    ],
+    "answer": 3,
+    "solution": "From D go to C (before F), then E, then back to D and F."
+  },
+  {
+    "id": "algorithms-5-10",
+    "detail": "Connected components",
+    "question": "How many connected components does this undirected graph have?\n\n```data\nVertices: 1 to 8\nEdges: 1-2, 2-3, 4-5, 6-7\n```",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "8"
+      }
+    ],
+    "answer": 2,
+    "solution": "{1, 2, 3}, {4, 5}, {6, 7} and the isolated vertex {8}."
+  },
+  {
+    "id": "algorithms-5-11",
+    "detail": "Tree and graph traversals",
+    "question": "A topological ordering is possible only if the graph is",
+    "options": [
+      {
+        "text": "an undirected graph"
+      },
+      {
+        "text": "a complete graph"
+      },
+      {
+        "text": "a weighted graph"
+      },
+      {
+        "text": "a directed acyclic graph"
+      },
+      {
+        "text": "a strongly connected graph with a cycle"
+      }
+    ],
+    "answer": 3,
+    "solution": "It is used for course prerequisites and build order."
+  },
+  {
+    "id": "algorithms-5-12",
+    "detail": "Tree and graph traversals",
+    "question": "For a sparse graph, the more space-efficient representation is",
+    "options": [
+      {
+        "text": "a distance matrix"
+      },
+      {
+        "text": "an adjacency list"
+      },
+      {
+        "text": "a cost matrix"
+      },
+      {
+        "text": "an incidence matrix"
+      },
+      {
+        "text": "an adjacency matrix"
+      }
+    ],
+    "answer": 1,
+    "solution": "The list needs O(V + E) space, the matrix O(V²)."
+  },
+  {
+    "id": "algorithms-5-13",
+    "detail": "Connected components",
+    "question": "A graph has n vertices and k connected components, with no cycles. The number of edges is",
+    "options": [
+      {
+        "text": "n − k"
+      },
+      {
+        "text": "n − 1"
+      },
+      {
+        "text": "n + k"
+      },
+      {
+        "text": "k − 1"
+      },
+      {
+        "text": "n × k"
+      }
+    ],
+    "answer": 0,
+    "solution": "Each tree component has one edge fewer than its vertices."
+  },
+  {
+    "id": "algorithms-5-14",
+    "detail": "Tree and graph traversals",
+    "question": "In a DFS of a directed graph, a cycle exists if and only if there is a",
+    "options": [
+      {
+        "text": "tree edge"
+      },
+      {
+        "text": "forward edge"
+      },
+      {
+        "text": "cross edge"
+      },
+      {
+        "text": "self-contained leaf"
+      },
+      {
+        "text": "back edge"
+      }
+    ],
+    "answer": 4,
+    "solution": "A back edge goes to an ancestor that is still on the recursion stack."
+  },
+  {
+    "id": "algorithms-6-8",
+    "detail": "Spanning trees",
+    "question": "The weight of the minimum spanning tree of this graph is\n\n```data\nA-B 4   A-C 2   B-C 1   B-D 5   C-D 8   C-E 10   D-E 2\n```",
+    "options": [
+      {
+        "text": "9"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "12"
+      },
+      {
+        "text": "13"
+      },
+      {
+        "text": "14"
+      }
+    ],
+    "answer": 1,
+    "solution": "Edges B-C 1, A-C 2, D-E 2, B-D 5."
+  },
+  {
+    "id": "algorithms-6-9",
+    "detail": "Shortest paths",
+    "question": "In the graph below, the shortest distance from A to D is\n\n```data\nUndirected: A-B 4   A-C 1   C-B 2   B-D 5   C-D 9\n```",
+    "options": [
+      {
+        "text": "7"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "9"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "12"
+      }
+    ],
+    "answer": 1,
+    "solution": "A-C-B-D = 1 + 2 + 5."
+  },
+  {
+    "id": "algorithms-6-10",
+    "detail": "Shortest paths",
+    "question": "The order in which Dijkstra's algorithm finalises vertices from A is\n\n```data\nUndirected: A-B 4   A-C 1   C-B 2   B-D 5   C-D 9   C-E 6\n```",
+    "options": [
+      {
+        "text": "A C D B E"
+      },
+      {
+        "text": "A B C E D"
+      },
+      {
+        "text": "A C B E D"
+      },
+      {
+        "text": "A B C D E"
+      },
+      {
+        "text": "A C B D E"
+      }
+    ],
+    "answer": 2,
+    "solution": "Final distances: A 0, C 1, B 3, E 7, D 8."
+  },
+  {
+    "id": "algorithms-6-11",
+    "detail": "Shortest paths",
+    "question": "How many times does Bellman-Ford relax all edges in a graph with V vertices?",
+    "options": [
+      {
+        "text": "log V"
+      },
+      {
+        "text": "E"
+      },
+      {
+        "text": "V²"
+      },
+      {
+        "text": "V − 1"
+      },
+      {
+        "text": "V"
+      }
+    ],
+    "answer": 3,
+    "solution": "One extra pass detects a negative cycle."
+  },
+  {
+    "id": "algorithms-6-12",
+    "detail": "Spanning trees",
+    "question": "The time complexity of Kruskal's algorithm is dominated by",
+    "options": [
+      {
+        "text": "BFS, O(V + E)"
+      },
+      {
+        "text": "matrix multiplication, O(V³)"
+      },
+      {
+        "text": "union-find, O(E²)"
+      },
+      {
+        "text": "finding the median edge"
+      },
+      {
+        "text": "sorting the edges, O(E log E)"
+      }
+    ],
+    "answer": 4,
+    "solution": "Union-find operations are almost constant time."
+  },
+  {
+    "id": "algorithms-6-13",
+    "detail": "Spanning trees",
+    "question": "If all edge weights in a connected graph are distinct, the minimum spanning tree is",
+    "options": [
+      {
+        "text": "unique"
+      },
+      {
+        "text": "always a path"
+      },
+      {
+        "text": "not unique"
+      },
+      {
+        "text": "always a star"
+      },
+      {
+        "text": "impossible to find"
+      }
+    ],
+    "answer": 0,
+    "solution": "With equal weights there may be several MSTs of the same total weight."
+  },
+  {
+    "id": "algorithms-6-14",
+    "detail": "Spanning trees",
+    "question": "If 5 is added to the weight of every edge of a graph, then",
+    "options": [
+      {
+        "text": "both always change"
+      },
+      {
+        "text": "the MST stays the same but shortest paths may change"
+      },
+      {
+        "text": "the graph gets a negative cycle"
+      },
+      {
+        "text": "the MST may change but shortest paths stay the same"
+      },
+      {
+        "text": "both the MST and shortest paths stay the same"
+      }
+    ],
+    "answer": 1,
+    "solution": "All spanning trees have V − 1 edges, but paths have different numbers of edges."
+  },
+  {
+    "id": "algorithms-7-8",
+    "detail": "Greedy",
+    "question": "Knapsack capacity is 50. Items (weight, value) are (10, 60), (20, 100), (30, 120). The maximum value for the FRACTIONAL knapsack is",
+    "options": [
+      {
+        "text": "160"
+      },
+      {
+        "text": "180"
+      },
+      {
+        "text": "220"
+      },
+      {
+        "text": "240"
+      },
+      {
+        "text": "280"
+      }
+    ],
+    "answer": 3,
+    "solution": "Take the first two fully and 20/30 of the third: 60 + 100 + 80."
+  },
+  {
+    "id": "algorithms-7-9",
+    "detail": "Dynamic programming",
+    "question": "For the same items (10, 60), (20, 100), (30, 120) and capacity 50, the maximum value for the 0/1 knapsack is",
+    "options": [
+      {
+        "text": "160"
+      },
+      {
+        "text": "180"
+      },
+      {
+        "text": "220"
+      },
+      {
+        "text": "240"
+      },
+      {
+        "text": "280"
+      }
+    ],
+    "answer": 2,
+    "solution": "Take the second and third items."
+  },
+  {
+    "id": "algorithms-7-10",
+    "detail": "Dynamic programming",
+    "question": "The length of the longest common subsequence of \"ABCBDAB\" and \"BDCABA\" is",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      }
+    ],
+    "answer": 2,
+    "solution": "For example BCBA. A subsequence need not be contiguous."
+  },
+  {
+    "id": "algorithms-7-11",
+    "detail": "Dynamic programming",
+    "question": "The time complexity of the dynamic programming solution for the 0/1 knapsack with n items and capacity W is",
+    "options": [
+      {
+        "text": "O(n log n)"
+      },
+      {
+        "text": "O(nW)"
+      },
+      {
+        "text": "O(n + W)"
+      },
+      {
+        "text": "O(W²)"
+      },
+      {
+        "text": "O(2^{W})"
+      }
+    ],
+    "answer": 1,
+    "solution": "It is pseudo-polynomial, because W is a value and not the size of the input."
+  },
+  {
+    "id": "algorithms-7-12",
+    "detail": "Greedy",
+    "question": "Activities have (start, finish) times (1,4), (3,5), (0,6), (5,7), (8,9), (5,9). The maximum number of non-overlapping activities is",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      }
+    ],
+    "answer": 2,
+    "solution": "Always choose the earliest finishing activity: (1,4), (5,7), (8,9)."
+  },
+  {
+    "id": "algorithms-7-13",
+    "detail": "Divide and conquer",
+    "question": "The main difference between divide and conquer and dynamic programming is that in divide and conquer",
+    "options": [
+      {
+        "text": "no recursion is used"
+      },
+      {
+        "text": "the greedy choice is always used"
+      },
+      {
+        "text": "only sorting problems can be solved"
+      },
+      {
+        "text": "subproblems are stored in a table"
+      },
+      {
+        "text": "subproblems are independent and do not overlap"
+      }
+    ],
+    "answer": 4,
+    "solution": "Dynamic programming reuses the answers of overlapping subproblems."
+  },
+  {
+    "id": "algorithms-7-14",
+    "detail": "Dynamic programming",
+    "question": "Computing Fibonacci(n) with memoisation reduces the time from exponential to",
+    "options": [
+      {
+        "text": "O(1)"
+      },
+      {
+        "text": "O(log n) always"
+      },
+      {
+        "text": "O(n log n)"
+      },
+      {
+        "text": "O(n)"
+      },
+      {
+        "text": "O(n^{2})"
+      }
+    ],
+    "answer": 3,
+    "solution": "Each value is computed only once."
   }
 ]

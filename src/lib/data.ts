@@ -5,7 +5,7 @@ export const LEVELS = ['easy', 'medium', 'hard'] as const
 export type Level = (typeof LEVELS)[number]
 export const LEVEL_NAME: Record<Level, string> = { easy: 'Easy', medium: 'Medium', hard: 'Hard' }
 
-export type Topic = { id: string; name: string; weightage: number; details: string[]; /** Shown above the questions. */ note?: string; noteTitle?: string }
+export type Topic = { id: string; name: string; weightage: number; details: string[]; /** Shown above the questions. */ note?: string; noteTitle?: string; /** Data that questions marked `tables` refer to. */ tables?: string; tablesTitle?: string }
 export type Question = {
   id: string
   detail?: string
@@ -17,6 +17,8 @@ export type Question = {
   solution: string
   solutionImage?: string
   solutionImageAlt?: string
+  /** Needs the topic's shared tables to be answered. */
+  tables?: boolean
   sample?: boolean
 }
 

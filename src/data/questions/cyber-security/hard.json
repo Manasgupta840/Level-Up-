@@ -1,0 +1,866 @@
+[
+  {
+    "id": "cyber-security-1-15",
+    "detail": "Risk and security principles",
+    "question": "An asset is worth ₹50,00,000. A flood would damage 20% of it and is expected once in 10 years. The annualised loss expectancy (ALE) is",
+    "options": [
+      {
+        "text": "₹50,000"
+      },
+      {
+        "text": "₹2,00,000"
+      },
+      {
+        "text": "₹5,00,000"
+      },
+      {
+        "text": "₹1,00,000"
+      },
+      {
+        "text": "₹10,00,000"
+      }
+    ],
+    "answer": 3,
+    "solution": "SLE = value x exposure factor = ₹10,00,000; ALE = SLE x annual rate 0.1."
+  },
+  {
+    "id": "cyber-security-1-16",
+    "detail": "Risk and security principles",
+    "question": "A backup policy has an RPO of 4 hours and an RTO of 2 hours. This means",
+    "options": [
+      {
+        "text": "at most 4 hours of data may be lost, and service must resume within 2 hours"
+      },
+      {
+        "text": "backups are taken every 2 hours and kept for 4 hours"
+      },
+      {
+        "text": "at most 2 hours of data may be lost, and service must resume within 4 hours"
+      },
+      {
+        "text": "the system may fail for 6 hours"
+      },
+      {
+        "text": "backups must finish within 4 hours"
+      }
+    ],
+    "answer": 0,
+    "solution": "RPO is about data loss, RTO about downtime."
+  },
+  {
+    "id": "cyber-security-1-17",
+    "detail": "CIA: confidentiality, integrity, availability",
+    "question": "The Bell-LaPadula model with \"no read up, no write down\" protects",
+    "options": [
+      {
+        "text": "non-repudiation"
+      },
+      {
+        "text": "integrity"
+      },
+      {
+        "text": "accountability"
+      },
+      {
+        "text": "confidentiality"
+      },
+      {
+        "text": "availability"
+      }
+    ],
+    "answer": 3,
+    "solution": "The Biba model reverses the rules to protect integrity."
+  },
+  {
+    "id": "cyber-security-1-18",
+    "detail": "CIA: confidentiality, integrity, availability",
+    "question": "Which set contains one example each for confidentiality, integrity and availability, in that order?",
+    "options": [
+      {
+        "text": "Backup, hashing, encryption"
+      },
+      {
+        "text": "Encryption, load balancing, hashing"
+      },
+      {
+        "text": "Encryption, hashing, load balancing"
+      },
+      {
+        "text": "Load balancing, encryption, hashing"
+      },
+      {
+        "text": "Hashing, encryption, load balancing"
+      }
+    ],
+    "answer": 2,
+    "solution": "Match each measure to its goal."
+  },
+  {
+    "id": "cyber-security-1-19",
+    "detail": "CIA: confidentiality, integrity, availability",
+    "question": "A system has an availability of 99.9%. The maximum downtime in a year of 365 days is about",
+    "options": [
+      {
+        "text": "52.6 minutes"
+      },
+      {
+        "text": "24 hours"
+      },
+      {
+        "text": "3.65 days"
+      },
+      {
+        "text": "8.76 hours"
+      },
+      {
+        "text": "87.6 hours"
+      }
+    ],
+    "answer": 3,
+    "solution": "0.1% of 8760 hours. \"Four nines\" (99.99%) allows 52.6 minutes."
+  },
+  {
+    "id": "cyber-security-1-20",
+    "detail": "Risk and security principles",
+    "question": "Zero trust architecture is based on the idea that",
+    "options": [
+      {
+        "text": "no user or device is trusted by default, even inside the network"
+      },
+      {
+        "text": "trust is given permanently after the first login"
+      },
+      {
+        "text": "internal users need no authentication"
+      },
+      {
+        "text": "firewalls are never required"
+      },
+      {
+        "text": "only external traffic must be checked"
+      }
+    ],
+    "answer": 0,
+    "solution": "Every request is verified continuously: \"never trust, always verify\"."
+  },
+  {
+    "id": "cyber-security-2-15",
+    "detail": "Cyber attacks",
+    "question": "In a smurf attack, the attacker sends",
+    "options": [
+      {
+        "text": "many half-open TCP connections to the victim"
+      },
+      {
+        "text": "forged DNS records to the victim's browser"
+      },
+      {
+        "text": "ICMP echo requests to a broadcast address with the victim's address as source"
+      },
+      {
+        "text": "encrypted files to the victim"
+      },
+      {
+        "text": "oversized email attachments to the victim"
+      }
+    ],
+    "answer": 2,
+    "solution": "All hosts reply to the victim. Half-open connections are a SYN flood."
+  },
+  {
+    "id": "cyber-security-2-16",
+    "detail": "Cyber attacks",
+    "question": "Malware that hides its presence by modifying the operating system, often at kernel level, is a",
+    "options": [
+      {
+        "text": "rootkit"
+      },
+      {
+        "text": "worm"
+      },
+      {
+        "text": "botnet"
+      },
+      {
+        "text": "spyware cookie"
+      },
+      {
+        "text": "macro virus"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is difficult to detect from within the infected system."
+  },
+  {
+    "id": "cyber-security-2-17",
+    "detail": "Cyber attacks",
+    "question": "A virus that changes its code or appearance with each infection to avoid signature detection is",
+    "options": [
+      {
+        "text": "a macro virus"
+      },
+      {
+        "text": "a boot sector virus"
+      },
+      {
+        "text": "a multipartite virus"
+      },
+      {
+        "text": "polymorphic"
+      },
+      {
+        "text": "resident"
+      }
+    ],
+    "answer": 3,
+    "solution": "Behaviour-based detection is needed."
+  },
+  {
+    "id": "cyber-security-2-18",
+    "detail": "Cyber attacks",
+    "question": "An attacker captures a valid login message and sends it again later to gain access. The best defence is",
+    "options": [
+      {
+        "text": "a larger network bandwidth"
+      },
+      {
+        "text": "a nonce or timestamp in each message"
+      },
+      {
+        "text": "a longer user name"
+      },
+      {
+        "text": "base64 encoding of the message"
+      },
+      {
+        "text": "hiding the login page"
+      }
+    ],
+    "answer": 1,
+    "solution": "This is a replay attack; encryption alone does not stop it."
+  },
+  {
+    "id": "cyber-security-2-19",
+    "detail": "Cyber attacks",
+    "question": "An attacker tries one common password against thousands of different accounts. This is",
+    "options": [
+      {
+        "text": "credential stuffing"
+      },
+      {
+        "text": "a rainbow table attack"
+      },
+      {
+        "text": "password spraying"
+      },
+      {
+        "text": "privilege escalation"
+      },
+      {
+        "text": "a birthday attack"
+      }
+    ],
+    "answer": 2,
+    "solution": "It avoids account lockout. Credential stuffing uses username and password pairs leaked elsewhere."
+  },
+  {
+    "id": "cyber-security-2-20",
+    "detail": "Cyber attacks",
+    "question": "An amplification DDoS attack using open DNS servers depends on",
+    "options": [
+      {
+        "text": "encrypting the victim's files"
+      },
+      {
+        "text": "physical access to the server"
+      },
+      {
+        "text": "a buffer overflow in the victim's browser"
+      },
+      {
+        "text": "stealing the DNS administrator's password"
+      },
+      {
+        "text": "small spoofed requests producing large responses to the victim"
+      }
+    ],
+    "answer": 4,
+    "solution": "UDP makes source address spoofing easy."
+  },
+  {
+    "id": "cyber-security-3-15",
+    "detail": "Cryptography",
+    "question": "With 10 users who all need to communicate secretly in pairs, the number of keys needed using symmetric keys and using public key pairs is",
+    "options": [
+      {
+        "text": "45 keys and 10 key pairs"
+      },
+      {
+        "text": "45 keys and 45 key pairs"
+      },
+      {
+        "text": "90 keys and 20 key pairs"
+      },
+      {
+        "text": "100 keys and 10 key pairs"
+      },
+      {
+        "text": "10 keys and 45 key pairs"
+      }
+    ],
+    "answer": 0,
+    "solution": "n(n − 1)/2 symmetric keys against n key pairs."
+  },
+  {
+    "id": "cyber-security-3-16",
+    "detail": "Cryptography",
+    "question": "In RSA with p = 3, q = 11 and e = 7, the private exponent d is",
+    "options": [
+      {
+        "text": "3"
+      },
+      {
+        "text": "7"
+      },
+      {
+        "text": "13"
+      },
+      {
+        "text": "17"
+      },
+      {
+        "text": "20"
+      }
+    ],
+    "answer": 0,
+    "solution": "φ(n) = 2 x 10 = 20, and 7 x 3 = 21 = 1 mod 20."
+  },
+  {
+    "id": "cyber-security-3-17",
+    "detail": "Cryptography",
+    "question": "In Diffie-Hellman with p = 23 and g = 5, A chooses 6 and B chooses 15. The shared secret is",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "19"
+      },
+      {
+        "text": "23"
+      }
+    ],
+    "answer": 0,
+    "solution": "A sends 8, B sends 19, and both compute 2."
+  },
+  {
+    "id": "cyber-security-3-18",
+    "detail": "Authentication and access control",
+    "question": "In biometrics, the point where the false acceptance rate equals the false rejection rate is called the",
+    "options": [
+      {
+        "text": "detection rate"
+      },
+      {
+        "text": "total failure rate"
+      },
+      {
+        "text": "threshold of trust"
+      },
+      {
+        "text": "crossover (equal) error rate"
+      },
+      {
+        "text": "mean time between failures"
+      }
+    ],
+    "answer": 3,
+    "solution": "A lower value means a more accurate system."
+  },
+  {
+    "id": "cyber-security-3-19",
+    "detail": "Cryptography",
+    "question": "A message authentication code (HMAC) provides",
+    "options": [
+      {
+        "text": "confidentiality and non-repudiation"
+      },
+      {
+        "text": "confidentiality only"
+      },
+      {
+        "text": "integrity and authentication, but not non-repudiation"
+      },
+      {
+        "text": "integrity, authentication and non-repudiation"
+      },
+      {
+        "text": "availability"
+      }
+    ],
+    "answer": 2,
+    "solution": "Both parties share the same key, so either could have created it."
+  },
+  {
+    "id": "cyber-security-3-20",
+    "detail": "Cryptography",
+    "question": "Why do most systems (such as TLS) use hybrid encryption?",
+    "options": [
+      {
+        "text": "To avoid using certificates"
+      },
+      {
+        "text": "Public key methods exchange a key, then faster symmetric encryption protects the data"
+      },
+      {
+        "text": "Symmetric methods exchange a key, then public key encryption protects the data"
+      },
+      {
+        "text": "Because hashing can be reversed only with two keys"
+      },
+      {
+        "text": "Because laws require two algorithms"
+      }
+    ],
+    "answer": 1,
+    "solution": "It combines easy key exchange with high speed."
+  },
+  {
+    "id": "cyber-security-4-15",
+    "detail": "Network security",
+    "question": "In IPsec, which protocol provides both encryption and authentication of the payload?",
+    "options": [
+      {
+        "text": "ESP"
+      },
+      {
+        "text": "AH"
+      },
+      {
+        "text": "SA"
+      },
+      {
+        "text": "ICMP"
+      },
+      {
+        "text": "IKE"
+      }
+    ],
+    "answer": 0,
+    "solution": "AH gives only integrity and authentication; IKE exchanges keys."
+  },
+  {
+    "id": "cyber-security-4-16",
+    "detail": "Network security",
+    "question": "Which IPsec mode encrypts the entire original IP packet and adds a new IP header?",
+    "options": [
+      {
+        "text": "Passive mode"
+      },
+      {
+        "text": "Tunnel mode"
+      },
+      {
+        "text": "Aggressive mode"
+      },
+      {
+        "text": "Transport mode"
+      },
+      {
+        "text": "Bridge mode"
+      }
+    ],
+    "answer": 1,
+    "solution": "It is used between gateways; transport mode protects only the payload."
+  },
+  {
+    "id": "cyber-security-4-17",
+    "detail": "Network security",
+    "question": "Perfect forward secrecy in TLS means that",
+    "options": [
+      {
+        "text": "the same session key is used for ever"
+      },
+      {
+        "text": "data can only be forwarded once"
+      },
+      {
+        "text": "the certificate never expires"
+      },
+      {
+        "text": "stealing the server's long-term key later does not reveal past sessions"
+      },
+      {
+        "text": "no key exchange is needed"
+      }
+    ],
+    "answer": 3,
+    "solution": "It uses temporary (ephemeral) Diffie-Hellman keys and is always used in full TLS 1.3 handshakes."
+  },
+  {
+    "id": "cyber-security-4-18",
+    "detail": "Network security",
+    "question": "A port scan sends only SYN packets and never completes the handshake. A closed port normally replies with",
+    "options": [
+      {
+        "text": "SYN-ACK"
+      },
+      {
+        "text": "FIN"
+      },
+      {
+        "text": "RST"
+      },
+      {
+        "text": "ACK only"
+      },
+      {
+        "text": "nothing in all cases"
+      }
+    ],
+    "answer": 2,
+    "solution": "An open port replies with SYN-ACK; no reply suggests a filter."
+  },
+  {
+    "id": "cyber-security-4-19",
+    "detail": "Network security",
+    "question": "DNSSEC protects DNS by providing",
+    "options": [
+      {
+        "text": "automatic blocking of websites"
+      },
+      {
+        "text": "authentication and integrity of DNS data with digital signatures"
+      },
+      {
+        "text": "faster name resolution"
+      },
+      {
+        "text": "hidden domain names"
+      },
+      {
+        "text": "encryption of all DNS queries"
+      }
+    ],
+    "answer": 1,
+    "solution": "It does not provide confidentiality; DNS over HTTPS or TLS does."
+  },
+  {
+    "id": "cyber-security-4-20",
+    "detail": "Network security",
+    "question": "Which tool is best suited to collect logs from many devices, correlate them and raise alerts centrally?",
+    "options": [
+      {
+        "text": "Load balancer"
+      },
+      {
+        "text": "SIEM"
+      },
+      {
+        "text": "Honeypot"
+      },
+      {
+        "text": "Packet filter"
+      },
+      {
+        "text": "Vulnerability patch"
+      }
+    ],
+    "answer": 1,
+    "solution": "Security Information and Event Management is the core tool of a SOC."
+  },
+  {
+    "id": "cyber-security-5-15",
+    "detail": "Software development security",
+    "question": "A login query is built by joining strings: `SELECT * FROM users WHERE name = '` + name + `'`. Entering `x' OR '1'='1` as the name returns",
+    "options": [
+      {
+        "text": "only the administrator"
+      },
+      {
+        "text": "all users"
+      },
+      {
+        "text": "a syntax error always"
+      },
+      {
+        "text": "only the user x"
+      },
+      {
+        "text": "no users"
+      }
+    ],
+    "answer": 1,
+    "solution": "The condition '1'='1' is always true. This textbook example shows why bound parameters are needed."
+  },
+  {
+    "id": "cyber-security-5-16",
+    "detail": "Software development security",
+    "question": "A comment containing a script is saved in a forum and runs for everyone who opens the page. This is",
+    "options": [
+      {
+        "text": "CSRF"
+      },
+      {
+        "text": "command injection"
+      },
+      {
+        "text": "reflected XSS"
+      },
+      {
+        "text": "stored XSS"
+      },
+      {
+        "text": "DOM-based XSS only"
+      }
+    ],
+    "answer": 3,
+    "solution": "Reflected XSS comes back immediately from a request. Output encoding is the key defence."
+  },
+  {
+    "id": "cyber-security-5-17",
+    "detail": "Software development security",
+    "question": "Which two categories are new in the OWASP Top 10:2025, compared with the 2021 list?",
+    "options": [
+      {
+        "text": "Phishing and ransomware"
+      },
+      {
+        "text": "Broken access control and cryptographic failures"
+      },
+      {
+        "text": "Injection and insecure design"
+      },
+      {
+        "text": "Software supply chain failures and mishandling of exceptional conditions"
+      },
+      {
+        "text": "Security misconfiguration and authentication failures"
+      }
+    ],
+    "answer": 3,
+    "solution": "Supply chain failures widens the earlier \"vulnerable and outdated components\"; SSRF was merged into broken access control."
+  },
+  {
+    "id": "cyber-security-5-18",
+    "detail": "Software development security",
+    "question": "A program checks a file's permission and then opens it, but an attacker replaces the file in between. This flaw is",
+    "options": [
+      {
+        "text": "a buffer overflow"
+      },
+      {
+        "text": "a race condition (time of check to time of use)"
+      },
+      {
+        "text": "a memory leak"
+      },
+      {
+        "text": "an integer overflow"
+      },
+      {
+        "text": "a format string bug"
+      }
+    ],
+    "answer": 1,
+    "solution": "The check and the use should be one atomic operation."
+  },
+  {
+    "id": "cyber-security-5-19",
+    "detail": "Software development security",
+    "question": "Sending large amounts of random or malformed input to a program to find crashes is",
+    "options": [
+      {
+        "text": "acceptance testing"
+      },
+      {
+        "text": "white box testing"
+      },
+      {
+        "text": "pair programming"
+      },
+      {
+        "text": "regression testing"
+      },
+      {
+        "text": "fuzz testing"
+      }
+    ],
+    "answer": 4,
+    "solution": "It is good at finding memory and parsing errors."
+  },
+  {
+    "id": "cyber-security-5-20",
+    "detail": "Software development security",
+    "question": "Which practice is INCORRECT for storing user passwords?",
+    "options": [
+      {
+        "text": "Using a slow hash such as bcrypt or Argon2"
+      },
+      {
+        "text": "Never writing them to log files"
+      },
+      {
+        "text": "Encrypting them with a key stored in the same database"
+      },
+      {
+        "text": "Allowing long passphrases"
+      },
+      {
+        "text": "Using a unique salt for each user"
+      }
+    ],
+    "answer": 2,
+    "solution": "Passwords should be hashed, not reversibly encrypted."
+  },
+  {
+    "id": "cyber-security-6-15",
+    "detail": "Systems audit",
+    "question": "The audit risk model is",
+    "options": [
+      {
+        "text": "control risk ÷ detection risk"
+      },
+      {
+        "text": "inherent risk + control risk + detection risk"
+      },
+      {
+        "text": "inherent risk × control risk × detection risk"
+      },
+      {
+        "text": "inherent risk − control risk"
+      },
+      {
+        "text": "detection risk × residual risk"
+      }
+    ],
+    "answer": 2,
+    "solution": "If inherent and control risks are high, detection risk must be made low by more testing."
+  },
+  {
+    "id": "cyber-security-6-16",
+    "detail": "Systems audit",
+    "question": "Inherent risk is 80%, control risk is 50% and the acceptable audit risk is 4%. The planned detection risk is",
+    "options": [
+      {
+        "text": "40%"
+      },
+      {
+        "text": "2%"
+      },
+      {
+        "text": "16%"
+      },
+      {
+        "text": "26%"
+      },
+      {
+        "text": "10%"
+      }
+    ],
+    "answer": 4,
+    "solution": "0.04 / (0.8 x 0.5)."
+  },
+  {
+    "id": "cyber-security-6-17",
+    "detail": "Systems audit",
+    "question": "Attribute sampling is mainly used for ____, and variable sampling is mainly used for ____.",
+    "options": [
+      {
+        "text": "compliance testing, substantive testing"
+      },
+      {
+        "text": "substantive testing, compliance testing"
+      },
+      {
+        "text": "both compliance testing"
+      },
+      {
+        "text": "both substantive testing"
+      },
+      {
+        "text": "network testing, software testing"
+      }
+    ],
+    "answer": 0,
+    "solution": "Attributes give a rate of occurrence (yes or no); variables give amounts."
+  },
+  {
+    "id": "cyber-security-6-18",
+    "detail": "Systems audit",
+    "question": "An auditor finds that a programmer can move code to the production system without approval. The biggest concern is",
+    "options": [
+      {
+        "text": "a shortage of disk space"
+      },
+      {
+        "text": "lack of segregation of duties, allowing unauthorised changes"
+      },
+      {
+        "text": "poor user interface design"
+      },
+      {
+        "text": "lack of source code comments"
+      },
+      {
+        "text": "slow compilation"
+      }
+    ],
+    "answer": 1,
+    "solution": "If separation is not possible, compensating controls such as independent log review are needed."
+  },
+  {
+    "id": "cyber-security-6-19",
+    "detail": "Systems audit",
+    "question": "Embedding audit software in a live application to capture selected transactions as they occur supports",
+    "options": [
+      {
+        "text": "manual vouching"
+      },
+      {
+        "text": "continuous (concurrent) auditing"
+      },
+      {
+        "text": "disaster recovery"
+      },
+      {
+        "text": "black box testing"
+      },
+      {
+        "text": "a post-implementation review only"
+      }
+    ],
+    "answer": 1,
+    "solution": "Embedded audit modules (EAM) are one example; snapshots and an integrated test facility (ITF) are others."
+  },
+  {
+    "id": "cyber-security-6-20",
+    "detail": "Network audit",
+    "question": "During a network audit, the auditor finds a wireless access point that no one had approved. It is called",
+    "options": [
+      {
+        "text": "a root bridge"
+      },
+      {
+        "text": "a default gateway"
+      },
+      {
+        "text": "a honeypot"
+      },
+      {
+        "text": "a rogue access point"
+      },
+      {
+        "text": "an evil proxy"
+      }
+    ],
+    "answer": 3,
+    "solution": "It can bypass the firewall. An evil twin is a fake access point with the name of a genuine one."
+  }
+]

@@ -1,24 +1,1030 @@
 [
   {
-    "id": "sample-sql-queries-hard-001",
-    "detail": "Nested queries",
-    "question": "What does this query return?\n\n```\nSELECT e.name\nFROM emp e\nWHERE 2 = (SELECT COUNT(DISTINCT s.salary)\n           FROM emp s\n           WHERE s.salary > e.salary);\n```",
+    "id": "sql-queries-1-15",
+    "detail": "Truncate, delete, update, alter",
+    "question": "After this script, what does the last query return?\n\n```sql\nUPDATE Emp\nSET sal = CASE WHEN sal >= 60 THEN sal + 10\n               ELSE sal + 20 END;\nSELECT SUM(sal) FROM Emp;\n```",
     "options": [
       {
-        "text": "Employees with the 2nd highest salary"
+        "text": "430"
       },
       {
-        "text": "Employees with the lowest salary"
+        "text": "440"
       },
       {
-        "text": "The top two employees"
+        "text": "450"
       },
       {
-        "text": "Employees with the 3rd highest distinct salary"
+        "text": "460"
+      },
+      {
+        "text": "490"
+      }
+    ],
+    "answer": 2,
+    "solution": "Four rows gain 10 and two rows gain 20: 370 + 40 + 40.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-1-16",
+    "detail": "Truncate, delete, update, alter",
+    "question": "Row (1, 5, 9) is stored in T(id, a, b). After the update below, the values of a and b are\n\n```sql\nCREATE TABLE T (id INT, a INT, b INT);\nINSERT INTO T VALUES (1, 5, 9);\nUPDATE T SET a = b, b = a;\nSELECT a, b FROM T;\n```",
+    "options": [
+      {
+        "text": "9 5"
+      },
+      {
+        "text": "9 9"
+      },
+      {
+        "text": "14 14"
+      },
+      {
+        "text": "5 9"
+      },
+      {
+        "text": "5 5"
+      }
+    ],
+    "answer": 0,
+    "solution": "In standard SQL all right-hand sides use the old values, so they swap. (MySQL is an exception.)"
+  },
+  {
+    "id": "sql-queries-1-17",
+    "detail": "Truncate, delete, update, alter",
+    "question": "After this script, what does the last query return?\n\n```sql\nDELETE FROM Emp\nWHERE sal < (SELECT AVG(sal) FROM Emp);\nSELECT COUNT(*) FROM Emp;\n```",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      }
+    ],
+    "answer": 2,
+    "solution": "The average is 61.67, computed once; only Asha (90) and Meena (70) remain.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-1-18",
+    "detail": "Truncate, delete, update, alter",
+    "question": "Which is true about TRUNCATE on a table that is referenced by a foreign key of another table with data?",
+    "options": [
+      {
+        "text": "It always succeeds and leaves orphan rows"
+      },
+      {
+        "text": "It drops the referencing table"
+      },
+      {
+        "text": "It deletes only the unreferenced rows"
+      },
+      {
+        "text": "It converts itself into DROP"
+      },
+      {
+        "text": "It is normally rejected, or needs a special CASCADE option"
+      }
+    ],
+    "answer": 4,
+    "solution": "SQL Server and MySQL reject it; PostgreSQL and Oracle offer CASCADE."
+  },
+  {
+    "id": "sql-queries-1-19",
+    "detail": "Truncate, delete, update, alter",
+    "question": "After this script, what does the last query return?\n\n```sql\nALTER TABLE Emp ADD COLUMN bonus INT DEFAULT 5;\nINSERT INTO Emp (id, name, sal, bonus)\nVALUES (7, 'Tara', 30, NULL);\nSELECT COUNT(bonus) FROM Emp;\n```",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "7"
       }
     ],
     "answer": 3,
-    "solution": "For each employee, the subquery counts the distinct salaries that are higher. If exactly 2 are higher, the salary is the 3rd highest distinct salary.",
-    "sample": true
+    "solution": "Old rows get the default 5; an explicit NULL overrides the default and is not counted.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-1-20",
+    "detail": "Truncate, delete, update, alter",
+    "question": "The order of columns is unknown. Which INSERT is the safest and will not break if a nullable column is added later?",
+    "options": [
+      {
+        "text": "`INSERT INTO Dept SELECT 60, 'Tax', NULL;`"
+      },
+      {
+        "text": "`INSERT INTO Dept (60, 'Tax');`"
+      },
+      {
+        "text": "`INSERT INTO Dept VALUES ('Tax', 60);`"
+      },
+      {
+        "text": "`INSERT INTO Dept VALUES (60, 'Tax');`"
+      },
+      {
+        "text": "`INSERT INTO Dept (did, dname) VALUES (60, 'Tax');`"
+      }
+    ],
+    "answer": 4,
+    "solution": "Named columns do not depend on position or on the number of columns."
+  },
+  {
+    "id": "sql-queries-2-15",
+    "detail": "Select",
+    "question": "How many rows does this query return?\n\n```sql\nSELECT COUNT(*) FROM Emp\nWHERE NOT (dept = 10 OR sal > 60);\n```",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      }
+    ],
+    "answer": 2,
+    "solution": "John and Sara. For Imran, NULL OR FALSE is UNKNOWN, and NOT UNKNOWN is still UNKNOWN.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-2-16",
+    "detail": "Select",
+    "question": "The truth value of `(NULL = NULL) OR TRUE` and of `(NULL = NULL) AND TRUE` are",
+    "options": [
+      {
+        "text": "TRUE and TRUE"
+      },
+      {
+        "text": "UNKNOWN and UNKNOWN"
+      },
+      {
+        "text": "UNKNOWN and FALSE"
+      },
+      {
+        "text": "TRUE and FALSE"
+      },
+      {
+        "text": "TRUE and UNKNOWN"
+      }
+    ],
+    "answer": 4,
+    "solution": "OR needs one TRUE; AND with UNKNOWN and TRUE stays UNKNOWN."
+  },
+  {
+    "id": "sql-queries-2-17",
+    "detail": "Select",
+    "question": "Which rows does this condition select? `WHERE dept = 10 OR dept <> 10`",
+    "options": [
+      {
+        "text": "All rows where dept is not NULL"
+      },
+      {
+        "text": "Only rows where dept = 10"
+      },
+      {
+        "text": "All rows of the table"
+      },
+      {
+        "text": "Only rows where dept is NULL"
+      },
+      {
+        "text": "No rows"
+      }
+    ],
+    "answer": 0,
+    "solution": "Both comparisons are UNKNOWN for NULL, so it does not cover every row."
+  },
+  {
+    "id": "sql-queries-2-18",
+    "detail": "Select",
+    "question": "What does this query return?\n\n```sql\nSELECT name FROM Emp\nWHERE sal > 50 AND dept = 10 OR dept = 30\nORDER BY name;\n```",
+    "options": [
+      {
+        "text": "Asha, Ravi, Sara"
+      },
+      {
+        "text": "Asha, Ravi"
+      },
+      {
+        "text": "Sara"
+      },
+      {
+        "text": "Asha only"
+      },
+      {
+        "text": "Asha, John, Meena, Ravi"
+      }
+    ],
+    "answer": 0,
+    "solution": "AND is evaluated before OR, so Sara (dept 30) qualifies irrespective of salary.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-2-19",
+    "detail": "Select",
+    "question": "What does `NULLIF(5, 5)` return, and what does `NULLIF(5, 3)` return?",
+    "options": [
+      {
+        "text": "NULL and 5"
+      },
+      {
+        "text": "5 and 3"
+      },
+      {
+        "text": "0 and 5"
+      },
+      {
+        "text": "NULL and 3"
+      },
+      {
+        "text": "5 and NULL"
+      }
+    ],
+    "answer": 0,
+    "solution": "It gives NULL if both are equal, otherwise the first value. It helps avoid division by zero."
+  },
+  {
+    "id": "sql-queries-2-20",
+    "detail": "Select",
+    "question": "Which clause makes this standard SQL query invalid? `SELECT sal * 12 AS annual FROM Emp WHERE annual > 700 ORDER BY annual`",
+    "options": [
+      {
+        "text": "WHERE, because the alias is not yet known there"
+      },
+      {
+        "text": "ORDER BY, because aliases are never allowed there"
+      },
+      {
+        "text": "None, the query is valid"
+      },
+      {
+        "text": "SELECT, because expressions are not allowed"
+      },
+      {
+        "text": "FROM, because the table needs an alias"
+      }
+    ],
+    "answer": 0,
+    "solution": "WHERE runs before SELECT, ORDER BY runs after it."
+  },
+  {
+    "id": "sql-queries-3-15",
+    "detail": "Outer joins",
+    "question": "How many rows does this return?\n\n```sql\nSELECT COUNT(*)\nFROM Emp e LEFT JOIN Dept d\n  ON e.dept = d.did AND d.dname = 'IT';\n```",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "24"
+      }
+    ],
+    "answer": 3,
+    "solution": "A condition in ON only limits matching; every left row is still kept.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-3-16",
+    "detail": "Outer joins",
+    "question": "How many rows does this return?\n\n```sql\nSELECT COUNT(*)\nFROM Emp e LEFT JOIN Dept d ON e.dept = d.did\nWHERE d.dname = 'IT';\n```",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      }
+    ],
+    "answer": 1,
+    "solution": "A WHERE condition on the right table removes the NULL rows, so it behaves like an inner join.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-3-17",
+    "detail": "Outer joins",
+    "question": "T1.x has values 1, 2, NULL and T2.x has values 1, NULL, NULL. The number of rows in the FULL OUTER JOIN on x is",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      }
+    ],
+    "answer": 3,
+    "solution": "One match; NULLs never match each other: 1 + 2 (left) + 2 (right)."
+  },
+  {
+    "id": "sql-queries-3-18",
+    "detail": "Inner, cross and self joins",
+    "question": "How many pairs does this query return?\n\n```sql\nSELECT COUNT(*)\nFROM Emp a JOIN Emp b\n  ON a.sal = b.sal AND a.id < b.id;\n```",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "8"
+      }
+    ],
+    "answer": 1,
+    "solution": "Only Ravi and John have equal salaries; a.id < b.id avoids self pairs and mirror pairs.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-3-19",
+    "detail": "Outer joins",
+    "question": "Tables A and B each have a primary key x. A has m rows and B has n rows. The minimum and maximum number of rows in their FULL OUTER JOIN on x are",
+    "options": [
+      {
+        "text": "m + n and m × n"
+      },
+      {
+        "text": "min(m, n) and m + n"
+      },
+      {
+        "text": "m and n"
+      },
+      {
+        "text": "0 and m × n"
+      },
+      {
+        "text": "max(m, n) and m + n"
+      }
+    ],
+    "answer": 4,
+    "solution": "Minimum when one key set contains the other; maximum when no keys match."
+  },
+  {
+    "id": "sql-queries-3-20",
+    "detail": "Outer joins",
+    "question": "What does this query return?\n\n```sql\nSELECT d.dname, COUNT(e.id)\nFROM Dept d LEFT JOIN Emp e ON e.dept = d.did\nGROUP BY d.dname\nHAVING COUNT(e.id) = 0;\n```",
+    "options": [
+      {
+        "text": "Audit, 1"
+      },
+      {
+        "text": "Law, 0"
+      },
+      {
+        "text": "Audit, 0"
+      },
+      {
+        "text": "NULL, 0"
+      },
+      {
+        "text": "No rows"
+      }
+    ],
+    "answer": 2,
+    "solution": "COUNT(e.id) ignores the NULL; COUNT(*) would have given 1.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-4-15",
+    "detail": "Aggregate functions",
+    "question": "What is the output?\n\n```sql\nSELECT COUNT(*), COALESCE(SUM(sal), -1)\nFROM Emp WHERE dept = 99;\n```",
+    "options": [
+      {
+        "text": "1 and -1"
+      },
+      {
+        "text": "0 and 0"
+      },
+      {
+        "text": "NULL and -1"
+      },
+      {
+        "text": "0 and -1"
+      },
+      {
+        "text": "No rows"
+      }
+    ],
+    "answer": 3,
+    "solution": "With no matching rows COUNT gives 0, but SUM gives NULL.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-4-16",
+    "detail": "Aggregate functions",
+    "question": "What is the output?\n\n```sql\nSELECT dept FROM Emp\nWHERE sal >= 60\nGROUP BY dept\nHAVING COUNT(*) = 2\nORDER BY dept;\n```",
+    "options": [
+      {
+        "text": "10, 20, 30"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "10, 20"
+      },
+      {
+        "text": "20"
+      },
+      {
+        "text": "No rows"
+      }
+    ],
+    "answer": 2,
+    "solution": "WHERE first removes Sara and Imran, then 10 and 20 have two rows each.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-4-17",
+    "detail": "Aggregate functions",
+    "question": "How many rows does this query return?\n\n```sql\nSELECT COUNT(*) FROM (\n  SELECT SUM(sal) FROM Emp WHERE dept = 99 GROUP BY dept\n) t;\n```",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "NULL"
+      }
+    ],
+    "answer": 0,
+    "solution": "With GROUP BY and no input rows there are no groups; without GROUP BY one row is returned.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-4-18",
+    "detail": "Aggregate functions",
+    "question": "What is the output?\n\n```sql\nSELECT MAX(t.total) FROM (\n  SELECT SUM(sal) AS total FROM Emp GROUP BY dept\n) t;\n```",
+    "options": [
+      {
+        "text": "90"
+      },
+      {
+        "text": "130"
+      },
+      {
+        "text": "150"
+      },
+      {
+        "text": "210"
+      },
+      {
+        "text": "370"
+      }
+    ],
+    "answer": 2,
+    "solution": "Highest department total: 90 + 60 in department 10.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-4-19",
+    "detail": "Aggregate functions",
+    "question": "What is the output?\n\n```sql\nSELECT SUM(CASE WHEN sal >= 60 THEN 1 ELSE 0 END)\nFROM Emp;\n```",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "280"
+      }
+    ],
+    "answer": 2,
+    "solution": "Conditional counting: 90, 60, 70 and 60.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-4-20",
+    "detail": "Aggregate functions",
+    "question": "`GROUP BY ROLLUP (a, b)` produces subtotals for which groupings?",
+    "options": [
+      {
+        "text": "(a, b) only"
+      },
+      {
+        "text": "(a) and (b) only"
+      },
+      {
+        "text": "(a, b), (a) and the grand total"
+      },
+      {
+        "text": "(b) and the grand total"
+      },
+      {
+        "text": "(a, b), (a), (b) and the grand total"
+      }
+    ],
+    "answer": 2,
+    "solution": "CUBE (a, b) also adds the grouping (b)."
+  },
+  {
+    "id": "sql-queries-5-15",
+    "detail": "Union, intersection, except",
+    "question": "What is the output?\n\n```sql\nSELECT id FROM Emp\nEXCEPT\nSELECT mgr FROM Emp\nORDER BY id;\n```",
+    "options": [
+      {
+        "text": "4, 5, 6"
+      },
+      {
+        "text": "4, 5"
+      },
+      {
+        "text": "1, 2, 3"
+      },
+      {
+        "text": "No rows"
+      },
+      {
+        "text": "NULL"
+      }
+    ],
+    "answer": 0,
+    "solution": "Employees who manage nobody: John, Sara and Imran.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-5-16",
+    "detail": "Union, intersection, except",
+    "question": "In standard SQL, which operator is evaluated first when no parentheses are used?",
+    "options": [
+      {
+        "text": "`UNION ALL`"
+      },
+      {
+        "text": "`EXCEPT`"
+      },
+      {
+        "text": "All have equal precedence"
+      },
+      {
+        "text": "`UNION`"
+      },
+      {
+        "text": "`INTERSECT`"
+      }
+    ],
+    "answer": 4,
+    "solution": "UNION and EXCEPT are then evaluated from left to right."
+  },
+  {
+    "id": "sql-queries-5-17",
+    "detail": "Union, intersection, except",
+    "question": "What is the output?\n\n```sql\nSELECT 1 AS x UNION ALL SELECT 1\nUNION\nSELECT 2\nORDER BY x;\n```",
+    "options": [
+      {
+        "text": "1, 2, 2"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "1, 1, 2"
+      },
+      {
+        "text": "1, 2"
+      }
+    ],
+    "answer": 4,
+    "solution": "Evaluated left to right, the later UNION removes duplicates from the whole result so far."
+  },
+  {
+    "id": "sql-queries-5-18",
+    "detail": "Union, intersection, except",
+    "question": "What is the output?\n\n```sql\nSELECT 1 AS x UNION SELECT 1\nUNION ALL\nSELECT 1;\n```",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "1, 1"
+      },
+      {
+        "text": "1, 1, 1"
+      },
+      {
+        "text": "No rows"
+      },
+      {
+        "text": "An error"
+      }
+    ],
+    "answer": 1,
+    "solution": "UNION gives a single 1, then UNION ALL adds another 1."
+  },
+  {
+    "id": "sql-queries-5-19",
+    "detail": "Union, intersection, except",
+    "question": "What does `(A UNION B) EXCEPT (A INTERSECT B)` return?",
+    "options": [
+      {
+        "text": "Rows that are in exactly one of A and B"
+      },
+      {
+        "text": "Rows that are in both A and B"
+      },
+      {
+        "text": "All rows of A"
+      },
+      {
+        "text": "All rows of B"
+      },
+      {
+        "text": "No rows"
+      }
+    ],
+    "answer": 0,
+    "solution": "This is the symmetric difference."
+  },
+  {
+    "id": "sql-queries-5-20",
+    "detail": "Union, intersection, except",
+    "question": "A has 5 distinct rows and B has 3 distinct rows, and `A INTERSECT B` has 2 rows. The sizes of `A UNION B` and `A EXCEPT B` are",
+    "options": [
+      {
+        "text": "8 and 3"
+      },
+      {
+        "text": "6 and 2"
+      },
+      {
+        "text": "8 and 2"
+      },
+      {
+        "text": "5 and 3"
+      },
+      {
+        "text": "6 and 3"
+      }
+    ],
+    "answer": 4,
+    "solution": "5 + 3 − 2 = 6 and 5 − 2 = 3."
+  },
+  {
+    "id": "sql-queries-6-15",
+    "detail": "In and exists clauses",
+    "question": "What is the output?\n\n```sql\nSELECT COUNT(*) FROM Dept\nWHERE did NOT IN (SELECT dept FROM Emp);\n```",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "NULL"
+      }
+    ],
+    "answer": 0,
+    "solution": "The subquery contains a NULL, so NOT IN is never TRUE. This is a favourite trap.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-6-16",
+    "detail": "Nested queries",
+    "question": "What is the output?\n\n```sql\nSELECT name FROM Emp e\nWHERE sal > (SELECT AVG(sal) FROM Emp\n             WHERE dept = e.dept)\nORDER BY name;\n```",
+    "options": [
+      {
+        "text": "Asha"
+      },
+      {
+        "text": "Asha, Meena"
+      },
+      {
+        "text": "John, Ravi"
+      },
+      {
+        "text": "Asha, Meena, Sara"
+      },
+      {
+        "text": "No rows"
+      }
+    ],
+    "answer": 1,
+    "solution": "Department averages: 75 for 10, 65 for 20, 50 for 30.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-6-17",
+    "detail": "Nested queries",
+    "question": "What does N have to be to get the third highest distinct salary?\n\n```sql\nSELECT DISTINCT sal FROM Emp e\nWHERE N = (SELECT COUNT(DISTINCT sal) FROM Emp\n           WHERE sal > e.sal);\n```",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      }
+    ],
+    "answer": 2,
+    "solution": "Exactly two distinct salaries (90, 70) are above it, so the answer row is 60.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-6-18",
+    "detail": "Nested queries",
+    "question": "What is the value of `5 > ALL (subquery)` when the subquery returns no rows?",
+    "options": [
+      {
+        "text": "TRUE"
+      },
+      {
+        "text": "FALSE"
+      },
+      {
+        "text": "UNKNOWN"
+      },
+      {
+        "text": "NULL"
+      },
+      {
+        "text": "An error"
+      }
+    ],
+    "answer": 0,
+    "solution": "No value violates the condition. With ANY, the result would be FALSE."
+  },
+  {
+    "id": "sql-queries-6-19",
+    "detail": "In and exists clauses",
+    "question": "What is the output?\n\n```sql\nSELECT COUNT(*) FROM Emp\nWHERE EXISTS (SELECT NULL);\n```",
+    "options": [
+      {
+        "text": "6"
+      },
+      {
+        "text": "0"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "NULL"
+      }
+    ],
+    "answer": 0,
+    "solution": "The subquery returns one row (containing NULL), so EXISTS is TRUE for each employee.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-6-20",
+    "detail": "In and exists clauses",
+    "question": "Which query returns students (sid) in Enrol(sid, cid) who took both courses 1 and 2?",
+    "options": [
+      {
+        "text": "`SELECT sid FROM Enrol WHERE cid = 1 INTERSECT SELECT sid FROM Enrol WHERE cid = 2`"
+      },
+      {
+        "text": "`SELECT sid FROM Enrol WHERE cid IN (1, 2)`"
+      },
+      {
+        "text": "`SELECT sid FROM Enrol WHERE cid = 1 OR cid = 2`"
+      },
+      {
+        "text": "`SELECT sid FROM Enrol WHERE cid = 1 AND cid = 2`"
+      },
+      {
+        "text": "`SELECT sid FROM Enrol WHERE cid = 1 UNION SELECT sid FROM Enrol WHERE cid = 2`"
+      }
+    ],
+    "answer": 0,
+    "solution": "A single row can never have cid = 1 and cid = 2 together."
+  },
+  {
+    "id": "sql-queries-7-15",
+    "detail": "Transactions and permissions",
+    "question": "How many rows are in the table finally, assuming autocommit is off?\n\n```transaction\nINSERT row 1;\nCOMMIT;\nINSERT row 2;\nROLLBACK;\nINSERT row 3;\nSAVEPOINT a;\nINSERT row 4;\nROLLBACK TO a;\nCOMMIT;\n```",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      }
+    ],
+    "answer": 2,
+    "solution": "Rows 1 and 3 survive."
+  },
+  {
+    "id": "sql-queries-7-16",
+    "detail": "Transactions and permissions",
+    "question": "In Oracle, a session runs INSERT, then CREATE TABLE, then ROLLBACK. The inserted row",
+    "options": [
+      {
+        "text": "is removed by the ROLLBACK"
+      },
+      {
+        "text": "remains, because DDL commits implicitly"
+      },
+      {
+        "text": "causes the CREATE TABLE to fail"
+      },
+      {
+        "text": "remains only until the session ends"
+      },
+      {
+        "text": "is locked permanently"
+      }
+    ],
+    "answer": 1,
+    "solution": "Oracle and MySQL commit before (and after) a DDL statement."
+  },
+  {
+    "id": "sql-queries-7-17",
+    "detail": "Transactions and permissions",
+    "question": "User A grants SELECT to B WITH GRANT OPTION, and B grants it to C. If A revokes it from B with CASCADE,",
+    "options": [
+      {
+        "text": "neither loses the privilege"
+      },
+      {
+        "text": "only C loses the privilege"
+      },
+      {
+        "text": "A also loses the privilege"
+      },
+      {
+        "text": "only B loses the privilege"
+      },
+      {
+        "text": "both B and C lose the privilege"
+      }
+    ],
+    "answer": 4,
+    "solution": "With RESTRICT, the revoke would fail because C depends on B."
+  },
+  {
+    "id": "sql-queries-7-18",
+    "detail": "View",
+    "question": "What is the output?\n\n```sql\nCREATE VIEW V1 AS SELECT dept, sal FROM Emp WHERE sal > 50;\nCREATE VIEW V2 AS SELECT dept FROM V1 WHERE sal < 90;\nSELECT COUNT(*) FROM V2;\n```",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      }
+    ],
+    "answer": 1,
+    "solution": "Views can be built on views: salaries 60, 70 and 60 qualify.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-7-19",
+    "detail": "View",
+    "question": "A view is defined as `SELECT dept, AVG(sal) AS a FROM Emp GROUP BY dept`. Running `UPDATE v SET a = 80 WHERE dept = 10` will",
+    "options": [
+      {
+        "text": "set every salary in department 10 to 80"
+      },
+      {
+        "text": "add 80 to each salary"
+      },
+      {
+        "text": "fail, because the view contains an aggregate"
+      },
+      {
+        "text": "update the view but not the table"
+      },
+      {
+        "text": "change only the highest salary"
+      }
+    ],
+    "answer": 2,
+    "solution": "There is no unique way to change the base rows."
+  },
+  {
+    "id": "sql-queries-7-20",
+    "detail": "View",
+    "question": "Which statement about views is INCORRECT?",
+    "options": [
+      {
+        "text": "An ordinary view occupies as much storage as its base table"
+      },
+      {
+        "text": "A view can be based on another view"
+      },
+      {
+        "text": "Privileges can be granted on a view without granting them on the table"
+      },
+      {
+        "text": "A view can join several tables"
+      },
+      {
+        "text": "A view can hide sensitive columns"
+      }
+    ],
+    "answer": 0,
+    "solution": "Only the definition is stored in the data dictionary."
   }
 ]

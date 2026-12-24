@@ -34,7 +34,8 @@ npm run build      # check and build into dist/
 - `answer` starts at 0, so 0 is A and 1 is B.
 - `detail` must match the syllabus text. Images are optional, and options can also have an `image`.
 - Never change an `id` after publishing, because students' saved answers use it.
-- Text can use `` `code` ``, code blocks with three backticks, `**bold**`, subscripts as `_{x}`, maths as `\( x^2 \)`, and tables whose lines start with `|`.
+- Text can use `` `code` ``, code blocks with three backticks, `**bold**`, subscripts as `_{x}`, superscripts as `^{x}`, maths as `\( x^2 \)`, and tables whose lines start with `|`.
+- `"tables": true` shows the topic's shared `tables` from `syllabus.json` under the question, such as Emp and Dept in SQL.
 - Questions with `"sample": true` are placeholders to replace.
 
 ## Mock tests
@@ -50,6 +51,6 @@ Build command `npm run build`, output folder `dist`.
 
 ## Accounts and progress
 
-- `src/lib/store.ts`: progress in the browser. Works without an account.
+- `src/lib/store.ts`: answers and saved questions in the browser. Works without an account.
 - `src/lib/cloud.ts`: sign-in and syncing. Downloaded only when needed.
 - `firestore.rules`: lets each student reach only their own progress. Publish it in Firebase after every change.

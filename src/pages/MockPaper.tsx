@@ -7,6 +7,7 @@ import { InlineText } from '../components/RichText'
 import { LEVELS, LEVEL_NAME, loadQuestions, topics, type Question } from '../lib/data'
 import { duration, marksText } from '../lib/format'
 import { changeItem, isOver, scoreOf, submitMock, timeUsed, useMocks, type Item, type Mock } from '../lib/mocks'
+import { bookmarksIn, setSaved, useProgress } from '../lib/store'
 
 const WARN_AT = 5 * 60_000
 const primary = 'min-h-11 rounded-md bg-brand px-5 font-semibold text-on-brand hover:opacity-90'
@@ -125,7 +126,7 @@ function Running({ mock, questions, onTimeUp }: { mock: Mock; questions: Questio
       <div className="mt-5 items-start gap-8 lg:grid lg:grid-cols-[1fr_19rem]">
         <div id="question" tabIndex={-1} className="min-w-0 outline-none">
           {q ? (
-            <QuestionCard key={q.id} mode="exam" q={q} number={at + 1} answer={item.s === undefined ? undefined : { s: item.s, c: false }} onChange={(a) => a && changeItem(mock.id, at, { s: a.s })} />
+            <QuestionCard key={q.id} mode="exam" q={q} topic={note} number={at + 1} answer={item.s === undefined ? undefined : { s: item.s, c: false }} onChange={(a) => a && changeItem(mock.id, at, { s: a.s })} />
           ) : (
             <p className="rounded-lg border border-line bg-surface p-6">This question is no longer available. Leave it blank, it costs no marks.</p>
           )}
@@ -188,6 +189,7 @@ const FILTERS = { all: 'All', wrong: 'Wrong', blank: 'Blank', correct: 'Correct'
 
 function Result({ mock, questions }: { mock: Mock; questions: Questions }) {
   const [filter, setFilter] = useState<keyof typeof FILTERS>('all')
+  const progress = useProgress()
   const r = scoreOf(mock)
   const needed = r.max * mock.cutoff
   const passed = r.score >= needed
@@ -235,7 +237,16 @@ function Result({ mock, questions }: { mock: Mock; questions: Questions }) {
           {shown.map(({ item, number }) => {
             const q = questions.get(item.id)
             return q ? (
-              <QuestionCard key={item.id} mode="review" q={q} number={number} answer={{ s: item.s ?? -1, c: true }} />
+              <QuestionCard
+                key={item.id}
+                mode="review"
+                q={q}
+                topic={topics.find((t) => t.id === item.topic)}
+                number={number}
+                answer={{ s: item.s ?? -1, c: true }}
+                saved={bookmarksIn(progress, item.topic, item.level)[item.id]?.b}
+                onSave={(b) => setSaved(item.topic, item.level, item.id, b)}
+              />
             ) : (
               <p key={item.id} className="rounded-lg border border-line bg-surface p-6">Question {number} is no longer available.</p>
             )

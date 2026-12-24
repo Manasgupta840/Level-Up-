@@ -1,0 +1,1154 @@
+[
+  {
+    "id": "data-analytics-languages-1-15",
+    "detail": "Lists and tuples",
+    "question": "What is the output?\n\n```python\na = [[0] * 2] * 3\na[0][0] = 5\nprint(a)\n```",
+    "options": [
+      {
+        "text": "[[5, 0], [5, 0], [5, 0]]"
+      },
+      {
+        "text": "[[5, 5], [0, 0], [0, 0]]"
+      },
+      {
+        "text": "[[5, 0], [0, 0], [0, 0]]"
+      },
+      {
+        "text": "[[0, 0], [0, 0], [0, 0]]"
+      },
+      {
+        "text": "[[5, 0, 0], [5, 0, 0]]"
+      }
+    ],
+    "answer": 0,
+    "solution": "All three rows are the same list object."
+  },
+  {
+    "id": "data-analytics-languages-1-16",
+    "detail": "Lists and tuples",
+    "question": "What is the output?\n\n```python\nt = (1, [2, 3])\nt[1].append(4)\nprint(t)\n```",
+    "options": [
+      {
+        "text": "(1, [2, 3, 4])"
+      },
+      {
+        "text": "(1, [2, 3])"
+      },
+      {
+        "text": "(1, 4)"
+      },
+      {
+        "text": "TypeError"
+      },
+      {
+        "text": "AttributeError"
+      }
+    ],
+    "answer": 0,
+    "solution": "The tuple cannot be changed, but the list inside it can."
+  },
+  {
+    "id": "data-analytics-languages-1-17",
+    "detail": "Lists and tuples",
+    "question": "What is the output?\n\n```python\na = [2, 4, 6, 7]\nfor x in a:\n    if x % 2 == 0:\n        a.remove(x)\nprint(a)\n```",
+    "options": [
+      {
+        "text": "[4, 6, 7]"
+      },
+      {
+        "text": "[4, 7]"
+      },
+      {
+        "text": "[7]"
+      },
+      {
+        "text": "[2, 4, 6, 7]"
+      },
+      {
+        "text": "RuntimeError"
+      }
+    ],
+    "answer": 1,
+    "solution": "Removing items while iterating shifts the list, so 4 is skipped. Loop over a copy, a[:], instead."
+  },
+  {
+    "id": "data-analytics-languages-1-18",
+    "detail": "Slicing",
+    "question": "What is the output?\n\n```python\ns = \"abcdef\"\nprint(s[4:1:-1], s[10:], len(s[2:100]))\n```",
+    "options": [
+      {
+        "text": "cde 4"
+      },
+      {
+        "text": "edc 4"
+      },
+      {
+        "text": "edc f 98"
+      },
+      {
+        "text": "edcb 4"
+      },
+      {
+        "text": "IndexError"
+      }
+    ],
+    "answer": 1,
+    "solution": "Slices never raise IndexError; s[10:] is an empty string."
+  },
+  {
+    "id": "data-analytics-languages-1-19",
+    "detail": "Lists and tuples",
+    "question": "What is the output?\n\n```python\na, *b, c = [1, 2, 3, 4, 5]\nprint(b, c)\n```",
+    "options": [
+      {
+        "text": "2 3"
+      },
+      {
+        "text": "(2, 3, 4) 5"
+      },
+      {
+        "text": "[2, 3, 4, 5] 5"
+      },
+      {
+        "text": "[2, 3, 4] 5"
+      },
+      {
+        "text": "ValueError"
+      }
+    ],
+    "answer": 3,
+    "solution": "The starred name collects the remaining items in a list."
+  },
+  {
+    "id": "data-analytics-languages-1-20",
+    "detail": "Lists and tuples",
+    "question": "What is the output?\n\n```python\nimport copy\na = [1, [2, 3]]\nb = a[:]\nc = copy.deepcopy(a)\na[1][0] = 9\nprint(b[1][0], c[1][0])\n```",
+    "options": [
+      {
+        "text": "9 2"
+      },
+      {
+        "text": "9 9"
+      },
+      {
+        "text": "2 2"
+      },
+      {
+        "text": "2 9"
+      },
+      {
+        "text": "TypeError"
+      }
+    ],
+    "answer": 0,
+    "solution": "A slice makes a shallow copy, so the inner list is shared."
+  },
+  {
+    "id": "data-analytics-languages-2-15",
+    "detail": "Dictionaries and sets",
+    "question": "What is the output?\n\n```python\nd = {1: \"a\", 1.0: \"b\", True: \"c\"}\nprint(len(d), d[1])\n```",
+    "options": [
+      {
+        "text": "1 c"
+      },
+      {
+        "text": "2 b"
+      },
+      {
+        "text": "3 c"
+      },
+      {
+        "text": "1 a"
+      },
+      {
+        "text": "3 a"
+      }
+    ],
+    "answer": 0,
+    "solution": "1, 1.0 and True are equal and have the same hash, so they are one key."
+  },
+  {
+    "id": "data-analytics-languages-2-16",
+    "detail": "Dictionaries and sets",
+    "question": "What is the output?\n\n```python\nd = {}\nfor w in [\"x\", \"y\", \"x\"]:\n    d[w] = d.get(w, 0) + 1\nprint(d)\n```",
+    "options": [
+      {
+        "text": "{'x': 2, 'y': 1}"
+      },
+      {
+        "text": "{'x': 1, 'y': 1, 'x': 1}"
+      },
+      {
+        "text": "{'x': 3, 'y': 1}"
+      },
+      {
+        "text": "{'x': 1, 'y': 1}"
+      },
+      {
+        "text": "KeyError"
+      }
+    ],
+    "answer": 0,
+    "solution": "The standard frequency-count pattern."
+  },
+  {
+    "id": "data-analytics-languages-2-17",
+    "detail": "Dictionaries and sets",
+    "question": "What is the output?\n\n```python\na = {\"p\": [1]}\nb = a.copy()\nb[\"p\"].append(2)\nb[\"q\"] = 3\nprint(a)\n```",
+    "options": [
+      {
+        "text": "{'p': [1, 2]}"
+      },
+      {
+        "text": "{'p': [1, 2], 'q': 3}"
+      },
+      {
+        "text": "{'p': [1]}"
+      },
+      {
+        "text": "{'p': [1], 'q': 3}"
+      },
+      {
+        "text": "KeyError"
+      }
+    ],
+    "answer": 0,
+    "solution": "copy() is shallow: the list is shared, but new keys are not."
+  },
+  {
+    "id": "data-analytics-languages-2-18",
+    "detail": "Dictionaries and sets",
+    "question": "What is the output?\n\n```python\nd = {\"a\": 3, \"b\": 1, \"c\": 2}\nprint(sorted(d, key=d.get))\n```",
+    "options": [
+      {
+        "text": "['a', 'c', 'b']"
+      },
+      {
+        "text": "[1, 2, 3]"
+      },
+      {
+        "text": "['b', 'c', 'a']"
+      },
+      {
+        "text": "[('b', 1), ('c', 2), ('a', 3)]"
+      },
+      {
+        "text": "['a', 'b', 'c']"
+      }
+    ],
+    "answer": 2,
+    "solution": "Keys are sorted by their values."
+  },
+  {
+    "id": "data-analytics-languages-2-19",
+    "detail": "Dictionaries and sets",
+    "question": "What is the output?\n\n```python\nprint({1, 2} < {1, 2, 3}, {1, 2} < {2, 3})\n```",
+    "options": [
+      {
+        "text": "False True"
+      },
+      {
+        "text": "False False"
+      },
+      {
+        "text": "True False"
+      },
+      {
+        "text": "True True"
+      },
+      {
+        "text": "TypeError"
+      }
+    ],
+    "answer": 2,
+    "solution": "For sets, < tests for a proper subset."
+  },
+  {
+    "id": "data-analytics-languages-2-20",
+    "detail": "Dictionaries and sets",
+    "question": "What is the output?\n\n```python\nd = {\"a\": 1, \"b\": 2}\nfor k in d:\n    d.pop(k)\nprint(d)\n```",
+    "options": [
+      {
+        "text": "{'a': 1, 'b': 2}"
+      },
+      {
+        "text": "{'b': 2}"
+      },
+      {
+        "text": "{}"
+      },
+      {
+        "text": "RuntimeError"
+      },
+      {
+        "text": "KeyError"
+      }
+    ],
+    "answer": 3,
+    "solution": "A dictionary cannot change size during iteration; loop over list(d) instead."
+  },
+  {
+    "id": "data-analytics-languages-3-15",
+    "detail": "Regex",
+    "question": "What is the output?\n\n```python\nimport re\ns = \"<b>one</b><b>two</b>\"\nprint(len(re.findall(r\"<b>.*</b>\", s)),\n      len(re.findall(r\"<b>.*?</b>\", s)))\n```",
+    "options": [
+      {
+        "text": "1 1"
+      },
+      {
+        "text": "2 1"
+      },
+      {
+        "text": "0 2"
+      },
+      {
+        "text": "2 2"
+      },
+      {
+        "text": "1 2"
+      }
+    ],
+    "answer": 4,
+    "solution": ".* is greedy and takes the longest match; .*? is lazy."
+  },
+  {
+    "id": "data-analytics-languages-3-16",
+    "detail": "Regex",
+    "question": "What is the output?\n\n```python\nimport re\nm = re.search(r\"(\\w+)@(\\w+)\\.com\", \"id: ravi@mail.com\")\nprint(m.group(1), m.group(2), len(m.groups()))\n```",
+    "options": [
+      {
+        "text": "ravi@mail.com ravi 3"
+      },
+      {
+        "text": "ravi mail 2"
+      },
+      {
+        "text": "mail com 2"
+      },
+      {
+        "text": "id mail 2"
+      },
+      {
+        "text": "ravi mail 3"
+      }
+    ],
+    "answer": 1,
+    "solution": "group(0) is the whole match and is not counted in groups()."
+  },
+  {
+    "id": "data-analytics-languages-3-17",
+    "detail": "Regex",
+    "question": "What is the output?\n\n```python\nimport re\nprint(re.findall(r\"(a)(b)?\", \"abac\"))\n```",
+    "options": [
+      {
+        "text": "[('a', 'b'), ('a', None)]"
+      },
+      {
+        "text": "[('a', 'b'), ('a', '')]"
+      },
+      {
+        "text": "['a', 'a']"
+      },
+      {
+        "text": "['ab', 'a']"
+      },
+      {
+        "text": "[('a', 'b')]"
+      }
+    ],
+    "answer": 1,
+    "solution": "With groups, findall returns tuples; an unmatched group is an empty string."
+  },
+  {
+    "id": "data-analytics-languages-3-18",
+    "detail": "Regex",
+    "question": "How many matches does this give?\n\n```python\nimport re\nprint(len(re.findall(r\"aba\", \"ababababa\")))\n```",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      }
+    ],
+    "answer": 2,
+    "solution": "findall returns non-overlapping matches: positions 0-2 and 4-6."
+  },
+  {
+    "id": "data-analytics-languages-3-19",
+    "detail": "Regex",
+    "question": "Which words are matched by `\\b[ng]in\\w+\\b` in the text \"ninga ginga singa inga\"?",
+    "options": [
+      {
+        "text": "ninga only"
+      },
+      {
+        "text": "inga only"
+      },
+      {
+        "text": "all four words"
+      },
+      {
+        "text": "ninga, ginga"
+      },
+      {
+        "text": "ninga, ginga, singa"
+      }
+    ],
+    "answer": 3,
+    "solution": "[ng] matches one character, n or g; \\b needs it at the start of a word."
+  },
+  {
+    "id": "data-analytics-languages-3-20",
+    "detail": "Regex",
+    "question": "What is the output?\n\n```python\nimport re\nprint(re.split(r\"[,;]\\s*\", \"a, b;c,  d\"))\n```",
+    "options": [
+      {
+        "text": "['a', ',', 'b', ';', 'c', ',', 'd']"
+      },
+      {
+        "text": "['a', ' b', 'c', ' d']"
+      },
+      {
+        "text": "['a', 'b', 'c', '', 'd']"
+      },
+      {
+        "text": "['a, b', 'c, d']"
+      },
+      {
+        "text": "['a', 'b', 'c', 'd']"
+      }
+    ],
+    "answer": 4,
+    "solution": "The separator is a comma or semicolon followed by any number of spaces."
+  },
+  {
+    "id": "data-analytics-languages-4-15",
+    "detail": "Classes and functions",
+    "question": "What is the output?\n\n```python\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(1)\nprint(f(2))\n```",
+    "options": [
+      {
+        "text": "[[1], 2]"
+      },
+      {
+        "text": "[2]"
+      },
+      {
+        "text": "[1]"
+      },
+      {
+        "text": "[1, 2]"
+      },
+      {
+        "text": "TypeError"
+      }
+    ],
+    "answer": 3,
+    "solution": "A default value is created once, so the list is shared between calls. Use None instead."
+  },
+  {
+    "id": "data-analytics-languages-4-16",
+    "detail": "Classes and functions",
+    "question": "What is the output?\n\n```python\nfs = [lambda: i for i in range(3)]\nprint([f() for f in fs])\n```",
+    "options": [
+      {
+        "text": "[0, 0, 0]"
+      },
+      {
+        "text": "[2, 2, 2]"
+      },
+      {
+        "text": "[0, 1, 2]"
+      },
+      {
+        "text": "[3, 3, 3]"
+      },
+      {
+        "text": "NameError"
+      }
+    ],
+    "answer": 1,
+    "solution": "The lambdas look up i when called, after the loop has ended."
+  },
+  {
+    "id": "data-analytics-languages-4-17",
+    "detail": "Classes and functions",
+    "question": "What is the output?\n\n```python\nclass A:\n    def f(self): return \"A\"\nclass B(A):\n    def f(self): return \"B\"\nclass C(A):\n    def f(self): return \"C\"\nclass D(B, C):\n    pass\nprint(D().f())\n```",
+    "options": [
+      {
+        "text": "D"
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "B"
+      },
+      {
+        "text": "A"
+      },
+      {
+        "text": "TypeError"
+      }
+    ],
+    "answer": 2,
+    "solution": "The method resolution order is D, B, C, A."
+  },
+  {
+    "id": "data-analytics-languages-4-18",
+    "detail": "Classes and functions",
+    "question": "What is the output?\n\n```python\nclass A:\n    x = 1\na, b = A(), A()\na.x = 5\nA.x = 9\nprint(a.x, b.x)\n```",
+    "options": [
+      {
+        "text": "1 9"
+      },
+      {
+        "text": "5 5"
+      },
+      {
+        "text": "9 9"
+      },
+      {
+        "text": "5 1"
+      },
+      {
+        "text": "5 9"
+      }
+    ],
+    "answer": 4,
+    "solution": "a.x creates an instance variable that hides the class variable."
+  },
+  {
+    "id": "data-analytics-languages-4-19",
+    "detail": "Classes and functions",
+    "question": "What is the output?\n\n```python\ndef deco(f):\n    def w(n):\n        return f(n) + 1\n    return w\n@deco\ndef g(n):\n    return n * 10\nprint(g(2))\n```",
+    "options": [
+      {
+        "text": "21"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "30"
+      },
+      {
+        "text": "20"
+      },
+      {
+        "text": "TypeError"
+      }
+    ],
+    "answer": 0,
+    "solution": "The decorator replaces g by w, which adds 1 to the result."
+  },
+  {
+    "id": "data-analytics-languages-4-20",
+    "detail": "Classes and functions",
+    "question": "What is the output?\n\n```python\ndef f():\n    try:\n        return \"try\"\n    finally:\n        print(\"fin\", end=\" \")\nprint(f())\n```",
+    "options": [
+      {
+        "text": "fin"
+      },
+      {
+        "text": "fin try"
+      },
+      {
+        "text": "fin None"
+      },
+      {
+        "text": "try fin"
+      },
+      {
+        "text": "try"
+      }
+    ],
+    "answer": 1,
+    "solution": "finally runs before the function actually returns to the caller."
+  },
+  {
+    "id": "data-analytics-languages-5-15",
+    "detail": "File management",
+    "question": "What is the output?\n\n```python\nwith open(\"t.txt\", \"w\") as f:\n    f.write(\"hello world\")\nwith open(\"t.txt\") as f:\n    f.read(5)\n    f.seek(0)\n    a = f.read(2)\n    print(a, f.tell())\n```",
+    "options": [
+      {
+        "text": "wo 7"
+      },
+      {
+        "text": "he 7"
+      },
+      {
+        "text": "lo 2"
+      },
+      {
+        "text": "hello 0"
+      },
+      {
+        "text": "he 2"
+      }
+    ],
+    "answer": 4,
+    "solution": "seek(0) moves back to the start; tell() gives the current position."
+  },
+  {
+    "id": "data-analytics-languages-5-16",
+    "detail": "Importing and exporting data",
+    "question": "What is the output?\n\n```python\nimport json\ns = json.dumps({\"x\": None, \"y\": True, 1: (2, 3)})\nprint(s)\n```",
+    "options": [
+      {
+        "text": "{\"x\": None, \"y\": True, 1: (2, 3)}"
+      },
+      {
+        "text": "{'x': null, 'y': true, '1': [2, 3]}"
+      },
+      {
+        "text": "{\"x\": null, \"y\": true, \"1\": [2, 3]}"
+      },
+      {
+        "text": "{\"x\": null, \"y\": true, 1: (2, 3)}"
+      },
+      {
+        "text": "TypeError"
+      }
+    ],
+    "answer": 2,
+    "solution": "JSON has null and true, string keys only, and arrays in place of tuples."
+  },
+  {
+    "id": "data-analytics-languages-5-17",
+    "detail": "File management",
+    "question": "What is the output?\n\n```python\nwith open(\"t.txt\", \"w\") as f:\n    print(\"A\", file=f)\ntry:\n    open(\"t.txt\", \"x\")\nexcept FileExistsError:\n    print(\"exists\", end=\" \")\nprint(open(\"t.txt\").read().strip())\n```",
+    "options": [
+      {
+        "text": "A"
+      },
+      {
+        "text": "exists A"
+      },
+      {
+        "text": "exists"
+      },
+      {
+        "text": "exists None"
+      },
+      {
+        "text": "FileExistsError"
+      }
+    ],
+    "answer": 1,
+    "solution": "Mode 'x' creates a new file and refuses to overwrite."
+  },
+  {
+    "id": "data-analytics-languages-5-18",
+    "detail": "Importing and exporting data",
+    "question": "What is the output?\n\n```python\nimport io, pandas as pd\nt = \"a,b\\n1,\\n,4\\n5,6\\n\"\ndf = pd.read_csv(io.StringIO(t))\nprint(df.shape, df.isna().sum().sum())\n```",
+    "options": [
+      {
+        "text": "(3, 2) 0"
+      },
+      {
+        "text": "(3, 3) 1"
+      },
+      {
+        "text": "(4, 2) 2"
+      },
+      {
+        "text": "(2, 3) 2"
+      },
+      {
+        "text": "(3, 2) 2"
+      }
+    ],
+    "answer": 4,
+    "solution": "The first line is the header; empty fields become NaN."
+  },
+  {
+    "id": "data-analytics-languages-5-19",
+    "detail": "Importing and exporting data",
+    "question": "To process a 20 GB CSV file with limited memory in pandas, the best option is",
+    "options": [
+      {
+        "text": "`pd.read_csv(f, chunksize=100000)`"
+      },
+      {
+        "text": "`pd.read_csv(f, header=None)`"
+      },
+      {
+        "text": "`pd.read_csv(f, sep=None)`"
+      },
+      {
+        "text": "`open(f).read()`"
+      },
+      {
+        "text": "`pd.read_csv(f).copy()`"
+      }
+    ],
+    "answer": 0,
+    "solution": "It returns an iterator of smaller DataFrames."
+  },
+  {
+    "id": "data-analytics-languages-5-20",
+    "detail": "Importing and exporting data",
+    "question": "Which statement about the `pickle` module is correct?",
+    "options": [
+      {
+        "text": "Loading untrusted pickle data can run harmful code"
+      },
+      {
+        "text": "Pickle files can be read directly by R and Excel"
+      },
+      {
+        "text": "Pickle works only with dictionaries"
+      },
+      {
+        "text": "Pickle files are human-readable text"
+      },
+      {
+        "text": "Pickle encrypts the data"
+      }
+    ],
+    "answer": 0,
+    "solution": "Use JSON or CSV for sharing data with others."
+  },
+  {
+    "id": "data-analytics-languages-6-15",
+    "detail": "Data reshaping",
+    "question": "What is the main difference between `pivot()` and `pivot_table()`?",
+    "options": [
+      {
+        "text": "pivot() can aggregate duplicates, pivot_table() cannot"
+      },
+      {
+        "text": "pivot_table() converts wide data to long"
+      },
+      {
+        "text": "pivot_table() can aggregate duplicate entries, pivot() raises an error"
+      },
+      {
+        "text": "They are aliases of the same function"
+      },
+      {
+        "text": "pivot() works only on numbers"
+      }
+    ],
+    "answer": 2,
+    "solution": "The default aggregation of pivot_table is the mean."
+  },
+  {
+    "id": "data-analytics-languages-6-16",
+    "detail": "Data reshaping",
+    "question": "What is the output?\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"c\": [\"A\", \"A\", \"B\"], \"q\": [1, 1, 2], \"v\": [10, 20, 30]})\nt = df.pivot_table(index=\"c\", columns=\"q\", values=\"v\")\nprint(t.loc[\"A\", 1], t.isna().sum().sum())\n```",
+    "options": [
+      {
+        "text": "15.0 2"
+      },
+      {
+        "text": "20.0 2"
+      },
+      {
+        "text": "10.0 1"
+      },
+      {
+        "text": "30.0 2"
+      },
+      {
+        "text": "15.0 0"
+      }
+    ],
+    "answer": 0,
+    "solution": "(A, 1) is averaged; (A, 2) and (B, 1) do not exist, so they are NaN."
+  },
+  {
+    "id": "data-analytics-languages-6-17",
+    "detail": "Dataframes",
+    "question": "What is the output?\n\n```python\nimport pandas as pd\na = pd.Series([1, 2], index=[\"x\", \"y\"])\nb = pd.Series([10, 20], index=[\"y\", \"z\"])\nprint((a + b).isna().sum(), (a + b)[\"y\"])\n```",
+    "options": [
+      {
+        "text": "2 12.0"
+      },
+      {
+        "text": "0 11.0"
+      },
+      {
+        "text": "2 22.0"
+      },
+      {
+        "text": "0 12.0"
+      },
+      {
+        "text": "1 11.0"
+      }
+    ],
+    "answer": 0,
+    "solution": "Series align on index labels; labels without a partner give NaN."
+  },
+  {
+    "id": "data-analytics-languages-6-18",
+    "detail": "Dataframes",
+    "question": "What is the output?\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"g\": [\"x\", \"x\", \"y\"], \"v\": [1, 3, 5]})\ndf[\"m\"] = df.groupby(\"g\")[\"v\"].transform(\"mean\")\nprint(df[\"m\"].tolist())\n```",
+    "options": [
+      {
+        "text": "[4, 4, 5]"
+      },
+      {
+        "text": "[3.0, 3.0, 3.0]"
+      },
+      {
+        "text": "[2.0, 5.0]"
+      },
+      {
+        "text": "[2.0, 2.0, 5.0]"
+      },
+      {
+        "text": "[1.0, 3.0, 5.0]"
+      }
+    ],
+    "answer": 3,
+    "solution": "transform returns a result of the same length as the input; agg returns one value per group."
+  },
+  {
+    "id": "data-analytics-languages-6-19",
+    "detail": "Data reshaping",
+    "question": "What is the output?\n\n```python\nimport pandas as pd\ndf = pd.DataFrame([[1, 2], [3, 4]], columns=[\"a\", \"b\"])\nprint(df.stack().shape, pd.concat([df, df], axis=1).shape)\n```",
+    "options": [
+      {
+        "text": "(4,) (4, 2)"
+      },
+      {
+        "text": "(2,) (2, 2)"
+      },
+      {
+        "text": "(4,) (2, 4)"
+      },
+      {
+        "text": "(4, 1) (2, 4)"
+      },
+      {
+        "text": "(2, 2) (4, 2)"
+      }
+    ],
+    "answer": 2,
+    "solution": "stack() moves columns into the index and gives a Series; axis=1 places frames side by side."
+  },
+  {
+    "id": "data-analytics-languages-6-20",
+    "detail": "Dataframes",
+    "question": "Which expression correctly selects rows where a > 1 and b < 5?",
+    "options": [
+      {
+        "text": "`df[df.a > 1 & df.b < 5]`"
+      },
+      {
+        "text": "`df[(df.a > 1) && (df.b < 5)]`"
+      },
+      {
+        "text": "`df[df.a > 1 and df.b < 5]`"
+      },
+      {
+        "text": "`df.where(a > 1, b < 5)`"
+      },
+      {
+        "text": "`df[(df.a > 1) & (df.b < 5)]`"
+      }
+    ],
+    "answer": 4,
+    "solution": "Use & with brackets; \"and\" raises a ValueError for a Series."
+  },
+  {
+    "id": "data-analytics-languages-7-15",
+    "detail": "R programming",
+    "question": "What is the output?\n\n```r\ncat(sapply(list(1:3, 4:6), sum))\n```",
+    "options": [
+      {
+        "text": "1 2 3 4 5 6"
+      },
+      {
+        "text": "6 15"
+      },
+      {
+        "text": "3 3"
+      },
+      {
+        "text": "5 7 9"
+      },
+      {
+        "text": "21"
+      }
+    ],
+    "answer": 1,
+    "solution": "sapply applies a function to each element and simplifies the result; lapply returns a list."
+  },
+  {
+    "id": "data-analytics-languages-7-16",
+    "detail": "R programming",
+    "question": "What is the output?\n\n```r\nm <- matrix(1:4, nrow = 2)\ncat(apply(m, 1, sum), apply(m, 2, sum))\n```",
+    "options": [
+      {
+        "text": "4 6 3 7"
+      },
+      {
+        "text": "10 10"
+      },
+      {
+        "text": "3 7 3 7"
+      },
+      {
+        "text": "4 6 4 6"
+      },
+      {
+        "text": "3 7 4 6"
+      }
+    ],
+    "answer": 0,
+    "solution": "1 means rows (1+3, 2+4) and 2 means columns (1+2, 3+4)."
+  },
+  {
+    "id": "data-analytics-languages-7-17",
+    "detail": "R programming",
+    "question": "What is the output?\n\n```r\nf <- factor(c(\"10\", \"30\", \"20\"))\ncat(as.numeric(f))\n```",
+    "options": [
+      {
+        "text": "10 20 30"
+      },
+      {
+        "text": "NA NA NA"
+      },
+      {
+        "text": "1 2 3"
+      },
+      {
+        "text": "1 3 2"
+      },
+      {
+        "text": "10 30 20"
+      }
+    ],
+    "answer": 3,
+    "solution": "It gives level codes. Use as.numeric(as.character(f)) for the real values."
+  },
+  {
+    "id": "data-analytics-languages-7-18",
+    "detail": "R programming",
+    "question": "What is the output?\n\n```r\nx <- 1:10\ncat(sum(x[x %% 2 == 0 & x > 4]))\n```",
+    "options": [
+      {
+        "text": "14"
+      },
+      {
+        "text": "18"
+      },
+      {
+        "text": "24"
+      },
+      {
+        "text": "30"
+      },
+      {
+        "text": "40"
+      }
+    ],
+    "answer": 2,
+    "solution": "6 + 8 + 10."
+  },
+  {
+    "id": "data-analytics-languages-7-19",
+    "detail": "R programming",
+    "question": "What is the output?\n\n```r\nf <- function(x, n = 2) {\n  x^n\n}\ncat(f(3), f(n = 3, x = 2))\n```",
+    "options": [
+      {
+        "text": "9 9"
+      },
+      {
+        "text": "8 9"
+      },
+      {
+        "text": "9 8"
+      },
+      {
+        "text": "6 8"
+      },
+      {
+        "text": "Error"
+      }
+    ],
+    "answer": 2,
+    "solution": "The last expression is returned; named arguments can be in any order."
+  },
+  {
+    "id": "data-analytics-languages-7-20",
+    "detail": "R programming",
+    "question": "What is the output?\n\n```r\nl <- list(a = 1:3, b = \"x\")\ncat(class(l[\"a\"]), class(l[[\"a\"]]))\n```",
+    "options": [
+      {
+        "text": "numeric character"
+      },
+      {
+        "text": "integer list"
+      },
+      {
+        "text": "integer integer"
+      },
+      {
+        "text": "list list"
+      },
+      {
+        "text": "list integer"
+      }
+    ],
+    "answer": 4,
+    "solution": "Single brackets return a sub-list; double brackets return the element itself."
+  },
+  {
+    "id": "data-analytics-languages-8-15",
+    "detail": "Data mining",
+    "question": "A classifier gives TP = 40, FP = 10, FN = 20, TN = 30. Its precision and recall are",
+    "options": [
+      {
+        "text": "0.80 and 0.75"
+      },
+      {
+        "text": "0.80 and 0.67"
+      },
+      {
+        "text": "0.70 and 0.80"
+      },
+      {
+        "text": "0.67 and 0.80"
+      },
+      {
+        "text": "0.70 and 0.67"
+      }
+    ],
+    "answer": 1,
+    "solution": "Precision = TP/(TP+FP) = 40/50; recall = TP/(TP+FN) = 40/60."
+  },
+  {
+    "id": "data-analytics-languages-8-16",
+    "detail": "Data mining",
+    "question": "In 200 transactions, support(A) = 100, support(B) = 80 and support(A and B) = 60. The lift of A → B is",
+    "options": [
+      {
+        "text": "1.2"
+      },
+      {
+        "text": "0.75"
+      },
+      {
+        "text": "1.5"
+      },
+      {
+        "text": "0.6"
+      },
+      {
+        "text": "2.4"
+      }
+    ],
+    "answer": 2,
+    "solution": "0.3 / (0.5 x 0.4). A lift above 1 means positive association."
+  },
+  {
+    "id": "data-analytics-languages-8-17",
+    "detail": "Data mining",
+    "question": "For fraud detection, where only 1% of cases are fraud, which metric is the most misleading on its own?",
+    "options": [
+      {
+        "text": "Area under the precision-recall curve"
+      },
+      {
+        "text": "F1-score"
+      },
+      {
+        "text": "Precision"
+      },
+      {
+        "text": "Recall"
+      },
+      {
+        "text": "Accuracy"
+      }
+    ],
+    "answer": 4,
+    "solution": "Predicting \"no fraud\" always gives 99% accuracy but catches nothing."
+  },
+  {
+    "id": "data-analytics-languages-8-18",
+    "detail": "Data mining",
+    "question": "The Apriori property states that",
+    "options": [
+      {
+        "text": "confidence is always greater than support count"
+      },
+      {
+        "text": "infrequent itemsets may have frequent supersets"
+      },
+      {
+        "text": "every superset of a frequent itemset must be frequent"
+      },
+      {
+        "text": "frequent itemsets must have only two items"
+      },
+      {
+        "text": "every subset of a frequent itemset must also be frequent"
+      }
+    ],
+    "answer": 4,
+    "solution": "So supersets of an infrequent itemset can be pruned."
+  },
+  {
+    "id": "data-analytics-languages-8-19",
+    "detail": "Data mining",
+    "question": "One-dimensional points 2, 4, 10, 12 are clustered by K-means with K = 2 and initial centres 2 and 4. The final centres are",
+    "options": [
+      {
+        "text": "3 and 10"
+      },
+      {
+        "text": "2 and 8.67"
+      },
+      {
+        "text": "4 and 12"
+      },
+      {
+        "text": "2 and 4"
+      },
+      {
+        "text": "3 and 11"
+      }
+    ],
+    "answer": 4,
+    "solution": "Step 1: {2} and {4,10,12} with mean 8.67. Then 4 moves to the first cluster."
+  },
+  {
+    "id": "data-analytics-languages-8-20",
+    "detail": "Charts and graphs",
+    "question": "In ggplot2, what is the role of `aes()`?",
+    "options": [
+      {
+        "text": "It chooses the type of chart"
+      },
+      {
+        "text": "It saves the plot to a file"
+      },
+      {
+        "text": "It removes missing values"
+      },
+      {
+        "text": "It loads the data from a file"
+      },
+      {
+        "text": "It maps variables to visual properties such as x, y and colour"
+      }
+    ],
+    "answer": 4,
+    "solution": "The chart type comes from geoms such as geom_point() and geom_bar()."
+  }
+]

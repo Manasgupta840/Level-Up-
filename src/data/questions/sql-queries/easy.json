@@ -1,56 +1,589 @@
 [
   {
-    "id": "sample-sql-queries-easy-001",
-    "detail": "Select",
-    "question": "Which clause filters rows before they are grouped?",
+    "id": "sql-queries-1-1",
+    "detail": "Truncate, delete, update, alter",
+    "question": "Which of these is a DDL command?",
     "options": [
       {
-        "text": "`HAVING`"
+        "text": "`SELECT`"
       },
       {
-        "text": "`WHERE`"
+        "text": "`ALTER`"
       },
       {
-        "text": "`ORDER BY`"
+        "text": "`DELETE`"
       },
       {
-        "text": "`GROUP BY`"
+        "text": "`UPDATE`"
+      },
+      {
+        "text": "`INSERT`"
       }
     ],
     "answer": 1,
-    "solution": "`WHERE` is applied to individual rows before grouping. `HAVING` is applied to groups after `GROUP BY` has formed them.",
-    "sample": true
+    "solution": "DDL defines structure: CREATE, ALTER, DROP, TRUNCATE, RENAME."
   },
   {
-    "id": "sample-sql-queries-easy-002",
-    "detail": "Select",
-    "question": "Which keyword removes duplicate rows from a query result?",
+    "id": "sql-queries-1-2",
+    "detail": "Truncate, delete, update, alter",
+    "question": "Which command removes all rows but keeps the table structure, and is classified as DDL?",
     "options": [
       {
-        "text": "`UNIQUE ROWS`"
+        "text": "`DROP`"
       },
       {
         "text": "`REMOVE`"
       },
       {
+        "text": "`DELETE`"
+      },
+      {
+        "text": "`CLEAR`"
+      },
+      {
+        "text": "`TRUNCATE`"
+      }
+    ],
+    "answer": 4,
+    "solution": "DELETE can also remove all rows, but it is DML."
+  },
+  {
+    "id": "sql-queries-1-3",
+    "detail": "Truncate, delete, update, alter",
+    "question": "Which command removes a table along with its structure?",
+    "options": [
+      {
+        "text": "`ALTER TABLE`"
+      },
+      {
+        "text": "`TRUNCATE TABLE`"
+      },
+      {
+        "text": "`DROP TABLE`"
+      },
+      {
+        "text": "`DELETE TABLE`"
+      },
+      {
+        "text": "`ERASE TABLE`"
+      }
+    ],
+    "answer": 2,
+    "solution": "Data, structure, indexes and constraints are all removed."
+  },
+  {
+    "id": "sql-queries-1-4",
+    "detail": "Truncate, delete, update, alter",
+    "question": "Which command changes existing values in a table?",
+    "options": [
+      {
+        "text": "`ALTER`"
+      },
+      {
+        "text": "`MODIFY`"
+      },
+      {
+        "text": "`UPDATE`"
+      },
+      {
+        "text": "`INSERT`"
+      },
+      {
+        "text": "`CHANGE`"
+      }
+    ],
+    "answer": 2,
+    "solution": "ALTER changes structure; UPDATE changes data."
+  },
+  {
+    "id": "sql-queries-1-5",
+    "detail": "Truncate, delete, update, alter",
+    "question": "What happens if `DELETE FROM Emp;` is run without a WHERE clause?",
+    "options": [
+      {
+        "text": "The table is dropped"
+      },
+      {
+        "text": "Only the first row is deleted"
+      },
+      {
+        "text": "Nothing is deleted"
+      },
+      {
+        "text": "A syntax error occurs"
+      },
+      {
+        "text": "All rows are deleted, the table remains"
+      }
+    ],
+    "answer": 4,
+    "solution": "WHERE is optional, so forgetting it affects every row."
+  },
+  {
+    "id": "sql-queries-1-6",
+    "detail": "Truncate, delete, update, alter",
+    "question": "Which statement adds a column to an existing table?",
+    "options": [
+      {
+        "text": "`MODIFY Emp ADD city VARCHAR(20);`"
+      },
+      {
+        "text": "`CREATE COLUMN city IN Emp;`"
+      },
+      {
+        "text": "`INSERT COLUMN city INTO Emp;`"
+      },
+      {
+        "text": "`ALTER TABLE Emp ADD city VARCHAR(20);`"
+      },
+      {
+        "text": "`UPDATE TABLE Emp ADD city VARCHAR(20);`"
+      }
+    ],
+    "answer": 3,
+    "solution": "Existing rows get NULL (or the default) in the new column."
+  },
+  {
+    "id": "sql-queries-1-7",
+    "detail": "Truncate, delete, update, alter",
+    "question": "Which statement correctly inserts a row?",
+    "options": [
+      {
+        "text": "`INSERT VALUES (50, 'Admin') IN Dept;`"
+      },
+      {
+        "text": "`ADD INTO Dept VALUES (50, 'Admin');`"
+      },
+      {
+        "text": "`UPDATE Dept VALUES (50, 'Admin');`"
+      },
+      {
+        "text": "`INSERT Dept SET (50, 'Admin');`"
+      },
+      {
+        "text": "`INSERT INTO Dept VALUES (50, 'Admin');`"
+      }
+    ],
+    "answer": 4,
+    "solution": "Listing the column names as well is safer if the structure changes later."
+  },
+  {
+    "id": "sql-queries-2-1",
+    "detail": "Select",
+    "question": "Which keyword removes duplicate rows from the result of a query?",
+    "options": [
+      {
         "text": "`DISTINCT`"
+      },
+      {
+        "text": "`DIFFERENT`"
+      },
+      {
+        "text": "`UNIQUE KEY`"
+      },
+      {
+        "text": "`NODUP`"
       },
       {
         "text": "`SINGLE`"
       }
     ],
-    "answer": 2,
-    "solution": "`SELECT DISTINCT` returns each different row only once.\n\n```\nSELECT DISTINCT city FROM customers;\n```",
-    "sample": true
+    "answer": 0,
+    "solution": "It applies to the whole select list, not only the first column."
   },
   {
-    "id": "sample-sql-queries-easy-003",
-    "detail": "Aggregate functions",
-    "question": "A table `marks` has the rows below. What does `SELECT COUNT(score) FROM marks;` return?\n\n| id | score |\n| 1 | 40 |\n| 2 | NULL |\n| 3 | 55 |\n| 4 | NULL |",
+    "id": "sql-queries-2-2",
+    "detail": "Select",
+    "question": "In a LIKE pattern, `%` matches",
     "options": [
       {
-        "text": "2"
+        "text": "a percentage sign only"
       },
+      {
+        "text": "exactly one character"
+      },
+      {
+        "text": "only spaces"
+      },
+      {
+        "text": "any sequence of zero or more characters"
+      },
+      {
+        "text": "one or more digits"
+      }
+    ],
+    "answer": 3,
+    "solution": "The underscore matches exactly one character."
+  },
+  {
+    "id": "sql-queries-2-3",
+    "detail": "Select",
+    "question": "The default sort order of ORDER BY is",
+    "options": [
+      {
+        "text": "order of insertion"
+      },
+      {
+        "text": "by primary key"
+      },
+      {
+        "text": "ascending"
+      },
+      {
+        "text": "random"
+      },
+      {
+        "text": "descending"
+      }
+    ],
+    "answer": 2,
+    "solution": "Use DESC for descending order."
+  },
+  {
+    "id": "sql-queries-2-4",
+    "detail": "Select",
+    "question": "Which condition finds employees with no department?",
+    "options": [
+      {
+        "text": "`dept = NULL`"
+      },
+      {
+        "text": "`dept NOT EXISTS`"
+      },
+      {
+        "text": "`dept == NULL`"
+      },
+      {
+        "text": "`dept IS NULL`"
+      },
+      {
+        "text": "`dept = ''`"
+      }
+    ],
+    "answer": 3,
+    "solution": "Any comparison with NULL using = gives UNKNOWN."
+  },
+  {
+    "id": "sql-queries-2-5",
+    "detail": "Select",
+    "question": "`sal BETWEEN 50 AND 70` is equivalent to",
+    "options": [
+      {
+        "text": "`sal >= 50 AND sal <= 70`"
+      },
+      {
+        "text": "`sal > 50 AND sal <= 70`"
+      },
+      {
+        "text": "`sal > 50 AND sal < 70`"
+      },
+      {
+        "text": "`sal >= 50 AND sal < 70`"
+      },
+      {
+        "text": "`sal >= 50 OR sal <= 70`"
+      }
+    ],
+    "answer": 0,
+    "solution": "Both limits are included."
+  },
+  {
+    "id": "sql-queries-2-6",
+    "detail": "Select",
+    "question": "How many rows are returned?\n\n```sql\nSELECT COUNT(*) FROM (\n  SELECT DISTINCT sal FROM Emp\n) t;\n```",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      }
+    ],
+    "answer": 3,
+    "solution": "60 occurs twice: 90, 60, 70, 50, 40.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-2-7",
+    "detail": "Select",
+    "question": "Which names are returned?\n\n```sql\nSELECT name FROM Emp\nWHERE sal IN (50, 70) ORDER BY name;\n```",
+    "options": [
+      {
+        "text": "Meena, Sara"
+      },
+      {
+        "text": "Sara only"
+      },
+      {
+        "text": "Meena only"
+      },
+      {
+        "text": "Asha, Meena, Sara"
+      },
+      {
+        "text": "John, Ravi"
+      }
+    ],
+    "answer": 0,
+    "solution": "IN is a short form of several OR conditions.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-3-1",
+    "detail": "Inner, cross and self joins",
+    "question": "Which join returns only the rows that have matching values in both tables?",
+    "options": [
+      {
+        "text": "Full outer join"
+      },
+      {
+        "text": "Right outer join"
+      },
+      {
+        "text": "Inner join"
+      },
+      {
+        "text": "Cross join"
+      },
+      {
+        "text": "Left outer join"
+      }
+    ],
+    "answer": 2,
+    "solution": "JOIN without any other word means INNER JOIN."
+  },
+  {
+    "id": "sql-queries-3-2",
+    "detail": "Outer joins",
+    "question": "A LEFT OUTER JOIN returns",
+    "options": [
+      {
+        "text": "only the non-matching rows"
+      },
+      {
+        "text": "all rows of the left table and matching rows of the right table"
+      },
+      {
+        "text": "all rows of the right table only"
+      },
+      {
+        "text": "the Cartesian product of the two tables"
+      },
+      {
+        "text": "only the matching rows"
+      }
+    ],
+    "answer": 1,
+    "solution": "Where there is no match, right table columns are NULL."
+  },
+  {
+    "id": "sql-queries-3-3",
+    "detail": "Inner, cross and self joins",
+    "question": "How many rows does this return?\n\n```sql\nSELECT COUNT(*) FROM Emp CROSS JOIN Dept;\n```",
+    "options": [
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "24"
+      }
+    ],
+    "answer": 4,
+    "solution": "6 employees x 4 departments.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-3-4",
+    "detail": "Inner, cross and self joins",
+    "question": "A join of a table with itself is called",
+    "options": [
+      {
+        "text": "a natural join"
+      },
+      {
+        "text": "a recursive view"
+      },
+      {
+        "text": "an outer join"
+      },
+      {
+        "text": "a cross join"
+      },
+      {
+        "text": "a self join"
+      }
+    ],
+    "answer": 4,
+    "solution": "Aliases are compulsory to tell the two copies apart."
+  },
+  {
+    "id": "sql-queries-3-5",
+    "detail": "Outer joins",
+    "question": "Which join returns all rows from both tables, matched where possible?",
+    "options": [
+      {
+        "text": "Inner join"
+      },
+      {
+        "text": "Cross join"
+      },
+      {
+        "text": "Full outer join"
+      },
+      {
+        "text": "Natural join"
+      },
+      {
+        "text": "Left outer join"
+      }
+    ],
+    "answer": 2,
+    "solution": "It is the union of the left and right outer joins."
+  },
+  {
+    "id": "sql-queries-3-6",
+    "detail": "Inner, cross and self joins",
+    "question": "How many rows does this return?\n\n```sql\nSELECT COUNT(*)\nFROM Emp e JOIN Dept d ON e.dept = d.did;\n```",
+    "options": [
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "7"
+      },
+      {
+        "text": "24"
+      }
+    ],
+    "answer": 1,
+    "solution": "Imran has a NULL dept, which matches nothing.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-3-7",
+    "detail": "Inner, cross and self joins",
+    "question": "A NATURAL JOIN joins two tables on",
+    "options": [
+      {
+        "text": "all columns having the same name in both tables"
+      },
+      {
+        "text": "the first column of each table"
+      },
+      {
+        "text": "a condition written in the ON clause"
+      },
+      {
+        "text": "primary keys only"
+      },
+      {
+        "text": "columns having the same data type"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is risky, because unrelated columns with the same name are also compared."
+  },
+  {
+    "id": "sql-queries-4-1",
+    "detail": "Aggregate functions",
+    "question": "Which of these is NOT an aggregate function?",
+    "options": [
+      {
+        "text": "`COUNT()`"
+      },
+      {
+        "text": "`AVG()`"
+      },
+      {
+        "text": "`MAX()`"
+      },
+      {
+        "text": "`UPPER()`"
+      },
+      {
+        "text": "`SUM()`"
+      }
+    ],
+    "answer": 3,
+    "solution": "UPPER works on each row; aggregates work on a group of rows."
+  },
+  {
+    "id": "sql-queries-4-2",
+    "detail": "Aggregate functions",
+    "question": "Which clause filters groups after aggregation?",
+    "options": [
+      {
+        "text": "`DISTINCT`"
+      },
+      {
+        "text": "`HAVING`"
+      },
+      {
+        "text": "`ORDER BY`"
+      },
+      {
+        "text": "`WHERE`"
+      },
+      {
+        "text": "`LIMIT`"
+      }
+    ],
+    "answer": 1,
+    "solution": "WHERE filters rows before grouping."
+  },
+  {
+    "id": "sql-queries-4-3",
+    "detail": "Aggregate functions",
+    "question": "What does `COUNT(*)` count?",
+    "options": [
+      {
+        "text": "Only rows without any NULL"
+      },
+      {
+        "text": "Only numeric values"
+      },
+      {
+        "text": "The number of columns"
+      },
+      {
+        "text": "Only distinct rows"
+      },
+      {
+        "text": "All rows, including those with NULLs"
+      }
+    ],
+    "answer": 4,
+    "solution": "COUNT(column) ignores NULLs in that column."
+  },
+  {
+    "id": "sql-queries-4-4",
+    "detail": "Aggregate functions",
+    "question": "What is the output?\n\n```sql\nSELECT COUNT(dept) FROM Emp;\n```",
+    "options": [
       {
         "text": "4"
       },
@@ -58,458 +591,343 @@
         "text": "3"
       },
       {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      },
+      {
         "text": "NULL"
       }
     ],
-    "answer": 0,
-    "solution": "`COUNT(column)` ignores `NULL` values, so only the rows with 40 and 55 are counted. `COUNT(*)` would return 4.",
-    "sample": true
-  },
-  {
-    "id": "sample-sql-queries-easy-004",
-    "detail": "Truncate, delete, update, alter",
-    "question": "Which command changes the structure of an existing table?",
-    "options": [
-      {
-        "text": "`UPDATE`"
-      },
-      {
-        "text": "`MODIFY`"
-      },
-      {
-        "text": "`CHANGE`"
-      },
-      {
-        "text": "`ALTER`"
-      }
-    ],
-    "answer": 3,
-    "solution": "`ALTER TABLE` adds, changes or drops columns and constraints. `UPDATE` changes the data in rows, not the structure.",
-    "sample": true
-  },
-  {
-    "id": "sample-sql-queries-easy-005",
-    "detail": "Inner join",
-    "question": "An `INNER JOIN` between two tables returns:",
-    "options": [
-      {
-        "text": "all rows of the left table"
-      },
-      {
-        "text": "only rows that satisfy the join condition in both tables"
-      },
-      {
-        "text": "all rows of both tables"
-      },
-      {
-        "text": "only rows with no match"
-      }
-    ],
-    "answer": 1,
-    "solution": "An inner join keeps a pair of rows only when the join condition is true. Rows without a match are left out.",
-    "sample": true
-  },
-  {
-    "id": "sample-sql-queries-easy-006",
-    "detail": "Outer joins",
-    "question": "Which join keeps every row of the left table, even when there is no match on the right?",
-    "options": [
-      {
-        "text": "`INNER JOIN`"
-      },
-      {
-        "text": "`CROSS JOIN`"
-      },
-      {
-        "text": "`LEFT OUTER JOIN`"
-      },
-      {
-        "text": "`NATURAL JOIN`"
-      }
-    ],
     "answer": 2,
-    "solution": "A left outer join keeps all left rows and fills the right side with `NULL` when there is no match.",
-    "sample": true
+    "solution": "Imran's NULL dept is ignored.",
+    "tables": true
   },
   {
-    "id": "sample-sql-queries-easy-007",
-    "detail": "Union, intersection, except",
-    "question": "What is the difference between `UNION` and `UNION ALL`?",
-    "options": [
-      {
-        "text": "`UNION` removes duplicates, `UNION ALL` keeps them"
-      },
-      {
-        "text": "`UNION ALL` removes duplicates, `UNION` keeps them"
-      },
-      {
-        "text": "`UNION` works on one table only"
-      },
-      {
-        "text": "There is no difference"
-      }
-    ],
-    "answer": 0,
-    "solution": "`UNION` returns distinct rows. `UNION ALL` returns every row from both queries, including duplicates.",
-    "sample": true
-  },
-  {
-    "id": "sample-sql-queries-easy-008",
-    "detail": "View",
-    "question": "A standard (non-materialized) view stores:",
-    "options": [
-      {
-        "text": "a copy of the table data"
-      },
-      {
-        "text": "only the indexes of the table"
-      },
-      {
-        "text": "the first 100 rows"
-      },
-      {
-        "text": "the query definition"
-      }
-    ],
-    "answer": 3,
-    "solution": "A standard view saves the query. The data is read from the base tables whenever the view is used.",
-    "sample": true
-  },
-  {
-    "id": "sample-sql-queries-easy-009",
-    "detail": "Select",
-    "question": "What is the default sort order of `ORDER BY`?",
-    "options": [
-      {
-        "text": "Descending"
-      },
-      {
-        "text": "Ascending"
-      },
-      {
-        "text": "Random"
-      },
-      {
-        "text": "Order of insertion"
-      }
-    ],
-    "answer": 1,
-    "solution": "`ORDER BY` sorts in ascending order unless `DESC` is written.",
-    "sample": true
-  },
-  {
-    "id": "sample-sql-queries-easy-010",
-    "detail": "Truncate, delete, update, alter",
-    "question": "Which statement removes all rows but keeps the table structure?",
-    "options": [
-      {
-        "text": "`DROP TABLE emp;`"
-      },
-      {
-        "text": "`ALTER TABLE emp;`"
-      },
-      {
-        "text": "`TRUNCATE TABLE emp;`"
-      },
-      {
-        "text": "`REMOVE TABLE emp;`"
-      }
-    ],
-    "answer": 2,
-    "solution": "`TRUNCATE` empties the table and keeps its structure. `DROP` removes the table itself.",
-    "sample": true
-  },
-  {
-    "id": "sample-sql-queries-easy-011",
+    "id": "sql-queries-4-5",
     "detail": "Aggregate functions",
-    "question": "Which function returns the largest value in a column?",
+    "question": "What is the output?\n\n```sql\nSELECT MAX(sal) - MIN(sal) FROM Emp;\n```",
     "options": [
       {
-        "text": "`MAX()`"
+        "text": "20"
       },
       {
-        "text": "`TOP()`"
+        "text": "30"
       },
       {
-        "text": "`LARGE()`"
+        "text": "40"
       },
       {
-        "text": "`UPPER()`"
-      }
-    ],
-    "answer": 0,
-    "solution": "`MAX()` returns the largest non-null value. `UPPER()` converts text to capital letters.",
-    "sample": true
-  },
-  {
-    "id": "sample-sql-queries-easy-012",
-    "detail": "Select",
-    "question": "Which condition correctly finds rows where `email` has no value?",
-    "options": [
-      {
-        "text": "`email = NULL`"
+        "text": "50"
       },
       {
-        "text": "`email == NULL`"
-      },
-      {
-        "text": "`email IS NULL`"
-      },
-      {
-        "text": "`email LIKE NULL`"
-      }
-    ],
-    "answer": 2,
-    "solution": "Any comparison with `NULL` using `=` gives unknown, not true. `IS NULL` is the correct test.",
-    "sample": true
-  },
-  {
-    "id": "sample-sql-queries-easy-013",
-    "detail": "In and exists clauses",
-    "question": "`WHERE city IN ('Delhi', 'Mumbai')` is equivalent to:",
-    "options": [
-      {
-        "text": "`city = 'Delhi' OR city = 'Mumbai'`"
-      },
-      {
-        "text": "`city = 'Delhi' AND city = 'Mumbai'`"
-      },
-      {
-        "text": "`city BETWEEN 'Delhi' AND 'Mumbai'`"
-      },
-      {
-        "text": "`city LIKE 'Delhi, Mumbai'`"
-      }
-    ],
-    "answer": 0,
-    "solution": "`IN` is true when the value equals any item in the list, which is the same as joining equality tests with `OR`.",
-    "sample": true
-  },
-  {
-    "id": "sample-sql-queries-easy-014",
-    "detail": "Select",
-    "question": "In a `LIKE` pattern, what does `%` match?",
-    "options": [
-      {
-        "text": "Exactly one character"
-      },
-      {
-        "text": "One digit"
-      },
-      {
-        "text": "Only spaces"
-      },
-      {
-        "text": "Zero or more characters"
+        "text": "90"
       }
     ],
     "answer": 3,
-    "solution": "`%` matches any sequence of characters, including none. `_` matches exactly one character.",
-    "sample": true
+    "solution": "90 − 40.",
+    "tables": true
   },
   {
-    "id": "sample-sql-queries-easy-015",
-    "detail": "Nested queries",
-    "question": "A subquery is:",
+    "id": "sql-queries-4-6",
+    "detail": "Aggregate functions",
+    "question": "Aggregate functions other than COUNT(*) treat NULL values by",
     "options": [
       {
-        "text": "a query that runs after a commit"
+        "text": "replacing them with 1"
       },
       {
-        "text": "a query written inside another query"
+        "text": "ignoring them"
       },
       {
-        "text": "a query with no `WHERE` clause"
+        "text": "counting them as zero"
       },
       {
-        "text": "a saved view"
+        "text": "stopping the query"
+      },
+      {
+        "text": "giving an error"
       }
     ],
     "answer": 1,
-    "solution": "A subquery, or nested query, is placed inside another statement and its result is used by the outer query.",
-    "sample": true
+    "solution": "AVG therefore divides by the number of non-NULL values."
   },
   {
-    "id": "sample-sql-queries-easy-016",
+    "id": "sql-queries-4-7",
     "detail": "Aggregate functions",
-    "question": "Which clause filters groups created by `GROUP BY`?",
+    "question": "Which clause groups rows having the same values?",
     "options": [
       {
-        "text": "`HAVING`"
+        "text": "`COMBINE`"
       },
       {
-        "text": "`WHERE`"
-      },
-      {
-        "text": "`FILTER BY`"
+        "text": "`PARTITION`"
       },
       {
         "text": "`ORDER BY`"
+      },
+      {
+        "text": "`CLUSTER`"
+      },
+      {
+        "text": "`GROUP BY`"
       }
     ],
-    "answer": 0,
-    "solution": "`HAVING` filters groups and can use aggregate functions.\n\n```\nSELECT dept, COUNT(*)\nFROM emp\nGROUP BY dept\nHAVING COUNT(*) > 5;\n```",
-    "sample": true
+    "answer": 4,
+    "solution": "One output row is produced per group."
   },
   {
-    "id": "sample-sql-queries-easy-017",
-    "detail": "Truncate, delete, update, alter",
-    "question": "What happens when `DELETE FROM emp;` runs without a `WHERE` clause?",
-    "options": [
-      {
-        "text": "Nothing is deleted"
-      },
-      {
-        "text": "Only the first row is deleted"
-      },
-      {
-        "text": "All rows are deleted"
-      },
-      {
-        "text": "The table is dropped"
-      }
-    ],
-    "answer": 2,
-    "solution": "Without a condition, `DELETE` applies to every row. The empty table remains.",
-    "sample": true
-  },
-  {
-    "id": "sample-sql-queries-easy-018",
+    "id": "sql-queries-5-1",
     "detail": "Union, intersection, except",
-    "question": "Which operator returns only the rows present in both query results?",
+    "question": "Which operator combines two results and removes duplicates?",
     "options": [
       {
         "text": "`UNION`"
       },
       {
-        "text": "`EXCEPT`"
+        "text": "`CONCAT`"
       },
       {
-        "text": "`JOIN ALL`"
+        "text": "`JOIN`"
       },
       {
-        "text": "`INTERSECT`"
-      }
-    ],
-    "answer": 3,
-    "solution": "`INTERSECT` returns rows common to both results. `EXCEPT` returns rows of the first that are not in the second.",
-    "sample": true
-  },
-  {
-    "id": "sample-sql-queries-easy-019",
-    "detail": "Inner join",
-    "question": "Table A has 4 rows and table B has 5 rows. How many rows does `A CROSS JOIN B` return?",
-    "options": [
-      {
-        "text": "9"
+        "text": "`MERGE ALL`"
       },
       {
-        "text": "20"
-      },
-      {
-        "text": "5"
-      },
-      {
-        "text": "4"
-      }
-    ],
-    "answer": 1,
-    "solution": "A cross join pairs every row of A with every row of B, so 4 × 5 = 20.",
-    "sample": true
-  },
-  {
-    "id": "sample-sql-queries-easy-020",
-    "detail": "Truncate, delete, update, alter",
-    "question": "Which statement changes existing data in a table?",
-    "options": [
-      {
-        "text": "`UPDATE`"
-      },
-      {
-        "text": "`ALTER`"
-      },
-      {
-        "text": "`INSERT`"
-      },
-      {
-        "text": "`CREATE`"
+        "text": "`UNION ALL`"
       }
     ],
     "answer": 0,
-    "solution": "`UPDATE` changes values in existing rows. `INSERT` adds new rows.",
-    "sample": true
+    "solution": "UNION ALL keeps every row."
   },
   {
-    "id": "sample-sql-queries-easy-021",
-    "detail": "Aggregate functions",
-    "question": "How does `AVG(column)` treat `NULL` values?",
+    "id": "sql-queries-5-2",
+    "detail": "Union, intersection, except",
+    "question": "Which operator returns rows common to both queries?",
     "options": [
       {
-        "text": "Counts them as 0"
+        "text": "`CROSS JOIN`"
       },
       {
-        "text": "Returns an error"
+        "text": "`UNION`"
       },
       {
-        "text": "Ignores them"
+        "text": "`UNION ALL`"
       },
       {
-        "text": "Always returns `NULL`"
-      }
-    ],
-    "answer": 2,
-    "solution": "`AVG` divides the sum of non-null values by the number of non-null values.",
-    "sample": true
-  },
-  {
-    "id": "sample-sql-queries-easy-022",
-    "detail": "Select",
-    "question": "Which query returns the names of employees earning more than 50000?",
-    "options": [
-      {
-        "text": "`SELECT name WHERE salary > 50000 FROM emp;`"
+        "text": "`INTERSECT`"
       },
       {
-        "text": "`SELECT name FROM emp WHERE salary > 50000;`"
-      },
-      {
-        "text": "`FROM emp SELECT name IF salary > 50000;`"
-      },
-      {
-        "text": "`GET name FROM emp WHERE salary > 50000;`"
-      }
-    ],
-    "answer": 1,
-    "solution": "The correct written order is `SELECT`, `FROM`, then `WHERE`.",
-    "sample": true
-  },
-  {
-    "id": "sample-sql-queries-easy-023",
-    "detail": "View",
-    "question": "Which statement creates a view?",
-    "options": [
-      {
-        "text": "`MAKE VIEW v FROM emp;`"
-      },
-      {
-        "text": "`NEW VIEW v (emp);`"
-      },
-      {
-        "text": "`INSERT VIEW v AS emp;`"
-      },
-      {
-        "text": "`CREATE VIEW v AS SELECT * FROM emp;`"
+        "text": "`EXCEPT`"
       }
     ],
     "answer": 3,
-    "solution": "A view is created with `CREATE VIEW name AS` followed by a query.",
-    "sample": true
+    "solution": "Duplicates are removed from the result."
   },
   {
-    "id": "sample-sql-queries-easy-024",
-    "detail": "In and exists clauses",
-    "question": "`EXISTS (subquery)` is true when the subquery:",
+    "id": "sql-queries-5-3",
+    "detail": "Union, intersection, except",
+    "question": "`A EXCEPT B` returns",
     "options": [
+      {
+        "text": "rows in exactly one of A and B"
+      },
+      {
+        "text": "rows of B that are not in A"
+      },
+      {
+        "text": "rows of A that are not in B"
+      },
+      {
+        "text": "rows in both A and B"
+      },
+      {
+        "text": "all rows of A and B"
+      }
+    ],
+    "answer": 2,
+    "solution": "The order of the two queries matters."
+  },
+  {
+    "id": "sql-queries-5-4",
+    "detail": "Union, intersection, except",
+    "question": "The Oracle keyword that corresponds to EXCEPT is",
+    "options": [
+      {
+        "text": "`NOT IN`"
+      },
+      {
+        "text": "`MINUS`"
+      },
+      {
+        "text": "`SUBTRACT`"
+      },
+      {
+        "text": "`DIFFERENCE`"
+      },
+      {
+        "text": "`REMOVE`"
+      }
+    ],
+    "answer": 1,
+    "solution": "Newer Oracle versions accept EXCEPT as well."
+  },
+  {
+    "id": "sql-queries-5-5",
+    "detail": "Union, intersection, except",
+    "question": "For a UNION, both SELECT statements must have",
+    "options": [
+      {
+        "text": "the same number of columns with compatible types"
+      },
+      {
+        "text": "the same WHERE clause"
+      },
+      {
+        "text": "the same number of rows"
+      },
+      {
+        "text": "the same table"
+      },
+      {
+        "text": "the same column names"
+      }
+    ],
+    "answer": 0,
+    "solution": "Result column names come from the first query."
+  },
+  {
+    "id": "sql-queries-5-6",
+    "detail": "Union, intersection, except",
+    "question": "UNION ALL is generally faster than UNION because",
+    "options": [
+      {
+        "text": "it skips NULL rows"
+      },
+      {
+        "text": "it sorts the data first"
+      },
+      {
+        "text": "it does not check for duplicates"
+      },
+      {
+        "text": "it uses only one table"
+      },
+      {
+        "text": "it returns fewer rows"
+      }
+    ],
+    "answer": 2,
+    "solution": "Use it whenever duplicates are impossible or acceptable."
+  },
+  {
+    "id": "sql-queries-5-7",
+    "detail": "Union, intersection, except",
+    "question": "Where may ORDER BY be placed to sort the whole result of a UNION?",
+    "options": [
+      {
+        "text": "Before the first SELECT"
+      },
+      {
+        "text": "After every query"
+      },
+      {
+        "text": "After the first query only"
+      },
+      {
+        "text": "At the end, after the last query"
+      },
+      {
+        "text": "It cannot be used with UNION"
+      }
+    ],
+    "answer": 3,
+    "solution": "It applies to the combined result."
+  },
+  {
+    "id": "sql-queries-6-1",
+    "detail": "Nested queries",
+    "question": "A query written inside another query is called a",
+    "options": [
+      {
+        "text": "trigger"
+      },
+      {
+        "text": "procedure"
+      },
+      {
+        "text": "cursor"
+      },
+      {
+        "text": "view"
+      },
+      {
+        "text": "subquery"
+      }
+    ],
+    "answer": 4,
+    "solution": "It is also called a nested or inner query."
+  },
+  {
+    "id": "sql-queries-6-2",
+    "detail": "Nested queries",
+    "question": "A subquery that returns exactly one row and one column is called",
+    "options": [
+      {
+        "text": "a multi-row subquery"
+      },
+      {
+        "text": "a derived table"
+      },
+      {
+        "text": "a recursive query"
+      },
+      {
+        "text": "a correlated subquery"
+      },
+      {
+        "text": "a scalar subquery"
+      }
+    ],
+    "answer": 4,
+    "solution": "It can be used wherever a single value is allowed."
+  },
+  {
+    "id": "sql-queries-6-3",
+    "detail": "In and exists clauses",
+    "question": "Which operator can be used with a subquery that returns many rows?",
+    "options": [
+      {
+        "text": "`IN`"
+      },
+      {
+        "text": "`<`"
+      },
+      {
+        "text": "`<>`"
+      },
+      {
+        "text": "`=`"
+      },
+      {
+        "text": "`>`"
+      }
+    ],
+    "answer": 0,
+    "solution": "The comparison operators need ANY or ALL when there are many rows."
+  },
+  {
+    "id": "sql-queries-6-4",
+    "detail": "In and exists clauses",
+    "question": "The EXISTS operator returns TRUE when the subquery",
+    "options": [
+      {
+        "text": "returns no rows"
+      },
+      {
+        "text": "contains an aggregate function"
+      },
       {
         "text": "returns at least one row"
       },
@@ -517,14 +935,252 @@
         "text": "returns exactly one row"
       },
       {
-        "text": "returns no rows"
+        "text": "returns only NULLs in every column and no rows"
+      }
+    ],
+    "answer": 2,
+    "solution": "The values selected do not matter; SELECT 1 is common."
+  },
+  {
+    "id": "sql-queries-6-5",
+    "detail": "Nested queries",
+    "question": "What is the output?\n\n```sql\nSELECT name FROM Emp\nWHERE sal = (SELECT MAX(sal) FROM Emp);\n```",
+    "options": [
+      {
+        "text": "Asha"
       },
       {
-        "text": "returns only `NULL`"
+        "text": "Meena"
+      },
+      {
+        "text": "John"
+      },
+      {
+        "text": "Imran"
+      },
+      {
+        "text": "Ravi"
       }
     ],
     "answer": 0,
-    "solution": "`EXISTS` only checks whether any row is returned. The values in the row do not matter.",
-    "sample": true
+    "solution": "The inner query returns 90.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-6-6",
+    "detail": "Nested queries",
+    "question": "A subquery that uses a column of the outer query is called",
+    "options": [
+      {
+        "text": "inline"
+      },
+      {
+        "text": "correlated"
+      },
+      {
+        "text": "independent"
+      },
+      {
+        "text": "scalar"
+      },
+      {
+        "text": "materialised"
+      }
+    ],
+    "answer": 1,
+    "solution": "It is logically evaluated once for each outer row."
+  },
+  {
+    "id": "sql-queries-6-7",
+    "detail": "Nested queries",
+    "question": "What is the output?\n\n```sql\nSELECT name FROM Emp\nWHERE dept = (SELECT did FROM Dept WHERE dname = 'Law');\n```",
+    "options": [
+      {
+        "text": "Sara"
+      },
+      {
+        "text": "John"
+      },
+      {
+        "text": "Imran"
+      },
+      {
+        "text": "Meena"
+      },
+      {
+        "text": "No rows"
+      }
+    ],
+    "answer": 0,
+    "solution": "Law has did = 30.",
+    "tables": true
+  },
+  {
+    "id": "sql-queries-7-1",
+    "detail": "View",
+    "question": "A view in SQL is",
+    "options": [
+      {
+        "text": "an index on a table"
+      },
+      {
+        "text": "a virtual table based on a stored query"
+      },
+      {
+        "text": "a backup of the database"
+      },
+      {
+        "text": "a physical copy of a table"
+      },
+      {
+        "text": "a type of constraint"
+      }
+    ],
+    "answer": 1,
+    "solution": "An ordinary view stores only its definition, not data."
+  },
+  {
+    "id": "sql-queries-7-2",
+    "detail": "View",
+    "question": "Which command creates a view?",
+    "options": [
+      {
+        "text": "`SELECT VIEW v AS ...`"
+      },
+      {
+        "text": "`CREATE TABLE v VIEW ...`"
+      },
+      {
+        "text": "`MAKE VIEW v FROM ...`"
+      },
+      {
+        "text": "`CREATE VIEW v AS SELECT ...`"
+      },
+      {
+        "text": "`INSERT VIEW v AS ...`"
+      }
+    ],
+    "answer": 3,
+    "solution": "It is removed with DROP VIEW."
+  },
+  {
+    "id": "sql-queries-7-3",
+    "detail": "Transactions and permissions",
+    "question": "Which command undoes the changes of the current transaction?",
+    "options": [
+      {
+        "text": "`COMMIT`"
+      },
+      {
+        "text": "`ROLLBACK`"
+      },
+      {
+        "text": "`DELETE`"
+      },
+      {
+        "text": "`UNDO TABLE`"
+      },
+      {
+        "text": "`REVOKE`"
+      }
+    ],
+    "answer": 1,
+    "solution": "After COMMIT, ROLLBACK has no effect on that work."
+  },
+  {
+    "id": "sql-queries-7-4",
+    "detail": "Transactions and permissions",
+    "question": "GRANT and REVOKE belong to",
+    "options": [
+      {
+        "text": "DML"
+      },
+      {
+        "text": "DDL"
+      },
+      {
+        "text": "DQL"
+      },
+      {
+        "text": "DCL"
+      },
+      {
+        "text": "TCL"
+      }
+    ],
+    "answer": 3,
+    "solution": "Data Control Language manages privileges."
+  },
+  {
+    "id": "sql-queries-7-5",
+    "detail": "Transactions and permissions",
+    "question": "Which command creates a point to which a transaction can later be rolled back?",
+    "options": [
+      {
+        "text": "`MARK`"
+      },
+      {
+        "text": "`GRANT`"
+      },
+      {
+        "text": "`CHECKPOINT`"
+      },
+      {
+        "text": "`COMMIT`"
+      },
+      {
+        "text": "`SAVEPOINT`"
+      }
+    ],
+    "answer": 4,
+    "solution": "ROLLBACK TO savepoint_name undoes only the later work."
+  },
+  {
+    "id": "sql-queries-7-6",
+    "detail": "View",
+    "question": "One main advantage of views is that they",
+    "options": [
+      {
+        "text": "store duplicate data for safety"
+      },
+      {
+        "text": "prevent all updates to base tables"
+      },
+      {
+        "text": "restrict users to selected rows and columns"
+      },
+      {
+        "text": "remove the need for base tables"
+      },
+      {
+        "text": "always make queries faster"
+      }
+    ],
+    "answer": 2,
+    "solution": "They also simplify complex queries."
+  },
+  {
+    "id": "sql-queries-7-7",
+    "detail": "Transactions and permissions",
+    "question": "COMMIT, ROLLBACK and SAVEPOINT are",
+    "options": [
+      {
+        "text": "DCL commands"
+      },
+      {
+        "text": "DML commands"
+      },
+      {
+        "text": "aggregate functions"
+      },
+      {
+        "text": "TCL commands"
+      },
+      {
+        "text": "DDL commands"
+      }
+    ],
+    "answer": 3,
+    "solution": "Transaction Control Language."
   }
 ]
