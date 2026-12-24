@@ -1,48 +1,1850 @@
 [
   {
-    "id": "sample-database-concepts-medium-001",
-    "detail": "Indexing (B and B+ trees)",
-    "question": "In the B+ tree below, how many leaf nodes are read to find all keys from 20 to 40, both included?",
-    "image": "/images/database-concepts/medium-001.svg",
-    "imageAlt": "B+ tree. The root holds keys 20 and 40. Three linked leaves hold 5 and 10, then 20 and 30, then 40 and 50.",
+    "id": "database-concepts-1-8",
+    "detail": "Database basics and relational model",
+    "question": "The ability to change the conceptual schema without changing external schemas or application programs is",
+    "options": [
+      {
+        "text": "physical data independence"
+      },
+      {
+        "text": "view materialisation"
+      },
+      {
+        "text": "logical data independence"
+      },
+      {
+        "text": "data abstraction"
+      },
+      {
+        "text": "referential integrity"
+      }
+    ],
+    "answer": 2,
+    "solution": "Example: adding a new column without disturbing existing views."
+  },
+  {
+    "id": "database-concepts-1-9",
+    "detail": "Database basics and relational model",
+    "question": "Which of the following is NOT a property of a relation?",
+    "options": [
+      {
+        "text": "No two tuples are identical"
+      },
+      {
+        "text": "Tuples are stored in a fixed, meaningful order"
+      },
+      {
+        "text": "Each attribute has a distinct name"
+      },
+      {
+        "text": "Attribute values are atomic"
+      },
+      {
+        "text": "Attribute values come from a domain"
+      }
+    ],
+    "answer": 1,
+    "solution": "A relation is a set of tuples, so it has no order."
+  },
+  {
+    "id": "database-concepts-1-10",
+    "detail": "Database basics and relational model",
+    "question": "The overall design of a database is called its schema. The data stored in it at a particular moment is called",
+    "options": [
+      {
+        "text": "a data model"
+      },
+      {
+        "text": "a catalog"
+      },
+      {
+        "text": "a subschema"
+      },
+      {
+        "text": "a domain"
+      },
+      {
+        "text": "an instance"
+      }
+    ],
+    "answer": 4,
+    "solution": "The schema changes rarely; the instance changes frequently."
+  },
+  {
+    "id": "database-concepts-1-11",
+    "detail": "Database basics and relational model",
+    "question": "A data dictionary (system catalog) stores",
+    "options": [
+      {
+        "text": "only backup copies of data"
+      },
+      {
+        "text": "application source code"
+      },
+      {
+        "text": "user passwords only"
+      },
+      {
+        "text": "metadata"
+      },
+      {
+        "text": "the results of all past queries"
+      }
+    ],
+    "answer": 3,
+    "solution": "Metadata is data about data: table names, column types, constraints and so on."
+  },
+  {
+    "id": "database-concepts-1-12",
+    "detail": "Database basics and relational model",
+    "question": "A relation has 4 attributes and 10 tuples. After inserting 5 new distinct tuples and deleting 2 tuples, its degree and cardinality are",
+    "options": [
+      {
+        "text": "4 and 13"
+      },
+      {
+        "text": "7 and 13"
+      },
+      {
+        "text": "4 and 15"
+      },
+      {
+        "text": "13 and 4"
+      },
+      {
+        "text": "4 and 17"
+      }
+    ],
+    "answer": 0,
+    "solution": "Inserts and deletes do not affect the degree."
+  },
+  {
+    "id": "database-concepts-1-13",
+    "detail": "Database basics and relational model",
+    "question": "The person responsible for schema definition, access authorisation and backup policy is the",
+    "options": [
+      {
+        "text": "database administrator (DBA)"
+      },
+      {
+        "text": "end user"
+      },
+      {
+        "text": "data entry operator"
+      },
+      {
+        "text": "system operator"
+      },
+      {
+        "text": "application programmer"
+      }
+    ],
+    "answer": 0,
+    "solution": "The DBA has central control over data and the programs that access it."
+  },
+  {
+    "id": "database-concepts-1-14",
+    "detail": "Database basics and relational model",
+    "question": "A user view of the database belongs to which level?",
+    "options": [
+      {
+        "text": "External level"
+      },
+      {
+        "text": "Physical level"
+      },
+      {
+        "text": "Conceptual level"
+      },
+      {
+        "text": "Storage level"
+      },
+      {
+        "text": "Internal level"
+      }
+    ],
+    "answer": 0,
+    "solution": "There can be many external schemas but only one conceptual and one internal schema."
+  },
+  {
+    "id": "database-concepts-2-8",
+    "detail": "ER model",
+    "question": "A many-to-many relationship between two entities is converted to",
+    "options": [
+      {
+        "text": "a single merged table"
+      },
+      {
+        "text": "two foreign keys in each table"
+      },
+      {
+        "text": "a view"
+      },
+      {
+        "text": "a separate table containing the primary keys of both"
+      },
+      {
+        "text": "a foreign key in either one of the tables"
+      }
+    ],
+    "answer": 3,
+    "solution": "The primary key of the new table is normally the combination of both keys."
+  },
+  {
+    "id": "database-concepts-2-9",
+    "detail": "ER model",
+    "question": "For a one-to-many relationship from Department (1) to Employee (N), the usual mapping places",
+    "options": [
+      {
+        "text": "both keys in both tables"
+      },
+      {
+        "text": "no key in either table"
+      },
+      {
+        "text": "the key of Department in the Employee table"
+      },
+      {
+        "text": "both keys in a new table always"
+      },
+      {
+        "text": "the key of Employee in the Department table"
+      }
+    ],
+    "answer": 2,
+    "solution": "The foreign key goes to the N side."
+  },
+  {
+    "id": "database-concepts-2-10",
+    "detail": "ER model",
+    "question": "The primary key of the table for a weak entity is",
+    "options": [
+      {
+        "text": "the owner's primary key alone"
+      },
+      {
+        "text": "the owner's primary key plus the partial key"
+      },
+      {
+        "text": "the partial key alone"
+      },
+      {
+        "text": "not required"
+      },
+      {
+        "text": "any attribute of the weak entity"
+      }
+    ],
+    "answer": 1,
+    "solution": "Example: (EmpID, DependentName)."
+  },
+  {
+    "id": "database-concepts-2-11",
+    "detail": "ER model",
+    "question": "A double line between an entity and a relationship indicates",
+    "options": [
+      {
+        "text": "total participation"
+      },
+      {
+        "text": "a many-to-many relationship"
+      },
+      {
+        "text": "a recursive relationship"
+      },
+      {
+        "text": "a weak relationship attribute"
+      },
+      {
+        "text": "partial participation"
+      }
+    ],
+    "answer": 0,
+    "solution": "Every entity must take part in at least one relationship instance."
+  },
+  {
+    "id": "database-concepts-2-12",
+    "detail": "ER model",
+    "question": "The attribute Address, made up of Street, City and PIN, is",
+    "options": [
+      {
+        "text": "composite"
+      },
+      {
+        "text": "a relationship attribute"
+      },
+      {
+        "text": "derived"
+      },
+      {
+        "text": "a key attribute"
+      },
+      {
+        "text": "multivalued"
+      }
+    ],
+    "answer": 0,
+    "solution": "It can be divided into smaller meaningful parts."
+  },
+  {
+    "id": "database-concepts-2-13",
+    "detail": "ER model",
+    "question": "Defining subgroups such as SavingsAccount and CurrentAccount from the entity Account is called",
+    "options": [
+      {
+        "text": "specialisation"
+      },
+      {
+        "text": "generalisation"
+      },
+      {
+        "text": "association"
+      },
+      {
+        "text": "aggregation"
+      },
+      {
+        "text": "normalisation"
+      }
+    ],
+    "answer": 0,
+    "solution": "Specialisation is top-down; generalisation is bottom-up."
+  },
+  {
+    "id": "database-concepts-2-14",
+    "detail": "ER model",
+    "question": "How is a multivalued attribute of an entity normally mapped to the relational model?",
+    "options": [
+      {
+        "text": "It is dropped"
+      },
+      {
+        "text": "As a new table with the entity's key and the attribute"
+      },
+      {
+        "text": "As a foreign key in the same table"
+      },
+      {
+        "text": "As a new database"
+      },
+      {
+        "text": "As one column holding a comma-separated list"
+      }
+    ],
+    "answer": 1,
+    "solution": "The key of the new table is the combination of both columns."
+  },
+  {
+    "id": "database-concepts-3-8",
+    "detail": "Relational algebra",
+    "question": "If R has degree m and S has degree n, the degree of R × S is",
+    "options": [
+      {
+        "text": "max(m, n)"
+      },
+      {
+        "text": "m + n − 1"
+      },
+      {
+        "text": "m × n"
+      },
+      {
+        "text": "m + n"
+      },
+      {
+        "text": "min(m, n)"
+      }
+    ],
+    "answer": 3,
+    "solution": "Degrees add up; cardinalities multiply."
+  },
+  {
+    "id": "database-concepts-3-9",
+    "detail": "Relational algebra",
+    "question": "How many tuples are in the natural join R ⋈ S?\n\n```data\nR(A, B)      S(B, C)\n1  x         x  10\n2  y         x  20\n3  x         y  30\n4  z         w  40\n```",
+    "options": [
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "16"
+      }
+    ],
+    "answer": 2,
+    "solution": "x matches 2 x 2 = 4 and y matches 1; z and w have no partner."
+  },
+  {
+    "id": "database-concepts-3-10",
+    "detail": "Relational algebra",
+    "question": "R ∩ S is equivalent to",
+    "options": [
+      {
+        "text": "(R ∪ S) − R"
+      },
+      {
+        "text": "R − S"
+      },
+      {
+        "text": "(R − S) ∪ (S − R)"
+      },
+      {
+        "text": "S − R"
+      },
+      {
+        "text": "R − (R − S)"
+      }
+    ],
+    "answer": 4,
+    "solution": "Removing from R whatever is not in S leaves the common tuples."
+  },
+  {
+    "id": "database-concepts-3-11",
+    "detail": "Relational algebra",
+    "question": "How many tuples does π_{Dept}(Emp) return?\n\n```data\nEmp(Name, Dept)\nAsha   IT\nRavi   HR\nMeena  IT\nJohn   Law\nSara   HR\n```",
     "options": [
       {
         "text": "1"
       },
       {
+        "text": "2"
+      },
+      {
         "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      }
+    ],
+    "answer": 2,
+    "solution": "Duplicates are eliminated: IT, HR, Law."
+  },
+  {
+    "id": "database-concepts-3-12",
+    "detail": "Relational algebra",
+    "question": "\"Find students who have enrolled in ALL courses\" is most directly expressed using",
+    "options": [
+      {
+        "text": "division"
+      },
+      {
+        "text": "Cartesian product"
+      },
+      {
+        "text": "rename"
+      },
+      {
+        "text": "selection"
+      },
+      {
+        "text": "union"
+      }
+    ],
+    "answer": 0,
+    "solution": "The word \"all\" in a query usually points to division (÷)."
+  },
+  {
+    "id": "database-concepts-3-13",
+    "detail": "Relational algebra",
+    "question": "R and S are union compatible with m and n tuples. The minimum and maximum number of tuples in R ∪ S are",
+    "options": [
+      {
+        "text": "max(m, n) and m + n"
+      },
+      {
+        "text": "min(m, n) and m + n"
+      },
+      {
+        "text": "0 and max(m, n)"
+      },
+      {
+        "text": "0 and m × n"
+      },
+      {
+        "text": "m + n and m × n"
+      }
+    ],
+    "answer": 0,
+    "solution": "Minimum when one is a subset of the other; maximum when they are disjoint."
+  },
+  {
+    "id": "database-concepts-3-14",
+    "detail": "Relational algebra",
+    "question": "σ_{p}(σ_{q}(R)) is equivalent to",
+    "options": [
+      {
+        "text": "σ_{p ∧ q}(R)"
+      },
+      {
+        "text": "σ_{p}(R) ∪ σ_{q}(R)"
+      },
+      {
+        "text": "σ_{p ∨ q}(R)"
+      },
+      {
+        "text": "σ_{p}(R) − σ_{q}(R)"
+      },
+      {
+        "text": "π_{p, q}(R)"
+      }
+    ],
+    "answer": 0,
+    "solution": "Cascaded selections combine with AND, and their order does not matter."
+  },
+  {
+    "id": "database-concepts-4-8",
+    "detail": "Tuple and domain relational calculus",
+    "question": "What does this query return? { t | t ∈ Emp ∧ t.sal > 50000 }",
+    "options": [
+      {
+        "text": "The number of such employees"
+      },
+      {
+        "text": "Only the names of employees earning more than 50000"
+      },
+      {
+        "text": "Only the salaries above 50000"
+      },
+      {
+        "text": "All attributes of employees earning more than 50000"
+      },
+      {
+        "text": "Employees earning at least 50000"
+      }
+    ],
+    "answer": 3,
+    "solution": "t is the whole tuple; this equals σ_{sal > 50000}(Emp)."
+  },
+  {
+    "id": "database-concepts-4-9",
+    "detail": "Tuple and domain relational calculus",
+    "question": "In { t | ∃ s ∈ Emp (t.name = s.name ∧ s.dept = 'IT') }, the free and bound variables are respectively",
+    "options": [
+      {
+        "text": "both t and s are free"
+      },
+      {
+        "text": "both t and s are bound"
+      },
+      {
+        "text": "s and t"
+      },
+      {
+        "text": "name and dept"
+      },
+      {
+        "text": "t and s"
+      }
+    ],
+    "answer": 4,
+    "solution": "Quantified variables are bound; only the result variable stays free."
+  },
+  {
+    "id": "database-concepts-4-10",
+    "detail": "Tuple and domain relational calculus",
+    "question": "The expression { t | ¬(t ∈ Student) } is",
+    "options": [
+      {
+        "text": "unsafe, because it can produce infinitely many tuples"
+      },
+      {
+        "text": "safe and returns all students"
+      },
+      {
+        "text": "equivalent to π(Student)"
+      },
+      {
+        "text": "safe and returns an empty set"
+      },
+      {
+        "text": "a syntax error in tuple calculus"
+      }
+    ],
+    "answer": 0,
+    "solution": "Safe expressions restrict results to values appearing in the database or the query."
+  },
+  {
+    "id": "database-concepts-4-11",
+    "detail": "Tuple and domain relational calculus",
+    "question": "P ⇒ Q is logically equivalent to",
+    "options": [
+      {
+        "text": "¬P ∨ Q"
+      },
+      {
+        "text": "¬P ∧ Q"
+      },
+      {
+        "text": "P ∨ ¬Q"
+      },
+      {
+        "text": "P ∧ Q"
+      },
+      {
+        "text": "¬Q ⇒ P"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is false only when P is true and Q is false."
+  },
+  {
+    "id": "database-concepts-4-12",
+    "detail": "Tuple and domain relational calculus",
+    "question": "∀x (P(x)) is equivalent to",
+    "options": [
+      {
+        "text": "∃x (P(x))"
+      },
+      {
+        "text": "¬∃x (P(x))"
+      },
+      {
+        "text": "¬∀x (¬P(x))"
+      },
+      {
+        "text": "∃x (¬P(x))"
+      },
+      {
+        "text": "¬∃x (¬P(x))"
+      }
+    ],
+    "answer": 4,
+    "solution": "This is why SQL writes \"for all\" queries with a double NOT EXISTS."
+  },
+  {
+    "id": "database-concepts-4-13",
+    "detail": "Tuple and domain relational calculus",
+    "question": "In expressive power, basic relational algebra is",
+    "options": [
+      {
+        "text": "equivalent to unsafe tuple relational calculus"
+      },
+      {
+        "text": "not comparable with relational calculus"
+      },
+      {
+        "text": "less powerful than safe tuple relational calculus"
+      },
+      {
+        "text": "more powerful than safe tuple relational calculus"
+      },
+      {
+        "text": "equivalent to safe tuple relational calculus"
+      }
+    ],
+    "answer": 4,
+    "solution": "Safe domain relational calculus is also equivalent to both."
+  },
+  {
+    "id": "database-concepts-4-14",
+    "detail": "Tuple and domain relational calculus",
+    "question": "Query By Example (QBE) is based on",
+    "options": [
+      {
+        "text": "domain relational calculus"
+      },
+      {
+        "text": "network data model"
+      },
+      {
+        "text": "relational algebra only"
+      },
+      {
+        "text": "lambda calculus"
+      },
+      {
+        "text": "tuple relational calculus"
+      }
+    ],
+    "answer": 0,
+    "solution": "In QBE the user fills example values (domain variables) in table skeletons."
+  },
+  {
+    "id": "database-concepts-5-8",
+    "detail": "Keys and integrity constraints",
+    "question": "What is a key difference between PRIMARY KEY and UNIQUE constraints in SQL?",
+    "options": [
+      {
+        "text": "UNIQUE allows duplicate non-null values"
+      },
+      {
+        "text": "A table can have many primary keys but one UNIQUE"
+      },
+      {
+        "text": "PRIMARY KEY allows NULL"
+      },
+      {
+        "text": "There is no difference"
+      },
+      {
+        "text": "UNIQUE columns may contain NULL, primary key columns may not"
+      }
+    ],
+    "answer": 4,
+    "solution": "A table may have several UNIQUE constraints but only one PRIMARY KEY."
+  },
+  {
+    "id": "database-concepts-5-9",
+    "detail": "Keys and integrity constraints",
+    "question": "With `ON DELETE CASCADE` on a foreign key, deleting a parent row",
+    "options": [
+      {
+        "text": "has no effect on child rows"
+      },
+      {
+        "text": "is always rejected"
+      },
+      {
+        "text": "deletes the whole child table"
+      },
+      {
+        "text": "also deletes the matching child rows"
+      },
+      {
+        "text": "sets the child's foreign key to NULL"
+      }
+    ],
+    "answer": 3,
+    "solution": "The alternatives are SET NULL, SET DEFAULT, RESTRICT and NO ACTION."
+  },
+  {
+    "id": "database-concepts-5-10",
+    "detail": "Keys and integrity constraints",
+    "question": "A foreign key can refer to",
+    "options": [
+      {
+        "text": "only the primary key of a different table"
+      },
+      {
+        "text": "any column of any table"
+      },
+      {
+        "text": "only a numeric column"
+      },
+      {
+        "text": "a primary or unique key of the same or another table"
+      },
+      {
+        "text": "only an indexed view"
+      }
+    ],
+    "answer": 3,
+    "solution": "A self-referencing example is Emp.ManagerID referring to Emp.EmpID."
+  },
+  {
+    "id": "database-concepts-5-11",
+    "detail": "Keys and integrity constraints",
+    "question": "The rule \"Age must be between 18 and 60\" is best enforced by a",
+    "options": [
+      {
+        "text": "CHECK constraint"
+      },
+      {
+        "text": "UNIQUE constraint"
+      },
+      {
+        "text": "NOT NULL constraint"
+      },
+      {
+        "text": "FOREIGN KEY constraint"
+      },
+      {
+        "text": "PRIMARY KEY constraint"
+      }
+    ],
+    "answer": 0,
+    "solution": "It restricts the values allowed in a column (domain integrity)."
+  },
+  {
+    "id": "database-concepts-5-12",
+    "detail": "Keys and integrity constraints",
+    "question": "Which statement is always true?",
+    "options": [
+      {
+        "text": "Every super key is a candidate key"
+      },
+      {
+        "text": "Every candidate key is a super key"
+      },
+      {
+        "text": "Every foreign key is a primary key"
+      },
+      {
+        "text": "A super key can contain duplicate values"
+      },
+      {
+        "text": "Every primary key is a foreign key"
+      }
+    ],
+    "answer": 1,
+    "solution": "A super key may contain extra attributes, so the reverse does not hold."
+  },
+  {
+    "id": "database-concepts-5-13",
+    "detail": "Keys and integrity constraints",
+    "question": "Emp.DeptID is a foreign key referring to Dept.DeptID, with the default (restrict) action. Which operation can violate referential integrity?",
+    "options": [
+      {
+        "text": "Inserting a new row in Dept"
+      },
+      {
+        "text": "Inserting an Emp row with a DeptID not present in Dept"
+      },
+      {
+        "text": "Updating an employee's name"
+      },
+      {
+        "text": "Deleting a row from Emp"
+      },
+      {
+        "text": "Deleting a Dept row that has no employees"
+      }
+    ],
+    "answer": 1,
+    "solution": "Risky operations: insert or update in the child, delete or update in the parent."
+  },
+  {
+    "id": "database-concepts-5-14",
+    "detail": "Keys and integrity constraints",
+    "question": "A foreign key column in a table",
+    "options": [
+      {
+        "text": "can never be NULL"
+      },
+      {
+        "text": "may contain duplicate values and NULLs, unless restricted"
+      },
+      {
+        "text": "must be part of the primary key"
+      },
+      {
+        "text": "must always be unique"
+      },
+      {
+        "text": "must have the same name as the referenced column"
+      }
+    ],
+    "answer": 1,
+    "solution": "Many employees can belong to the same department."
+  },
+  {
+    "id": "database-concepts-6-8",
+    "detail": "Functional dependencies and decomposition",
+    "question": "R(A, B, C, D, E) has A → B, B → C, CD → E. The closure of {A} is",
+    "options": [
+      {
+        "text": "{A, B, C, D, E}"
+      },
+      {
+        "text": "{A, B}"
+      },
+      {
+        "text": "{A}"
+      },
+      {
+        "text": "{A, B, C}"
+      },
+      {
+        "text": "{A, B, C, D}"
+      }
+    ],
+    "answer": 3,
+    "solution": "D is missing, so CD → E cannot be applied."
+  },
+  {
+    "id": "database-concepts-6-9",
+    "detail": "Functional dependencies and decomposition",
+    "question": "R(A, B, C, D) has AB → C and C → D. The only candidate key is",
+    "options": [
+      {
+        "text": "BD"
+      },
+      {
+        "text": "A"
+      },
+      {
+        "text": "ABC"
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "AB"
+      }
+    ],
+    "answer": 4,
+    "solution": "A and B never appear on a right side, so both must be in every key."
+  },
+  {
+    "id": "database-concepts-6-10",
+    "detail": "Functional dependencies and decomposition",
+    "question": "Which functional dependency can hold, based on this instance?\n\n```data\nA  B  C\n1  5  7\n1  5  8\n2  6  7\n3  6  9\n```",
+    "options": [
+      {
+        "text": "B → C"
+      },
+      {
+        "text": "C → A"
+      },
+      {
+        "text": "B → A"
+      },
+      {
+        "text": "A → C"
+      },
+      {
+        "text": "A → B"
+      }
+    ],
+    "answer": 4,
+    "solution": "Each A value has one B value. B = 6 has two A values, and C = 7 has two A values."
+  },
+  {
+    "id": "database-concepts-6-11",
+    "detail": "Functional dependencies and decomposition",
+    "question": "From X → YZ we can infer X → Y and X → Z. This is the",
+    "options": [
+      {
+        "text": "union rule"
+      },
+      {
+        "text": "decomposition rule"
+      },
+      {
+        "text": "pseudotransitivity rule"
+      },
+      {
+        "text": "augmentation rule"
+      },
+      {
+        "text": "reflexivity rule"
+      }
+    ],
+    "answer": 1,
+    "solution": "The left side cannot be split this way: XY → Z does not give X → Z."
+  },
+  {
+    "id": "database-concepts-6-12",
+    "detail": "Functional dependencies and decomposition",
+    "question": "R(A, B, C, D) has A → B, B → C, C → A. The number of candidate keys is",
+    "options": [
+      {
+        "text": "1"
       },
       {
         "text": "2"
       },
       {
+        "text": "3"
+      },
+      {
         "text": "4"
+      },
+      {
+        "text": "6"
       }
     ],
     "answer": 2,
-    "solution": "The search goes from the root to the leaf that contains 20 and 30. The next leaf, reached through the leaf link, contains 40 and 50. So 2 leaf nodes are read. The scan stops at 50 because it is past the range.",
-    "sample": true
+    "solution": "D must be in every key: AD, BD and CD."
   },
   {
-    "id": "sample-database-concepts-medium-002",
-    "detail": "Normal forms",
-    "question": "R(A, B, C) has the dependencies A → B and B → C. The only key is A. What is the highest normal form of R?",
+    "id": "database-concepts-6-13",
+    "detail": "Functional dependencies and decomposition",
+    "question": "A decomposition of R into R1 and R2 is lossless if the common attributes",
     "options": [
+      {
+        "text": "form a foreign key in both"
+      },
+      {
+        "text": "are empty"
+      },
+      {
+        "text": "are more than two in number"
+      },
+      {
+        "text": "are non-prime in both"
+      },
+      {
+        "text": "form a super key of R1 or of R2"
+      }
+    ],
+    "answer": 4,
+    "solution": "That is, (R1 ∩ R2) → R1 or (R1 ∩ R2) → R2."
+  },
+  {
+    "id": "database-concepts-6-14",
+    "detail": "Functional dependencies and decomposition",
+    "question": "A non-prime attribute depending on only a part of a candidate key is a",
+    "options": [
+      {
+        "text": "partial dependency"
+      },
+      {
+        "text": "multivalued dependency"
+      },
+      {
+        "text": "transitive dependency"
+      },
+      {
+        "text": "join dependency"
+      },
+      {
+        "text": "trivial dependency"
+      }
+    ],
+    "answer": 0,
+    "solution": "It can occur only when the candidate key is composite."
+  },
+  {
+    "id": "database-concepts-7-8",
+    "detail": "Normal forms",
+    "question": "R(A, B, C, D) has candidate key AB, with AB → D and B → C. The highest normal form of R is",
+    "options": [
+      {
+        "text": "2NF"
+      },
       {
         "text": "1NF"
       },
       {
-        "text": "2NF"
+        "text": "4NF"
+      },
+      {
+        "text": "BCNF"
+      },
+      {
+        "text": "3NF"
+      }
+    ],
+    "answer": 1,
+    "solution": "B → C is a partial dependency, which violates 2NF."
+  },
+  {
+    "id": "database-concepts-7-9",
+    "detail": "Normal forms",
+    "question": "R(A, B, C) has A → B and B → C. The highest normal form of R is",
+    "options": [
+      {
+        "text": "BCNF"
+      },
+      {
+        "text": "1NF"
       },
       {
         "text": "3NF"
       },
       {
+        "text": "4NF"
+      },
+      {
+        "text": "2NF"
+      }
+    ],
+    "answer": 4,
+    "solution": "The key A is a single attribute, so 2NF holds; B → C is transitive."
+  },
+  {
+    "id": "database-concepts-7-10",
+    "detail": "Normal forms",
+    "question": "A relation whose every candidate key is a single attribute, and which is in 1NF, is definitely in",
+    "options": [
+      {
+        "text": "3NF"
+      },
+      {
+        "text": "BCNF"
+      },
+      {
+        "text": "4NF"
+      },
+      {
+        "text": "5NF"
+      },
+      {
+        "text": "2NF"
+      }
+    ],
+    "answer": 4,
+    "solution": "Partial dependency needs a composite candidate key."
+  },
+  {
+    "id": "database-concepts-7-11",
+    "detail": "Normal forms",
+    "question": "R(Student, Subject, Teacher) has (Student, Subject) → Teacher and Teacher → Subject. R is in",
+    "options": [
+      {
+        "text": "2NF but not 3NF"
+      },
+      {
+        "text": "BCNF"
+      },
+      {
+        "text": "3NF but not BCNF"
+      },
+      {
+        "text": "1NF but not 2NF"
+      },
+      {
+        "text": "4NF"
+      }
+    ],
+    "answer": 2,
+    "solution": "Teacher is not a super key, but Subject is prime, so 3NF still holds."
+  },
+  {
+    "id": "database-concepts-7-12",
+    "detail": "Normal forms",
+    "question": "A relation with only two attributes is always in",
+    "options": [
+      {
+        "text": "none of the normal forms"
+      },
+      {
+        "text": "1NF only"
+      },
+      {
+        "text": "2NF but not 3NF"
+      },
+      {
+        "text": "3NF but not BCNF"
+      },
+      {
         "text": "BCNF"
       }
     ],
+    "answer": 4,
+    "solution": "Any non-trivial dependency in it has a key on the left."
+  },
+  {
+    "id": "database-concepts-7-13",
+    "detail": "Normal forms",
+    "question": "A relation is in 3NF if, for every non-trivial X → A,",
+    "options": [
+      {
+        "text": "X is a super key or A is a prime attribute"
+      },
+      {
+        "text": "X is a super key and A is a prime attribute"
+      },
+      {
+        "text": "X is a prime attribute"
+      },
+      {
+        "text": "A is a super key"
+      },
+      {
+        "text": "X is a proper subset of a key"
+      }
+    ],
+    "answer": 0,
+    "solution": "BCNF drops the second option."
+  },
+  {
+    "id": "database-concepts-7-14",
+    "detail": "Normal forms",
+    "question": "Which is the correct order from the least strict to the most strict?",
+    "options": [
+      {
+        "text": "BCNF, 4NF, 3NF, 2NF, 1NF"
+      },
+      {
+        "text": "1NF, 2NF, 3NF, BCNF, 4NF"
+      },
+      {
+        "text": "1NF, 3NF, 2NF, BCNF, 4NF"
+      },
+      {
+        "text": "1NF, 2NF, 3NF, 4NF, BCNF"
+      },
+      {
+        "text": "1NF, 2NF, BCNF, 3NF, 4NF"
+      }
+    ],
     "answer": 1,
-    "solution": "The key A is a single attribute, so there is no partial dependency and R is in 2NF. B → C is a transitive dependency on a non-key attribute, so R is not in 3NF.",
-    "sample": true
+    "solution": "Every BCNF relation is in 3NF, but not the reverse."
+  },
+  {
+    "id": "database-concepts-8-8",
+    "detail": "File organisation and indexing",
+    "question": "How many clustered (physically ordering) indexes can a table have?",
+    "options": [
+      {
+        "text": "At most two"
+      },
+      {
+        "text": "Exactly one per foreign key"
+      },
+      {
+        "text": "Unlimited"
+      },
+      {
+        "text": "One per column"
+      },
+      {
+        "text": "At most one"
+      }
+    ],
+    "answer": 4,
+    "solution": "Rows can be physically ordered in only one way; many secondary indexes are allowed."
+  },
+  {
+    "id": "database-concepts-8-9",
+    "detail": "File organisation and indexing",
+    "question": "A sparse index can be used only when",
+    "options": [
+      {
+        "text": "the index is on a non-ordering field"
+      },
+      {
+        "text": "the data file is sorted on the search key"
+      },
+      {
+        "text": "the data file is a heap"
+      },
+      {
+        "text": "the key has duplicate values"
+      },
+      {
+        "text": "the file is stored in main memory"
+      }
+    ],
+    "answer": 1,
+    "solution": "We locate the largest entry not greater than the key and scan from there."
+  },
+  {
+    "id": "database-concepts-8-10",
+    "detail": "File organisation and indexing",
+    "question": "Block size is 1024 bytes and records are of fixed length 100 bytes with unspanned organisation. The blocking factor is",
+    "options": [
+      {
+        "text": "9"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "11"
+      },
+      {
+        "text": "100"
+      },
+      {
+        "text": "1024"
+      }
+    ],
+    "answer": 1,
+    "solution": "floor(1024 / 100) = 10; 24 bytes per block are wasted."
+  },
+  {
+    "id": "database-concepts-8-11",
+    "detail": "File organisation and indexing",
+    "question": "A file has 30,000 records with a blocking factor of 10. A linear search for a unique key needs, on average, about",
+    "options": [
+      {
+        "text": "3000 block accesses"
+      },
+      {
+        "text": "1500 block accesses"
+      },
+      {
+        "text": "12 block accesses"
+      },
+      {
+        "text": "300 block accesses"
+      },
+      {
+        "text": "30000 block accesses"
+      }
+    ],
+    "answer": 1,
+    "solution": "There are 3000 blocks, and on average half of them are read."
+  },
+  {
+    "id": "database-concepts-8-12",
+    "detail": "File organisation and indexing",
+    "question": "A sorted file occupies 4096 blocks. A binary search on it needs about how many block accesses?",
+    "options": [
+      {
+        "text": "10"
+      },
+      {
+        "text": "12"
+      },
+      {
+        "text": "64"
+      },
+      {
+        "text": "2048"
+      },
+      {
+        "text": "4096"
+      }
+    ],
+    "answer": 1,
+    "solution": "log2(4096) = 12."
+  },
+  {
+    "id": "database-concepts-8-13",
+    "detail": "File organisation and indexing",
+    "question": "Why is a multilevel index used?",
+    "options": [
+      {
+        "text": "To store several tables in one file"
+      },
+      {
+        "text": "To avoid updating the index"
+      },
+      {
+        "text": "To allow duplicate primary keys"
+      },
+      {
+        "text": "To store data without any keys"
+      },
+      {
+        "text": "To reduce the number of block accesses when the index itself is large"
+      }
+    ],
+    "answer": 4,
+    "solution": "An index is built on the index, until the top level fits in one block."
+  },
+  {
+    "id": "database-concepts-8-14",
+    "detail": "File organisation and indexing",
+    "question": "Why is a secondary index on a key field always dense?",
+    "options": [
+      {
+        "text": "It uses hashing"
+      },
+      {
+        "text": "The file has no primary key"
+      },
+      {
+        "text": "The file is not ordered on that field"
+      },
+      {
+        "text": "The field always has duplicates"
+      },
+      {
+        "text": "Secondary indexes are stored in memory"
+      }
+    ],
+    "answer": 2,
+    "solution": "Skipped values could not be located by scanning nearby records."
+  },
+  {
+    "id": "database-concepts-9-8",
+    "detail": "B trees and B+ trees",
+    "question": "In a B tree of order 5 (maximum 5 children), an internal node other than the root must have at least",
+    "options": [
+      {
+        "text": "3 children"
+      },
+      {
+        "text": "4 children"
+      },
+      {
+        "text": "2 children"
+      },
+      {
+        "text": "5 children"
+      },
+      {
+        "text": "1 child"
+      }
+    ],
+    "answer": 0,
+    "solution": "ceil(5/2) = 3 children, that is at least 2 keys."
+  },
+  {
+    "id": "database-concepts-9-9",
+    "detail": "B trees and B+ trees",
+    "question": "Which statement correctly compares B trees and B+ trees?",
+    "options": [
+      {
+        "text": "A B+ tree stores data pointers in internal nodes"
+      },
+      {
+        "text": "In a B tree, all keys are repeated in the leaves"
+      },
+      {
+        "text": "In a B+ tree, some keys appear in both internal and leaf nodes"
+      },
+      {
+        "text": "A B+ tree is not balanced"
+      },
+      {
+        "text": "B tree leaves must be linked, B+ tree leaves are not"
+      }
+    ],
+    "answer": 2,
+    "solution": "In a B tree, each key appears only once."
+  },
+  {
+    "id": "database-concepts-9-10",
+    "detail": "B trees and B+ trees",
+    "question": "The maximum number of keys in a B tree of order 4 with 3 levels (root at level 1) is",
+    "options": [
+      {
+        "text": "21"
+      },
+      {
+        "text": "48"
+      },
+      {
+        "text": "63"
+      },
+      {
+        "text": "64"
+      },
+      {
+        "text": "255"
+      }
+    ],
+    "answer": 2,
+    "solution": "21 nodes x 3 keys = 4 x 4 x 4 − 1."
+  },
+  {
+    "id": "database-concepts-9-11",
+    "detail": "B trees and B+ trees",
+    "question": "When a key is inserted into a full node of a B tree,",
+    "options": [
+      {
+        "text": "the node splits and the middle key moves up to the parent"
+      },
+      {
+        "text": "the node is linked to an overflow bucket"
+      },
+      {
+        "text": "the smallest key is deleted"
+      },
+      {
+        "text": "the key is rejected"
+      },
+      {
+        "text": "the tree is rebuilt completely"
+      }
+    ],
+    "answer": 0,
+    "solution": "If the split reaches the root, the height increases by one."
+  },
+  {
+    "id": "database-concepts-9-12",
+    "detail": "B trees and B+ trees",
+    "question": "When a leaf node of a B+ tree splits, the separating key is",
+    "options": [
+      {
+        "text": "placed in an overflow page"
+      },
+      {
+        "text": "deleted from the tree"
+      },
+      {
+        "text": "stored only in the root"
+      },
+      {
+        "text": "moved up and removed from the leaf"
+      },
+      {
+        "text": "copied up to the parent and kept in the leaf"
+      }
+    ],
+    "answer": 4,
+    "solution": "When an internal node splits, the key is moved up, not copied."
+  },
+  {
+    "id": "database-concepts-9-13",
+    "detail": "B trees and B+ trees",
+    "question": "For the same block size, a B+ tree is usually shorter than a B tree because its internal nodes",
+    "options": [
+      {
+        "text": "have fewer children"
+      },
+      {
+        "text": "are stored in memory"
+      },
+      {
+        "text": "hold no data pointers, so more keys fit"
+      },
+      {
+        "text": "hold more data records"
+      },
+      {
+        "text": "are compressed by hashing"
+      }
+    ],
+    "answer": 2,
+    "solution": "Higher fan-out means fewer levels."
+  },
+  {
+    "id": "database-concepts-9-14",
+    "detail": "B trees and B+ trees",
+    "question": "After a deletion, a B tree node has fewer than the minimum number of keys. The tree is repaired by",
+    "options": [
+      {
+        "text": "adding dummy keys"
+      },
+      {
+        "text": "rotating to the root always"
+      },
+      {
+        "text": "splitting the node"
+      },
+      {
+        "text": "increasing the order"
+      },
+      {
+        "text": "borrowing from a sibling or merging with it"
+      }
+    ],
+    "answer": 4,
+    "solution": "Merging may reach the root and reduce the height by one."
+  },
+  {
+    "id": "database-concepts-10-8",
+    "detail": "Transactions",
+    "question": "Which pair of operations conflicts?",
+    "options": [
+      {
+        "text": "r1(X) and w2(X)"
+      },
+      {
+        "text": "w1(X) and w2(Y)"
+      },
+      {
+        "text": "r1(X) and w1(X)"
+      },
+      {
+        "text": "r1(X) and w2(Y)"
+      },
+      {
+        "text": "r1(X) and r2(X)"
+      }
+    ],
+    "answer": 0,
+    "solution": "Conflict needs different transactions, the same data item and at least one write."
+  },
+  {
+    "id": "database-concepts-10-9",
+    "detail": "Transactions",
+    "question": "Reading data written by a transaction that has not yet committed is called",
+    "options": [
+      {
+        "text": "an unrepeatable read"
+      },
+      {
+        "text": "a lost update"
+      },
+      {
+        "text": "a blind write"
+      },
+      {
+        "text": "a phantom read"
+      },
+      {
+        "text": "a dirty read"
+      }
+    ],
+    "answer": 4,
+    "solution": "If the writer aborts, the reader has used a value that never officially existed."
+  },
+  {
+    "id": "database-concepts-10-10",
+    "detail": "Transactions",
+    "question": "T1 reads X, T2 updates X and commits, and T1 reads X again and gets a different value. This is",
+    "options": [
+      {
+        "text": "a lost update"
+      },
+      {
+        "text": "an unrepeatable read"
+      },
+      {
+        "text": "a dirty read"
+      },
+      {
+        "text": "a deadlock"
+      },
+      {
+        "text": "a phantom read"
+      }
+    ],
+    "answer": 1,
+    "solution": "The second value is committed, so it is not a dirty read."
+  },
+  {
+    "id": "database-concepts-10-11",
+    "detail": "Transactions",
+    "question": "A schedule is conflict serialisable if and only if its precedence graph",
+    "options": [
+      {
+        "text": "has no cycle"
+      },
+      {
+        "text": "has only one node"
+      },
+      {
+        "text": "has a cycle"
+      },
+      {
+        "text": "has no edges"
+      },
+      {
+        "text": "is a complete graph"
+      }
+    ],
+    "answer": 0,
+    "solution": "A topological order of the graph gives an equivalent serial schedule."
+  },
+  {
+    "id": "database-concepts-10-12",
+    "detail": "Transactions",
+    "question": "T1 and T2 both read X = 100. T1 writes X = 150, then T2 writes X = 120. T1's change disappears. This is",
+    "options": [
+      {
+        "text": "cascading rollback"
+      },
+      {
+        "text": "the dirty read problem"
+      },
+      {
+        "text": "starvation"
+      },
+      {
+        "text": "the phantom problem"
+      },
+      {
+        "text": "the lost update problem"
+      }
+    ],
+    "answer": 4,
+    "solution": "T2 overwrites X without seeing T1's value."
+  },
+  {
+    "id": "database-concepts-10-13",
+    "detail": "Transactions",
+    "question": "A transaction repeats a query with the same condition and finds extra rows inserted by another transaction. This is",
+    "options": [
+      {
+        "text": "a dirty read"
+      },
+      {
+        "text": "a cascading abort"
+      },
+      {
+        "text": "a phantom read"
+      },
+      {
+        "text": "a write skew only"
+      },
+      {
+        "text": "a lost update"
+      }
+    ],
+    "answer": 2,
+    "solution": "Unrepeatable read concerns changed rows; phantom concerns new or missing rows."
+  },
+  {
+    "id": "database-concepts-10-14",
+    "detail": "Transactions",
+    "question": "The number of different serial schedules possible with 4 transactions is",
+    "options": [
+      {
+        "text": "4"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "16"
+      },
+      {
+        "text": "24"
+      },
+      {
+        "text": "64"
+      }
+    ],
+    "answer": 3,
+    "solution": "4! orders."
+  },
+  {
+    "id": "database-concepts-11-8",
+    "detail": "Concurrency control",
+    "question": "Basic two-phase locking guarantees",
+    "options": [
+      {
+        "text": "conflict serialisability, but not freedom from deadlock"
+      },
+      {
+        "text": "both serialisability and freedom from deadlock"
+      },
+      {
+        "text": "only cascadeless schedules"
+      },
+      {
+        "text": "freedom from deadlock, but not serialisability"
+      },
+      {
+        "text": "neither serialisability nor freedom from deadlock"
+      }
+    ],
+    "answer": 0,
+    "solution": "It also does not prevent cascading rollbacks."
+  },
+  {
+    "id": "database-concepts-11-9",
+    "detail": "Concurrency control",
+    "question": "In strict two-phase locking, a transaction holds",
+    "options": [
+      {
+        "text": "only its shared locks until commit or abort"
+      },
+      {
+        "text": "no lock after the first write"
+      },
+      {
+        "text": "all its exclusive locks until commit or abort"
+      },
+      {
+        "text": "locks only while reading"
+      },
+      {
+        "text": "every lock from the start of the database"
+      }
+    ],
+    "answer": 2,
+    "solution": "This avoids cascading rollback. Rigorous 2PL holds all locks, S and X, until the end."
+  },
+  {
+    "id": "database-concepts-11-10",
+    "detail": "Concurrency control",
+    "question": "Conservative (static) two-phase locking avoids deadlock by",
+    "options": [
+      {
+        "text": "using only shared locks"
+      },
+      {
+        "text": "never locking any item"
+      },
+      {
+        "text": "aborting every second transaction"
+      },
+      {
+        "text": "acquiring all needed locks before execution starts"
+      },
+      {
+        "text": "releasing each lock immediately after use"
+      }
+    ],
+    "answer": 3,
+    "solution": "A transaction never waits while holding locks, so there is no hold and wait."
+  },
+  {
+    "id": "database-concepts-11-11",
+    "detail": "Concurrency control",
+    "question": "In the wait-die scheme, when an older transaction requests an item held by a younger one, the older transaction",
+    "options": [
+      {
+        "text": "waits"
+      },
+      {
+        "text": "rolls back the younger one"
+      },
+      {
+        "text": "takes the lock immediately"
+      },
+      {
+        "text": "is rolled back"
+      },
+      {
+        "text": "commits"
+      }
+    ],
+    "answer": 0,
+    "solution": "A younger requester dies (is rolled back) and restarts with its original timestamp."
+  },
+  {
+    "id": "database-concepts-11-12",
+    "detail": "Concurrency control",
+    "question": "In the wound-wait scheme, when an older transaction requests an item held by a younger one,",
+    "options": [
+      {
+        "text": "the older transaction waits"
+      },
+      {
+        "text": "the older transaction is rolled back"
+      },
+      {
+        "text": "the younger transaction is rolled back"
+      },
+      {
+        "text": "both share the lock"
+      },
+      {
+        "text": "both are rolled back"
+      }
+    ],
+    "answer": 2,
+    "solution": "The older one wounds the younger; a younger requester waits."
+  },
+  {
+    "id": "database-concepts-11-13",
+    "detail": "Concurrency control",
+    "question": "The phases of optimistic (validation-based) concurrency control, in order, are",
+    "options": [
+      {
+        "text": "growing, shrinking, commit"
+      },
+      {
+        "text": "write, validation, read"
+      },
+      {
+        "text": "validation, read, write"
+      },
+      {
+        "text": "read, validation, write"
+      },
+      {
+        "text": "lock, read, unlock"
+      }
+    ],
+    "answer": 3,
+    "solution": "It works well when conflicts are rare."
+  },
+  {
+    "id": "database-concepts-11-14",
+    "detail": "Concurrency control",
+    "question": "Which is the lowest SQL isolation level that prevents dirty reads?",
+    "options": [
+      {
+        "text": "REPEATABLE READ"
+      },
+      {
+        "text": "SERIALIZABLE"
+      },
+      {
+        "text": "READ UNCOMMITTED"
+      },
+      {
+        "text": "READ COMMITTED"
+      },
+      {
+        "text": "None of these"
+      }
+    ],
+    "answer": 3,
+    "solution": "REPEATABLE READ also stops unrepeatable reads, and SERIALIZABLE also stops phantoms."
   }
 ]

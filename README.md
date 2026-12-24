@@ -34,7 +34,7 @@ npm run build      # check and build into dist/
 - `answer` starts at 0, so 0 is A and 1 is B.
 - `detail` must match the syllabus text. Images are optional, and options can also have an `image`.
 - Never change an `id` after publishing, because students' saved answers use it.
-- Text can use `` `code` ``, code blocks with three backticks, `**bold**`, maths as `\( x^2 \)`, and tables whose lines start with `|`.
+- Text can use `` `code` ``, code blocks with three backticks, `**bold**`, subscripts as `_{x}`, maths as `\( x^2 \)`, and tables whose lines start with `|`.
 - Questions with `"sample": true` are placeholders to replace.
 
 ## Hosting on Cloudflare Pages

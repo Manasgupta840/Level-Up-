@@ -1,46 +1,1850 @@
 [
   {
-    "id": "sample-database-concepts-easy-001",
-    "detail": "Normal forms",
-    "question": "A relation is in first normal form (1NF) when:",
+    "id": "database-concepts-1-1",
+    "detail": "Database basics and relational model",
+    "question": "The number of attributes (columns) in a relation is called its",
     "options": [
       {
-        "text": "it has no foreign keys"
+        "text": "schema"
       },
       {
-        "text": "every attribute holds only atomic values"
+        "text": "degree"
       },
       {
-        "text": "it has only one candidate key"
+        "text": "instance"
       },
       {
-        "text": "it has no `NULL` values"
+        "text": "cardinality"
+      },
+      {
+        "text": "domain"
       }
     ],
     "answer": 1,
-    "solution": "1NF requires each attribute value to be atomic, which means no repeating groups or lists inside a cell.",
-    "sample": true
+    "solution": "Cardinality is the number of tuples (rows)."
   },
   {
-    "id": "sample-database-concepts-easy-002",
-    "detail": "Integrity constraints",
-    "question": "Which constraint says that a primary key cannot be `NULL`?",
+    "id": "database-concepts-1-2",
+    "detail": "Database basics and relational model",
+    "question": "The number of tuples present in a relation is called its",
     "options": [
       {
-        "text": "Entity integrity"
+        "text": "arity"
       },
       {
-        "text": "Referential integrity"
+        "text": "domain"
       },
       {
-        "text": "Domain integrity"
+        "text": "degree"
       },
       {
-        "text": "User-defined integrity"
+        "text": "key"
+      },
+      {
+        "text": "cardinality"
+      }
+    ],
+    "answer": 4,
+    "solution": "It changes with inserts and deletes; the degree changes only when the schema changes."
+  },
+  {
+    "id": "database-concepts-1-3",
+    "detail": "Database basics and relational model",
+    "question": "The relational model was proposed by",
+    "options": [
+      {
+        "text": "James Gosling"
+      },
+      {
+        "text": "Charles Bachman"
+      },
+      {
+        "text": "E. F. Codd"
+      },
+      {
+        "text": "Peter Chen"
+      },
+      {
+        "text": "Dennis Ritchie"
+      }
+    ],
+    "answer": 2,
+    "solution": "Codd published it in 1970; Peter Chen proposed the ER model in 1976."
+  },
+  {
+    "id": "database-concepts-1-4",
+    "detail": "Database basics and relational model",
+    "question": "The set of permitted values for an attribute is called its",
+    "options": [
+      {
+        "text": "tuple"
+      },
+      {
+        "text": "domain"
+      },
+      {
+        "text": "degree"
+      },
+      {
+        "text": "index"
+      },
+      {
+        "text": "relation"
+      }
+    ],
+    "answer": 1,
+    "solution": "Example: the domain of Month is 1 to 12."
+  },
+  {
+    "id": "database-concepts-1-5",
+    "detail": "Database basics and relational model",
+    "question": "In the relational model, a row of a table is formally called a",
+    "options": [
+      {
+        "text": "attribute"
+      },
+      {
+        "text": "domain"
+      },
+      {
+        "text": "schema"
+      },
+      {
+        "text": "field"
+      },
+      {
+        "text": "tuple"
+      }
+    ],
+    "answer": 4,
+    "solution": "A column is an attribute and the table itself is a relation."
+  },
+  {
+    "id": "database-concepts-1-6",
+    "detail": "Database basics and relational model",
+    "question": "Compared with a traditional file system, a DBMS mainly helps in",
+    "options": [
+      {
+        "text": "storing only text data"
+      },
+      {
+        "text": "eliminating all user access control"
+      },
+      {
+        "text": "avoiding the use of any software"
+      },
+      {
+        "text": "reducing data redundancy and inconsistency"
+      },
+      {
+        "text": "removing the need for storage"
+      }
+    ],
+    "answer": 3,
+    "solution": "It also offers concurrent access, security and recovery."
+  },
+  {
+    "id": "database-concepts-1-7",
+    "detail": "Database basics and relational model",
+    "question": "In the three-schema architecture, the level that describes how data is physically stored is the",
+    "options": [
+      {
+        "text": "view level"
+      },
+      {
+        "text": "conceptual level"
+      },
+      {
+        "text": "user level"
+      },
+      {
+        "text": "external level"
+      },
+      {
+        "text": "internal level"
+      }
+    ],
+    "answer": 4,
+    "solution": "External = user views, conceptual = logical structure, internal = storage."
+  },
+  {
+    "id": "database-concepts-2-1",
+    "detail": "ER model",
+    "question": "In an ER diagram, an entity set is represented by a",
+    "options": [
+      {
+        "text": "diamond"
+      },
+      {
+        "text": "line"
+      },
+      {
+        "text": "ellipse"
+      },
+      {
+        "text": "rectangle"
+      },
+      {
+        "text": "triangle"
+      }
+    ],
+    "answer": 3,
+    "solution": "Ellipse = attribute, diamond = relationship."
+  },
+  {
+    "id": "database-concepts-2-2",
+    "detail": "ER model",
+    "question": "In an ER diagram, a relationship set is represented by a",
+    "options": [
+      {
+        "text": "diamond"
+      },
+      {
+        "text": "double ellipse"
+      },
+      {
+        "text": "rectangle"
+      },
+      {
+        "text": "ellipse"
+      },
+      {
+        "text": "dashed line"
       }
     ],
     "answer": 0,
-    "solution": "Entity integrity requires primary key values to be unique and not `NULL`. Referential integrity is about foreign keys.",
-    "sample": true
+    "solution": "A double diamond shows the identifying relationship of a weak entity."
+  },
+  {
+    "id": "database-concepts-2-3",
+    "detail": "ER model",
+    "question": "A multivalued attribute, such as phone numbers, is drawn as",
+    "options": [
+      {
+        "text": "a double ellipse"
+      },
+      {
+        "text": "a dashed ellipse"
+      },
+      {
+        "text": "an underlined ellipse"
+      },
+      {
+        "text": "a double rectangle"
+      },
+      {
+        "text": "a diamond"
+      }
+    ],
+    "answer": 0,
+    "solution": "Dashed = derived, underlined = key."
+  },
+  {
+    "id": "database-concepts-2-4",
+    "detail": "ER model",
+    "question": "Age calculated from date of birth is an example of a",
+    "options": [
+      {
+        "text": "key attribute"
+      },
+      {
+        "text": "multivalued attribute"
+      },
+      {
+        "text": "composite attribute"
+      },
+      {
+        "text": "stored attribute"
+      },
+      {
+        "text": "derived attribute"
+      }
+    ],
+    "answer": 4,
+    "solution": "Date of birth is the stored attribute."
+  },
+  {
+    "id": "database-concepts-2-5",
+    "detail": "ER model",
+    "question": "An entity that does not have a key of its own is called a",
+    "options": [
+      {
+        "text": "derived entity"
+      },
+      {
+        "text": "strong entity"
+      },
+      {
+        "text": "composite entity"
+      },
+      {
+        "text": "recursive entity"
+      },
+      {
+        "text": "weak entity"
+      }
+    ],
+    "answer": 4,
+    "solution": "It is drawn as a double rectangle and depends on an owner entity."
+  },
+  {
+    "id": "database-concepts-2-6",
+    "detail": "ER model",
+    "question": "The number of entity types taking part in a relationship is called its",
+    "options": [
+      {
+        "text": "degree"
+      },
+      {
+        "text": "participation"
+      },
+      {
+        "text": "cardinality ratio"
+      },
+      {
+        "text": "arity of the key"
+      },
+      {
+        "text": "domain"
+      }
+    ],
+    "answer": 0,
+    "solution": "2 = binary, 3 = ternary."
+  },
+  {
+    "id": "database-concepts-2-7",
+    "detail": "ER model",
+    "question": "In an ER diagram, the name of a key attribute is",
+    "options": [
+      {
+        "text": "drawn with a dashed ellipse"
+      },
+      {
+        "text": "drawn in a double ellipse"
+      },
+      {
+        "text": "drawn in a rectangle"
+      },
+      {
+        "text": "underlined"
+      },
+      {
+        "text": "written in brackets"
+      }
+    ],
+    "answer": 3,
+    "solution": "A partial key of a weak entity has a dashed underline."
+  },
+  {
+    "id": "database-concepts-3-1",
+    "detail": "Relational algebra",
+    "question": "Which relational algebra operator chooses rows that satisfy a condition?",
+    "options": [
+      {
+        "text": "σ (selection)"
+      },
+      {
+        "text": "π (projection)"
+      },
+      {
+        "text": "÷ (division)"
+      },
+      {
+        "text": "ρ (rename)"
+      },
+      {
+        "text": "× (Cartesian product)"
+      }
+    ],
+    "answer": 0,
+    "solution": "Do not confuse it with SQL's SELECT clause, which corresponds to projection."
+  },
+  {
+    "id": "database-concepts-3-2",
+    "detail": "Relational algebra",
+    "question": "The projection operator (π) in relational algebra",
+    "options": [
+      {
+        "text": "selects columns and removes duplicate rows"
+      },
+      {
+        "text": "combines two tables"
+      },
+      {
+        "text": "sorts the tuples"
+      },
+      {
+        "text": "renames a relation"
+      },
+      {
+        "text": "selects rows and keeps duplicates"
+      }
+    ],
+    "answer": 0,
+    "solution": "The result is a set, unlike SQL SELECT without DISTINCT."
+  },
+  {
+    "id": "database-concepts-3-3",
+    "detail": "Relational algebra",
+    "question": "Which of these is NOT a fundamental (basic) relational algebra operation?",
+    "options": [
+      {
+        "text": "Projection"
+      },
+      {
+        "text": "Intersection"
+      },
+      {
+        "text": "Selection"
+      },
+      {
+        "text": "Set difference"
+      },
+      {
+        "text": "Union"
+      }
+    ],
+    "answer": 1,
+    "solution": "The basic set is σ, π, ∪, −, × and ρ; intersection, join and division can be derived."
+  },
+  {
+    "id": "database-concepts-3-4",
+    "detail": "Relational algebra",
+    "question": "For R ∪ S to be valid, R and S must",
+    "options": [
+      {
+        "text": "have the same number of attributes with compatible domains"
+      },
+      {
+        "text": "share a common primary key"
+      },
+      {
+        "text": "have the same number of tuples"
+      },
+      {
+        "text": "have different attribute names"
+      },
+      {
+        "text": "have no tuples in common"
+      }
+    ],
+    "answer": 0,
+    "solution": "This is union compatibility; it is also required for ∩ and −."
+  },
+  {
+    "id": "database-concepts-3-5",
+    "detail": "Relational algebra",
+    "question": "The symbol ρ in relational algebra denotes",
+    "options": [
+      {
+        "text": "selection"
+      },
+      {
+        "text": "outer join"
+      },
+      {
+        "text": "division"
+      },
+      {
+        "text": "projection"
+      },
+      {
+        "text": "rename"
+      }
+    ],
+    "answer": 4,
+    "solution": "It is needed, for example, when a relation is joined with itself."
+  },
+  {
+    "id": "database-concepts-3-6",
+    "detail": "Relational algebra",
+    "question": "If R has 5 tuples and S has 4 tuples, then R × S has",
+    "options": [
+      {
+        "text": "20 tuples"
+      },
+      {
+        "text": "4 tuples"
+      },
+      {
+        "text": "1 tuple"
+      },
+      {
+        "text": "5 tuples"
+      },
+      {
+        "text": "9 tuples"
+      }
+    ],
+    "answer": 0,
+    "solution": "Each tuple of R is paired with each tuple of S."
+  },
+  {
+    "id": "database-concepts-3-7",
+    "detail": "Relational algebra",
+    "question": "Relational algebra is a",
+    "options": [
+      {
+        "text": "non-procedural query language"
+      },
+      {
+        "text": "procedural query language"
+      },
+      {
+        "text": "data definition language"
+      },
+      {
+        "text": "transaction control language"
+      },
+      {
+        "text": "host programming language"
+      }
+    ],
+    "answer": 1,
+    "solution": "It specifies the sequence of operations; relational calculus is non-procedural."
+  },
+  {
+    "id": "database-concepts-4-1",
+    "detail": "Tuple and domain relational calculus",
+    "question": "Tuple relational calculus is",
+    "options": [
+      {
+        "text": "a data definition language"
+      },
+      {
+        "text": "an object-oriented language"
+      },
+      {
+        "text": "non-procedural (declarative)"
+      },
+      {
+        "text": "a storage structure"
+      },
+      {
+        "text": "procedural"
+      }
+    ],
+    "answer": 2,
+    "solution": "It states what is required, not how to obtain it."
+  },
+  {
+    "id": "database-concepts-4-2",
+    "detail": "Tuple and domain relational calculus",
+    "question": "The general form of a tuple relational calculus query is",
+    "options": [
+      {
+        "text": "{ t | P(t) }"
+      },
+      {
+        "text": "P ÷ t"
+      },
+      {
+        "text": "π_{t}(P)"
+      },
+      {
+        "text": "t ⋈ P"
+      },
+      {
+        "text": "σ_{P}(t)"
+      }
+    ],
+    "answer": 0,
+    "solution": "It returns all tuples t for which predicate P is true."
+  },
+  {
+    "id": "database-concepts-4-3",
+    "detail": "Tuple and domain relational calculus",
+    "question": "In relational calculus, the symbol ∃ means",
+    "options": [
+      {
+        "text": "belongs to"
+      },
+      {
+        "text": "for all"
+      },
+      {
+        "text": "implies"
+      },
+      {
+        "text": "there exists"
+      },
+      {
+        "text": "not"
+      }
+    ],
+    "answer": 3,
+    "solution": "It is the existential quantifier."
+  },
+  {
+    "id": "database-concepts-4-4",
+    "detail": "Tuple and domain relational calculus",
+    "question": "The universal quantifier is represented by",
+    "options": [
+      {
+        "text": "∈"
+      },
+      {
+        "text": "∃"
+      },
+      {
+        "text": "∀"
+      },
+      {
+        "text": "¬"
+      },
+      {
+        "text": "∧"
+      }
+    ],
+    "answer": 2,
+    "solution": "It is read as \"for all\"."
+  },
+  {
+    "id": "database-concepts-4-5",
+    "detail": "Tuple and domain relational calculus",
+    "question": "In tuple relational calculus, variables range over",
+    "options": [
+      {
+        "text": "files"
+      },
+      {
+        "text": "tuples of relations"
+      },
+      {
+        "text": "single attribute values"
+      },
+      {
+        "text": "databases"
+      },
+      {
+        "text": "indexes"
+      }
+    ],
+    "answer": 1,
+    "solution": "For example, t ∈ Employee."
+  },
+  {
+    "id": "database-concepts-4-6",
+    "detail": "Tuple and domain relational calculus",
+    "question": "In domain relational calculus, variables range over",
+    "options": [
+      {
+        "text": "whole relations"
+      },
+      {
+        "text": "keys only"
+      },
+      {
+        "text": "schemas"
+      },
+      {
+        "text": "values of attribute domains"
+      },
+      {
+        "text": "whole tuples"
+      }
+    ],
+    "answer": 3,
+    "solution": "Its form is { <x, y> | P(x, y) }."
+  },
+  {
+    "id": "database-concepts-4-7",
+    "detail": "Tuple and domain relational calculus",
+    "question": "Relational calculus is based on",
+    "options": [
+      {
+        "text": "differential calculus"
+      },
+      {
+        "text": "number theory"
+      },
+      {
+        "text": "first-order predicate logic"
+      },
+      {
+        "text": "graph theory"
+      },
+      {
+        "text": "lambda calculus"
+      }
+    ],
+    "answer": 2,
+    "solution": "Relational algebra is based on set theory."
+  },
+  {
+    "id": "database-concepts-5-1",
+    "detail": "Keys and integrity constraints",
+    "question": "A primary key must be",
+    "options": [
+      {
+        "text": "unique but may be null"
+      },
+      {
+        "text": "a foreign key as well"
+      },
+      {
+        "text": "unique and not null"
+      },
+      {
+        "text": "a single column only"
+      },
+      {
+        "text": "numeric only"
+      }
+    ],
+    "answer": 2,
+    "solution": "It can consist of more than one column."
+  },
+  {
+    "id": "database-concepts-5-2",
+    "detail": "Keys and integrity constraints",
+    "question": "The rule that no primary key attribute can be NULL is called",
+    "options": [
+      {
+        "text": "entity integrity"
+      },
+      {
+        "text": "referential integrity"
+      },
+      {
+        "text": "key independence"
+      },
+      {
+        "text": "user-defined integrity"
+      },
+      {
+        "text": "domain integrity"
+      }
+    ],
+    "answer": 0,
+    "solution": "Without it, some rows could not be identified."
+  },
+  {
+    "id": "database-concepts-5-3",
+    "detail": "Keys and integrity constraints",
+    "question": "Referential integrity is enforced using a",
+    "options": [
+      {
+        "text": "default value"
+      },
+      {
+        "text": "foreign key"
+      },
+      {
+        "text": "check constraint"
+      },
+      {
+        "text": "primary key only"
+      },
+      {
+        "text": "index"
+      }
+    ],
+    "answer": 1,
+    "solution": "A foreign key value must exist in the referenced table or be NULL."
+  },
+  {
+    "id": "database-concepts-5-4",
+    "detail": "Keys and integrity constraints",
+    "question": "A minimal super key is called a",
+    "options": [
+      {
+        "text": "composite key"
+      },
+      {
+        "text": "secondary key"
+      },
+      {
+        "text": "foreign key"
+      },
+      {
+        "text": "candidate key"
+      },
+      {
+        "text": "partial key"
+      }
+    ],
+    "answer": 3,
+    "solution": "Minimal means that no attribute can be removed without losing uniqueness."
+  },
+  {
+    "id": "database-concepts-5-5",
+    "detail": "Keys and integrity constraints",
+    "question": "How many primary keys can a table have?",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "one per column"
+      },
+      {
+        "text": "0 to 5"
+      },
+      {
+        "text": "unlimited"
+      }
+    ],
+    "answer": 1,
+    "solution": "There may be several candidate keys, but only one is chosen as primary."
+  },
+  {
+    "id": "database-concepts-5-6",
+    "detail": "Keys and integrity constraints",
+    "question": "Candidate keys that are not chosen as the primary key are called",
+    "options": [
+      {
+        "text": "partial keys"
+      },
+      {
+        "text": "alternate keys"
+      },
+      {
+        "text": "super keys only"
+      },
+      {
+        "text": "surrogate keys"
+      },
+      {
+        "text": "foreign keys"
+      }
+    ],
+    "answer": 1,
+    "solution": "Example: PAN when EmpID is the primary key."
+  },
+  {
+    "id": "database-concepts-5-7",
+    "detail": "Keys and integrity constraints",
+    "question": "A key made up of two or more attributes is called a",
+    "options": [
+      {
+        "text": "simple key"
+      },
+      {
+        "text": "surrogate key"
+      },
+      {
+        "text": "foreign key"
+      },
+      {
+        "text": "composite key"
+      },
+      {
+        "text": "natural key"
+      }
+    ],
+    "answer": 3,
+    "solution": "Example: (StudentID, CourseID) in an enrolment table."
+  },
+  {
+    "id": "database-concepts-6-1",
+    "detail": "Functional dependencies and decomposition",
+    "question": "The functional dependency X → Y means that",
+    "options": [
+      {
+        "text": "Y determines X"
+      },
+      {
+        "text": "X and Y are always equal"
+      },
+      {
+        "text": "tuples having equal X values must have equal Y values"
+      },
+      {
+        "text": "X is a subset of Y"
+      },
+      {
+        "text": "tuples having equal Y values must have equal X values"
+      }
+    ],
+    "answer": 2,
+    "solution": "X is the determinant and Y is the dependent."
+  },
+  {
+    "id": "database-concepts-6-2",
+    "detail": "Functional dependencies and decomposition",
+    "question": "The functional dependency X → Y is trivial when",
+    "options": [
+      {
+        "text": "Y is a prime attribute"
+      },
+      {
+        "text": "X is a subset of Y"
+      },
+      {
+        "text": "X is a candidate key"
+      },
+      {
+        "text": "Y is a subset of X"
+      },
+      {
+        "text": "X and Y have no common attribute"
+      }
+    ],
+    "answer": 3,
+    "solution": "Example: {A, B} → A."
+  },
+  {
+    "id": "database-concepts-6-3",
+    "detail": "Functional dependencies and decomposition",
+    "question": "Which of these is NOT one of the three basic Armstrong's axioms?",
+    "options": [
+      {
+        "text": "Augmentation"
+      },
+      {
+        "text": "Union"
+      },
+      {
+        "text": "Transitivity"
+      },
+      {
+        "text": "Reflexivity"
+      },
+      {
+        "text": "All of these are basic axioms"
+      }
+    ],
+    "answer": 1,
+    "solution": "Union, decomposition and pseudotransitivity are derived rules."
+  },
+  {
+    "id": "database-concepts-6-4",
+    "detail": "Functional dependencies and decomposition",
+    "question": "If A → B and B → C, then A → C. This rule is called",
+    "options": [
+      {
+        "text": "union"
+      },
+      {
+        "text": "transitivity"
+      },
+      {
+        "text": "augmentation"
+      },
+      {
+        "text": "reflexivity"
+      },
+      {
+        "text": "decomposition"
+      }
+    ],
+    "answer": 1,
+    "solution": "It is the basis of transitive dependency in 3NF."
+  },
+  {
+    "id": "database-concepts-6-5",
+    "detail": "Functional dependencies and decomposition",
+    "question": "An attribute that is part of some candidate key is called",
+    "options": [
+      {
+        "text": "a derived attribute"
+      },
+      {
+        "text": "a non-prime attribute"
+      },
+      {
+        "text": "a trivial attribute"
+      },
+      {
+        "text": "a prime attribute"
+      },
+      {
+        "text": "a foreign attribute"
+      }
+    ],
+    "answer": 3,
+    "solution": "All other attributes are non-prime."
+  },
+  {
+    "id": "database-concepts-6-6",
+    "detail": "Functional dependencies and decomposition",
+    "question": "X is a super key of R if the closure of X (written X+)",
+    "options": [
+      {
+        "text": "contains all attributes of R"
+      },
+      {
+        "text": "contains no prime attribute"
+      },
+      {
+        "text": "contains only X"
+      },
+      {
+        "text": "contains at least half of the attributes"
+      },
+      {
+        "text": "is empty"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is a candidate key if, in addition, no proper subset of X has this property."
+  },
+  {
+    "id": "database-concepts-6-7",
+    "detail": "Functional dependencies and decomposition",
+    "question": "If a new course cannot be recorded until some student enrols in it, the table suffers from",
+    "options": [
+      {
+        "text": "a phantom problem"
+      },
+      {
+        "text": "an insertion anomaly"
+      },
+      {
+        "text": "a deletion anomaly"
+      },
+      {
+        "text": "a deadlock"
+      },
+      {
+        "text": "an update anomaly"
+      }
+    ],
+    "answer": 1,
+    "solution": "Redundant designs also cause update and deletion anomalies."
+  },
+  {
+    "id": "database-concepts-7-1",
+    "detail": "Normal forms",
+    "question": "A relation is in first normal form (1NF) if",
+    "options": [
+      {
+        "text": "it has no transitive dependency"
+      },
+      {
+        "text": "it has no foreign key"
+      },
+      {
+        "text": "it has no partial dependency"
+      },
+      {
+        "text": "every determinant is a super key"
+      },
+      {
+        "text": "every attribute contains only atomic values"
+      }
+    ],
+    "answer": 4,
+    "solution": "No repeating groups or lists in a cell."
+  },
+  {
+    "id": "database-concepts-7-2",
+    "detail": "Normal forms",
+    "question": "A relation in 1NF is in 2NF if it has no",
+    "options": [
+      {
+        "text": "multivalued dependency"
+      },
+      {
+        "text": "composite key"
+      },
+      {
+        "text": "partial dependency of non-prime attributes"
+      },
+      {
+        "text": "transitive dependency"
+      },
+      {
+        "text": "foreign key"
+      }
+    ],
+    "answer": 2,
+    "solution": "Every non-prime attribute must depend on the whole of each candidate key."
+  },
+  {
+    "id": "database-concepts-7-3",
+    "detail": "Normal forms",
+    "question": "Third normal form (3NF) removes",
+    "options": [
+      {
+        "text": "primary keys"
+      },
+      {
+        "text": "atomic values"
+      },
+      {
+        "text": "all foreign keys"
+      },
+      {
+        "text": "join dependencies"
+      },
+      {
+        "text": "transitive dependencies"
+      }
+    ],
+    "answer": 4,
+    "solution": "Example: EmpID → DeptID → DeptName."
+  },
+  {
+    "id": "database-concepts-7-4",
+    "detail": "Normal forms",
+    "question": "In BCNF, for every non-trivial functional dependency X → Y,",
+    "options": [
+      {
+        "text": "X must be a non-prime attribute"
+      },
+      {
+        "text": "X must be a super key"
+      },
+      {
+        "text": "Y must be a super key"
+      },
+      {
+        "text": "Y must be a foreign key"
+      },
+      {
+        "text": "X must be a single attribute"
+      }
+    ],
+    "answer": 1,
+    "solution": "It is a stricter version of 3NF."
+  },
+  {
+    "id": "database-concepts-7-5",
+    "detail": "Normal forms",
+    "question": "Fourth normal form (4NF) deals with",
+    "options": [
+      {
+        "text": "join dependencies"
+      },
+      {
+        "text": "transitive dependencies"
+      },
+      {
+        "text": "atomic values"
+      },
+      {
+        "text": "partial dependencies"
+      },
+      {
+        "text": "multivalued dependencies"
+      }
+    ],
+    "answer": 4,
+    "solution": "5NF deals with join dependencies."
+  },
+  {
+    "id": "database-concepts-7-6",
+    "detail": "Normal forms",
+    "question": "The main aim of normalisation is to",
+    "options": [
+      {
+        "text": "increase the speed of every query"
+      },
+      {
+        "text": "encrypt the data"
+      },
+      {
+        "text": "remove all keys"
+      },
+      {
+        "text": "reduce redundancy and avoid update anomalies"
+      },
+      {
+        "text": "increase the number of NULL values"
+      }
+    ],
+    "answer": 3,
+    "solution": "It may actually make some queries slower because more joins are needed."
+  },
+  {
+    "id": "database-concepts-7-7",
+    "detail": "Normal forms",
+    "question": "Deliberately adding redundancy to improve read performance is called",
+    "options": [
+      {
+        "text": "decomposition"
+      },
+      {
+        "text": "denormalisation"
+      },
+      {
+        "text": "serialisation"
+      },
+      {
+        "text": "fragmentation"
+      },
+      {
+        "text": "specialisation"
+      }
+    ],
+    "answer": 1,
+    "solution": "It is common in data warehouses, such as the star schema."
+  },
+  {
+    "id": "database-concepts-8-1",
+    "detail": "File organisation and indexing",
+    "question": "In a heap file organisation, a new record is placed",
+    "options": [
+      {
+        "text": "in sorted order of the primary key"
+      },
+      {
+        "text": "at an address given by a hash function"
+      },
+      {
+        "text": "in a separate file"
+      },
+      {
+        "text": "always in the first block"
+      },
+      {
+        "text": "wherever there is free space, usually at the end"
+      }
+    ],
+    "answer": 4,
+    "solution": "Insertion is fast, but searching needs a linear scan."
+  },
+  {
+    "id": "database-concepts-8-2",
+    "detail": "File organisation and indexing",
+    "question": "Records are stored in the order of a search key in",
+    "options": [
+      {
+        "text": "pile file organisation"
+      },
+      {
+        "text": "heap file organisation"
+      },
+      {
+        "text": "sequential file organisation"
+      },
+      {
+        "text": "random file organisation"
+      },
+      {
+        "text": "hash file organisation"
+      }
+    ],
+    "answer": 2,
+    "solution": "It suits range queries and batch processing."
+  },
+  {
+    "id": "database-concepts-8-3",
+    "detail": "File organisation and indexing",
+    "question": "Hash file organisation is most suitable for",
+    "options": [
+      {
+        "text": "equality searches on the hash key"
+      },
+      {
+        "text": "range queries"
+      },
+      {
+        "text": "pattern matching"
+      },
+      {
+        "text": "retrieving records in key order"
+      },
+      {
+        "text": "sorting the file"
+      }
+    ],
+    "answer": 0,
+    "solution": "The hash function directly gives the bucket address."
+  },
+  {
+    "id": "database-concepts-8-4",
+    "detail": "File organisation and indexing",
+    "question": "An index built on the ordering key field of a sorted data file is called a",
+    "options": [
+      {
+        "text": "clustering index"
+      },
+      {
+        "text": "bitmap index"
+      },
+      {
+        "text": "hash index"
+      },
+      {
+        "text": "primary index"
+      },
+      {
+        "text": "secondary index"
+      }
+    ],
+    "answer": 3,
+    "solution": "The key is unique and the file is physically ordered on it."
+  },
+  {
+    "id": "database-concepts-8-5",
+    "detail": "File organisation and indexing",
+    "question": "An index on a non-key field on which the file is physically ordered is a",
+    "options": [
+      {
+        "text": "clustering index"
+      },
+      {
+        "text": "dense hash index"
+      },
+      {
+        "text": "composite index"
+      },
+      {
+        "text": "primary index"
+      },
+      {
+        "text": "secondary index"
+      }
+    ],
+    "answer": 0,
+    "solution": "Example: Employee file ordered by department number."
+  },
+  {
+    "id": "database-concepts-8-6",
+    "detail": "File organisation and indexing",
+    "question": "An index that has an entry for every search key value in the file is",
+    "options": [
+      {
+        "text": "static"
+      },
+      {
+        "text": "multilevel"
+      },
+      {
+        "text": "sparse"
+      },
+      {
+        "text": "dense"
+      },
+      {
+        "text": "clustered"
+      }
+    ],
+    "answer": 3,
+    "solution": "A sparse index has entries for only some values."
+  },
+  {
+    "id": "database-concepts-8-7",
+    "detail": "File organisation and indexing",
+    "question": "The main purpose of an index is to",
+    "options": [
+      {
+        "text": "reduce disk space"
+      },
+      {
+        "text": "enforce normalisation"
+      },
+      {
+        "text": "encrypt a table"
+      },
+      {
+        "text": "remove duplicate rows"
+      },
+      {
+        "text": "speed up data retrieval"
+      }
+    ],
+    "answer": 4,
+    "solution": "The cost is extra storage and slower inserts, updates and deletes."
+  },
+  {
+    "id": "database-concepts-9-1",
+    "detail": "B trees and B+ trees",
+    "question": "In a B tree or B+ tree, all leaf nodes are",
+    "options": [
+      {
+        "text": "stored in the root"
+      },
+      {
+        "text": "always full"
+      },
+      {
+        "text": "at the same level"
+      },
+      {
+        "text": "at different levels"
+      },
+      {
+        "text": "empty"
+      }
+    ],
+    "answer": 2,
+    "solution": "Such trees are always height balanced."
+  },
+  {
+    "id": "database-concepts-9-2",
+    "detail": "B trees and B+ trees",
+    "question": "In a B+ tree, pointers to data records are stored",
+    "options": [
+      {
+        "text": "in a separate hash table"
+      },
+      {
+        "text": "only in internal nodes"
+      },
+      {
+        "text": "in all nodes"
+      },
+      {
+        "text": "only in the root"
+      },
+      {
+        "text": "only in the leaf nodes"
+      }
+    ],
+    "answer": 4,
+    "solution": "In a B tree, every node may hold data pointers."
+  },
+  {
+    "id": "database-concepts-9-3",
+    "detail": "B trees and B+ trees",
+    "question": "Leaf nodes of a B+ tree are linked together mainly to support",
+    "options": [
+      {
+        "text": "duplicate removal"
+      },
+      {
+        "text": "encryption"
+      },
+      {
+        "text": "faster deletion of the root"
+      },
+      {
+        "text": "hashing"
+      },
+      {
+        "text": "range queries and sequential access"
+      }
+    ],
+    "answer": 4,
+    "solution": "After finding the first key, we simply follow the links."
+  },
+  {
+    "id": "database-concepts-9-4",
+    "detail": "B trees and B+ trees",
+    "question": "In a B tree of order p (maximum p children), a node can have at most",
+    "options": [
+      {
+        "text": "p/2 keys"
+      },
+      {
+        "text": "p + 1 keys"
+      },
+      {
+        "text": "2p keys"
+      },
+      {
+        "text": "p keys"
+      },
+      {
+        "text": "p − 1 keys"
+      }
+    ],
+    "answer": 4,
+    "solution": "Keys separate the children, so there is one key fewer than children."
+  },
+  {
+    "id": "database-concepts-9-5",
+    "detail": "B trees and B+ trees",
+    "question": "The time complexity of searching in a B tree with n keys is",
+    "options": [
+      {
+        "text": "O(1)"
+      },
+      {
+        "text": "O(n)"
+      },
+      {
+        "text": "O(n²)"
+      },
+      {
+        "text": "O(n log n)"
+      },
+      {
+        "text": "O(log n)"
+      }
+    ],
+    "answer": 4,
+    "solution": "The height grows logarithmically, with a large base."
+  },
+  {
+    "id": "database-concepts-9-6",
+    "detail": "B trees and B+ trees",
+    "question": "The root of a B tree, if it is not a leaf, must have at least",
+    "options": [
+      {
+        "text": "half of the maximum children"
+      },
+      {
+        "text": "1 child"
+      },
+      {
+        "text": "3 children"
+      },
+      {
+        "text": "2 children"
+      },
+      {
+        "text": "the maximum number of children"
+      }
+    ],
+    "answer": 3,
+    "solution": "The root is exempt from the half-full rule."
+  },
+  {
+    "id": "database-concepts-9-7",
+    "detail": "B trees and B+ trees",
+    "question": "B+ trees are preferred to binary search trees for disk-based indexes because",
+    "options": [
+      {
+        "text": "they cannot become full"
+      },
+      {
+        "text": "they use no pointers"
+      },
+      {
+        "text": "they need no balancing"
+      },
+      {
+        "text": "high fan-out keeps the height, and so the disk reads, small"
+      },
+      {
+        "text": "they store only one key per node"
+      }
+    ],
+    "answer": 3,
+    "solution": "Each node is usually one disk block."
+  },
+  {
+    "id": "database-concepts-10-1",
+    "detail": "Transactions",
+    "question": "\"Either all operations of a transaction are carried out, or none\" describes",
+    "options": [
+      {
+        "text": "isolation"
+      },
+      {
+        "text": "atomicity"
+      },
+      {
+        "text": "consistency"
+      },
+      {
+        "text": "concurrency"
+      },
+      {
+        "text": "durability"
+      }
+    ],
+    "answer": 1,
+    "solution": "It is ensured by the recovery system using undo."
+  },
+  {
+    "id": "database-concepts-10-2",
+    "detail": "Transactions",
+    "question": "The property that a committed transaction's changes survive a system crash is",
+    "options": [
+      {
+        "text": "consistency"
+      },
+      {
+        "text": "durability"
+      },
+      {
+        "text": "isolation"
+      },
+      {
+        "text": "atomicity"
+      },
+      {
+        "text": "serialisability"
+      }
+    ],
+    "answer": 1,
+    "solution": "It is achieved with logs and stable storage."
+  },
+  {
+    "id": "database-concepts-10-3",
+    "detail": "Transactions",
+    "question": "The property that concurrent transactions do not see each other's intermediate results is",
+    "options": [
+      {
+        "text": "recoverability"
+      },
+      {
+        "text": "durability"
+      },
+      {
+        "text": "atomicity"
+      },
+      {
+        "text": "isolation"
+      },
+      {
+        "text": "consistency"
+      }
+    ],
+    "answer": 3,
+    "solution": "It is the responsibility of the concurrency control component."
+  },
+  {
+    "id": "database-concepts-10-4",
+    "detail": "Transactions",
+    "question": "Which SQL command makes the changes of a transaction permanent?",
+    "options": [
+      {
+        "text": "UPDATE"
+      },
+      {
+        "text": "SAVEPOINT"
+      },
+      {
+        "text": "ROLLBACK"
+      },
+      {
+        "text": "GRANT"
+      },
+      {
+        "text": "COMMIT"
+      }
+    ],
+    "answer": 4,
+    "solution": "ROLLBACK undoes the changes made since the transaction began."
+  },
+  {
+    "id": "database-concepts-10-5",
+    "detail": "Transactions",
+    "question": "After its final statement has executed, but before commit is completed, a transaction is in the",
+    "options": [
+      {
+        "text": "aborted state"
+      },
+      {
+        "text": "failed state"
+      },
+      {
+        "text": "partially committed state"
+      },
+      {
+        "text": "committed state"
+      },
+      {
+        "text": "active state"
+      }
+    ],
+    "answer": 2,
+    "solution": "It may still fail if its changes cannot be written to stable storage."
+  },
+  {
+    "id": "database-concepts-10-6",
+    "detail": "Transactions",
+    "question": "A schedule in which transactions run one after another, without interleaving, is",
+    "options": [
+      {
+        "text": "a cascading schedule"
+      },
+      {
+        "text": "a serial schedule"
+      },
+      {
+        "text": "a parallel schedule"
+      },
+      {
+        "text": "a deadlocked schedule"
+      },
+      {
+        "text": "a concurrent schedule"
+      }
+    ],
+    "answer": 1,
+    "solution": "It is always correct but gives poor throughput."
+  },
+  {
+    "id": "database-concepts-10-7",
+    "detail": "Transactions",
+    "question": "In a bank transfer from A to B, the total A + B must be the same before and after. This relates to",
+    "options": [
+      {
+        "text": "redundancy"
+      },
+      {
+        "text": "durability"
+      },
+      {
+        "text": "consistency"
+      },
+      {
+        "text": "isolation"
+      },
+      {
+        "text": "independence"
+      }
+    ],
+    "answer": 2,
+    "solution": "A transaction takes the database from one valid state to another."
+  },
+  {
+    "id": "database-concepts-11-1",
+    "detail": "Concurrency control",
+    "question": "Which lock allows several transactions to read the same item at the same time?",
+    "options": [
+      {
+        "text": "Deadlock"
+      },
+      {
+        "text": "Exclusive lock (X)"
+      },
+      {
+        "text": "Shared lock (S)"
+      },
+      {
+        "text": "Write lock"
+      },
+      {
+        "text": "Dead latch"
+      }
+    ],
+    "answer": 2,
+    "solution": "S is compatible only with S (and with intention-shared at higher levels)."
+  },
+  {
+    "id": "database-concepts-11-2",
+    "detail": "Concurrency control",
+    "question": "To write a data item, a transaction must hold",
+    "options": [
+      {
+        "text": "two shared locks"
+      },
+      {
+        "text": "a shared lock"
+      },
+      {
+        "text": "no lock"
+      },
+      {
+        "text": "an exclusive lock"
+      },
+      {
+        "text": "any lock on a different item"
+      }
+    ],
+    "answer": 3,
+    "solution": "An X lock is not compatible with any other lock on that item."
+  },
+  {
+    "id": "database-concepts-11-3",
+    "detail": "Concurrency control",
+    "question": "The two phases of two-phase locking (2PL) are",
+    "options": [
+      {
+        "text": "undo and redo"
+      },
+      {
+        "text": "growing and shrinking"
+      },
+      {
+        "text": "prepare and commit"
+      },
+      {
+        "text": "reading and writing"
+      },
+      {
+        "text": "active and failed"
+      }
+    ],
+    "answer": 1,
+    "solution": "Prepare and commit belong to two-phase commit (2PC), used in distributed databases."
+  },
+  {
+    "id": "database-concepts-11-4",
+    "detail": "Concurrency control",
+    "question": "Two transactions each waiting for a lock held by the other is called",
+    "options": [
+      {
+        "text": "serialisation"
+      },
+      {
+        "text": "livelock only"
+      },
+      {
+        "text": "starvation"
+      },
+      {
+        "text": "phantom read"
+      },
+      {
+        "text": "deadlock"
+      }
+    ],
+    "answer": 4,
+    "solution": "It is resolved by aborting one of them (the victim)."
+  },
+  {
+    "id": "database-concepts-11-5",
+    "detail": "Concurrency control",
+    "question": "Deadlocks can be detected using a",
+    "options": [
+      {
+        "text": "precedence graph"
+      },
+      {
+        "text": "query tree"
+      },
+      {
+        "text": "B+ tree"
+      },
+      {
+        "text": "wait-for graph"
+      },
+      {
+        "text": "ER diagram"
+      }
+    ],
+    "answer": 3,
+    "solution": "A cycle in the wait-for graph means there is a deadlock."
+  },
+  {
+    "id": "database-concepts-11-6",
+    "detail": "Concurrency control",
+    "question": "Which concurrency control method is free from deadlock?",
+    "options": [
+      {
+        "text": "Basic timestamp ordering"
+      },
+      {
+        "text": "Strict two-phase locking"
+      },
+      {
+        "text": "Two-phase locking with lock upgrades"
+      },
+      {
+        "text": "Rigorous two-phase locking"
+      },
+      {
+        "text": "Basic two-phase locking"
+      }
+    ],
+    "answer": 0,
+    "solution": "Transactions are rolled back rather than made to wait."
+  },
+  {
+    "id": "database-concepts-11-7",
+    "detail": "Concurrency control",
+    "question": "The main purpose of concurrency control is to",
+    "options": [
+      {
+        "text": "ensure correct results when transactions run simultaneously"
+      },
+      {
+        "text": "normalise tables"
+      },
+      {
+        "text": "prevent all users from reading data"
+      },
+      {
+        "text": "take backups of the database"
+      },
+      {
+        "text": "run only one transaction per day"
+      }
+    ],
+    "answer": 0,
+    "solution": "It provides isolation while still allowing high throughput."
   }
 ]

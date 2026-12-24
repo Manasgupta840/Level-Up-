@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router'
 import { LevelMark } from '../components/LevelMark'
+import { ResultBar } from '../components/ProgressChart'
 import { QuestionCard } from '../components/QuestionCard'
 import { InlineText } from '../components/RichText'
 import { LEVELS, LEVEL_NAME, countOf, loadQuestions, topics, type Level, type Question, type Topic } from '../lib/data'
@@ -106,10 +107,7 @@ function PracticeSet({ topic, level }: { topic: Topic; level: Level }) {
         <div className="mt-6 items-start gap-8 lg:grid lg:grid-cols-[1fr_17rem]">
           <aside aria-label="Your progress" className="rounded-lg border border-line bg-surface p-4 lg:sticky lg:top-4 lg:order-last">
             <p className="font-semibold tabular-nums">{checked.length} of {numbered.length} checked</p>
-            <div aria-hidden className="mt-2 flex h-2 overflow-hidden rounded-full bg-sunken">
-              <span className="bg-correct" style={{ width: `${(correct / numbered.length) * 100}%` }} />
-              <span className="bg-wrong" style={{ width: `${((checked.length - correct) / numbered.length) * 100}%` }} />
-            </div>
+            <ResultBar correct={correct} wrong={checked.length - correct} total={numbered.length} className="mt-2 h-2" />
             <p className="mt-2 text-sm text-muted tabular-nums">{correct} correct, {checked.length - correct} wrong</p>
 
             <nav aria-label="Questions on this page" className="mt-4 grid grid-cols-7 gap-1.5 sm:grid-cols-10 lg:grid-cols-5">
@@ -165,7 +163,7 @@ function PracticeSet({ topic, level }: { topic: Topic; level: Level }) {
             )}
             {topic.note && (
               <details className="mb-4 rounded-md border border-line bg-surface px-4">
-                <summary className="min-h-11 cursor-pointer content-center font-semibold">How to read the code</summary>
+                <summary className="min-h-11 cursor-pointer content-center font-semibold">{topic.noteTitle ?? 'About these questions'}</summary>
                 <p className="max-w-[70ch] pb-3"><InlineText text={topic.note} /></p>
               </details>
             )}

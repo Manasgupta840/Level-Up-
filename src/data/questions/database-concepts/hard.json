@@ -1,0 +1,1586 @@
+[
+  {
+    "id": "database-concepts-1-15",
+    "detail": "Database basics and relational model",
+    "question": "Attributes A, B and C have domains of size 3, 4 and 5. The maximum possible number of tuples in R(A, B, C) is",
+    "options": [
+      {
+        "text": "12"
+      },
+      {
+        "text": "20"
+      },
+      {
+        "text": "47"
+      },
+      {
+        "text": "60"
+      },
+      {
+        "text": "120"
+      }
+    ],
+    "answer": 3,
+    "solution": "A relation is a subset of the Cartesian product of its domains: 3 x 4 x 5."
+  },
+  {
+    "id": "database-concepts-1-16",
+    "detail": "Database basics and relational model",
+    "question": "Consider these statements.\nI. A relation cannot contain duplicate tuples.\nII. The order of tuples in a relation is significant.\nIII. NULL is the same as zero.\nWhich are correct?",
+    "options": [
+      {
+        "text": "II and III only"
+      },
+      {
+        "text": "I, II and III"
+      },
+      {
+        "text": "I and III only"
+      },
+      {
+        "text": "I only"
+      },
+      {
+        "text": "II only"
+      }
+    ],
+    "answer": 3,
+    "solution": "NULL means unknown or not applicable; it is not 0 or an empty string."
+  },
+  {
+    "id": "database-concepts-1-17",
+    "detail": "Database basics and relational model",
+    "question": "The mapping between the conceptual schema and the internal schema makes possible",
+    "options": [
+      {
+        "text": "physical data independence"
+      },
+      {
+        "text": "view independence"
+      },
+      {
+        "text": "logical data independence"
+      },
+      {
+        "text": "entity integrity"
+      },
+      {
+        "text": "transaction isolation"
+      }
+    ],
+    "answer": 0,
+    "solution": "If storage changes, only this mapping is updated."
+  },
+  {
+    "id": "database-concepts-1-18",
+    "detail": "Database basics and relational model",
+    "question": "Which statement about data independence is correct?",
+    "options": [
+      {
+        "text": "Adding an index violates physical data independence"
+      },
+      {
+        "text": "Physical data independence is harder to achieve than logical"
+      },
+      {
+        "text": "Neither is possible in a relational DBMS"
+      },
+      {
+        "text": "Logical data independence is harder to achieve than physical"
+      },
+      {
+        "text": "Both mean the same thing"
+      }
+    ],
+    "answer": 3,
+    "solution": "Applications depend heavily on the logical structure, so changes there are harder to hide."
+  },
+  {
+    "id": "database-concepts-1-19",
+    "detail": "Database basics and relational model",
+    "question": "How many different relation instances (including the empty one) are possible over R(A, B), if both domains have 2 values each?",
+    "options": [
+      {
+        "text": "4"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "15"
+      },
+      {
+        "text": "16"
+      },
+      {
+        "text": "32"
+      }
+    ],
+    "answer": 3,
+    "solution": "There are 4 possible tuples, and every subset is an instance: 2⁴."
+  },
+  {
+    "id": "database-concepts-1-20",
+    "detail": "Database basics and relational model",
+    "question": "Codd's rule stating that all information must be represented as values in tables is known as the",
+    "options": [
+      {
+        "text": "nonsubversion rule"
+      },
+      {
+        "text": "information rule"
+      },
+      {
+        "text": "distribution independence rule"
+      },
+      {
+        "text": "view updating rule"
+      },
+      {
+        "text": "guaranteed access rule"
+      }
+    ],
+    "answer": 1,
+    "solution": "Guaranteed access rule: each value is reachable by table name, primary key and column name."
+  },
+  {
+    "id": "database-concepts-2-15",
+    "detail": "ER model",
+    "question": "Strong entities E1 and E2 have only simple attributes. R1 between them is one-to-many and R2 between them is many-to-many. The minimum number of tables needed is",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      }
+    ],
+    "answer": 1,
+    "solution": "E1, E2 and R2; R1 is absorbed as a foreign key on the N side."
+  },
+  {
+    "id": "database-concepts-2-16",
+    "detail": "ER model",
+    "question": "Entities A and B are in a one-to-one relationship with total participation on both sides. The minimum number of tables required is",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      }
+    ],
+    "answer": 1,
+    "solution": "Every A pairs with exactly one B, so both can be merged without NULLs."
+  },
+  {
+    "id": "database-concepts-2-17",
+    "detail": "ER model",
+    "question": "An ER diagram has strong entities Student (with a multivalued attribute Phone) and Course, a many-to-many relationship Enrolls between them, and a weak entity Guardian owned by Student. How many tables does the standard mapping produce?",
+    "options": [
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "7"
+      }
+    ],
+    "answer": 2,
+    "solution": "Student, Student_Phone, Course, Enrolls, Guardian; the identifying relationship needs no table."
+  },
+  {
+    "id": "database-concepts-2-18",
+    "detail": "ER model",
+    "question": "\"An employee supervises other employees\" is an example of",
+    "options": [
+      {
+        "text": "aggregation"
+      },
+      {
+        "text": "a recursive (unary) relationship"
+      },
+      {
+        "text": "a weak entity"
+      },
+      {
+        "text": "total participation"
+      },
+      {
+        "text": "a ternary relationship"
+      }
+    ],
+    "answer": 1,
+    "solution": "The same entity type plays two roles: supervisor and subordinate."
+  },
+  {
+    "id": "database-concepts-2-19",
+    "detail": "ER model",
+    "question": "Treating a relationship set together with its entities as a higher-level entity, so that it can take part in another relationship, is called",
+    "options": [
+      {
+        "text": "generalisation"
+      },
+      {
+        "text": "categorisation"
+      },
+      {
+        "text": "specialisation"
+      },
+      {
+        "text": "composition of attributes"
+      },
+      {
+        "text": "aggregation"
+      }
+    ],
+    "answer": 4,
+    "solution": "It is used because the ER model does not allow a relationship between relationships."
+  },
+  {
+    "id": "database-concepts-2-20",
+    "detail": "ER model",
+    "question": "In a binary relationship set, A to B is many-to-one. If a separate table is created for the relationship, its primary key is",
+    "options": [
+      {
+        "text": "the primary key of B"
+      },
+      {
+        "text": "any one of the two keys"
+      },
+      {
+        "text": "the primary key of A"
+      },
+      {
+        "text": "a new surrogate key only"
+      },
+      {
+        "text": "the primary keys of A and B together"
+      }
+    ],
+    "answer": 2,
+    "solution": "Each A appears at most once, so A's key alone identifies a row."
+  },
+  {
+    "id": "database-concepts-3-15",
+    "detail": "Relational algebra",
+    "question": "What is R ÷ S?\n\n```data\nR(A, B)      S(B)\n1  x         x\n1  y         y\n2  x\n3  x\n3  y\n3  z\n```",
+    "options": [
+      {
+        "text": "{1}"
+      },
+      {
+        "text": "{1, 2, 3}"
+      },
+      {
+        "text": "{2}"
+      },
+      {
+        "text": "{3}"
+      },
+      {
+        "text": "{1, 3}"
+      }
+    ],
+    "answer": 4,
+    "solution": "Values of A paired with every B in S; an extra pair such as (3, z) does no harm."
+  },
+  {
+    "id": "database-concepts-3-16",
+    "detail": "Relational algebra",
+    "question": "If R and S have no attribute in common, the natural join R ⋈ S gives",
+    "options": [
+      {
+        "text": "an empty relation"
+      },
+      {
+        "text": "the Cartesian product R × S"
+      },
+      {
+        "text": "only the relation R"
+      },
+      {
+        "text": "the union R ∪ S"
+      },
+      {
+        "text": "an error"
+      }
+    ],
+    "answer": 1,
+    "solution": "With no common attribute, there is no condition to filter pairs."
+  },
+  {
+    "id": "database-concepts-3-17",
+    "detail": "Relational algebra",
+    "question": "R(A, B) has 100 tuples and S(B, C) has 50 tuples. B is the primary key of S, and R.B is a NOT NULL foreign key referring to S. The number of tuples in R ⋈ S is",
+    "options": [
+      {
+        "text": "at most 50"
+      },
+      {
+        "text": "exactly 50"
+      },
+      {
+        "text": "exactly 5000"
+      },
+      {
+        "text": "exactly 100"
+      },
+      {
+        "text": "between 0 and 100"
+      }
+    ],
+    "answer": 3,
+    "solution": "Every R tuple matches exactly one S tuple."
+  },
+  {
+    "id": "database-concepts-3-18",
+    "detail": "Relational algebra",
+    "question": "The number of tuples in the left outer join and the full outer join of R and S on A are respectively\n\n```data\nR(A): 1, 2, 3, 4\nS(A, B): (2, p), (2, q), (3, r), (5, s)\n```",
+    "options": [
+      {
+        "text": "5 and 5"
+      },
+      {
+        "text": "3 and 5"
+      },
+      {
+        "text": "3 and 6"
+      },
+      {
+        "text": "5 and 6"
+      },
+      {
+        "text": "4 and 5"
+      }
+    ],
+    "answer": 3,
+    "solution": "Inner join gives 3; add unmatched 1 and 4 for left; add unmatched 5 for full."
+  },
+  {
+    "id": "database-concepts-3-19",
+    "detail": "Relational algebra",
+    "question": "Which expression is equivalent to R(A, B) ÷ S(B)?",
+    "options": [
+      {
+        "text": "π_{A}(R) × S − R"
+      },
+      {
+        "text": "π_{A}(R ⋈ S)"
+      },
+      {
+        "text": "π_{A}((π_{A}(R) × S) − R)"
+      },
+      {
+        "text": "π_{A}(R) − π_{A}(R ⋈ S)"
+      },
+      {
+        "text": "π_{A}(R) − π_{A}((π_{A}(R) × S) − R)"
+      }
+    ],
+    "answer": 4,
+    "solution": "Take all A values and remove those that miss at least one B of S."
+  },
+  {
+    "id": "database-concepts-3-20",
+    "detail": "Relational algebra",
+    "question": "What does this expression return? π_{sal}(Emp) − π_{Emp.sal}(Emp ⋈_{Emp.sal < E2.sal} ρ_{E2}(Emp))",
+    "options": [
+      {
+        "text": "The second highest salary"
+      },
+      {
+        "text": "An empty relation always"
+      },
+      {
+        "text": "The highest salary"
+      },
+      {
+        "text": "All salaries except the highest"
+      },
+      {
+        "text": "The lowest salary"
+      }
+    ],
+    "answer": 2,
+    "solution": "The second part gives every salary that is smaller than some other salary."
+  },
+  {
+    "id": "database-concepts-4-15",
+    "detail": "Tuple and domain relational calculus",
+    "question": "What does this query return?\n\n```tuplecalculus\n{ t | ∃ s ∈ Student ( t.name = s.name ∧\n      ∀ c ∈ Course ( ∃ e ∈ Enrol (\n          e.sid = s.sid ∧ e.cid = c.cid ) ) ) }\n```",
+    "options": [
+      {
+        "text": "Names of courses taken by all students"
+      },
+      {
+        "text": "Names of students not enrolled in any course"
+      },
+      {
+        "text": "Names of students enrolled in exactly one course"
+      },
+      {
+        "text": "Names of students enrolled in every course"
+      },
+      {
+        "text": "Names of students enrolled in at least one course"
+      }
+    ],
+    "answer": 3,
+    "solution": "For all courses there exists an enrolment: the same as division in algebra."
+  },
+  {
+    "id": "database-concepts-4-16",
+    "detail": "Tuple and domain relational calculus",
+    "question": "The query below is run when there is NO course with dept = 'CS'. It returns\n\n```tuplecalculus\n{ s | s ∈ Student ∧ ∀ c ∈ Course (\n      c.dept = 'CS' ⇒ ∃ e ∈ Enrol (\n          e.sid = s.sid ∧ e.cid = c.cid ) ) }\n```",
+    "options": [
+      {
+        "text": "only students with no enrolment"
+      },
+      {
+        "text": "only students enrolled in some course"
+      },
+      {
+        "text": "an error"
+      },
+      {
+        "text": "no students"
+      },
+      {
+        "text": "all students"
+      }
+    ],
+    "answer": 4,
+    "solution": "The implication is true for every course because its left side is false (vacuous truth)."
+  },
+  {
+    "id": "database-concepts-4-17",
+    "detail": "Tuple and domain relational calculus",
+    "question": "How many tuples does { t | t ∈ R ∧ ¬∃ s ∈ S (s.A = t.A) } return?\n\n```data\nR(A, B): (1, a), (2, b), (3, c), (3, d), (4, e)\nS(A): 2, 4, 6\n```",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      }
+    ],
+    "answer": 2,
+    "solution": "R tuples with no match in S: (1, a), (3, c), (3, d). This is an anti-join."
+  },
+  {
+    "id": "database-concepts-4-18",
+    "detail": "Tuple and domain relational calculus",
+    "question": "Which tuple calculus expression represents R − S?",
+    "options": [
+      {
+        "text": "{ t | ¬(t ∈ R) ∧ t ∈ S }"
+      },
+      {
+        "text": "{ t | t ∈ R ∧ t ∈ S }"
+      },
+      {
+        "text": "{ t | t ∈ R ∨ t ∈ S }"
+      },
+      {
+        "text": "{ t | t ∈ R ∧ ¬(t ∈ S) }"
+      },
+      {
+        "text": "{ t | t ∈ R ∨ ¬(t ∈ S) }"
+      }
+    ],
+    "answer": 3,
+    "solution": "t ∈ R ∧ t ∈ S is intersection; t ∈ R ∨ t ∈ S is union."
+  },
+  {
+    "id": "database-concepts-4-19",
+    "detail": "Tuple and domain relational calculus",
+    "question": "Salaries in Emp (5 employees with distinct IDs) are 10, 20, 20, 30, 30. How many tuples does { t | t ∈ Emp ∧ ∃ s ∈ Emp (s.sal > t.sal) } return?",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      }
+    ],
+    "answer": 2,
+    "solution": "Everyone except those with the maximum salary. With ¬∃ it would return the 2 top earners."
+  },
+  {
+    "id": "database-concepts-4-20",
+    "detail": "Tuple and domain relational calculus",
+    "question": "Which query CANNOT be expressed in basic relational algebra or safe tuple calculus?",
+    "options": [
+      {
+        "text": "All direct and indirect subordinates of a manager, at any depth"
+      },
+      {
+        "text": "Employees working on all projects"
+      },
+      {
+        "text": "Pairs of employees in the same department"
+      },
+      {
+        "text": "Employees earning more than their manager"
+      },
+      {
+        "text": "Departments with no employees"
+      }
+    ],
+    "answer": 0,
+    "solution": "This is transitive closure, which needs recursion."
+  },
+  {
+    "id": "database-concepts-5-15",
+    "detail": "Keys and integrity constraints",
+    "question": "R(A, B, C, D) has only one candidate key, A. The number of super keys of R is",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "15"
+      },
+      {
+        "text": "16"
+      }
+    ],
+    "answer": 2,
+    "solution": "A must be present; the other 3 attributes are optional: 2³."
+  },
+  {
+    "id": "database-concepts-5-16",
+    "detail": "Keys and integrity constraints",
+    "question": "R(A, B, C, D) has two candidate keys, A and B. The number of super keys is",
+    "options": [
+      {
+        "text": "8"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "12"
+      },
+      {
+        "text": "14"
+      },
+      {
+        "text": "16"
+      }
+    ],
+    "answer": 2,
+    "solution": "With A: 8, with B: 8, with both: 4, so 8 + 8 − 4."
+  },
+  {
+    "id": "database-concepts-5-17",
+    "detail": "Keys and integrity constraints",
+    "question": "R(A, B, C, D, E) has candidate keys A and BC. The number of super keys is",
+    "options": [
+      {
+        "text": "16"
+      },
+      {
+        "text": "18"
+      },
+      {
+        "text": "20"
+      },
+      {
+        "text": "24"
+      },
+      {
+        "text": "28"
+      }
+    ],
+    "answer": 2,
+    "solution": "16 with A, 8 with BC, 4 with ABC: 16 + 8 − 4."
+  },
+  {
+    "id": "database-concepts-5-18",
+    "detail": "Keys and integrity constraints",
+    "question": "In Emp below, MgrID is a foreign key referring to EmpID with ON DELETE CASCADE. How many rows remain after deleting the row with EmpID = 2?\n\n```data\nEmpID  MgrID\n1      NULL\n2      1\n3      1\n4      2\n5      4\n6      3\n7      NULL\n```",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      }
+    ],
+    "answer": 2,
+    "solution": "Deleting 2 removes 4, which in turn removes 5. Rows 1, 3, 6 and 7 remain."
+  },
+  {
+    "id": "database-concepts-5-19",
+    "detail": "Keys and integrity constraints",
+    "question": "The maximum number of candidate keys possible in a relation with 4 attributes is",
+    "options": [
+      {
+        "text": "4"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "15"
+      },
+      {
+        "text": "16"
+      }
+    ],
+    "answer": 1,
+    "solution": "No key may contain another, so the best choice is all pairs: C(4, 2) = 6."
+  },
+  {
+    "id": "database-concepts-5-20",
+    "detail": "Keys and integrity constraints",
+    "question": "A foreign key column declared NOT NULL has the action ON DELETE SET NULL. In standard SQL behaviour, deleting a referenced parent row will",
+    "options": [
+      {
+        "text": "set the child value to 0"
+      },
+      {
+        "text": "fail, because the child column cannot become NULL"
+      },
+      {
+        "text": "delete the child rows"
+      },
+      {
+        "text": "drop the NOT NULL constraint"
+      },
+      {
+        "text": "set the child value to NULL"
+      }
+    ],
+    "answer": 1,
+    "solution": "The two constraints conflict; some systems (such as MySQL InnoDB) refuse to create such a table."
+  },
+  {
+    "id": "database-concepts-6-15",
+    "detail": "Functional dependencies and decomposition",
+    "question": "R(A, B, C, D, E) has A → BC, CD → E, B → D, E → A. The number of candidate keys is",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      }
+    ],
+    "answer": 3,
+    "solution": "The keys are A, E, BC and CD."
+  },
+  {
+    "id": "database-concepts-6-16",
+    "detail": "Functional dependencies and decomposition",
+    "question": "A minimal (canonical) cover of { A → BC, B → C, A → B, AB → C } is",
+    "options": [
+      {
+        "text": "{ A → B, B → C }"
+      },
+      {
+        "text": "{ AB → C, A → B }"
+      },
+      {
+        "text": "{ A → C, B → C }"
+      },
+      {
+        "text": "{ A → BC, B → C }"
+      },
+      {
+        "text": "{ A → B, A → C, B → C }"
+      }
+    ],
+    "answer": 0,
+    "solution": "A → C follows by transitivity, and AB → C follows from B → C."
+  },
+  {
+    "id": "database-concepts-6-17",
+    "detail": "Functional dependencies and decomposition",
+    "question": "R(A, B, C) with A → B and B → C is decomposed into R1(A, B) and R2(A, C). The decomposition is",
+    "options": [
+      {
+        "text": "lossless but not dependency preserving"
+      },
+      {
+        "text": "not a valid decomposition"
+      },
+      {
+        "text": "lossy but dependency preserving"
+      },
+      {
+        "text": "lossless and dependency preserving"
+      },
+      {
+        "text": "lossy and not dependency preserving"
+      }
+    ],
+    "answer": 0,
+    "solution": "Common attribute A is a key, but B → C cannot be checked within either table."
+  },
+  {
+    "id": "database-concepts-6-18",
+    "detail": "Functional dependencies and decomposition",
+    "question": "R(A, B, C) has only the dependency B → C. Which decomposition is lossless?",
+    "options": [
+      {
+        "text": "{AB, C}"
+      },
+      {
+        "text": "{A, BC}"
+      },
+      {
+        "text": "{AB, AC}"
+      },
+      {
+        "text": "{AB, BC}"
+      },
+      {
+        "text": "{AC, BC}"
+      }
+    ],
+    "answer": 3,
+    "solution": "The common attribute B determines BC. A or C, or no common attribute, does not work."
+  },
+  {
+    "id": "database-concepts-6-19",
+    "detail": "Functional dependencies and decomposition",
+    "question": "F = { A → B, B → C, C → A } and G = { A → C, C → B, B → A }. Which is correct?",
+    "options": [
+      {
+        "text": "G covers F, but F does not cover G"
+      },
+      {
+        "text": "F and G are equivalent"
+      },
+      {
+        "text": "They have different candidate keys"
+      },
+      {
+        "text": "Neither covers the other"
+      },
+      {
+        "text": "F covers G, but G does not cover F"
+      }
+    ],
+    "answer": 1,
+    "solution": "In both sets each attribute determines all the others."
+  },
+  {
+    "id": "database-concepts-6-20",
+    "detail": "Functional dependencies and decomposition",
+    "question": "R(A, B, C, D, E) has A → B, BC → D, D → E. The number of super keys is",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "12"
+      },
+      {
+        "text": "16"
+      }
+    ],
+    "answer": 2,
+    "solution": "The only candidate key is AC; the other three attributes are optional."
+  },
+  {
+    "id": "database-concepts-7-15",
+    "detail": "Normal forms",
+    "question": "R(A, B, C, D) has AB → C, C → D, D → A. The highest normal form of R is",
+    "options": [
+      {
+        "text": "2NF"
+      },
+      {
+        "text": "3NF"
+      },
+      {
+        "text": "4NF"
+      },
+      {
+        "text": "BCNF"
+      },
+      {
+        "text": "1NF"
+      }
+    ],
+    "answer": 1,
+    "solution": "Keys are AB, BC and BD, so all attributes are prime; C is not a super key, so BCNF fails."
+  },
+  {
+    "id": "database-concepts-7-16",
+    "detail": "Normal forms",
+    "question": "R(A, B, C, D, E) has AB → C, C → D, D → E. The highest normal form of R is",
+    "options": [
+      {
+        "text": "3NF"
+      },
+      {
+        "text": "4NF"
+      },
+      {
+        "text": "BCNF"
+      },
+      {
+        "text": "2NF"
+      },
+      {
+        "text": "1NF"
+      }
+    ],
+    "answer": 3,
+    "solution": "Key AB has no partial dependency, but C → D is transitive."
+  },
+  {
+    "id": "database-concepts-7-17",
+    "detail": "Normal forms",
+    "question": "Which statement about decomposition is correct?",
+    "options": [
+      {
+        "text": "Neither 3NF nor BCNF decomposition can be lossless"
+      },
+      {
+        "text": "BCNF decomposition is always lossy"
+      },
+      {
+        "text": "3NF decomposition can never preserve dependencies"
+      },
+      {
+        "text": "A dependency-preserving BCNF decomposition always exists"
+      },
+      {
+        "text": "A lossless, dependency-preserving 3NF decomposition always exists"
+      }
+    ],
+    "answer": 4,
+    "solution": "BCNF can always be reached losslessly, but some dependencies may be lost."
+  },
+  {
+    "id": "database-concepts-7-18",
+    "detail": "Normal forms",
+    "question": "R(A, B, C, D) has A → BCD and BC → AD. The highest normal form (based on functional dependencies) is",
+    "options": [
+      {
+        "text": "BCNF"
+      },
+      {
+        "text": "1NF"
+      },
+      {
+        "text": "2NF"
+      },
+      {
+        "text": "3NF only"
+      },
+      {
+        "text": "Cannot be determined"
+      }
+    ],
+    "answer": 0,
+    "solution": "Both determinants, A and BC, are candidate keys."
+  },
+  {
+    "id": "database-concepts-7-19",
+    "detail": "Normal forms",
+    "question": "If every attribute of a relation is prime, the relation is certainly in",
+    "options": [
+      {
+        "text": "3NF"
+      },
+      {
+        "text": "5NF"
+      },
+      {
+        "text": "4NF"
+      },
+      {
+        "text": "BCNF"
+      },
+      {
+        "text": "1NF only"
+      }
+    ],
+    "answer": 0,
+    "solution": "There is no non-prime attribute to violate 2NF or 3NF; BCNF may still fail."
+  },
+  {
+    "id": "database-concepts-7-20",
+    "detail": "Normal forms",
+    "question": "R(Emp, Dept, Mgr, Proj, Hours) has Emp → Dept, Dept → Mgr and (Emp, Proj) → Hours. The 3NF synthesis produces how many tables?",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      }
+    ],
+    "answer": 2,
+    "solution": "(Emp, Dept), (Dept, Mgr), (Emp, Proj, Hours). The key (Emp, Proj) is already included."
+  },
+  {
+    "id": "database-concepts-8-15",
+    "detail": "File organisation and indexing",
+    "question": "A sorted file has 3000 blocks. A primary (sparse) index has entries of 15 bytes, and the block size is 1024 bytes. How many index blocks are needed?",
+    "options": [
+      {
+        "text": "3"
+      },
+      {
+        "text": "44"
+      },
+      {
+        "text": "45"
+      },
+      {
+        "text": "68"
+      },
+      {
+        "text": "442"
+      }
+    ],
+    "answer": 2,
+    "solution": "One entry per data block; floor(1024/15) = 68 entries per block; ceil(3000/68) = 45."
+  },
+  {
+    "id": "database-concepts-8-16",
+    "detail": "File organisation and indexing",
+    "question": "For a single-level index of 45 blocks searched by binary search, the total block accesses to fetch a record is",
+    "options": [
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "7"
+      },
+      {
+        "text": "12"
+      },
+      {
+        "text": "46"
+      }
+    ],
+    "answer": 2,
+    "solution": "ceil(log2 45) = 6 for the index, plus 1 for the data block."
+  },
+  {
+    "id": "database-concepts-8-17",
+    "detail": "File organisation and indexing",
+    "question": "A file of 30,000 records needs a dense secondary index with 68 entries per block. The number of first-level index blocks is",
+    "options": [
+      {
+        "text": "45"
+      },
+      {
+        "text": "300"
+      },
+      {
+        "text": "441"
+      },
+      {
+        "text": "442"
+      },
+      {
+        "text": "3000"
+      }
+    ],
+    "answer": 3,
+    "solution": "A dense index has one entry per record: ceil(30000 / 68)."
+  },
+  {
+    "id": "database-concepts-8-18",
+    "detail": "File organisation and indexing",
+    "question": "In extendible hashing, a directory with global depth 3 has how many entries?",
+    "options": [
+      {
+        "text": "3"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "9"
+      },
+      {
+        "text": "16"
+      }
+    ],
+    "answer": 2,
+    "solution": "Directory size = 2³. Several entries may point to the same bucket."
+  },
+  {
+    "id": "database-concepts-8-19",
+    "detail": "File organisation and indexing",
+    "question": "In extendible hashing, the directory doubles in size when an overflowing bucket has",
+    "options": [
+      {
+        "text": "local depth greater than global depth"
+      },
+      {
+        "text": "no records left"
+      },
+      {
+        "text": "local depth equal to global depth"
+      },
+      {
+        "text": "local depth less than global depth"
+      },
+      {
+        "text": "global depth equal to zero only"
+      }
+    ],
+    "answer": 2,
+    "solution": "If the local depth is smaller, only the bucket splits and pointers are adjusted."
+  },
+  {
+    "id": "database-concepts-8-20",
+    "detail": "File organisation and indexing",
+    "question": "A bitmap index is most suitable for a column",
+    "options": [
+      {
+        "text": "that stores long text"
+      },
+      {
+        "text": "with few distinct values in a read-mostly table"
+      },
+      {
+        "text": "that is updated very frequently"
+      },
+      {
+        "text": "with all values unique"
+      },
+      {
+        "text": "used only as a primary key"
+      }
+    ],
+    "answer": 1,
+    "solution": "Example: gender or status in a data warehouse; AND/OR conditions become fast bit operations."
+  },
+  {
+    "id": "database-concepts-9-15",
+    "detail": "B trees and B+ trees",
+    "question": "Block size 512 bytes, key 9 bytes, block pointer 6 bytes, record pointer 7 bytes. The maximum order p (tree pointers per node) of a B tree is",
+    "options": [
+      {
+        "text": "22"
+      },
+      {
+        "text": "23"
+      },
+      {
+        "text": "24"
+      },
+      {
+        "text": "32"
+      },
+      {
+        "text": "34"
+      }
+    ],
+    "answer": 2,
+    "solution": "6p + (p − 1)(9 + 7) <= 512 gives 22p <= 528."
+  },
+  {
+    "id": "database-concepts-9-16",
+    "detail": "B trees and B+ trees",
+    "question": "With the same sizes (block 512, key 9, block pointer 6), the maximum order of an internal node of a B+ tree is",
+    "options": [
+      {
+        "text": "24"
+      },
+      {
+        "text": "31"
+      },
+      {
+        "text": "33"
+      },
+      {
+        "text": "34"
+      },
+      {
+        "text": "35"
+      }
+    ],
+    "answer": 3,
+    "solution": "6p + 9(p − 1) <= 512 gives 15p <= 521."
+  },
+  {
+    "id": "database-concepts-9-17",
+    "detail": "B trees and B+ trees",
+    "question": "With block 512, key 9, record pointer 7 and one 6-byte next-leaf pointer, a B+ tree leaf can hold at most how many keys?",
+    "options": [
+      {
+        "text": "30"
+      },
+      {
+        "text": "31"
+      },
+      {
+        "text": "32"
+      },
+      {
+        "text": "34"
+      },
+      {
+        "text": "56"
+      }
+    ],
+    "answer": 1,
+    "solution": "16n + 6 <= 512 gives n = floor(31.6)."
+  },
+  {
+    "id": "database-concepts-9-18",
+    "detail": "B trees and B+ trees",
+    "question": "The minimum number of keys in a B tree of order 5 (maximum 5 children) with 3 levels is",
+    "options": [
+      {
+        "text": "11"
+      },
+      {
+        "text": "14"
+      },
+      {
+        "text": "17"
+      },
+      {
+        "text": "26"
+      },
+      {
+        "text": "124"
+      }
+    ],
+    "answer": 2,
+    "solution": "Root 1 key; 2 nodes x 2 keys; 6 leaves x 2 keys: 1 + 4 + 12."
+  },
+  {
+    "id": "database-concepts-9-19",
+    "detail": "B trees and B+ trees",
+    "question": "Keys 10, 20, 30, 40, 50 are inserted in this order into an empty B tree of order 3 (maximum 2 keys per node). The root finally contains",
+    "options": [
+      {
+        "text": "20 and 40"
+      },
+      {
+        "text": "30 only"
+      },
+      {
+        "text": "30 and 40"
+      },
+      {
+        "text": "10 and 30"
+      },
+      {
+        "text": "20 only"
+      }
+    ],
+    "answer": 0,
+    "solution": "30 causes a split that raises 20; 50 causes a split that raises 40."
+  },
+  {
+    "id": "database-concepts-9-20",
+    "detail": "B trees and B+ trees",
+    "question": "Keys 1, 2, 3, 4, 5, 6, 7 are inserted in order into an empty B tree of order 3 (maximum 2 keys per node). The number of levels in the final tree is",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "7"
+      }
+    ],
+    "answer": 2,
+    "solution": "The root splits on inserting 7, giving root 4, then 2 and 6, then leaves 1, 3, 5, 7."
+  },
+  {
+    "id": "database-concepts-10-15",
+    "detail": "Transactions",
+    "question": "Which schedule is NOT conflict serialisable?",
+    "options": [
+      {
+        "text": "r2(A) w2(A) r1(A) w1(B)"
+      },
+      {
+        "text": "r1(A) w1(A) r2(A) r1(B) w2(A)"
+      },
+      {
+        "text": "r1(A) w1(A) r2(A) w2(A)"
+      },
+      {
+        "text": "r1(A) r2(B) w1(A) w2(B)"
+      },
+      {
+        "text": "r1(A) r2(A) w1(A) w2(A)"
+      }
+    ],
+    "answer": 4,
+    "solution": "r1(A) before w2(A) gives T1 → T2, and r2(A) before w1(A) gives T2 → T1: a cycle."
+  },
+  {
+    "id": "database-concepts-10-16",
+    "detail": "Transactions",
+    "question": "The schedule below is conflict equivalent to which serial order?\n\n```schedule\nr1(A)  r3(B)  w1(A)  r2(A)  w3(B)  r1(B)\n```",
+    "options": [
+      {
+        "text": "T1, T3, T2"
+      },
+      {
+        "text": "T3, T2, T1"
+      },
+      {
+        "text": "T1, T2, T3"
+      },
+      {
+        "text": "T2, T1, T3"
+      },
+      {
+        "text": "T3, T1, T2"
+      }
+    ],
+    "answer": 4,
+    "solution": "w1(A), r2(A) gives T1 → T2; w3(B), r1(B) gives T3 → T1."
+  },
+  {
+    "id": "database-concepts-10-17",
+    "detail": "Transactions",
+    "question": "The schedule below is\n\n```schedule\nw1(A)  r2(A)  w2(A)  commit2  abort1\n```",
+    "options": [
+      {
+        "text": "serial"
+      },
+      {
+        "text": "not recoverable"
+      },
+      {
+        "text": "recoverable but not cascadeless"
+      },
+      {
+        "text": "strict"
+      },
+      {
+        "text": "cascadeless but not strict"
+      }
+    ],
+    "answer": 1,
+    "solution": "T2 read T1's uncommitted value and committed first, so T1's abort cannot be handled."
+  },
+  {
+    "id": "database-concepts-10-18",
+    "detail": "Transactions",
+    "question": "The schedule below is\n\n```schedule\nw1(A)  r2(A)  commit1  commit2\n```",
+    "options": [
+      {
+        "text": "serial"
+      },
+      {
+        "text": "not recoverable"
+      },
+      {
+        "text": "strict"
+      },
+      {
+        "text": "recoverable but not cascadeless"
+      },
+      {
+        "text": "cascadeless but not strict"
+      }
+    ],
+    "answer": 3,
+    "solution": "Commits are in the right order, but T2 read uncommitted data, so an abort of T1 would cascade."
+  },
+  {
+    "id": "database-concepts-10-19",
+    "detail": "Transactions",
+    "question": "The schedule r1(A) w2(A) w1(A) w3(A) is",
+    "options": [
+      {
+        "text": "view serialisable but not conflict serialisable"
+      },
+      {
+        "text": "both conflict and view serialisable"
+      },
+      {
+        "text": "neither conflict nor view serialisable"
+      },
+      {
+        "text": "a serial schedule"
+      },
+      {
+        "text": "conflict serialisable but not view serialisable"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is view equivalent to T1, T2, T3 because of the blind writes by T2 and T3."
+  },
+  {
+    "id": "database-concepts-10-20",
+    "detail": "Transactions",
+    "question": "T1 has 3 operations and T2 has 2 operations. The total number of possible schedules (serial and non-serial) is",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "120"
+      }
+    ],
+    "answer": 3,
+    "solution": "5! / (3! x 2!) = 10; only 2 of them are serial."
+  },
+  {
+    "id": "database-concepts-11-15",
+    "detail": "Concurrency control",
+    "question": "In basic timestamp ordering, TS(T) = 5, read-TS(X) = 8 and write-TS(X) = 3. If T issues write(X), the system will",
+    "options": [
+      {
+        "text": "perform the write and set write-TS(X) = 5"
+      },
+      {
+        "text": "reject the write and roll back T"
+      },
+      {
+        "text": "make T wait"
+      },
+      {
+        "text": "set read-TS(X) = 5"
+      },
+      {
+        "text": "ignore the write and let T continue"
+      }
+    ],
+    "answer": 1,
+    "solution": "A younger transaction (timestamp 8) has already read X, so the write comes too late."
+  },
+  {
+    "id": "database-concepts-11-16",
+    "detail": "Concurrency control",
+    "question": "Under Thomas' write rule, TS(T) = 5, read-TS(X) = 4 and write-TS(X) = 8. If T issues write(X), the system will",
+    "options": [
+      {
+        "text": "roll back the transaction with timestamp 8"
+      },
+      {
+        "text": "perform the write"
+      },
+      {
+        "text": "roll back T"
+      },
+      {
+        "text": "make T wait"
+      },
+      {
+        "text": "ignore the write and let T continue"
+      }
+    ],
+    "answer": 4,
+    "solution": "The write is obsolete; basic timestamp ordering would roll T back."
+  },
+  {
+    "id": "database-concepts-11-17",
+    "detail": "Concurrency control",
+    "question": "T1, T2 and T3 have timestamps 5, 10 and 15. T2 holds an item. T1 requests it first, and then T3 requests it. Under wait-die,",
+    "options": [
+      {
+        "text": "T1 waits and T3 is rolled back"
+      },
+      {
+        "text": "both T1 and T3 wait"
+      },
+      {
+        "text": "both T1 and T3 are rolled back"
+      },
+      {
+        "text": "T1 is rolled back and T3 waits"
+      },
+      {
+        "text": "T2 is rolled back"
+      }
+    ],
+    "answer": 0,
+    "solution": "A smaller timestamp means older: the older T1 may wait, the younger T3 dies."
+  },
+  {
+    "id": "database-concepts-11-18",
+    "detail": "Concurrency control",
+    "question": "Which sequence of operations by one transaction obeys two-phase locking?",
+    "options": [
+      {
+        "text": "lock-X(B), lock-S(A), unlock(B), lock-S(C), unlock(A), unlock(C)"
+      },
+      {
+        "text": "lock-S(A), unlock(A), lock-S(B), lock-S(C), unlock(B), unlock(C)"
+      },
+      {
+        "text": "lock-S(A), unlock(A), lock-X(B), unlock(B)"
+      },
+      {
+        "text": "lock-S(A), lock-X(B), unlock(A), unlock(B)"
+      },
+      {
+        "text": "lock-X(A), unlock(A), lock-S(A), unlock(A)"
+      }
+    ],
+    "answer": 3,
+    "solution": "After the first unlock, no new lock may be acquired."
+  },
+  {
+    "id": "database-concepts-11-19",
+    "detail": "Concurrency control",
+    "question": "In multiple granularity locking, which pair of lock modes on the same node is compatible?",
+    "options": [
+      {
+        "text": "S and IX"
+      },
+      {
+        "text": "SIX and IX"
+      },
+      {
+        "text": "IS and IX"
+      },
+      {
+        "text": "X and IS"
+      },
+      {
+        "text": "SIX and S"
+      }
+    ],
+    "answer": 2,
+    "solution": "IS is compatible with everything except X. S conflicts with IX because IX signals writes below."
+  },
+  {
+    "id": "database-concepts-11-20",
+    "detail": "Concurrency control",
+    "question": "The main advantage of multiversion concurrency control (MVCC) is that",
+    "options": [
+      {
+        "text": "write-write conflicts never occur"
+      },
+      {
+        "text": "no extra storage is needed"
+      },
+      {
+        "text": "commits are not needed"
+      },
+      {
+        "text": "all transactions are executed serially"
+      },
+      {
+        "text": "readers do not block writers and writers do not block readers"
+      }
+    ],
+    "answer": 4,
+    "solution": "Each reader sees a suitable older version; the cost is storing and cleaning up versions."
+  }
+]

@@ -8,6 +8,8 @@
   --ink: #17202e; --muted: #536075;
   --brand: #2743c4; --brand-soft: #e6eafb; --on-brand: #ffffff;
   --correct: #17703c; --correct-soft: #e2f3e8; --wrong: #b3261e; --wrong-soft: #fbe8e6;
+  /* Chart fills differ in brightness as well as hue, for colour-blind readers. */
+  --fill-correct: #1f9d5a; --fill-wrong: #a51d17;
   --easy: #0b6b75; --medium: #8a5300; --hard: #86308f;
 }
 [data-theme='dark'] {
@@ -16,6 +18,7 @@
   --ink: #dfe5ee; --muted: #a0adc0;
   --brand: #9db0ff; --brand-soft: #26305a; --on-brand: #111a3d;
   --correct: #7bd69b; --correct-soft: #17362a; --wrong: #ff9f96; --wrong-soft: #432427;
+  --fill-correct: #42b476; --fill-wrong: #c93f3a;
   --easy: #6fd0da; --medium: #f0b95a; --hard: #e3a0ea;
 }
 
@@ -25,6 +28,7 @@
   --color-brand: var(--brand); --color-brand-soft: var(--brand-soft); --color-on-brand: var(--on-brand);
   --color-correct: var(--correct); --color-correct-soft: var(--correct-soft);
   --color-wrong: var(--wrong); --color-wrong-soft: var(--wrong-soft);
+  --color-fill-correct: var(--fill-correct); --color-fill-wrong: var(--fill-wrong);
   --color-easy: var(--easy); --color-medium: var(--medium); --color-hard: var(--hard);
   --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   --font-mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, monospace;
