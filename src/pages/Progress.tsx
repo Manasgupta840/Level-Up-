@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { ProgressRing, ResultBar } from '../components/ProgressChart'
 import { LevelMark } from '../components/LevelMark'
+import { TopicLink } from '../components/TopicLink'
 import { useAccount } from '../lib/account'
 import { LEVELS, LEVEL_NAME, countOf, topicCount, topics } from '../lib/data'
 import { accountsEnabled } from '../lib/firebaseConfig'
@@ -35,6 +36,11 @@ export function Progress() {
     return { level, checked: sum((l) => l.checked), correct: sum((l) => l.correct), total: sum((l) => Math.max(l.total, l.checked)) }
   })
   const all = byLevel.reduce((n, l) => n + l.total, 0)
+  // A level's overall bar opens the first topic that still has questions left at that level.
+  const nextAt = (i: number) => {
+    const open = rows.filter((r) => r.levels[i].total > 0)
+    return (open.find((r) => r.levels[i].checked < r.levels[i].total) ?? open[0])?.topic
+  }
   const weak = rows
     .filter((r) => r.checked >= ENOUGH && r.correct / r.checked < WEAK_BELOW)
     .sort((a, b) => a.correct / a.checked - b.correct / b.checked)
@@ -78,15 +84,23 @@ export function Progress() {
               </div>
             </div>
             <ul className="space-y-4">
-              {byLevel.map((l) => (
-                <li key={l.level}>
-                  <div className="mb-1.5 flex items-center justify-between gap-3">
-                    <span className="flex items-center gap-1.5 font-semibold"><LevelMark level={l.level} />{LEVEL_NAME[l.level]}</span>
-                    <span className="text-sm text-muted tabular-nums">{l.checked} of {l.total} attempted{l.checked > 0 && `, ${l.correct} right`}</span>
-                  </div>
-                  <ResultBar correct={l.correct} wrong={l.checked - l.correct} total={l.total} className="h-3" />
-                </li>
-              ))}
+              {byLevel.map((l, i) => {
+                const next = nextAt(i)
+                const row = (
+                  <>
+                    <span className="mb-1.5 flex items-center justify-between gap-3">
+                      <span className="flex items-center gap-1.5 font-semibold group-hover:text-brand group-hover:underline"><LevelMark level={l.level} />{LEVEL_NAME[l.level]}</span>
+                      <span className="text-sm text-muted tabular-nums">{l.checked} of {l.total} attempted{l.checked > 0 && `, ${l.correct} right`}</span>
+                    </span>
+                    <ResultBar correct={l.correct} wrong={l.checked - l.correct} total={l.total} className="h-3" />
+                  </>
+                )
+                return (
+                  <li key={l.level}>
+                    {next ? <Link to={`/${next.id}/${l.level}`} title={`Practise ${next.name}, ${LEVEL_NAME[l.level]}`} className="group -m-2 block rounded-md p-2 hover:bg-brand-soft">{row}</Link> : row}
+                  </li>
+                )
+              })}
             </ul>
           </section>
 
@@ -113,20 +127,26 @@ export function Progress() {
             <ul className="mt-3 divide-y divide-line rounded-lg border border-line bg-surface">
               {rows.map(({ topic, levels, checked, correct }) => (
                 <li key={topic.id} className="px-4 py-4 sm:px-6 lg:grid lg:grid-cols-[1fr_30rem] lg:items-center lg:gap-8">
-                  <div>
-                    <h3 className="font-semibold">{topic.name}</h3>
+                  <div className="relative">
+                    <h3 className="font-semibold"><TopicLink topic={topic} /></h3>
                     <p className="text-sm text-muted tabular-nums">{checked ? `${checked} of ${Math.max(topicCount(topic.id), checked)} attempted, ${percent(correct, checked)} right` : 'Not started'}</p>
                   </div>
                   <ul className="mt-3 grid grid-cols-3 gap-3 text-sm lg:mt-0">
-                    {levels.map((l) => (
-                      <li key={l.level}>
-                        <span className="flex items-center gap-1.5 font-semibold"><LevelMark level={l.level} off={!l.total} />{LEVEL_NAME[l.level]}</span>
-                        <ResultBar correct={l.correct} wrong={l.checked - l.correct} total={Math.max(l.total, l.checked)} className="mt-1.5 h-2" />
-                        <span className="mt-1 block text-muted tabular-nums">
-                          {l.checked ? `${l.checked} of ${Math.max(l.total, l.checked)}, ${l.correct} right` : l.total ? `0 of ${l.total}` : 'Coming soon'}
-                        </span>
-                      </li>
-                    ))}
+                    {levels.map((l) => {
+                      const summary = l.checked ? `${l.checked} of ${Math.max(l.total, l.checked)}, ${l.correct} right` : l.total ? `0 of ${l.total}` : 'Coming soon'
+                      const cell = (
+                        <>
+                          <span className="flex items-center gap-1.5 font-semibold group-hover:text-brand group-hover:underline"><LevelMark level={l.level} off={!l.total} />{LEVEL_NAME[l.level]}</span>
+                          <ResultBar correct={l.correct} wrong={l.checked - l.correct} total={Math.max(l.total, l.checked)} className="mt-1.5 h-2" />
+                          <span className="mt-1 block text-muted tabular-nums">{summary}</span>
+                        </>
+                      )
+                      return (
+                        <li key={l.level}>
+                          {l.total ? <Link to={`/${topic.id}/${l.level}`} aria-label={`${topic.name}, ${LEVEL_NAME[l.level]}, ${summary}`} className="group -m-1.5 block rounded-md p-1.5 hover:bg-brand-soft">{cell}</Link> : cell}
+                        </li>
+                      )
+                    })}
                   </ul>
                 </li>
               ))}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, Outlet, useLocation } from 'react-router'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { useAccount } from '../lib/account'
 import { accountsEnabled } from '../lib/firebaseConfig'
 
@@ -55,6 +55,9 @@ function AccountLink() {
   )
 }
 
+const tab = ({ isActive }: { isActive: boolean }) =>
+  `flex min-h-11 items-center rounded-md px-2 font-medium sm:px-3 ${isActive ? 'bg-brand-soft text-brand' : 'hover:bg-sunken'}`
+
 export function Layout() {
   const { user } = useAccount()
   return (
@@ -64,12 +67,13 @@ export function Layout() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-1.5 sm:px-6">
           <Link to="/" className="flex min-h-11 items-center gap-2.5 text-lg font-bold">
             <img src="/favicon.svg" alt="" className="size-7" />
-            Level Up
+            <span className="sr-only sm:not-sr-only">Level Up</span>
           </Link>
           <div className="flex items-center">
-            <Link to="/progress" className="flex min-h-11 items-center rounded-md px-3 font-medium hover:bg-sunken">
-              Progress
-            </Link>
+            <nav aria-label="Main" className="flex items-center gap-1">
+              <NavLink to="/" end className={tab}>Home</NavLink>
+              <NavLink to="/progress" className={tab}>Progress</NavLink>
+            </nav>
             <ThemeToggle />
             <AccountLink />
           </div>
