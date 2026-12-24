@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 export const QUESTIONS_DIR = path.join(ROOT, 'src/data/questions')
 export const LEVELS = ['easy', 'medium', 'hard']
-const FIELDS = ['id', 'detail', 'question', 'image', 'imageAlt', 'options', 'answer', 'solution', 'solutionImage', 'solutionImageAlt', 'sample']
+const FIELDS = ['id', 'detail', 'question', 'image', 'imageAlt', 'options', 'answer', 'solution', 'solutionImage', 'solutionImageAlt', 'tables', 'sample']
 
 export function loadQuestions() {
   const { topics } = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/syllabus.json'), 'utf8'))
@@ -55,6 +55,7 @@ export function loadQuestions() {
         else ids.add(q.id)
         for (const k of ['question', 'solution']) if (typeof q[k] !== 'string' || !q[k].trim()) bad(`missing ${k}`)
         if (q.detail && !topic.details.includes(q.detail)) bad(`detail "${q.detail}" is not in the syllabus for this topic`)
+        if (q.tables && !topic.tables) bad('uses "tables", but the topic has none in syllabus.json')
         if (!Array.isArray(q.options) || q.options.length < 2) bad('needs at least 2 options')
         else {
           q.options.forEach((o, n) => {

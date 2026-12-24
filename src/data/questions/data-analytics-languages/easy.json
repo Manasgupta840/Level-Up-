@@ -1,0 +1,1346 @@
+[
+  {
+    "id": "data-analytics-languages-1-1",
+    "detail": "Lists and tuples",
+    "question": "Which of these is an immutable sequence in Python?",
+    "options": [
+      {
+        "text": "bytearray"
+      },
+      {
+        "text": "tuple"
+      },
+      {
+        "text": "set"
+      },
+      {
+        "text": "list"
+      },
+      {
+        "text": "dict"
+      }
+    ],
+    "answer": 1,
+    "solution": "Strings are immutable as well."
+  },
+  {
+    "id": "data-analytics-languages-1-2",
+    "detail": "Slicing",
+    "question": "What is the output?\n\n```python\na = [10, 20, 30, 40, 50]\nprint(a[1:4])\n```",
+    "options": [
+      {
+        "text": "[20, 30, 40, 50]"
+      },
+      {
+        "text": "[10, 20, 30, 40]"
+      },
+      {
+        "text": "[10, 20, 30]"
+      },
+      {
+        "text": "[20, 30]"
+      },
+      {
+        "text": "[20, 30, 40]"
+      }
+    ],
+    "answer": 4,
+    "solution": "The start index is included and the stop index is excluded."
+  },
+  {
+    "id": "data-analytics-languages-1-3",
+    "detail": "Slicing",
+    "question": "What is the output?\n\n```python\na = [10, 20, 30, 40, 50]\nprint(a[-2])\n```",
+    "options": [
+      {
+        "text": "50"
+      },
+      {
+        "text": "30"
+      },
+      {
+        "text": "40"
+      },
+      {
+        "text": "20"
+      },
+      {
+        "text": "IndexError"
+      }
+    ],
+    "answer": 2,
+    "solution": "-1 is the last element, -2 the second last."
+  },
+  {
+    "id": "data-analytics-languages-1-4",
+    "detail": "Slicing",
+    "question": "What is the output?\n\n```python\ns = \"PYTHON\"\nprint(s[::-1])\n```",
+    "options": [
+      {
+        "text": "PYTHON"
+      },
+      {
+        "text": "N"
+      },
+      {
+        "text": "NOHTYP"
+      },
+      {
+        "text": "P"
+      },
+      {
+        "text": "NOHTY"
+      }
+    ],
+    "answer": 2,
+    "solution": "A step of -1 reverses the sequence."
+  },
+  {
+    "id": "data-analytics-languages-1-5",
+    "detail": "Lists and tuples",
+    "question": "Which method adds a single element to the end of a list?",
+    "options": [
+      {
+        "text": "`add()`"
+      },
+      {
+        "text": "`push()`"
+      },
+      {
+        "text": "`extend()`"
+      },
+      {
+        "text": "`insert()`"
+      },
+      {
+        "text": "`append()`"
+      }
+    ],
+    "answer": 4,
+    "solution": "extend() adds every element of another iterable."
+  },
+  {
+    "id": "data-analytics-languages-1-6",
+    "detail": "Lists and tuples",
+    "question": "What is the output?\n\n```python\nt = (1, 2, 3)\nt[0] = 9\nprint(t)\n```",
+    "options": [
+      {
+        "text": "(1, 2, 3)"
+      },
+      {
+        "text": "[9, 2, 3]"
+      },
+      {
+        "text": "(9, 2, 3)"
+      },
+      {
+        "text": "TypeError"
+      },
+      {
+        "text": "IndexError"
+      }
+    ],
+    "answer": 3,
+    "solution": "Tuples do not support item assignment."
+  },
+  {
+    "id": "data-analytics-languages-1-7",
+    "detail": "Lists and tuples",
+    "question": "What is the output?\n\n```python\nprint(len([1, [2, 3], 4]))\n```",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "TypeError"
+      }
+    ],
+    "answer": 2,
+    "solution": "The inner list counts as one element."
+  },
+  {
+    "id": "data-analytics-languages-2-1",
+    "detail": "Dictionaries and sets",
+    "question": "A Python dictionary stores data as",
+    "options": [
+      {
+        "text": "linked nodes visible to the user"
+      },
+      {
+        "text": "indexed characters"
+      },
+      {
+        "text": "rows only"
+      },
+      {
+        "text": "key-value pairs"
+      },
+      {
+        "text": "sorted numbers"
+      }
+    ],
+    "answer": 3,
+    "solution": "Keys must be unique."
+  },
+  {
+    "id": "data-analytics-languages-2-2",
+    "detail": "Dictionaries and sets",
+    "question": "What is the output?\n\n```python\nd = {\"a\": 1, \"b\": 2}\nprint(d[\"b\"])\n```",
+    "options": [
+      {
+        "text": "b"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "a"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "KeyError"
+      }
+    ],
+    "answer": 1,
+    "solution": "Values are accessed by key."
+  },
+  {
+    "id": "data-analytics-languages-2-3",
+    "detail": "Dictionaries and sets",
+    "question": "What is the output?\n\n```python\nprint(len({1, 2, 2, 3, 3, 3}))\n```",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "TypeError"
+      }
+    ],
+    "answer": 1,
+    "solution": "A set removes duplicates."
+  },
+  {
+    "id": "data-analytics-languages-2-4",
+    "detail": "Dictionaries and sets",
+    "question": "How is an empty set created?",
+    "options": [
+      {
+        "text": "`{None}`"
+      },
+      {
+        "text": "`()`"
+      },
+      {
+        "text": "`{}`"
+      },
+      {
+        "text": "`[]`"
+      },
+      {
+        "text": "`set()`"
+      }
+    ],
+    "answer": 4,
+    "solution": "{} creates an empty dictionary."
+  },
+  {
+    "id": "data-analytics-languages-2-5",
+    "detail": "Dictionaries and sets",
+    "question": "What is the output?\n\n```python\nd = {\"x\": 5}\nprint(d[\"y\"])\n```",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "KeyError"
+      },
+      {
+        "text": "None"
+      },
+      {
+        "text": "IndexError"
+      }
+    ],
+    "answer": 2,
+    "solution": "Use d.get(\"y\") to avoid the error."
+  },
+  {
+    "id": "data-analytics-languages-2-6",
+    "detail": "Dictionaries and sets",
+    "question": "For sets A and B, `A & B` gives",
+    "options": [
+      {
+        "text": "union"
+      },
+      {
+        "text": "difference"
+      },
+      {
+        "text": "intersection"
+      },
+      {
+        "text": "symmetric difference"
+      },
+      {
+        "text": "a boolean value"
+      }
+    ],
+    "answer": 2,
+    "solution": "| is union, - is difference, ^ is symmetric difference."
+  },
+  {
+    "id": "data-analytics-languages-2-7",
+    "detail": "Dictionaries and sets",
+    "question": "Which method returns all keys and values as pairs?",
+    "options": [
+      {
+        "text": "`keys()`"
+      },
+      {
+        "text": "`items()`"
+      },
+      {
+        "text": "`all()`"
+      },
+      {
+        "text": "`pairs()`"
+      },
+      {
+        "text": "`values()`"
+      }
+    ],
+    "answer": 1,
+    "solution": "It is commonly used as: for k, v in d.items()."
+  },
+  {
+    "id": "data-analytics-languages-3-1",
+    "detail": "Regex",
+    "question": "In a regular expression, `\\d` matches",
+    "options": [
+      {
+        "text": "any digit"
+      },
+      {
+        "text": "any space"
+      },
+      {
+        "text": "the letter d only"
+      },
+      {
+        "text": "any letter"
+      },
+      {
+        "text": "any non-digit"
+      }
+    ],
+    "answer": 0,
+    "solution": "\\D matches any non-digit."
+  },
+  {
+    "id": "data-analytics-languages-3-2",
+    "detail": "Regex",
+    "question": "Which quantifier means \"zero or more\"?",
+    "options": [
+      {
+        "text": "`^`"
+      },
+      {
+        "text": "`?`"
+      },
+      {
+        "text": "`.`"
+      },
+      {
+        "text": "`+`"
+      },
+      {
+        "text": "`*`"
+      }
+    ],
+    "answer": 4,
+    "solution": "+ is one or more, ? is zero or one."
+  },
+  {
+    "id": "data-analytics-languages-3-3",
+    "detail": "Regex",
+    "question": "The regex metacharacter `^` at the start of a pattern matches",
+    "options": [
+      {
+        "text": "the end of the string"
+      },
+      {
+        "text": "a literal caret only"
+      },
+      {
+        "text": "the start of the string"
+      },
+      {
+        "text": "any character"
+      },
+      {
+        "text": "a word boundary"
+      }
+    ],
+    "answer": 2,
+    "solution": "Inside [ ], as in [^a], it means \"not\"."
+  },
+  {
+    "id": "data-analytics-languages-3-4",
+    "detail": "Regex",
+    "question": "Which Python module provides regular expression support?",
+    "options": [
+      {
+        "text": "`re`"
+      },
+      {
+        "text": "`string`"
+      },
+      {
+        "text": "`regex2`"
+      },
+      {
+        "text": "`pattern`"
+      },
+      {
+        "text": "`os`"
+      }
+    ],
+    "answer": 0,
+    "solution": "import re."
+  },
+  {
+    "id": "data-analytics-languages-3-5",
+    "detail": "Strings",
+    "question": "What is the output?\n\n```python\ns = \"hello!\"\ns[0] = \"c\"\nprint(s)\n```",
+    "options": [
+      {
+        "text": "c"
+      },
+      {
+        "text": "cello!"
+      },
+      {
+        "text": "hello!"
+      },
+      {
+        "text": "TypeError"
+      },
+      {
+        "text": "IndexError"
+      }
+    ],
+    "answer": 3,
+    "solution": "Strings are immutable; use \"c\" + s[1:]."
+  },
+  {
+    "id": "data-analytics-languages-3-6",
+    "detail": "Strings",
+    "question": "What is the output?\n\n```python\nprint(\"a,b,c\".split(\",\"))\n```",
+    "options": [
+      {
+        "text": "['a,b,c']"
+      },
+      {
+        "text": "('a', 'b', 'c')"
+      },
+      {
+        "text": "a b c"
+      },
+      {
+        "text": "['a', ',', 'b', ',', 'c']"
+      },
+      {
+        "text": "['a', 'b', 'c']"
+      }
+    ],
+    "answer": 4,
+    "solution": "join() is the reverse operation: \",\".join(list)."
+  },
+  {
+    "id": "data-analytics-languages-3-7",
+    "detail": "Regex",
+    "question": "In a regular expression, the dot (`.`) matches",
+    "options": [
+      {
+        "text": "any number of characters"
+      },
+      {
+        "text": "an empty string only"
+      },
+      {
+        "text": "only letters"
+      },
+      {
+        "text": "only a full stop"
+      },
+      {
+        "text": "any single character except a newline"
+      }
+    ],
+    "answer": 4,
+    "solution": "Use \\. to match a real full stop."
+  },
+  {
+    "id": "data-analytics-languages-4-1",
+    "detail": "Classes and functions",
+    "question": "Which keyword is used to define a function in Python?",
+    "options": [
+      {
+        "text": "`define`"
+      },
+      {
+        "text": "`func`"
+      },
+      {
+        "text": "`def`"
+      },
+      {
+        "text": "`fun`"
+      },
+      {
+        "text": "`function`"
+      }
+    ],
+    "answer": 2,
+    "solution": "Lambda creates small anonymous functions."
+  },
+  {
+    "id": "data-analytics-languages-4-2",
+    "detail": "Classes and functions",
+    "question": "What does a Python function return if it has no return statement?",
+    "options": [
+      {
+        "text": "An empty string"
+      },
+      {
+        "text": "`None`"
+      },
+      {
+        "text": "`False`"
+      },
+      {
+        "text": "`0`"
+      },
+      {
+        "text": "An error"
+      }
+    ],
+    "answer": 1,
+    "solution": "None is an object of type NoneType."
+  },
+  {
+    "id": "data-analytics-languages-4-3",
+    "detail": "Classes and functions",
+    "question": "What is the constructor (initialiser) method of a Python class?",
+    "options": [
+      {
+        "text": "`constructor()`"
+      },
+      {
+        "text": "`__init__`"
+      },
+      {
+        "text": "`init()`"
+      },
+      {
+        "text": "`__main__`"
+      },
+      {
+        "text": "`__start__`"
+      }
+    ],
+    "answer": 1,
+    "solution": "It is called automatically when an object is created."
+  },
+  {
+    "id": "data-analytics-languages-4-4",
+    "detail": "Classes and functions",
+    "question": "What does `self` refer to in a class method?",
+    "options": [
+      {
+        "text": "The parent class"
+      },
+      {
+        "text": "The current object"
+      },
+      {
+        "text": "A global variable"
+      },
+      {
+        "text": "The module"
+      },
+      {
+        "text": "The class itself"
+      }
+    ],
+    "answer": 1,
+    "solution": "It is a convention, not a keyword."
+  },
+  {
+    "id": "data-analytics-languages-4-5",
+    "detail": "Classes and functions",
+    "question": "What is the output?\n\n```python\nf = lambda x, y: x + y\nprint(f(2, 3))\n```",
+    "options": [
+      {
+        "text": "23"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "None"
+      },
+      {
+        "text": "SyntaxError"
+      }
+    ],
+    "answer": 2,
+    "solution": "A lambda returns the value of its single expression."
+  },
+  {
+    "id": "data-analytics-languages-4-6",
+    "detail": "Classes and functions",
+    "question": "In `def f(*args)`, args is received as a",
+    "options": [
+      {
+        "text": "string"
+      },
+      {
+        "text": "list"
+      },
+      {
+        "text": "tuple"
+      },
+      {
+        "text": "dict"
+      },
+      {
+        "text": "set"
+      }
+    ],
+    "answer": 2,
+    "solution": "**kwargs is received as a dictionary."
+  },
+  {
+    "id": "data-analytics-languages-4-7",
+    "detail": "Classes and functions",
+    "question": "How is class Dog made to inherit from class Animal?",
+    "options": [
+      {
+        "text": "`class Animal(Dog):`"
+      },
+      {
+        "text": "`class Dog(Animal):`"
+      },
+      {
+        "text": "`class Dog extends Animal:`"
+      },
+      {
+        "text": "`class Dog : Animal`"
+      },
+      {
+        "text": "`class Dog inherits Animal:`"
+      }
+    ],
+    "answer": 1,
+    "solution": "Multiple inheritance is written class C(A, B)."
+  },
+  {
+    "id": "data-analytics-languages-5-1",
+    "detail": "File management",
+    "question": "Which mode opens a file for writing and erases its old content?",
+    "options": [
+      {
+        "text": "`'r'`"
+      },
+      {
+        "text": "`'r+'`"
+      },
+      {
+        "text": "`'a'`"
+      },
+      {
+        "text": "`'x'`"
+      },
+      {
+        "text": "`'w'`"
+      }
+    ],
+    "answer": 4,
+    "solution": "'a' appends, and 'x' fails if the file already exists."
+  },
+  {
+    "id": "data-analytics-languages-5-2",
+    "detail": "File management",
+    "question": "Which mode adds new data at the end of a file?",
+    "options": [
+      {
+        "text": "`'r'`"
+      },
+      {
+        "text": "`'a'`"
+      },
+      {
+        "text": "`'x'`"
+      },
+      {
+        "text": "`'w'`"
+      },
+      {
+        "text": "`'e'`"
+      }
+    ],
+    "answer": 1,
+    "solution": "The file is created if it does not exist."
+  },
+  {
+    "id": "data-analytics-languages-5-3",
+    "detail": "File management",
+    "question": "What is the main advantage of `with open(\"f.txt\") as f:`?",
+    "options": [
+      {
+        "text": "The file becomes read-only"
+      },
+      {
+        "text": "The file is encrypted"
+      },
+      {
+        "text": "The file is loaded in binary mode"
+      },
+      {
+        "text": "The file is closed automatically"
+      },
+      {
+        "text": "The file opens faster"
+      }
+    ],
+    "answer": 3,
+    "solution": "It is closed even if an exception occurs."
+  },
+  {
+    "id": "data-analytics-languages-5-4",
+    "detail": "File management",
+    "question": "Which method reads all lines of a file into a list?",
+    "options": [
+      {
+        "text": "`readlines()`"
+      },
+      {
+        "text": "`getlines()`"
+      },
+      {
+        "text": "`list()`"
+      },
+      {
+        "text": "`read()`"
+      },
+      {
+        "text": "`readline()`"
+      }
+    ],
+    "answer": 0,
+    "solution": "read() returns one string, readline() returns one line."
+  },
+  {
+    "id": "data-analytics-languages-5-5",
+    "detail": "Importing and exporting data",
+    "question": "Which pandas function imports a CSV file?",
+    "options": [
+      {
+        "text": "`pd.load_csv()`"
+      },
+      {
+        "text": "`pd.get_csv()`"
+      },
+      {
+        "text": "`pd.read_csv()`"
+      },
+      {
+        "text": "`pd.import_csv()`"
+      },
+      {
+        "text": "`pd.open_csv()`"
+      }
+    ],
+    "answer": 2,
+    "solution": "df.to_csv() exports it."
+  },
+  {
+    "id": "data-analytics-languages-5-6",
+    "detail": "File management",
+    "question": "Opening a non-existing file in 'r' mode raises",
+    "options": [
+      {
+        "text": "nothing; it creates the file"
+      },
+      {
+        "text": "FileNotFoundError"
+      },
+      {
+        "text": "ValueError"
+      },
+      {
+        "text": "EOFError"
+      },
+      {
+        "text": "KeyError"
+      }
+    ],
+    "answer": 1,
+    "solution": "It is a subclass of OSError."
+  },
+  {
+    "id": "data-analytics-languages-5-7",
+    "detail": "Importing and exporting data",
+    "question": "Which Python module converts between Python objects and JSON text?",
+    "options": [
+      {
+        "text": "`json`"
+      },
+      {
+        "text": "`csv`"
+      },
+      {
+        "text": "`sys`"
+      },
+      {
+        "text": "`os`"
+      },
+      {
+        "text": "`pickle`"
+      }
+    ],
+    "answer": 0,
+    "solution": "dumps/loads work with strings, dump/load work with files."
+  },
+  {
+    "id": "data-analytics-languages-6-1",
+    "detail": "Dataframes",
+    "question": "A pandas DataFrame is",
+    "options": [
+      {
+        "text": "a three-dimensional array"
+      },
+      {
+        "text": "a two-dimensional labelled table"
+      },
+      {
+        "text": "a dictionary of functions"
+      },
+      {
+        "text": "a one-dimensional labelled array"
+      },
+      {
+        "text": "a type of chart"
+      }
+    ],
+    "answer": 1,
+    "solution": "A Series is the one-dimensional structure."
+  },
+  {
+    "id": "data-analytics-languages-6-2",
+    "detail": "Dataframes",
+    "question": "Which attribute gives the number of rows and columns of a DataFrame?",
+    "options": [
+      {
+        "text": "`df.dim`"
+      },
+      {
+        "text": "`df.count`"
+      },
+      {
+        "text": "`df.size`"
+      },
+      {
+        "text": "`df.shape`"
+      },
+      {
+        "text": "`df.len`"
+      }
+    ],
+    "answer": 3,
+    "solution": "df.size gives rows x columns."
+  },
+  {
+    "id": "data-analytics-languages-6-3",
+    "detail": "Dataframes",
+    "question": "Which method shows the first 5 rows by default?",
+    "options": [
+      {
+        "text": "`df.head()`"
+      },
+      {
+        "text": "`df.show()`"
+      },
+      {
+        "text": "`df.start()`"
+      },
+      {
+        "text": "`df.top()`"
+      },
+      {
+        "text": "`df.first()`"
+      }
+    ],
+    "answer": 0,
+    "solution": "df.tail() shows the last 5."
+  },
+  {
+    "id": "data-analytics-languages-6-4",
+    "detail": "Dataframes",
+    "question": "Which method removes rows containing missing values?",
+    "options": [
+      {
+        "text": "`isna()`"
+      },
+      {
+        "text": "`fillna()`"
+      },
+      {
+        "text": "`dropnull()`"
+      },
+      {
+        "text": "`dropna()`"
+      },
+      {
+        "text": "`remove()`"
+      }
+    ],
+    "answer": 3,
+    "solution": "fillna() replaces missing values."
+  },
+  {
+    "id": "data-analytics-languages-6-5",
+    "detail": "Dataframes",
+    "question": "`df.loc[]` selects by ____ and `df.iloc[]` selects by ____.",
+    "options": [
+      {
+        "text": "row, column"
+      },
+      {
+        "text": "value, index"
+      },
+      {
+        "text": "column, row"
+      },
+      {
+        "text": "integer position, label"
+      },
+      {
+        "text": "label, integer position"
+      }
+    ],
+    "answer": 4,
+    "solution": "With loc slices, the end label is included."
+  },
+  {
+    "id": "data-analytics-languages-6-6",
+    "detail": "Data reshaping",
+    "question": "Which method converts data from wide format to long format?",
+    "options": [
+      {
+        "text": "`concat()`"
+      },
+      {
+        "text": "`sort_values()`"
+      },
+      {
+        "text": "`pivot()`"
+      },
+      {
+        "text": "`merge()`"
+      },
+      {
+        "text": "`melt()`"
+      }
+    ],
+    "answer": 4,
+    "solution": "pivot() does the reverse, from long to wide."
+  },
+  {
+    "id": "data-analytics-languages-6-7",
+    "detail": "Dataframes",
+    "question": "Which method gives count, mean, std, min, quartiles and max of numeric columns?",
+    "options": [
+      {
+        "text": "`df.stats()`"
+      },
+      {
+        "text": "`df.summary()`"
+      },
+      {
+        "text": "`df.mean()`"
+      },
+      {
+        "text": "`df.describe()`"
+      },
+      {
+        "text": "`df.info()`"
+      }
+    ],
+    "answer": 3,
+    "solution": "info() shows data types and non-null counts."
+  },
+  {
+    "id": "data-analytics-languages-7-1",
+    "detail": "R programming",
+    "question": "Which operator is the conventional assignment operator in R?",
+    "options": [
+      {
+        "text": "`<-`"
+      },
+      {
+        "text": "`=>`"
+      },
+      {
+        "text": "`==`"
+      },
+      {
+        "text": "`:=`"
+      },
+      {
+        "text": "`<=`"
+      }
+    ],
+    "answer": 0,
+    "solution": "= also works at the top level."
+  },
+  {
+    "id": "data-analytics-languages-7-2",
+    "detail": "R programming",
+    "question": "Which function creates a vector in R?",
+    "options": [
+      {
+        "text": "`vec()`"
+      },
+      {
+        "text": "`v()`"
+      },
+      {
+        "text": "`array{}`"
+      },
+      {
+        "text": "`list[]`"
+      },
+      {
+        "text": "`c()`"
+      }
+    ],
+    "answer": 4,
+    "solution": "c stands for combine."
+  },
+  {
+    "id": "data-analytics-languages-7-3",
+    "detail": "R programming",
+    "question": "Indexing in R starts from",
+    "options": [
+      {
+        "text": "-1"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "0"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "any number set by the user"
+      }
+    ],
+    "answer": 1,
+    "solution": "x[0] returns an empty vector."
+  },
+  {
+    "id": "data-analytics-languages-7-4",
+    "detail": "R programming",
+    "question": "What is the output?\n\n```r\nx <- c(5, 10, 15)\ncat(x[2])\n```",
+    "options": [
+      {
+        "text": "5"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "15"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "Error"
+      }
+    ],
+    "answer": 3,
+    "solution": "The second element, because indexing starts at 1."
+  },
+  {
+    "id": "data-analytics-languages-7-5",
+    "detail": "R programming",
+    "question": "Which R data structure can hold elements of different types?",
+    "options": [
+      {
+        "text": "matrix"
+      },
+      {
+        "text": "array"
+      },
+      {
+        "text": "factor"
+      },
+      {
+        "text": "vector"
+      },
+      {
+        "text": "list"
+      }
+    ],
+    "answer": 4,
+    "solution": "A data frame is a list of equal-length columns."
+  },
+  {
+    "id": "data-analytics-languages-7-6",
+    "detail": "R programming",
+    "question": "Missing values in R are represented by",
+    "options": [
+      {
+        "text": "`NA`"
+      },
+      {
+        "text": "`None`"
+      },
+      {
+        "text": "`NaN` only"
+      },
+      {
+        "text": "`0`"
+      },
+      {
+        "text": "`NULL`"
+      }
+    ],
+    "answer": 0,
+    "solution": "is.na() tests for them."
+  },
+  {
+    "id": "data-analytics-languages-7-7",
+    "detail": "R programming",
+    "question": "Which function shows the internal structure of an R object?",
+    "options": [
+      {
+        "text": "`str()`"
+      },
+      {
+        "text": "`struct()`"
+      },
+      {
+        "text": "`class()`"
+      },
+      {
+        "text": "`summary()`"
+      },
+      {
+        "text": "`show()`"
+      }
+    ],
+    "answer": 0,
+    "solution": "summary() gives statistical summaries."
+  },
+  {
+    "id": "data-analytics-languages-8-1",
+    "detail": "Data mining",
+    "question": "Grouping similar records without predefined labels is called",
+    "options": [
+      {
+        "text": "clustering"
+      },
+      {
+        "text": "association"
+      },
+      {
+        "text": "regression"
+      },
+      {
+        "text": "classification"
+      },
+      {
+        "text": "normalisation"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is unsupervised learning; K-means is an example."
+  },
+  {
+    "id": "data-analytics-languages-8-2",
+    "detail": "Data mining",
+    "question": "Predicting whether a loan applicant will default (yes or no) is a",
+    "options": [
+      {
+        "text": "clustering problem"
+      },
+      {
+        "text": "regression problem"
+      },
+      {
+        "text": "dimensionality reduction problem"
+      },
+      {
+        "text": "association rule problem"
+      },
+      {
+        "text": "classification problem"
+      }
+    ],
+    "answer": 4,
+    "solution": "The output is a category learnt from labelled data."
+  },
+  {
+    "id": "data-analytics-languages-8-3",
+    "detail": "Charts and graphs",
+    "question": "Which chart is best for showing the distribution of one numeric variable?",
+    "options": [
+      {
+        "text": "Gantt chart"
+      },
+      {
+        "text": "Pie chart"
+      },
+      {
+        "text": "Histogram"
+      },
+      {
+        "text": "Scatter plot"
+      },
+      {
+        "text": "Line chart"
+      }
+    ],
+    "answer": 2,
+    "solution": "A bar chart compares categories; a histogram has continuous bins."
+  },
+  {
+    "id": "data-analytics-languages-8-4",
+    "detail": "Charts and graphs",
+    "question": "Which chart is best for showing the relationship between two numeric variables?",
+    "options": [
+      {
+        "text": "Scatter plot"
+      },
+      {
+        "text": "Pie chart"
+      },
+      {
+        "text": "Box plot"
+      },
+      {
+        "text": "Stacked bar chart"
+      },
+      {
+        "text": "Histogram"
+      }
+    ],
+    "answer": 0,
+    "solution": "It reveals correlation, clusters and outliers."
+  },
+  {
+    "id": "data-analytics-languages-8-5",
+    "detail": "Charts and graphs",
+    "question": "Which Python library is the basic plotting library used by pandas and seaborn?",
+    "options": [
+      {
+        "text": "scikit-learn"
+      },
+      {
+        "text": "requests"
+      },
+      {
+        "text": "re"
+      },
+      {
+        "text": "matplotlib"
+      },
+      {
+        "text": "numpy"
+      }
+    ],
+    "answer": 3,
+    "solution": "Usually imported as import matplotlib.pyplot as plt."
+  },
+  {
+    "id": "data-analytics-languages-8-6",
+    "detail": "Data mining",
+    "question": "\"Customers who buy bread also buy butter\" is an example of",
+    "options": [
+      {
+        "text": "an outlier"
+      },
+      {
+        "text": "a cluster centre"
+      },
+      {
+        "text": "an association rule"
+      },
+      {
+        "text": "a decision tree"
+      },
+      {
+        "text": "a regression line"
+      }
+    ],
+    "answer": 2,
+    "solution": "It is found in market basket analysis, for example by Apriori."
+  },
+  {
+    "id": "data-analytics-languages-8-7",
+    "detail": "Charts and graphs",
+    "question": "Which is a popular R package for data visualisation?",
+    "options": [
+      {
+        "text": "NumPy"
+      },
+      {
+        "text": "matplotlib"
+      },
+      {
+        "text": "pandas"
+      },
+      {
+        "text": "ggplot2"
+      },
+      {
+        "text": "dplyr"
+      }
+    ],
+    "answer": 3,
+    "solution": "It is based on the grammar of graphics. dplyr is used for data manipulation."
+  }
+]

@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 
 /* Question text is shown exactly as written, apart from these marks:
-   ``` code blocks, `code`, **bold**, _{subscript}, \( maths \), and tables whose lines start with |.
+   ``` code blocks, `code`, **bold**, _{subscript}, ^{superscript}, \( maths \), and tables whose lines start with |.
    Dollar signs are left alone because shell and regex questions need them. */
 
 function Maths({ tex }: { tex: string }) {
@@ -21,7 +21,7 @@ function Maths({ tex }: { tex: string }) {
 }
 
 function inline(text: string): ReactNode[] {
-  return text.split(/(`[^`\n]+`|\\\(.+?\\\)|_\{[^{}\n]+\}|\*\*\S(?:[^*]*\S)?\*\*)/g).map((part, i) => {
+  return text.split(/(`[^`\n]+`|\\\(.+?\\\)|[_^]\{[^{}\n]+\}|\*\*\S(?:[^*]*\S)?\*\*)/g).map((part, i) => {
     if (i % 2 === 0) return part
     if (part[0] === '`')
       return (
@@ -30,6 +30,7 @@ function inline(text: string): ReactNode[] {
         </code>
       )
     if (part[0] === '\\') return <Maths key={i + part} tex={part.slice(2, -2).trim()} />
+    if (part[0] === '^') return <sup key={i}>{part.slice(2, -1)}</sup>
     if (part[0] === '_') return <sub key={i}>{part.slice(2, -1)}</sub>
     return <strong key={i}>{part.slice(2, -2)}</strong>
   })
@@ -61,7 +62,7 @@ export function InlineText({ text }: { text: string }) {
   return <>{inline(text)}</>
 }
 
-const LANGUAGE: Record<string, string> = { c: 'C', 'c++': 'C++', java: 'Java', python: 'Python', r: 'R', sql: 'SQL', bash: 'Shell', prolog: 'Prolog', pseudocode: 'Pseudocode', data: 'Data', schedule: 'Schedule', tuplecalculus: 'Tuple calculus' }
+const LANGUAGE: Record<string, string> = { c: 'C', 'c++': 'C++', java: 'Java', python: 'Python', r: 'R', sql: 'SQL', bash: 'Shell', prolog: 'Prolog', pseudocode: 'Pseudocode', data: 'Data', schedule: 'Schedule', transaction: 'Transaction', tuplecalculus: 'Tuple calculus' }
 
 export function RichText({ text }: { text: string }) {
   const blocks: ReactNode[] = []

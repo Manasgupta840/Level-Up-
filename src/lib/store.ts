@@ -4,14 +4,21 @@ import { LEVELS, topics, type Level } from './data'
 /** s: selected option (-1 when cleared), c: checked, r: was right, t: time of the last change */
 export type Answer = { s: number; c: boolean; r: boolean; t: number }
 export type SetAnswers = Record<string, Answer>
+/** b: saved for later (false once removed), bt: time of that change. Kept apart from answers, so neither can overwrite the other. */
+export type Bookmark = { b: boolean; bt: number }
+export type SetBookmarks = Record<string, Bookmark>
 export type State = {
   /** Keyed by "topic/level", then by question id. */
   answers: Record<string, SetAnswers>
+  /** Questions saved for later, keyed the same way. */
+  saved: Record<string, SetBookmarks>
   last?: { topic: string; level: Level; page: number }
   /** The signed-in account this progress belongs to. Missing for guests. */
   owner?: string
   /** Question ids that still have to be saved to the account. */
   dirty: Record<string, string[]>
+  /** The same, for saved questions. */
+  dirtySaved: Record<string, string[]>
   /** Newest change already fetched from the account, in milliseconds. */
   syncedTo: number
 }
@@ -19,7 +26,7 @@ export type State = {
 const KEY = 'levelup:progress'
 const listeners = new Set<() => void>()
 const changeListeners = new Set<() => void>()
-const empty = (): State => ({ answers: {}, dirty: {}, syncedTo: 0 })
+const empty = (): State => ({ answers: {}, saved: {}, dirty: {}, dirtySaved: {}, syncedTo: 0 })
 let state = read()
 
 function read(): State {
@@ -61,7 +68,8 @@ const setKey = (topic: string, level: Level) => `${topic}/${level}`
 const NONE: SetAnswers = {}
 export const answersIn = (s: State, topic: string, level: Level) => s.answers[setKey(topic, level)] ?? NONE
 export function resultsIn(s: State, topic: string, level: Level) {
-  const checked = Object.values(answersIn(s, topic, level)).filter((a) => a.c)
+  // The first sample questions have been replaced, so old answers to them no longer count.
+  const checked = Object.entries(answersIn(s, topic, level)).filter(([id, a]) => a.c && !id.startsWith('sample-')).map(([, a]) => a)
   return { checked: checked.length, correct: checked.filter((a) => a.r).length }
 }
 
@@ -99,6 +107,17 @@ export function clearSet(topic: string, level: Level) {
   change(topic, level, Object.fromEntries(Object.keys(answersIn(state, topic, level)).map((id) => [id, { s: -1, c: false, r: false, t }])))
 }
 
+const NO_BOOKMARKS: SetBookmarks = {}
+export const bookmarksIn = (s: State, topic: string, level: Level) => s.saved[setKey(topic, level)] ?? NO_BOOKMARKS
+
+export function setSaved(topic: string, level: Level, id: string, b: boolean) {
+  const key = setKey(topic, level)
+  const next = { ...state, saved: { ...state.saved, [key]: { ...state.saved[key], [id]: { b, bt: Date.now() } } } }
+  if (state.owner) next.dirtySaved = { ...state.dirtySaved, [key]: [...new Set([...(state.dirtySaved[key] ?? []), id])] }
+  update(next)
+  if (state.owner) changeListeners.forEach((l) => l())
+}
+
 export function rememberPlace(topic: string, level: Level, page: number) {
   const l = state.last
   if (l?.topic !== topic || l.level !== level || l.page !== page) update({ ...state, last: { topic, level, page } })
@@ -107,7 +126,7 @@ export function rememberPlace(topic: string, level: Level, page: number) {
 /* Used by account syncing (cloud.ts) */
 
 export const getState = () => state
-export const hasUnsaved = () => Object.keys(state.dirty).length > 0
+export const hasUnsaved = () => Object.keys(state.dirty).length > 0 || Object.keys(state.dirtySaved).length > 0
 
 export function onAnswerChange(l: () => void) {
   changeListeners.add(l)
@@ -123,7 +142,8 @@ export function claim(uid: string) {
     const ids = Object.keys(set).filter((id) => set[id].c)
     if (ids.length) dirty[key] = ids
   }
-  update({ ...state, owner: uid, dirty, syncedTo: 0 })
+  const dirtySaved = Object.fromEntries(Object.entries(state.saved).map(([key, set]) => [key, Object.keys(set)]))
+  update({ ...state, owner: uid, dirty, dirtySaved, syncedTo: 0 })
 }
 
 const knownKeys = new Set(topics.flatMap((t) => LEVELS.map((l) => setKey(t.id, l))))
@@ -132,27 +152,41 @@ const isAnswer = (a: unknown): a is Answer => {
   return !!x && Number.isInteger(x.s) && typeof x.c === 'boolean' && typeof x.r === 'boolean' && Number.isFinite(x.t)
 }
 
-/** Adds answers from the account. For each question the latest change wins. */
+const isBookmark = (a: unknown): a is Bookmark => {
+  const x = a as Bookmark | null
+  return !!x && typeof x.b === 'boolean' && Number.isFinite(x.bt)
+}
+
+/** Adds answers and saved questions from the account. For each question the latest change wins. */
 export function merge(uid: string, sets: Record<string, Record<string, unknown>>, syncedTo: number) {
   if (state.owner !== uid) return
   const answers = { ...state.answers }
+  const saved = { ...state.saved }
   const dirty = { ...state.dirty }
+  const dirtySaved = { ...state.dirtySaved }
   for (const [key, remote] of Object.entries(sets)) {
     if (!knownKeys.has(key)) continue
     const local = { ...answers[key] }
+    const localSaved = { ...saved[key] }
     for (const [id, a] of Object.entries(remote)) {
+      if (isBookmark(a) && !(localSaved[id]?.bt >= a.bt)) {
+        localSaved[id] = { b: a.b, bt: a.bt }
+        if (dirtySaved[key]) dirtySaved[key] = dirtySaved[key].filter((d) => d !== id)
+      }
       if (!isAnswer(a) || (local[id] && local[id].t >= a.t)) continue
-      local[id] = a
+      local[id] = { s: a.s, c: a.c, r: a.r, t: a.t }
       if (dirty[key]) dirty[key] = dirty[key].filter((d) => d !== id)
     }
     answers[key] = local
+    saved[key] = localSaved
     if (dirty[key] && !dirty[key].length) delete dirty[key]
+    if (dirtySaved[key] && !dirtySaved[key].length) delete dirtySaved[key]
   }
-  update({ ...state, answers, dirty, syncedTo: Math.max(state.syncedTo, syncedTo) })
+  update({ ...state, answers, saved, dirty, dirtySaved, syncedTo: Math.max(state.syncedTo, syncedTo) })
 }
 
-/** Unqueues what was saved, except answers that changed again in the meantime. */
-export function markSaved(uid: string, sent: Record<string, SetAnswers>) {
+/** Unqueues what was saved, except what changed again in the meantime. */
+export function markSaved(uid: string, sent: Record<string, SetAnswers>, sentBookmarks: Record<string, SetBookmarks>) {
   if (state.owner !== uid) return
   const dirty = { ...state.dirty }
   for (const [key, set] of Object.entries(sent)) {
@@ -160,7 +194,13 @@ export function markSaved(uid: string, sent: Record<string, SetAnswers>) {
     if (left.length) dirty[key] = left
     else delete dirty[key]
   }
-  update({ ...state, dirty })
+  const dirtySaved = { ...state.dirtySaved }
+  for (const [key, set] of Object.entries(sentBookmarks)) {
+    const left = (dirtySaved[key] ?? []).filter((id) => set[id]?.bt !== state.saved[key]?.[id]?.bt)
+    if (left.length) dirtySaved[key] = left
+    else delete dirtySaved[key]
+  }
+  update({ ...state, dirty, dirtySaved })
 }
 
 export const forgetProgress = () => update(empty())

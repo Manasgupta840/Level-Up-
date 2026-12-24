@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "networking-concepts-1-15",
+    "detail": "ISO/OSI stack",
+    "question": "An application sends 1000 bytes. TCP adds 20 bytes, IP adds 20 bytes, and Ethernet adds 18 bytes (header and trailer). The efficiency (useful data / total) is about",
+    "options": [
+      {
+        "text": "90.0%"
+      },
+      {
+        "text": "96.2%"
+      },
+      {
+        "text": "94.5%"
+      },
+      {
+        "text": "98.0%"
+      },
+      {
+        "text": "92.6%"
+      }
+    ],
+    "answer": 2,
+    "solution": "1000 / 1058."
+  },
+  {
+    "id": "networking-concepts-1-16",
+    "detail": "ISO/OSI stack",
+    "question": "Which pairing of protocol and OSI layer is INCORRECT?",
+    "options": [
+      {
+        "text": "ICMP: transport layer"
+      },
+      {
+        "text": "HDLC: data link layer"
+      },
+      {
+        "text": "IP: network layer"
+      },
+      {
+        "text": "SMTP: application layer"
+      },
+      {
+        "text": "TCP: transport layer"
+      }
+    ],
+    "answer": 0,
+    "solution": "ICMP messages are carried in IP packets, but it is a network layer protocol."
+  },
+  {
+    "id": "networking-concepts-1-17",
+    "detail": "ISO/OSI stack",
+    "question": "Both the data link layer and the transport layer provide error control and flow control. The difference is that the transport layer does it",
+    "options": [
+      {
+        "text": "between end systems, not between adjacent nodes"
+      },
+      {
+        "text": "using MAC addresses"
+      },
+      {
+        "text": "only for wireless links"
+      },
+      {
+        "text": "only for broadcast messages"
+      },
+      {
+        "text": "without using sequence numbers"
+      }
+    ],
+    "answer": 0,
+    "solution": "Errors inside routers can be caught only by end-to-end checks."
+  },
+  {
+    "id": "networking-concepts-1-18",
+    "detail": "ISO/OSI stack",
+    "question": "In the CRC method, the data is 1101 and the generator is 1011. The CRC bits are",
+    "options": [
+      {
+        "text": "000"
+      },
+      {
+        "text": "001"
+      },
+      {
+        "text": "011"
+      },
+      {
+        "text": "101"
+      },
+      {
+        "text": "110"
+      }
+    ],
+    "answer": 1,
+    "solution": "Append 3 zeros and divide 1101000 by 1011 using XOR."
+  },
+  {
+    "id": "networking-concepts-1-19",
+    "detail": "ISO/OSI stack",
+    "question": "A channel of bandwidth 4 kHz has no noise and uses 8 signal levels. By the Nyquist formula, the maximum data rate is",
+    "options": [
+      {
+        "text": "64 kbps"
+      },
+      {
+        "text": "8 kbps"
+      },
+      {
+        "text": "32 kbps"
+      },
+      {
+        "text": "24 kbps"
+      },
+      {
+        "text": "12 kbps"
+      }
+    ],
+    "answer": 3,
+    "solution": "2B log2 L = 2 x 4000 x 3."
+  },
+  {
+    "id": "networking-concepts-1-20",
+    "detail": "ISO/OSI stack",
+    "question": "A minimum Hamming distance of 5 in a block code allows",
+    "options": [
+      {
+        "text": "detection of up to 4 errors, or correction of up to 4"
+      },
+      {
+        "text": "no error correction"
+      },
+      {
+        "text": "detection of up to 4 errors, or correction of up to 2"
+      },
+      {
+        "text": "detection of up to 2 errors, or correction of up to 4"
+      },
+      {
+        "text": "detection of up to 5 errors, or correction of up to 3"
+      }
+    ],
+    "answer": 2,
+    "solution": "Detect d_{min} − 1 errors; correct (d_{min} − 1) / 2 errors."
+  },
+  {
+    "id": "networking-concepts-2-15",
+    "detail": "LAN technologies (Ethernet, Token ring)",
+    "question": "A CSMA/CD network runs at 10 Mbps with a one-way propagation delay of 25.6 μs. The minimum frame size is",
+    "options": [
+      {
+        "text": "256 bytes"
+      },
+      {
+        "text": "128 bytes"
+      },
+      {
+        "text": "64 bytes"
+      },
+      {
+        "text": "512 bytes"
+      },
+      {
+        "text": "32 bytes"
+      }
+    ],
+    "answer": 2,
+    "solution": "2 x 25.6 μs x 10 Mbps = 512 bits."
+  },
+  {
+    "id": "networking-concepts-2-16",
+    "detail": "LAN technologies (Ethernet, Token ring)",
+    "question": "In CSMA/CD, station A has just suffered its 3rd successive collision for a frame. The probability that it chooses to wait exactly 0 slots is",
+    "options": [
+      {
+        "text": "1/4"
+      },
+      {
+        "text": "1/8"
+      },
+      {
+        "text": "1/3"
+      },
+      {
+        "text": "1/16"
+      },
+      {
+        "text": "1/2"
+      }
+    ],
+    "answer": 1,
+    "solution": "It picks from 0 to 2³ − 1, that is 8 equally likely values."
+  },
+  {
+    "id": "networking-concepts-2-17",
+    "detail": "LAN technologies (Ethernet, Token ring)",
+    "question": "Compared with classic Ethernet under very heavy load, a token ring network",
+    "options": [
+      {
+        "text": "performs worse, because collisions increase"
+      },
+      {
+        "text": "uses more collisions to share the medium"
+      },
+      {
+        "text": "stops working"
+      },
+      {
+        "text": "has unbounded waiting time"
+      },
+      {
+        "text": "performs better, because there are no collisions"
+      }
+    ],
+    "answer": 4,
+    "solution": "At light load, waiting for the token makes token ring slower."
+  },
+  {
+    "id": "networking-concepts-2-18",
+    "detail": "LAN technologies (Ethernet, Token ring)",
+    "question": "Ethernet's MAC address 02-1A-... has its second-lowest bit of the first byte set to 1. This means the address is",
+    "options": [
+      {
+        "text": "a multicast address"
+      },
+      {
+        "text": "invalid"
+      },
+      {
+        "text": "locally administered"
+      },
+      {
+        "text": "assigned by the IEEE to a vendor"
+      },
+      {
+        "text": "a broadcast address"
+      }
+    ],
+    "answer": 2,
+    "solution": "The lowest bit of the first byte marks multicast; the next bit marks local administration."
+  },
+  {
+    "id": "networking-concepts-2-19",
+    "detail": "LAN technologies (Ethernet, Token ring)",
+    "question": "In a slotted ALOHA system, the maximum throughput is about",
+    "options": [
+      {
+        "text": "36.8%"
+      },
+      {
+        "text": "18.4%"
+      },
+      {
+        "text": "100%"
+      },
+      {
+        "text": "50%"
+      },
+      {
+        "text": "73.6%"
+      }
+    ],
+    "answer": 0,
+    "solution": "Slotted ALOHA 1/e; pure ALOHA 1/(2e) = 18.4%."
+  },
+  {
+    "id": "networking-concepts-2-20",
+    "detail": "LAN technologies (Ethernet, Token ring)",
+    "question": "An Ethernet frame carries only 20 bytes of data. What does the sender do?",
+    "options": [
+      {
+        "text": "Adds 44 bytes of padding"
+      },
+      {
+        "text": "Rejects the data"
+      },
+      {
+        "text": "Waits for more data to arrive"
+      },
+      {
+        "text": "Adds 26 bytes of padding"
+      },
+      {
+        "text": "Sends the frame with 20 bytes of data"
+      }
+    ],
+    "answer": 3,
+    "solution": "The payload must be at least 46 bytes."
+  },
+  {
+    "id": "networking-concepts-3-15",
+    "detail": "Switches, gateways and routers",
+    "question": "A network has one router with 2 interfaces. One interface connects to a hub with 4 PCs and the other to a switch with 5 PCs. The numbers of collision domains and broadcast domains are",
+    "options": [
+      {
+        "text": "6 and 1"
+      },
+      {
+        "text": "11 and 2"
+      },
+      {
+        "text": "9 and 2"
+      },
+      {
+        "text": "2 and 2"
+      },
+      {
+        "text": "7 and 2"
+      }
+    ],
+    "answer": 4,
+    "solution": "The hub side is one collision domain; the switch side has 5 PC ports and 1 router link."
+  },
+  {
+    "id": "networking-concepts-3-16",
+    "detail": "Switches, gateways and routers",
+    "question": "A router has these routes. A packet for 192.168.5.130 is sent through\n\n```data\n192.168.0.0/16     via R1\n192.168.5.0/24     via R2\n192.168.5.128/25   via R3\n0.0.0.0/0          via R4\n```",
+    "options": [
+      {
+        "text": "it is dropped"
+      },
+      {
+        "text": "R1"
+      },
+      {
+        "text": "R4"
+      },
+      {
+        "text": "R2"
+      },
+      {
+        "text": "R3"
+      }
+    ],
+    "answer": 4,
+    "solution": "All routes match, but the longest prefix (/25) wins."
+  },
+  {
+    "id": "networking-concepts-3-17",
+    "detail": "Switches, gateways and routers",
+    "question": "\"Count to infinity\" is a problem of",
+    "options": [
+      {
+        "text": "distance-vector routing"
+      },
+      {
+        "text": "flooding"
+      },
+      {
+        "text": "path-vector routing"
+      },
+      {
+        "text": "static routing"
+      },
+      {
+        "text": "link-state routing"
+      }
+    ],
+    "answer": 0,
+    "solution": "Split horizon and route poisoning reduce it."
+  },
+  {
+    "id": "networking-concepts-3-18",
+    "detail": "Switches, gateways and routers",
+    "question": "Which statement about cut-through switching is correct?",
+    "options": [
+      {
+        "text": "It works only for token ring"
+      },
+      {
+        "text": "It has higher delay than store-and-forward"
+      },
+      {
+        "text": "Forwarding begins once the destination address is read"
+      },
+      {
+        "text": "It removes damaged frames"
+      },
+      {
+        "text": "The whole frame is stored and checked first"
+      }
+    ],
+    "answer": 2,
+    "solution": "It is faster than store-and-forward but may forward damaged frames."
+  },
+  {
+    "id": "networking-concepts-3-19",
+    "detail": "Switches, gateways and routers",
+    "question": "Two routes to the same network and prefix are learnt from OSPF (administrative distance 110) and RIP (120) on a Cisco router. The router will",
+    "options": [
+      {
+        "text": "install the OSPF route"
+      },
+      {
+        "text": "choose the one with fewer hops"
+      },
+      {
+        "text": "install both and share the load"
+      },
+      {
+        "text": "reject both"
+      },
+      {
+        "text": "install the RIP route"
+      }
+    ],
+    "answer": 0,
+    "solution": "A lower administrative distance is more trusted. Metrics are compared only within one protocol."
+  },
+  {
+    "id": "networking-concepts-3-20",
+    "detail": "Switches, gateways and routers",
+    "question": "With distance-vector routing, router X receives distances from its neighbours. Its new distance to D is\n\n```data\nCost X-A = 2,  A's distance to D = 7\nCost X-B = 5,  B's distance to D = 3\nCost X-C = 4,  C's distance to D = 5\n```",
+    "options": [
+      {
+        "text": "7 via A"
+      },
+      {
+        "text": "9 via A"
+      },
+      {
+        "text": "3 via B"
+      },
+      {
+        "text": "8 via B"
+      },
+      {
+        "text": "9 via C"
+      }
+    ],
+    "answer": 3,
+    "solution": "Bellman-Ford: minimum of 9, 8 and 9."
+  },
+  {
+    "id": "networking-concepts-4-15",
+    "detail": "IP",
+    "question": "Hosts A = 10.105.1.113 and B = 10.105.1.91. With which mask are they NOT in the same network?",
+    "options": [
+      {
+        "text": "255.255.255.128"
+      },
+      {
+        "text": "255.255.0.0"
+      },
+      {
+        "text": "255.0.0.0"
+      },
+      {
+        "text": "255.255.255.224"
+      },
+      {
+        "text": "255.255.255.0"
+      }
+    ],
+    "answer": 3,
+    "solution": "With /27, 113 is in block 96 to 127 and 91 is in block 64 to 95."
+  },
+  {
+    "id": "networking-concepts-4-16",
+    "detail": "IP",
+    "question": "Networks 200.10.4.0/24, 200.10.5.0/24, 200.10.6.0/24 and 200.10.7.0/24 can be summarised as",
+    "options": [
+      {
+        "text": "200.10.4.0/22"
+      },
+      {
+        "text": "200.10.4.0/26"
+      },
+      {
+        "text": "200.10.0.0/16"
+      },
+      {
+        "text": "200.10.4.0/23"
+      },
+      {
+        "text": "200.10.0.0/21"
+      }
+    ],
+    "answer": 0,
+    "solution": "Four consecutive /24 networks starting at a multiple of 4. A /21 would include extra networks."
+  },
+  {
+    "id": "networking-concepts-4-17",
+    "detail": "IP",
+    "question": "A 4000-byte IP packet (20-byte header) crosses a link with an MTU of 1500 bytes. The number of fragments and the offset field of the last fragment are",
+    "options": [
+      {
+        "text": "3 and 2960"
+      },
+      {
+        "text": "2 and 185"
+      },
+      {
+        "text": "3 and 370"
+      },
+      {
+        "text": "4 and 370"
+      },
+      {
+        "text": "3 and 185"
+      }
+    ],
+    "answer": 2,
+    "solution": "Data 3980 is split as 1480 + 1480 + 1020; the offset is 2960 / 8."
+  },
+  {
+    "id": "networking-concepts-4-18",
+    "detail": "IP",
+    "question": "A block 192.168.1.0/24 is used to create subnets for 100, 50 and 20 hosts using VLSM, largest first. The third subnet is",
+    "options": [
+      {
+        "text": "192.168.1.192/27"
+      },
+      {
+        "text": "192.168.1.128/26"
+      },
+      {
+        "text": "192.168.1.160/27"
+      },
+      {
+        "text": "192.168.1.192/26"
+      },
+      {
+        "text": "192.168.1.224/27"
+      }
+    ],
+    "answer": 0,
+    "solution": "100 hosts need /25 (0 to 127), 50 need /26 (128 to 191), 20 need /27 (192 to 223)."
+  },
+  {
+    "id": "networking-concepts-4-19",
+    "detail": "IP",
+    "question": "Which field is present in the IPv4 header but removed from the base IPv6 header?",
+    "options": [
+      {
+        "text": "Destination address"
+      },
+      {
+        "text": "Header checksum"
+      },
+      {
+        "text": "Source address"
+      },
+      {
+        "text": "Version"
+      },
+      {
+        "text": "Hop limit"
+      }
+    ],
+    "answer": 1,
+    "solution": "IPv6 has a fixed 40-byte base header and leaves error checking to other layers."
+  },
+  {
+    "id": "networking-concepts-4-20",
+    "detail": "IP",
+    "question": "How many /28 subnets can be made from one /21 block, and how many usable hosts does each have?",
+    "options": [
+      {
+        "text": "128 and 16"
+      },
+      {
+        "text": "7 and 14"
+      },
+      {
+        "text": "64 and 14"
+      },
+      {
+        "text": "128 and 14"
+      },
+      {
+        "text": "256 and 14"
+      }
+    ],
+    "answer": 3,
+    "solution": "2^{7} subnets and 2^{4} − 2 hosts."
+  },
+  {
+    "id": "networking-concepts-5-15",
+    "detail": "TCP/UDP",
+    "question": "A 1000-byte frame is sent on a 1 Mbps link with a round-trip propagation time of 32 ms, using stop-and-wait. Ignoring ACK time, the link utilisation is",
+    "options": [
+      {
+        "text": "80%"
+      },
+      {
+        "text": "8%"
+      },
+      {
+        "text": "40%"
+      },
+      {
+        "text": "20%"
+      },
+      {
+        "text": "25%"
+      }
+    ],
+    "answer": 3,
+    "solution": "Transmission time 8 ms; 8 / (8 + 32)."
+  },
+  {
+    "id": "networking-concepts-5-16",
+    "detail": "TCP/UDP",
+    "question": "In Go-Back-N with n-bit sequence numbers, the maximum sender window size is",
+    "options": [
+      {
+        "text": "n"
+      },
+      {
+        "text": "n − 1"
+      },
+      {
+        "text": "2^{n} − 1"
+      },
+      {
+        "text": "2^{n} + 1"
+      },
+      {
+        "text": "2^{n}"
+      }
+    ],
+    "answer": 2,
+    "solution": "For selective repeat it is 2^{n} / 2, that is half of the sequence space."
+  },
+  {
+    "id": "networking-concepts-5-17",
+    "detail": "TCP/UDP",
+    "question": "A TCP connection has ssthresh = 8 MSS and starts with cwnd = 1 MSS. If there is no loss, cwnd after 5 round trips is",
+    "options": [
+      {
+        "text": "16 MSS"
+      },
+      {
+        "text": "8 MSS"
+      },
+      {
+        "text": "32 MSS"
+      },
+      {
+        "text": "5 MSS"
+      },
+      {
+        "text": "10 MSS"
+      }
+    ],
+    "answer": 4,
+    "solution": "1, 2, 4, 8, then linear growth: 9, 10."
+  },
+  {
+    "id": "networking-concepts-5-18",
+    "detail": "TCP/UDP",
+    "question": "During a timeout in TCP (Tahoe and Reno) with cwnd = 24 MSS, the new ssthresh and cwnd are",
+    "options": [
+      {
+        "text": "24 MSS and 1 MSS"
+      },
+      {
+        "text": "24 MSS and 12 MSS"
+      },
+      {
+        "text": "12 MSS and 1 MSS"
+      },
+      {
+        "text": "1 MSS and 12 MSS"
+      },
+      {
+        "text": "12 MSS and 12 MSS"
+      }
+    ],
+    "answer": 2,
+    "solution": "For three duplicate ACKs, Reno instead continues from about half the window."
+  },
+  {
+    "id": "networking-concepts-5-19",
+    "detail": "TCP/UDP",
+    "question": "A sender uses Go-Back-N with window size 4. Frames 0 to 3 are sent and frame 1 is lost. After the timeout, which of them are sent again?",
+    "options": [
+      {
+        "text": "1, 2, 3"
+      },
+      {
+        "text": "0, 1, 2, 3"
+      },
+      {
+        "text": "1 only"
+      },
+      {
+        "text": "2, 3"
+      },
+      {
+        "text": "1, 2"
+      }
+    ],
+    "answer": 0,
+    "solution": "The receiver discards out-of-order frames. Selective repeat would resend only frame 1."
+  },
+  {
+    "id": "networking-concepts-5-20",
+    "detail": "TCP/UDP",
+    "question": "A SYN flood attack exploits which part of TCP?",
+    "options": [
+      {
+        "text": "The checksum calculation"
+      },
+      {
+        "text": "Half-open connections waiting for the final ACK"
+      },
+      {
+        "text": "The FIN exchange"
+      },
+      {
+        "text": "The urgent pointer"
+      },
+      {
+        "text": "The window size field"
+      }
+    ],
+    "answer": 1,
+    "solution": "SYN cookies are a common defence."
+  },
+  {
+    "id": "networking-concepts-6-15",
+    "detail": "Application layer protocols (DNS, SMTP, POP, FTP, HTTP)",
+    "question": "A web page has one HTML file and 5 small images on the same server. Using non-persistent HTTP without parallel connections, and ignoring transmission time, the total time is",
+    "options": [
+      {
+        "text": "7 RTT"
+      },
+      {
+        "text": "12 RTT"
+      },
+      {
+        "text": "6 RTT"
+      },
+      {
+        "text": "10 RTT"
+      },
+      {
+        "text": "2 RTT"
+      }
+    ],
+    "answer": 1,
+    "solution": "Each object needs 1 RTT to connect and 1 RTT to fetch: 6 x 2. Persistent HTTP without pipelining needs 7."
+  },
+  {
+    "id": "networking-concepts-6-16",
+    "detail": "Application layer protocols (DNS, SMTP, POP, FTP, HTTP)",
+    "question": "In an iterative DNS query, the",
+    "options": [
+      {
+        "text": "answer is always taken from the browser cache"
+      },
+      {
+        "text": "client never contacts more than one server"
+      },
+      {
+        "text": "authoritative server contacts the client first"
+      },
+      {
+        "text": "root server finds the final answer itself"
+      },
+      {
+        "text": "queried server replies with the address of the next server to ask"
+      }
+    ],
+    "answer": 4,
+    "solution": "In a recursive query, the server takes the full responsibility of finding the answer."
+  },
+  {
+    "id": "networking-concepts-6-17",
+    "detail": "Application layer protocols (DNS, SMTP, POP, FTP, HTTP)",
+    "question": "In passive mode FTP, the data connection is opened by",
+    "options": [
+      {
+        "text": "the client, to a port given by the server"
+      },
+      {
+        "text": "the DNS server"
+      },
+      {
+        "text": "a third-party proxy"
+      },
+      {
+        "text": "the server, from port 20"
+      },
+      {
+        "text": "the server, to port 21 of the client"
+      }
+    ],
+    "answer": 0,
+    "solution": "This works better when the client is behind a firewall or NAT."
+  },
+  {
+    "id": "networking-concepts-6-18",
+    "detail": "Application layer protocols (DNS, SMTP, POP, FTP, HTTP)",
+    "question": "The main change in transport introduced by HTTP/3 is that it runs over",
+    "options": [
+      {
+        "text": "plain TCP without TLS"
+      },
+      {
+        "text": "QUIC, which uses UDP"
+      },
+      {
+        "text": "ICMP"
+      },
+      {
+        "text": "two TCP connections"
+      },
+      {
+        "text": "SCTP"
+      }
+    ],
+    "answer": 1,
+    "solution": "This removes TCP head-of-line blocking between streams."
+  },
+  {
+    "id": "networking-concepts-6-19",
+    "detail": "Application layer protocols (DNS, SMTP, POP, FTP, HTTP)",
+    "question": "In SMTP, the end of the message body is indicated by",
+    "options": [
+      {
+        "text": "the QUIT command inside the body"
+      },
+      {
+        "text": "a line containing only a full stop"
+      },
+      {
+        "text": "closing the connection"
+      },
+      {
+        "text": "the word END"
+      },
+      {
+        "text": "a blank line"
+      }
+    ],
+    "answer": 1,
+    "solution": "The sequence is CRLF . CRLF."
+  },
+  {
+    "id": "networking-concepts-6-20",
+    "detail": "Application layer protocols (DNS, SMTP, POP, FTP, HTTP)",
+    "question": "Which status code tells the browser that its cached copy is still valid?",
+    "options": [
+      {
+        "text": "200"
+      },
+      {
+        "text": "301"
+      },
+      {
+        "text": "302"
+      },
+      {
+        "text": "304"
+      },
+      {
+        "text": "410"
+      }
+    ],
+    "answer": 3,
+    "solution": "304 Not Modified is a reply to a conditional GET such as If-Modified-Since."
+  },
+  {
+    "id": "networking-concepts-7-15",
+    "detail": "Firewalls",
+    "question": "With these rules (first match applies), what happens to a packet from 10.1.1.5 to port 22?\n\n```data\n1. DENY   source 10.1.1.0/24   port 23\n2. ALLOW  source 10.1.0.0/16   port 22\n3. DENY   source 10.1.1.5      port any\n4. DENY   any                  port any\n```",
+    "options": [
+      {
+        "text": "Denied by rule 1"
+      },
+      {
+        "text": "Denied by rule 4"
+      },
+      {
+        "text": "Allowed by rule 2"
+      },
+      {
+        "text": "Denied by rule 3"
+      },
+      {
+        "text": "An error, because rules conflict"
+      }
+    ],
+    "answer": 2,
+    "solution": "Rule 3 is never reached for port 22. This is called rule shadowing."
+  },
+  {
+    "id": "networking-concepts-7-16",
+    "detail": "Firewalls",
+    "question": "A stateless filter must let web replies reach internal clients. Which incoming rule is required?",
+    "options": [
+      {
+        "text": "No rule is required"
+      },
+      {
+        "text": "Allow TCP from any port to port 443"
+      },
+      {
+        "text": "Allow TCP from source port 443 to high ports with the ACK flag set"
+      },
+      {
+        "text": "Allow TCP from source port 443 with only the SYN flag set"
+      },
+      {
+        "text": "Allow all UDP traffic"
+      }
+    ],
+    "answer": 2,
+    "solution": "It cannot remember connections, so replies must be described by a rule; attackers can forge such packets."
+  },
+  {
+    "id": "networking-concepts-7-17",
+    "detail": "Firewalls",
+    "question": "In a screened subnet architecture with two firewalls, the DMZ is located",
+    "options": [
+      {
+        "text": "on the administrator's computer"
+      },
+      {
+        "text": "after the internal firewall"
+      },
+      {
+        "text": "between the external and the internal firewall"
+      },
+      {
+        "text": "inside the internal network"
+      },
+      {
+        "text": "outside the external firewall"
+      }
+    ],
+    "answer": 2,
+    "solution": "An attacker must pass both firewalls to reach the internal network."
+  },
+  {
+    "id": "networking-concepts-7-18",
+    "detail": "Firewalls",
+    "question": "Why does encrypted (TLS) traffic reduce the effectiveness of deep packet inspection?",
+    "options": [
+      {
+        "text": "Encrypted packets have no IP address"
+      },
+      {
+        "text": "TLS works only on private networks"
+      },
+      {
+        "text": "Encrypted traffic never reaches the firewall"
+      },
+      {
+        "text": "Encrypted packets use no ports"
+      },
+      {
+        "text": "The firewall cannot read the payload unless it decrypts it"
+      }
+    ],
+    "answer": 4,
+    "solution": "TLS inspection by a trusted proxy is one solution, with privacy implications."
+  },
+  {
+    "id": "networking-concepts-7-19",
+    "detail": "Firewalls",
+    "question": "Compared with an IDS, an IPS",
+    "options": [
+      {
+        "text": "works only when the network is idle"
+      },
+      {
+        "text": "cannot use signatures"
+      },
+      {
+        "text": "only records alerts from a copy of the traffic"
+      },
+      {
+        "text": "is placed in line and can block traffic"
+      },
+      {
+        "text": "replaces the need for a firewall"
+      }
+    ],
+    "answer": 3,
+    "solution": "An IDS is passive: it detects and alerts."
+  },
+  {
+    "id": "networking-concepts-7-20",
+    "detail": "Firewalls",
+    "question": "An incoming packet from the Internet has a source address from the internal range 192.168.1.0/24. The firewall should",
+    "options": [
+      {
+        "text": "drop it, because it is a spoofed packet"
+      },
+      {
+        "text": "allow it, because it is an internal address"
+      },
+      {
+        "text": "change its destination address"
+      },
+      {
+        "text": "send it to the DNS server"
+      },
+      {
+        "text": "forward it to the DMZ"
+      }
+    ],
+    "answer": 0,
+    "solution": "Anti-spoofing is a basic ingress filtering rule."
+  }
+]

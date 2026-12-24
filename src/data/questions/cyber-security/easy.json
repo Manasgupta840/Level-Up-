@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "cyber-security-1-1",
+    "detail": "CIA: confidentiality, integrity, availability",
+    "question": "What does CIA stand for in information security?",
+    "options": [
+      {
+        "text": "Certification, Integrity, Accounting"
+      },
+      {
+        "text": "Confidentiality, Integrity, Availability"
+      },
+      {
+        "text": "Cyber Intelligence Agency"
+      },
+      {
+        "text": "Control, Inspection, Audit"
+      },
+      {
+        "text": "Confidentiality, Identification, Authorisation"
+      }
+    ],
+    "answer": 1,
+    "solution": "These are the three basic goals of security."
+  },
+  {
+    "id": "cyber-security-1-2",
+    "detail": "CIA: confidentiality, integrity, availability",
+    "question": "Ensuring that only authorised persons can read data is",
+    "options": [
+      {
+        "text": "availability"
+      },
+      {
+        "text": "non-repudiation"
+      },
+      {
+        "text": "integrity"
+      },
+      {
+        "text": "redundancy"
+      },
+      {
+        "text": "confidentiality"
+      }
+    ],
+    "answer": 4,
+    "solution": "Encryption and access control support it."
+  },
+  {
+    "id": "cyber-security-1-3",
+    "detail": "CIA: confidentiality, integrity, availability",
+    "question": "Ensuring that data is not changed without authorisation is",
+    "options": [
+      {
+        "text": "authentication"
+      },
+      {
+        "text": "availability"
+      },
+      {
+        "text": "integrity"
+      },
+      {
+        "text": "confidentiality"
+      },
+      {
+        "text": "scalability"
+      }
+    ],
+    "answer": 2,
+    "solution": "Hashing and digital signatures help to detect changes."
+  },
+  {
+    "id": "cyber-security-1-4",
+    "detail": "CIA: confidentiality, integrity, availability",
+    "question": "A denial-of-service attack mainly affects",
+    "options": [
+      {
+        "text": "confidentiality"
+      },
+      {
+        "text": "integrity"
+      },
+      {
+        "text": "availability"
+      },
+      {
+        "text": "authorisation"
+      },
+      {
+        "text": "non-repudiation"
+      }
+    ],
+    "answer": 2,
+    "solution": "Legitimate users cannot use the service."
+  },
+  {
+    "id": "cyber-security-1-5",
+    "detail": "CIA: confidentiality, integrity, availability",
+    "question": "The assurance that a sender cannot later deny having sent a message is",
+    "options": [
+      {
+        "text": "confidentiality"
+      },
+      {
+        "text": "availability"
+      },
+      {
+        "text": "obfuscation"
+      },
+      {
+        "text": "authorisation"
+      },
+      {
+        "text": "non-repudiation"
+      }
+    ],
+    "answer": 4,
+    "solution": "It is provided by digital signatures."
+  },
+  {
+    "id": "cyber-security-1-6",
+    "detail": "Risk and security principles",
+    "question": "A weakness in a system that can be exploited is called a",
+    "options": [
+      {
+        "text": "control"
+      },
+      {
+        "text": "patch"
+      },
+      {
+        "text": "risk"
+      },
+      {
+        "text": "vulnerability"
+      },
+      {
+        "text": "threat"
+      }
+    ],
+    "answer": 3,
+    "solution": "A threat is a possible cause of harm; risk combines likelihood and impact."
+  },
+  {
+    "id": "cyber-security-1-7",
+    "detail": "Risk and security principles",
+    "question": "Giving users only the access they need for their work is the principle of",
+    "options": [
+      {
+        "text": "separation of networks"
+      },
+      {
+        "text": "open design"
+      },
+      {
+        "text": "fail open"
+      },
+      {
+        "text": "defence in depth"
+      },
+      {
+        "text": "least privilege"
+      }
+    ],
+    "answer": 4,
+    "solution": "It limits the damage from mistakes and compromised accounts."
+  },
+  {
+    "id": "cyber-security-2-1",
+    "detail": "Cyber attacks",
+    "question": "Malware that spreads by itself across a network without needing a host file is a",
+    "options": [
+      {
+        "text": "worm"
+      },
+      {
+        "text": "virus"
+      },
+      {
+        "text": "trojan"
+      },
+      {
+        "text": "adware"
+      },
+      {
+        "text": "logic bomb"
+      }
+    ],
+    "answer": 0,
+    "solution": "A virus needs a host file and usually some user action."
+  },
+  {
+    "id": "cyber-security-2-2",
+    "detail": "Cyber attacks",
+    "question": "Malware that looks like useful software but contains harmful code is a",
+    "options": [
+      {
+        "text": "cookie"
+      },
+      {
+        "text": "firewall"
+      },
+      {
+        "text": "worm"
+      },
+      {
+        "text": "patch"
+      },
+      {
+        "text": "Trojan horse"
+      }
+    ],
+    "answer": 4,
+    "solution": "It does not replicate itself."
+  },
+  {
+    "id": "cyber-security-2-3",
+    "detail": "Cyber attacks",
+    "question": "Malware that encrypts files and demands payment is called",
+    "options": [
+      {
+        "text": "a keylogger"
+      },
+      {
+        "text": "spyware"
+      },
+      {
+        "text": "adware"
+      },
+      {
+        "text": "a rootkit"
+      },
+      {
+        "text": "ransomware"
+      }
+    ],
+    "answer": 4,
+    "solution": "Offline tested backups are the main protection."
+  },
+  {
+    "id": "cyber-security-2-4",
+    "detail": "Cyber attacks",
+    "question": "Fake emails that trick users into giving passwords are known as",
+    "options": [
+      {
+        "text": "phishing"
+      },
+      {
+        "text": "spoofing of cables"
+      },
+      {
+        "text": "sniffing"
+      },
+      {
+        "text": "brute force"
+      },
+      {
+        "text": "defragmentation"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is the most common form of social engineering."
+  },
+  {
+    "id": "cyber-security-2-5",
+    "detail": "Cyber attacks",
+    "question": "Phishing aimed at a specific person or organisation is called",
+    "options": [
+      {
+        "text": "pharming"
+      },
+      {
+        "text": "spamming"
+      },
+      {
+        "text": "vishing"
+      },
+      {
+        "text": "spear phishing"
+      },
+      {
+        "text": "smishing"
+      }
+    ],
+    "answer": 3,
+    "solution": "When the target is a senior executive, it is called whaling."
+  },
+  {
+    "id": "cyber-security-2-6",
+    "detail": "Cyber attacks",
+    "question": "Phishing by SMS is called",
+    "options": [
+      {
+        "text": "whaling"
+      },
+      {
+        "text": "pharming"
+      },
+      {
+        "text": "baiting"
+      },
+      {
+        "text": "smishing"
+      },
+      {
+        "text": "vishing"
+      }
+    ],
+    "answer": 3,
+    "solution": "Vishing uses voice calls."
+  },
+  {
+    "id": "cyber-security-2-7",
+    "detail": "Cyber attacks",
+    "question": "An attack launched from many compromised computers at the same time to overload a server is",
+    "options": [
+      {
+        "text": "shoulder surfing"
+      },
+      {
+        "text": "a dictionary attack"
+      },
+      {
+        "text": "a distributed denial-of-service (DDoS) attack"
+      },
+      {
+        "text": "SQL injection"
+      },
+      {
+        "text": "a man-in-the-middle attack"
+      }
+    ],
+    "answer": 2,
+    "solution": "The group of compromised machines is called a botnet."
+  },
+  {
+    "id": "cyber-security-3-1",
+    "detail": "Authentication and access control",
+    "question": "Verifying the identity of a user is called",
+    "options": [
+      {
+        "text": "authorisation"
+      },
+      {
+        "text": "encryption"
+      },
+      {
+        "text": "auditing"
+      },
+      {
+        "text": "accounting"
+      },
+      {
+        "text": "authentication"
+      }
+    ],
+    "answer": 4,
+    "solution": "Authorisation decides what an authenticated user may do."
+  },
+  {
+    "id": "cyber-security-3-2",
+    "detail": "Authentication and access control",
+    "question": "A password together with an OTP on the phone is an example of",
+    "options": [
+      {
+        "text": "single sign-on"
+      },
+      {
+        "text": "biometric authentication"
+      },
+      {
+        "text": "single-factor authentication"
+      },
+      {
+        "text": "role-based access"
+      },
+      {
+        "text": "two-factor authentication"
+      }
+    ],
+    "answer": 4,
+    "solution": "Something you know plus something you have."
+  },
+  {
+    "id": "cyber-security-3-3",
+    "detail": "Authentication and access control",
+    "question": "A fingerprint is which type of authentication factor?",
+    "options": [
+      {
+        "text": "Something you have"
+      },
+      {
+        "text": "Somewhere you are"
+      },
+      {
+        "text": "Something you know"
+      },
+      {
+        "text": "Something you are"
+      },
+      {
+        "text": "Something you do"
+      }
+    ],
+    "answer": 3,
+    "solution": "Passwords are \"know\" and smart cards are \"have\"."
+  },
+  {
+    "id": "cyber-security-3-4",
+    "detail": "Cryptography",
+    "question": "Symmetric key cryptography uses",
+    "options": [
+      {
+        "text": "three keys always"
+      },
+      {
+        "text": "only a public key"
+      },
+      {
+        "text": "no key"
+      },
+      {
+        "text": "different keys for encryption and decryption"
+      },
+      {
+        "text": "the same key for encryption and decryption"
+      }
+    ],
+    "answer": 4,
+    "solution": "It is fast, but sharing the key securely is difficult."
+  },
+  {
+    "id": "cyber-security-3-5",
+    "detail": "Cryptography",
+    "question": "Which of these is an asymmetric (public key) algorithm?",
+    "options": [
+      {
+        "text": "RSA"
+      },
+      {
+        "text": "Blowfish"
+      },
+      {
+        "text": "RC4"
+      },
+      {
+        "text": "DES"
+      },
+      {
+        "text": "AES"
+      }
+    ],
+    "answer": 0,
+    "solution": "ECC and Diffie-Hellman are also public key methods."
+  },
+  {
+    "id": "cyber-security-3-6",
+    "detail": "Cryptography",
+    "question": "A cryptographic hash function is",
+    "options": [
+      {
+        "text": "reversible without a key"
+      },
+      {
+        "text": "reversible with a key"
+      },
+      {
+        "text": "used only for images"
+      },
+      {
+        "text": "one-way"
+      },
+      {
+        "text": "the same as compression"
+      }
+    ],
+    "answer": 3,
+    "solution": "The output has a fixed length for any input size."
+  },
+  {
+    "id": "cyber-security-3-7",
+    "detail": "Authentication and access control",
+    "question": "Logging in once to access several applications is called",
+    "options": [
+      {
+        "text": "single sign-on"
+      },
+      {
+        "text": "role-based access"
+      },
+      {
+        "text": "multi-factor authentication"
+      },
+      {
+        "text": "password spraying"
+      },
+      {
+        "text": "session hijacking"
+      }
+    ],
+    "answer": 0,
+    "solution": "Kerberos, SAML and OpenID Connect support it."
+  },
+  {
+    "id": "cyber-security-4-1",
+    "detail": "Network security",
+    "question": "A VPN is used to",
+    "options": [
+      {
+        "text": "host websites"
+      },
+      {
+        "text": "detect viruses in files"
+      },
+      {
+        "text": "block all network traffic"
+      },
+      {
+        "text": "create a secure encrypted tunnel over a public network"
+      },
+      {
+        "text": "increase the size of a disk"
+      }
+    ],
+    "answer": 3,
+    "solution": "It provides confidentiality for remote access and site-to-site links."
+  },
+  {
+    "id": "cyber-security-4-2",
+    "detail": "Network security",
+    "question": "Which protocol secures web traffic between browser and server?",
+    "options": [
+      {
+        "text": "Telnet"
+      },
+      {
+        "text": "ARP"
+      },
+      {
+        "text": "TLS"
+      },
+      {
+        "text": "SNMPv1"
+      },
+      {
+        "text": "FTP"
+      }
+    ],
+    "answer": 2,
+    "solution": "SSL is its older, insecure predecessor."
+  },
+  {
+    "id": "cyber-security-4-3",
+    "detail": "Network security",
+    "question": "A system that monitors traffic and raises an alert on suspicious activity is an",
+    "options": [
+      {
+        "text": "address resolver"
+      },
+      {
+        "text": "access point"
+      },
+      {
+        "text": "automatic backup system"
+      },
+      {
+        "text": "intrusion detection system (IDS)"
+      },
+      {
+        "text": "index server"
+      }
+    ],
+    "answer": 3,
+    "solution": "An intrusion prevention system (IPS) can also block the traffic."
+  },
+  {
+    "id": "cyber-security-4-4",
+    "detail": "Network security",
+    "question": "A decoy system set up to attract and study attackers is a",
+    "options": [
+      {
+        "text": "proxy"
+      },
+      {
+        "text": "honeypot"
+      },
+      {
+        "text": "firewall"
+      },
+      {
+        "text": "gateway"
+      },
+      {
+        "text": "sandboxed browser"
+      }
+    ],
+    "answer": 1,
+    "solution": "A network of honeypots is called a honeynet."
+  },
+  {
+    "id": "cyber-security-4-5",
+    "detail": "Network security",
+    "question": "Which is the most secure Wi-Fi standard among these?",
+    "options": [
+      {
+        "text": "WPA3"
+      },
+      {
+        "text": "WPA"
+      },
+      {
+        "text": "Open network"
+      },
+      {
+        "text": "WEP"
+      },
+      {
+        "text": "WPA2"
+      }
+    ],
+    "answer": 0,
+    "solution": "WEP is broken and must not be used."
+  },
+  {
+    "id": "cyber-security-4-6",
+    "detail": "Network security",
+    "question": "Capturing and reading packets that travel over a network is called",
+    "options": [
+      {
+        "text": "tunnelling"
+      },
+      {
+        "text": "pharming"
+      },
+      {
+        "text": "phishing"
+      },
+      {
+        "text": "patching"
+      },
+      {
+        "text": "sniffing"
+      }
+    ],
+    "answer": 4,
+    "solution": "Wireshark is a common packet analyser; encryption makes captured data useless."
+  },
+  {
+    "id": "cyber-security-4-7",
+    "detail": "Network security",
+    "question": "Sending packets with a false source IP address is called",
+    "options": [
+      {
+        "text": "routing"
+      },
+      {
+        "text": "subnetting"
+      },
+      {
+        "text": "port forwarding"
+      },
+      {
+        "text": "IP masking"
+      },
+      {
+        "text": "IP spoofing"
+      }
+    ],
+    "answer": 4,
+    "solution": "It hides the attacker or pretends to be a trusted host."
+  },
+  {
+    "id": "cyber-security-5-1",
+    "detail": "Software development security",
+    "question": "Inserting malicious SQL through an input field is called",
+    "options": [
+      {
+        "text": "cross-site scripting"
+      },
+      {
+        "text": "buffer overflow"
+      },
+      {
+        "text": "phishing"
+      },
+      {
+        "text": "session timeout"
+      },
+      {
+        "text": "SQL injection"
+      }
+    ],
+    "answer": 4,
+    "solution": "Parameterised queries (prepared statements) are the main defence."
+  },
+  {
+    "id": "cyber-security-5-2",
+    "detail": "Software development security",
+    "question": "XSS stands for",
+    "options": [
+      {
+        "text": "XML security standard"
+      },
+      {
+        "text": "extra secure system"
+      },
+      {
+        "text": "cross server service"
+      },
+      {
+        "text": "cross-site scripting"
+      },
+      {
+        "text": "external style sheet"
+      }
+    ],
+    "answer": 3,
+    "solution": "The attacker's script runs in the victim's browser."
+  },
+  {
+    "id": "cyber-security-5-3",
+    "detail": "Software development security",
+    "question": "Testing software without knowledge of its internal code is",
+    "options": [
+      {
+        "text": "unit testing"
+      },
+      {
+        "text": "white box testing"
+      },
+      {
+        "text": "code review"
+      },
+      {
+        "text": "black box testing"
+      },
+      {
+        "text": "static analysis"
+      }
+    ],
+    "answer": 3,
+    "solution": "It is also called behavioural testing."
+  },
+  {
+    "id": "cyber-security-5-4",
+    "detail": "Software development security",
+    "question": "Security should be considered in the software development life cycle",
+    "options": [
+      {
+        "text": "in every phase, from requirements onward"
+      },
+      {
+        "text": "only when an attack happens"
+      },
+      {
+        "text": "only by the end user"
+      },
+      {
+        "text": "only after deployment"
+      },
+      {
+        "text": "only during testing"
+      }
+    ],
+    "answer": 0,
+    "solution": "This is called \"shift left\"; early fixes are cheaper."
+  },
+  {
+    "id": "cyber-security-5-5",
+    "detail": "Software development security",
+    "question": "Checking that user input has the expected type, length and format is",
+    "options": [
+      {
+        "text": "compilation"
+      },
+      {
+        "text": "input validation"
+      },
+      {
+        "text": "code signing"
+      },
+      {
+        "text": "version control"
+      },
+      {
+        "text": "load testing"
+      }
+    ],
+    "answer": 1,
+    "solution": "It must be done on the server, because client-side checks can be bypassed."
+  },
+  {
+    "id": "cyber-security-5-6",
+    "detail": "Software development security",
+    "question": "A patch is",
+    "options": [
+      {
+        "text": "a type of malware"
+      },
+      {
+        "text": "an update that fixes bugs or vulnerabilities"
+      },
+      {
+        "text": "a user manual"
+      },
+      {
+        "text": "a backup copy"
+      },
+      {
+        "text": "a network cable"
+      }
+    ],
+    "answer": 1,
+    "solution": "Patch management includes testing before wide installation."
+  },
+  {
+    "id": "cyber-security-5-7",
+    "detail": "Software development security",
+    "question": "An authorised simulated attack to find weaknesses is",
+    "options": [
+      {
+        "text": "unit testing"
+      },
+      {
+        "text": "penetration testing"
+      },
+      {
+        "text": "load balancing"
+      },
+      {
+        "text": "regression testing"
+      },
+      {
+        "text": "phishing"
+      }
+    ],
+    "answer": 1,
+    "solution": "Written permission and a defined scope are essential."
+  },
+  {
+    "id": "cyber-security-6-1",
+    "detail": "Systems audit",
+    "question": "The main purpose of an information systems audit is to",
+    "options": [
+      {
+        "text": "evaluate whether systems protect assets, keep data integrity and meet objectives"
+      },
+      {
+        "text": "sell IT products"
+      },
+      {
+        "text": "increase network speed"
+      },
+      {
+        "text": "write new software"
+      },
+      {
+        "text": "repair hardware"
+      }
+    ],
+    "answer": 0,
+    "solution": "The auditor gives an independent opinion on controls."
+  },
+  {
+    "id": "cyber-security-6-2",
+    "detail": "Network audit",
+    "question": "A network audit mainly",
+    "options": [
+      {
+        "text": "reviews the network's devices, configuration and compliance with policy"
+      },
+      {
+        "text": "creates user accounts"
+      },
+      {
+        "text": "designs websites"
+      },
+      {
+        "text": "replaces all network cables"
+      },
+      {
+        "text": "trains users in typing"
+      }
+    ],
+    "answer": 0,
+    "solution": "It also finds unauthorised devices and open services."
+  },
+  {
+    "id": "cyber-security-6-3",
+    "detail": "Systems audit",
+    "question": "An audit carried out by employees of the same organisation is",
+    "options": [
+      {
+        "text": "a forensic audit"
+      },
+      {
+        "text": "a third-party audit"
+      },
+      {
+        "text": "an external audit"
+      },
+      {
+        "text": "an internal audit"
+      },
+      {
+        "text": "a statutory audit"
+      }
+    ],
+    "answer": 3,
+    "solution": "Internal auditors should report to the audit committee to stay independent."
+  },
+  {
+    "id": "cyber-security-6-4",
+    "detail": "Systems audit",
+    "question": "A record of who did what and when in a system is called",
+    "options": [
+      {
+        "text": "a data dictionary"
+      },
+      {
+        "text": "a routing table"
+      },
+      {
+        "text": "an audit trail"
+      },
+      {
+        "text": "a source program"
+      },
+      {
+        "text": "a flow chart"
+      }
+    ],
+    "answer": 2,
+    "solution": "It supports accountability and investigation."
+  },
+  {
+    "id": "cyber-security-6-5",
+    "detail": "Systems audit",
+    "question": "Which international standard specifies requirements for an information security management system?",
+    "options": [
+      {
+        "text": "ISO 14001"
+      },
+      {
+        "text": "IEEE 802.3"
+      },
+      {
+        "text": "ISO 9001"
+      },
+      {
+        "text": "ISO 8583"
+      },
+      {
+        "text": "ISO/IEC 27001"
+      }
+    ],
+    "answer": 4,
+    "solution": "ISO 9001 is for quality and 14001 for environment. ISO/IEC 27002 gives guidance on controls."
+  },
+  {
+    "id": "cyber-security-6-6",
+    "detail": "Systems audit",
+    "question": "The most important quality of an auditor is",
+    "options": [
+      {
+        "text": "friendship with the department being audited"
+      },
+      {
+        "text": "typing speed"
+      },
+      {
+        "text": "independence"
+      },
+      {
+        "text": "programming skill"
+      },
+      {
+        "text": "ownership of the system"
+      }
+    ],
+    "answer": 2,
+    "solution": "An auditor should not audit work that he or she designed or operated."
+  },
+  {
+    "id": "cyber-security-6-7",
+    "detail": "Systems audit",
+    "question": "CAATs in auditing stands for",
+    "options": [
+      {
+        "text": "computer access and authentication tokens"
+      },
+      {
+        "text": "central account audit tables"
+      },
+      {
+        "text": "certified annual audit templates"
+      },
+      {
+        "text": "control and accounting tests"
+      },
+      {
+        "text": "computer-assisted audit techniques"
+      }
+    ],
+    "answer": 4,
+    "solution": "They allow testing of the entire data instead of a small sample."
+  }
+]

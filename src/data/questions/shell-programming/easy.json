@@ -1,24 +1,842 @@
 [
   {
-    "id": "sample-shell-programming-easy-001",
-    "detail": "Shell script arguments",
-    "question": "In a shell script, what does `$#` hold?",
+    "id": "shell-programming-1-1",
+    "detail": "Shell scripting basics",
+    "question": "A shell script normally starts with",
     "options": [
       {
-        "text": "The script name"
+        "text": "`//bin/sh`"
       },
       {
-        "text": "The number of arguments"
+        "text": "`#!/bin/sh`"
       },
       {
-        "text": "The exit status of the last command"
+        "text": "`!#/bin/sh`"
       },
       {
-        "text": "The process ID"
+        "text": "`/#/bin/sh`"
+      },
+      {
+        "text": "`#include <sh>`"
       }
     ],
     "answer": 1,
-    "solution": "`$#` is the number of arguments. `$0` is the script name, `$?` is the last exit status and `$$` is the process ID.",
-    "sample": true
+    "solution": "It is called the shebang and names the interpreter."
+  },
+  {
+    "id": "shell-programming-1-2",
+    "detail": "Shell variables",
+    "question": "Which is the correct way to assign a value to a shell variable?",
+    "options": [
+      {
+        "text": "`$name=Ravi`"
+      },
+      {
+        "text": "`set name Ravi;`"
+      },
+      {
+        "text": "`name = Ravi`"
+      },
+      {
+        "text": "`let name := Ravi`"
+      },
+      {
+        "text": "`name=Ravi`"
+      }
+    ],
+    "answer": 4,
+    "solution": "There must be no spaces around the = sign."
+  },
+  {
+    "id": "shell-programming-1-3",
+    "detail": "Shell variables",
+    "question": "How do you print the value of the variable x?",
+    "options": [
+      {
+        "text": "`echo %x%`"
+      },
+      {
+        "text": "`print &x`"
+      },
+      {
+        "text": "`echo $x`"
+      },
+      {
+        "text": "`echo x`"
+      },
+      {
+        "text": "`show x`"
+      }
+    ],
+    "answer": 2,
+    "solution": "The $ sign expands the variable."
+  },
+  {
+    "id": "shell-programming-1-4",
+    "detail": "Shell scripting basics",
+    "question": "Which character starts a comment in a shell script?",
+    "options": [
+      {
+        "text": "`//`"
+      },
+      {
+        "text": "`--`"
+      },
+      {
+        "text": "`#`"
+      },
+      {
+        "text": "`%`"
+      },
+      {
+        "text": "`;`"
+      }
+    ],
+    "answer": 2,
+    "solution": "The only special case is #! on the first line."
+  },
+  {
+    "id": "shell-programming-1-5",
+    "detail": "Shell scripting basics",
+    "question": "Which command makes a script file executable?",
+    "options": [
+      {
+        "text": "`chown +x s.sh`"
+      },
+      {
+        "text": "`run s.sh`"
+      },
+      {
+        "text": "`mv +x s.sh`"
+      },
+      {
+        "text": "`exec +x s.sh`"
+      },
+      {
+        "text": "`chmod +x s.sh`"
+      }
+    ],
+    "answer": 4,
+    "solution": "It can then be run as ./s.sh."
+  },
+  {
+    "id": "shell-programming-1-6",
+    "detail": "Shell variables",
+    "question": "Which command reads input from the user into a variable?",
+    "options": [
+      {
+        "text": "`get`"
+      },
+      {
+        "text": "`accept`"
+      },
+      {
+        "text": "`scan`"
+      },
+      {
+        "text": "`read`"
+      },
+      {
+        "text": "`input`"
+      }
+    ],
+    "answer": 3,
+    "solution": "Example: read -p \"Name: \" name."
+  },
+  {
+    "id": "shell-programming-1-7",
+    "detail": "Shell variables",
+    "question": "Which environment variable holds the list of directories searched for commands?",
+    "options": [
+      {
+        "text": "`SHELL`"
+      },
+      {
+        "text": "`PWD`"
+      },
+      {
+        "text": "`USER`"
+      },
+      {
+        "text": "`HOME`"
+      },
+      {
+        "text": "`PATH`"
+      }
+    ],
+    "answer": 4,
+    "solution": "HOME is the user's home directory and PWD the current directory."
+  },
+  {
+    "id": "shell-programming-2-1",
+    "detail": "Shell script arguments",
+    "question": "Which variable holds the number of arguments passed to a script?",
+    "options": [
+      {
+        "text": "`$#`"
+      },
+      {
+        "text": "`$*`"
+      },
+      {
+        "text": "`$?`"
+      },
+      {
+        "text": "`$$`"
+      },
+      {
+        "text": "`$0`"
+      }
+    ],
+    "answer": 0,
+    "solution": "$* and $@ hold the arguments themselves."
+  },
+  {
+    "id": "shell-programming-2-2",
+    "detail": "Shell script arguments",
+    "question": "Which variable holds the name of the script?",
+    "options": [
+      {
+        "text": "`$@`"
+      },
+      {
+        "text": "`$#`"
+      },
+      {
+        "text": "`$1`"
+      },
+      {
+        "text": "`$!`"
+      },
+      {
+        "text": "`$0`"
+      }
+    ],
+    "answer": 4,
+    "solution": "$1 is the first argument."
+  },
+  {
+    "id": "shell-programming-2-3",
+    "detail": "Functions, return and exit status",
+    "question": "Which variable holds the exit status of the last command?",
+    "options": [
+      {
+        "text": "`$#`"
+      },
+      {
+        "text": "`$?`"
+      },
+      {
+        "text": "`$$`"
+      },
+      {
+        "text": "`$-`"
+      },
+      {
+        "text": "`$!`"
+      }
+    ],
+    "answer": 1,
+    "solution": "0 means success; any other value means failure."
+  },
+  {
+    "id": "shell-programming-2-4",
+    "detail": "Shell variables",
+    "question": "`$$` gives the",
+    "options": [
+      {
+        "text": "process ID of the current shell"
+      },
+      {
+        "text": "number of arguments"
+      },
+      {
+        "text": "process ID of the last background job"
+      },
+      {
+        "text": "last argument"
+      },
+      {
+        "text": "exit status"
+      }
+    ],
+    "answer": 0,
+    "solution": "$! gives the process ID of the last background job."
+  },
+  {
+    "id": "shell-programming-2-5",
+    "detail": "Functions, return and exit status",
+    "question": "An exit status of 0 means",
+    "options": [
+      {
+        "text": "a syntax error"
+      },
+      {
+        "text": "that the command was not found"
+      },
+      {
+        "text": "failure"
+      },
+      {
+        "text": "success"
+      },
+      {
+        "text": "no output"
+      }
+    ],
+    "answer": 3,
+    "solution": "127 means command not found; 126 means not executable."
+  },
+  {
+    "id": "shell-programming-2-6",
+    "detail": "Shell script arguments",
+    "question": "A script is run with the arguments x y z. What is the output?\n\n```bash\necho $# $2\n```",
+    "options": [
+      {
+        "text": "4 y"
+      },
+      {
+        "text": "2 y"
+      },
+      {
+        "text": "3 z"
+      },
+      {
+        "text": "3 y"
+      },
+      {
+        "text": "3 x"
+      }
+    ],
+    "answer": 3,
+    "solution": "Three arguments; the second is y."
+  },
+  {
+    "id": "shell-programming-2-7",
+    "detail": "Functions, return and exit status",
+    "question": "Which statement ends a script with status 1?",
+    "options": [
+      {
+        "text": "`quit 1`"
+      },
+      {
+        "text": "`end 1`"
+      },
+      {
+        "text": "`exit 1`"
+      },
+      {
+        "text": "`stop 1`"
+      },
+      {
+        "text": "`return 1` only"
+      }
+    ],
+    "answer": 2,
+    "solution": "return ends a function (or a sourced script), while exit ends the whole shell process."
+  },
+  {
+    "id": "shell-programming-3-1",
+    "detail": "If statement",
+    "question": "Which keyword ends an `if` statement in the shell?",
+    "options": [
+      {
+        "text": "`endif`"
+      },
+      {
+        "text": "`end`"
+      },
+      {
+        "text": "`fi`"
+      },
+      {
+        "text": "`}`"
+      },
+      {
+        "text": "`done`"
+      }
+    ],
+    "answer": 2,
+    "solution": "if is reversed to fi, and case ends with esac."
+  },
+  {
+    "id": "shell-programming-3-2",
+    "detail": "Loop",
+    "question": "Which keywords enclose the body of a `for` or `while` loop?",
+    "options": [
+      {
+        "text": "`{` and `}`"
+      },
+      {
+        "text": "`then` and `fi`"
+      },
+      {
+        "text": "`do` and `od`"
+      },
+      {
+        "text": "`begin` and `end`"
+      },
+      {
+        "text": "`do` and `done`"
+      }
+    ],
+    "answer": 4,
+    "solution": "then is used with if."
+  },
+  {
+    "id": "shell-programming-3-3",
+    "detail": "If statement",
+    "question": "Which operator tests whether two integers are equal?",
+    "options": [
+      {
+        "text": "`=>`"
+      },
+      {
+        "text": "`-lt`"
+      },
+      {
+        "text": "`-is`"
+      },
+      {
+        "text": "`-ne`"
+      },
+      {
+        "text": "`-eq`"
+      }
+    ],
+    "answer": 4,
+    "solution": "For strings use = or ==."
+  },
+  {
+    "id": "shell-programming-3-4",
+    "detail": "Loop",
+    "question": "What is the output?\n\n```bash\nfor i in 1 2 3; do\n    echo -n \"$i \"\ndone\n```",
+    "options": [
+      {
+        "text": "1 2"
+      },
+      {
+        "text": "3 2 1"
+      },
+      {
+        "text": "i i i"
+      },
+      {
+        "text": "123"
+      },
+      {
+        "text": "1 2 3"
+      }
+    ],
+    "answer": 4,
+    "solution": "The loop runs once for each word in the list."
+  },
+  {
+    "id": "shell-programming-3-5",
+    "detail": "If statement",
+    "question": "Which test is true if a regular file named f exists?",
+    "options": [
+      {
+        "text": "`[ -z f ]`"
+      },
+      {
+        "text": "`[ -n = f ]`"
+      },
+      {
+        "text": "`[ -d f ]`"
+      },
+      {
+        "text": "`[ -f f ]`"
+      },
+      {
+        "text": "`[ -x = f ]`"
+      }
+    ],
+    "answer": 3,
+    "solution": "-d tests for a directory, -e for any type."
+  },
+  {
+    "id": "shell-programming-3-6",
+    "detail": "If statement",
+    "question": "Which operator means \"greater than or equal to\" for integers in `[ ]`?",
+    "options": [
+      {
+        "text": "`-eq`"
+      },
+      {
+        "text": "`>=`"
+      },
+      {
+        "text": "`-le`"
+      },
+      {
+        "text": "`-gt`"
+      },
+      {
+        "text": "`-ge`"
+      }
+    ],
+    "answer": 4,
+    "solution": "-gt is strictly greater than."
+  },
+  {
+    "id": "shell-programming-3-7",
+    "detail": "If statement",
+    "question": "The `case` statement ends with",
+    "options": [
+      {
+        "text": "`esac`"
+      },
+      {
+        "text": "`done`"
+      },
+      {
+        "text": "`break`"
+      },
+      {
+        "text": "`fi`"
+      },
+      {
+        "text": "`endcase`"
+      }
+    ],
+    "answer": 0,
+    "solution": "Each branch ends with ;; ."
+  },
+  {
+    "id": "shell-programming-4-1",
+    "detail": "Basic UNIX commands",
+    "question": "Which command lists the files in a directory?",
+    "options": [
+      {
+        "text": "`rm`"
+      },
+      {
+        "text": "`ls`"
+      },
+      {
+        "text": "`cd`"
+      },
+      {
+        "text": "`pwd`"
+      },
+      {
+        "text": "`mv`"
+      }
+    ],
+    "answer": 1,
+    "solution": "ls -l gives a detailed listing and ls -a includes hidden files."
+  },
+  {
+    "id": "shell-programming-4-2",
+    "detail": "Basic UNIX commands",
+    "question": "Which command prints the current working directory?",
+    "options": [
+      {
+        "text": "`dir`"
+      },
+      {
+        "text": "`pwd`"
+      },
+      {
+        "text": "`cd`"
+      },
+      {
+        "text": "`whoami`"
+      },
+      {
+        "text": "`cwd`"
+      }
+    ],
+    "answer": 1,
+    "solution": "Print working directory."
+  },
+  {
+    "id": "shell-programming-4-3",
+    "detail": "Basic UNIX commands",
+    "question": "What does `rm file1 file2` do?",
+    "options": [
+      {
+        "text": "Deletes only file1"
+      },
+      {
+        "text": "Compares the files"
+      },
+      {
+        "text": "Deletes both files"
+      },
+      {
+        "text": "Copies file1 to file2"
+      },
+      {
+        "text": "Renames file1 to file2"
+      }
+    ],
+    "answer": 2,
+    "solution": "rm -r removes directories, and there is no recycle bin."
+  },
+  {
+    "id": "shell-programming-4-4",
+    "detail": "Basic UNIX commands",
+    "question": "Which command renames a file?",
+    "options": [
+      {
+        "text": "`ren`"
+      },
+      {
+        "text": "`rn`"
+      },
+      {
+        "text": "`cp`"
+      },
+      {
+        "text": "`mv`"
+      },
+      {
+        "text": "`touch`"
+      }
+    ],
+    "answer": 3,
+    "solution": "mv old new; it also moves files."
+  },
+  {
+    "id": "shell-programming-4-5",
+    "detail": "Basic UNIX commands",
+    "question": "What does `head -15 file1` display?",
+    "options": [
+      {
+        "text": "The first 15 characters"
+      },
+      {
+        "text": "Line 15 only"
+      },
+      {
+        "text": "The last 15 lines"
+      },
+      {
+        "text": "The first 10 lines"
+      },
+      {
+        "text": "The first 15 lines"
+      }
+    ],
+    "answer": 4,
+    "solution": "Without a number, head shows 10 lines. tail shows the end."
+  },
+  {
+    "id": "shell-programming-4-6",
+    "detail": "Basic UNIX commands",
+    "question": "In the listing `drwxr-xr-x`, the letter d means",
+    "options": [
+      {
+        "text": "it is a directory"
+      },
+      {
+        "text": "it is a device"
+      },
+      {
+        "text": "the file is damaged"
+      },
+      {
+        "text": "it is deleted"
+      },
+      {
+        "text": "it is a data file"
+      }
+    ],
+    "answer": 0,
+    "solution": "- means a regular file and l means a symbolic link."
+  },
+  {
+    "id": "shell-programming-4-7",
+    "detail": "Basic UNIX commands",
+    "question": "Which command shows the manual page of a command?",
+    "options": [
+      {
+        "text": "`show`"
+      },
+      {
+        "text": "`doc`"
+      },
+      {
+        "text": "`help me`"
+      },
+      {
+        "text": "`info -all`"
+      },
+      {
+        "text": "`man`"
+      }
+    ],
+    "answer": 4,
+    "solution": "Example: man ls."
+  },
+  {
+    "id": "shell-programming-5-1",
+    "detail": "Pipes, redirection and text processing",
+    "question": "The pipe symbol `|` is used to",
+    "options": [
+      {
+        "text": "write output to a file"
+      },
+      {
+        "text": "run two commands at the same time without connection"
+      },
+      {
+        "text": "separate file names"
+      },
+      {
+        "text": "send the output of one command as input to another"
+      },
+      {
+        "text": "start a comment"
+      }
+    ],
+    "answer": 3,
+    "solution": "Example: ls | wc -l."
+  },
+  {
+    "id": "shell-programming-5-2",
+    "detail": "Pipes, redirection and text processing",
+    "question": "Which operator appends output to a file?",
+    "options": [
+      {
+        "text": "`<<<`"
+      },
+      {
+        "text": "`>>`"
+      },
+      {
+        "text": "`<`"
+      },
+      {
+        "text": "`|`"
+      },
+      {
+        "text": "`>`"
+      }
+    ],
+    "answer": 1,
+    "solution": "> overwrites the file."
+  },
+  {
+    "id": "shell-programming-5-3",
+    "detail": "Pipes, redirection and text processing",
+    "question": "Which command searches for a pattern in a file?",
+    "options": [
+      {
+        "text": "`cut`"
+      },
+      {
+        "text": "`sort`"
+      },
+      {
+        "text": "`find`"
+      },
+      {
+        "text": "`grep`"
+      },
+      {
+        "text": "`wc`"
+      }
+    ],
+    "answer": 3,
+    "solution": "find searches for files by name, size, date and so on."
+  },
+  {
+    "id": "shell-programming-5-4",
+    "detail": "Pipes, redirection and text processing",
+    "question": "Which command counts lines, words and characters?",
+    "options": [
+      {
+        "text": "`count`"
+      },
+      {
+        "text": "`cat`"
+      },
+      {
+        "text": "`nl`"
+      },
+      {
+        "text": "`du`"
+      },
+      {
+        "text": "`wc`"
+      }
+    ],
+    "answer": 4,
+    "solution": "wc -l gives only the number of lines."
+  },
+  {
+    "id": "shell-programming-5-5",
+    "detail": "Pipes, redirection and text processing",
+    "question": "Which command arranges lines in order?",
+    "options": [
+      {
+        "text": "`tr`"
+      },
+      {
+        "text": "`order`"
+      },
+      {
+        "text": "`uniq`"
+      },
+      {
+        "text": "`sort`"
+      },
+      {
+        "text": "`arrange`"
+      }
+    ],
+    "answer": 3,
+    "solution": "-n sorts numerically and -r reverses the order."
+  },
+  {
+    "id": "shell-programming-5-6",
+    "detail": "Pipes, redirection and text processing",
+    "question": "Which option of grep ignores upper and lower case?",
+    "options": [
+      {
+        "text": "`-c`"
+      },
+      {
+        "text": "`-v`"
+      },
+      {
+        "text": "`-n`"
+      },
+      {
+        "text": "`-i`"
+      },
+      {
+        "text": "`-r`"
+      }
+    ],
+    "answer": 3,
+    "solution": "-v inverts the match, -c counts lines, -n shows line numbers."
+  },
+  {
+    "id": "shell-programming-5-7",
+    "detail": "Pipes, redirection and text processing",
+    "question": "Which command displays the contents of a file?",
+    "options": [
+      {
+        "text": "`cat`"
+      },
+      {
+        "text": "`mkdir`"
+      },
+      {
+        "text": "`chmod`"
+      },
+      {
+        "text": "`ls`"
+      },
+      {
+        "text": "`pwd`"
+      }
+    ],
+    "answer": 0,
+    "solution": "It can also join several files: cat a b > c."
   }
 ]

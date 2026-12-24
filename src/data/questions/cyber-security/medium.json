@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "cyber-security-1-8",
+    "detail": "CIA: confidentiality, integrity, availability",
+    "question": "An employee changes his own salary in the database without permission. Which goal is violated?",
+    "options": [
+      {
+        "text": "Confidentiality"
+      },
+      {
+        "text": "Redundancy"
+      },
+      {
+        "text": "Integrity"
+      },
+      {
+        "text": "Non-repudiation"
+      },
+      {
+        "text": "Availability"
+      }
+    ],
+    "answer": 2,
+    "solution": "Data was modified without authorisation."
+  },
+  {
+    "id": "cyber-security-1-9",
+    "detail": "Risk and security principles",
+    "question": "Using several layers of security controls, so that one failure does not expose the system, is",
+    "options": [
+      {
+        "text": "security by obscurity"
+      },
+      {
+        "text": "defence in depth"
+      },
+      {
+        "text": "least privilege"
+      },
+      {
+        "text": "single sign-on"
+      },
+      {
+        "text": "risk acceptance"
+      }
+    ],
+    "answer": 1,
+    "solution": "Example: firewall, IPS, access control, encryption and monitoring together."
+  },
+  {
+    "id": "cyber-security-1-10",
+    "detail": "Risk and security principles",
+    "question": "Buying cyber insurance is an example of",
+    "options": [
+      {
+        "text": "risk acceptance"
+      },
+      {
+        "text": "risk identification"
+      },
+      {
+        "text": "risk mitigation"
+      },
+      {
+        "text": "risk avoidance"
+      },
+      {
+        "text": "risk transfer"
+      }
+    ],
+    "answer": 4,
+    "solution": "Mitigation reduces the risk; avoidance stops the risky activity."
+  },
+  {
+    "id": "cyber-security-1-11",
+    "detail": "Risk and security principles",
+    "question": "A CCTV camera recording and an intrusion detection system are mainly",
+    "options": [
+      {
+        "text": "preventive controls"
+      },
+      {
+        "text": "directive controls"
+      },
+      {
+        "text": "corrective controls"
+      },
+      {
+        "text": "detective controls"
+      },
+      {
+        "text": "compensating controls"
+      }
+    ],
+    "answer": 3,
+    "solution": "Locks and firewalls are preventive; restoring a backup is corrective."
+  },
+  {
+    "id": "cyber-security-1-12",
+    "detail": "CIA: confidentiality, integrity, availability",
+    "question": "Which measure mainly improves availability?",
+    "options": [
+      {
+        "text": "Redundant servers with regular tested backups"
+      },
+      {
+        "text": "Digital signatures"
+      },
+      {
+        "text": "Data masking"
+      },
+      {
+        "text": "Encryption of files"
+      },
+      {
+        "text": "Password hashing"
+      }
+    ],
+    "answer": 0,
+    "solution": "UPS, clustering and DDoS protection also help."
+  },
+  {
+    "id": "cyber-security-1-13",
+    "detail": "Risk and security principles",
+    "question": "Ensuring that no single person can both create and approve a payment is called",
+    "options": [
+      {
+        "text": "segregation of duties"
+      },
+      {
+        "text": "least privilege"
+      },
+      {
+        "text": "two-factor authentication"
+      },
+      {
+        "text": "mandatory vacation"
+      },
+      {
+        "text": "job rotation"
+      }
+    ],
+    "answer": 0,
+    "solution": "It reduces fraud; job rotation and mandatory leave help to detect it."
+  },
+  {
+    "id": "cyber-security-1-14",
+    "detail": "Risk and security principles",
+    "question": "The risk that remains after controls are applied is called",
+    "options": [
+      {
+        "text": "inherent risk"
+      },
+      {
+        "text": "detection risk"
+      },
+      {
+        "text": "residual risk"
+      },
+      {
+        "text": "total risk"
+      },
+      {
+        "text": "control risk"
+      }
+    ],
+    "answer": 2,
+    "solution": "Management must decide whether to accept it."
+  },
+  {
+    "id": "cyber-security-2-8",
+    "detail": "Cyber attacks",
+    "question": "An attacker secretly intercepts and possibly alters communication between two parties. This is a",
+    "options": [
+      {
+        "text": "brute force attack"
+      },
+      {
+        "text": "man-in-the-middle attack"
+      },
+      {
+        "text": "replay of logs"
+      },
+      {
+        "text": "birthday attack"
+      },
+      {
+        "text": "denial-of-service attack"
+      }
+    ],
+    "answer": 1,
+    "solution": "TLS with proper certificate checking prevents it."
+  },
+  {
+    "id": "cyber-security-2-9",
+    "detail": "Cyber attacks",
+    "question": "Software that records every key pressed by a user is a",
+    "options": [
+      {
+        "text": "keylogger"
+      },
+      {
+        "text": "logic bomb"
+      },
+      {
+        "text": "honeypot"
+      },
+      {
+        "text": "botnet"
+      },
+      {
+        "text": "worm"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is a kind of spyware used to steal passwords."
+  },
+  {
+    "id": "cyber-security-2-10",
+    "detail": "Cyber attacks",
+    "question": "Malicious code that runs only when a condition is met, such as a certain date, is a",
+    "options": [
+      {
+        "text": "logic bomb"
+      },
+      {
+        "text": "backdoor"
+      },
+      {
+        "text": "rootkit"
+      },
+      {
+        "text": "macro"
+      },
+      {
+        "text": "worm"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is often planted by an insider."
+  },
+  {
+    "id": "cyber-security-2-11",
+    "detail": "Cyber attacks",
+    "question": "Trying every possible password until the right one is found is a",
+    "options": [
+      {
+        "text": "brute force attack"
+      },
+      {
+        "text": "phishing attack"
+      },
+      {
+        "text": "spoofing attack"
+      },
+      {
+        "text": "replay attack"
+      },
+      {
+        "text": "side-channel attack"
+      }
+    ],
+    "answer": 0,
+    "solution": "Account lockout, long passwords and MFA are defences."
+  },
+  {
+    "id": "cyber-security-2-12",
+    "detail": "Cyber attacks",
+    "question": "An attack on a vulnerability that is unknown to the vendor, with no patch available, is a",
+    "options": [
+      {
+        "text": "smurf attack"
+      },
+      {
+        "text": "dictionary attack"
+      },
+      {
+        "text": "zero-day attack"
+      },
+      {
+        "text": "DNS query"
+      },
+      {
+        "text": "replay attack"
+      }
+    ],
+    "answer": 2,
+    "solution": "Developers have had zero days to fix it."
+  },
+  {
+    "id": "cyber-security-2-13",
+    "detail": "Cyber attacks",
+    "question": "Redirecting users to a fake website even when they type the correct address is",
+    "options": [
+      {
+        "text": "spamming"
+      },
+      {
+        "text": "pharming"
+      },
+      {
+        "text": "tailgating"
+      },
+      {
+        "text": "sniffing"
+      },
+      {
+        "text": "phishing by phone"
+      }
+    ],
+    "answer": 1,
+    "solution": "It works by corrupting DNS or the local hosts file."
+  },
+  {
+    "id": "cyber-security-2-14",
+    "detail": "Cyber attacks",
+    "question": "Following an authorised person through a secured door without using one's own badge is",
+    "options": [
+      {
+        "text": "shoulder surfing"
+      },
+      {
+        "text": "vishing"
+      },
+      {
+        "text": "dumpster diving"
+      },
+      {
+        "text": "pretexting"
+      },
+      {
+        "text": "tailgating"
+      }
+    ],
+    "answer": 4,
+    "solution": "It is a physical form of social engineering."
+  },
+  {
+    "id": "cyber-security-3-8",
+    "detail": "Cryptography",
+    "question": "A digital signature is created using the",
+    "options": [
+      {
+        "text": "receiver's private key"
+      },
+      {
+        "text": "receiver's public key"
+      },
+      {
+        "text": "shared session key"
+      },
+      {
+        "text": "sender's public key"
+      },
+      {
+        "text": "sender's private key"
+      }
+    ],
+    "answer": 4,
+    "solution": "It is verified with the sender's public key."
+  },
+  {
+    "id": "cyber-security-3-9",
+    "detail": "Cryptography",
+    "question": "To send a confidential message using public key cryptography, the sender encrypts it with the",
+    "options": [
+      {
+        "text": "receiver's private key"
+      },
+      {
+        "text": "receiver's public key"
+      },
+      {
+        "text": "certificate authority's private key"
+      },
+      {
+        "text": "sender's public key"
+      },
+      {
+        "text": "sender's private key"
+      }
+    ],
+    "answer": 1,
+    "solution": "Only the receiver's private key can decrypt it."
+  },
+  {
+    "id": "cyber-security-3-10",
+    "detail": "Authentication and access control",
+    "question": "In role-based access control (RBAC), permissions are assigned to",
+    "options": [
+      {
+        "text": "security labels only"
+      },
+      {
+        "text": "roles, and users are given roles"
+      },
+      {
+        "text": "IP addresses only"
+      },
+      {
+        "text": "each file by its owner"
+      },
+      {
+        "text": "passwords"
+      }
+    ],
+    "answer": 1,
+    "solution": "DAC is owner-controlled and MAC uses labels and clearances."
+  },
+  {
+    "id": "cyber-security-3-11",
+    "detail": "Cryptography",
+    "question": "Adding a random value to a password before hashing it is called",
+    "options": [
+      {
+        "text": "masking"
+      },
+      {
+        "text": "tokenising"
+      },
+      {
+        "text": "padding"
+      },
+      {
+        "text": "salting"
+      },
+      {
+        "text": "peppering the network"
+      }
+    ],
+    "answer": 3,
+    "solution": "It defeats rainbow tables and makes equal passwords have different hashes."
+  },
+  {
+    "id": "cyber-security-3-12",
+    "detail": "Cryptography",
+    "question": "The body that issues and signs digital certificates is a",
+    "options": [
+      {
+        "text": "key logger"
+      },
+      {
+        "text": "domain name server"
+      },
+      {
+        "text": "firewall"
+      },
+      {
+        "text": "registration desk of the ISP"
+      },
+      {
+        "text": "certificate authority (CA)"
+      }
+    ],
+    "answer": 4,
+    "solution": "A certificate binds a public key to an identity (X.509 standard)."
+  },
+  {
+    "id": "cyber-security-3-13",
+    "detail": "Cryptography",
+    "question": "AES supports key sizes of",
+    "options": [
+      {
+        "text": "1024 and 2048 bits"
+      },
+      {
+        "text": "160 and 256 bits"
+      },
+      {
+        "text": "128, 192 and 256 bits"
+      },
+      {
+        "text": "64, 128 and 512 bits"
+      },
+      {
+        "text": "56 bits only"
+      }
+    ],
+    "answer": 2,
+    "solution": "Its block size is always 128 bits. DES uses a 56-bit key."
+  },
+  {
+    "id": "cyber-security-3-14",
+    "detail": "Cryptography",
+    "question": "SHA-256 produces an output of",
+    "options": [
+      {
+        "text": "160 bits"
+      },
+      {
+        "text": "512 bits"
+      },
+      {
+        "text": "256 bits"
+      },
+      {
+        "text": "the same length as the input"
+      },
+      {
+        "text": "128 bits"
+      }
+    ],
+    "answer": 2,
+    "solution": "MD5 gives 128 bits and SHA-1 gives 160 bits; both are considered broken."
+  },
+  {
+    "id": "cyber-security-4-8",
+    "detail": "Network security",
+    "question": "IPsec works at which layer of the OSI model?",
+    "options": [
+      {
+        "text": "Physical layer"
+      },
+      {
+        "text": "Data link layer"
+      },
+      {
+        "text": "Transport layer"
+      },
+      {
+        "text": "Application layer"
+      },
+      {
+        "text": "Network layer"
+      }
+    ],
+    "answer": 4,
+    "solution": "It protects all IP traffic, irrespective of the application."
+  },
+  {
+    "id": "cyber-security-4-9",
+    "detail": "Network security",
+    "question": "An attacker sends false ARP replies so that traffic for the gateway goes to the attacker. This is",
+    "options": [
+      {
+        "text": "ARP spoofing (poisoning)"
+      },
+      {
+        "text": "MAC filtering"
+      },
+      {
+        "text": "a SYN flood"
+      },
+      {
+        "text": "port scanning"
+      },
+      {
+        "text": "DNS tunnelling"
+      }
+    ],
+    "answer": 0,
+    "solution": "Dynamic ARP Inspection on switches is a defence."
+  },
+  {
+    "id": "cyber-security-4-10",
+    "detail": "Network security",
+    "question": "A signature-based IDS cannot normally detect",
+    "options": [
+      {
+        "text": "attacks listed in its database"
+      },
+      {
+        "text": "known malicious patterns"
+      },
+      {
+        "text": "new, previously unknown attacks"
+      },
+      {
+        "text": "repeated old attacks"
+      },
+      {
+        "text": "known worms"
+      }
+    ],
+    "answer": 2,
+    "solution": "Anomaly-based detection can, but it gives more false positives."
+  },
+  {
+    "id": "cyber-security-4-11",
+    "detail": "Network security",
+    "question": "Port scanning is used by attackers mainly to",
+    "options": [
+      {
+        "text": "physically damage ports"
+      },
+      {
+        "text": "increase bandwidth"
+      },
+      {
+        "text": "change passwords directly"
+      },
+      {
+        "text": "encrypt the hard disk"
+      },
+      {
+        "text": "find open ports and running services"
+      }
+    ],
+    "answer": 4,
+    "solution": "It is part of reconnaissance; Nmap is a well-known tool."
+  },
+  {
+    "id": "cyber-security-4-12",
+    "detail": "Network security",
+    "question": "Which secure protocol should replace Telnet, and which should replace FTP?",
+    "options": [
+      {
+        "text": "SMTP and SFTP"
+      },
+      {
+        "text": "SSH and TFTP"
+      },
+      {
+        "text": "SNMP and HTTP"
+      },
+      {
+        "text": "SSH and SFTP"
+      },
+      {
+        "text": "HTTP and TFTP"
+      }
+    ],
+    "answer": 3,
+    "solution": "Telnet and FTP send passwords in clear text."
+  },
+  {
+    "id": "cyber-security-4-13",
+    "detail": "Network security",
+    "question": "A false positive in an IDS is",
+    "options": [
+      {
+        "text": "an alert raised for harmless activity"
+      },
+      {
+        "text": "a hardware failure"
+      },
+      {
+        "text": "an attack that is blocked"
+      },
+      {
+        "text": "an attack that is not detected"
+      },
+      {
+        "text": "a correct alert for an attack"
+      }
+    ],
+    "answer": 0,
+    "solution": "A missed attack is a false negative, which is more dangerous."
+  },
+  {
+    "id": "cyber-security-4-14",
+    "detail": "Network security",
+    "question": "Dividing a network into zones to limit the movement of an attacker is called",
+    "options": [
+      {
+        "text": "load balancing"
+      },
+      {
+        "text": "tunnelling"
+      },
+      {
+        "text": "network segmentation"
+      },
+      {
+        "text": "bridging"
+      },
+      {
+        "text": "multiplexing"
+      }
+    ],
+    "answer": 2,
+    "solution": "It limits lateral movement; VLANs and firewalls are used."
+  },
+  {
+    "id": "cyber-security-5-8",
+    "detail": "Software development security",
+    "question": "Which is the best defence against SQL injection?",
+    "options": [
+      {
+        "text": "Using a longer table name"
+      },
+      {
+        "text": "Prepared statements with bound parameters"
+      },
+      {
+        "text": "Hiding the database error page only"
+      },
+      {
+        "text": "Client-side JavaScript validation only"
+      },
+      {
+        "text": "Using GET instead of POST"
+      }
+    ],
+    "answer": 1,
+    "solution": "User input is then treated as data, never as SQL code."
+  },
+  {
+    "id": "cyber-security-5-9",
+    "detail": "Software development security",
+    "question": "Writing more data to a memory buffer than it can hold causes a",
+    "options": [
+      {
+        "text": "null pointer"
+      },
+      {
+        "text": "deadlock"
+      },
+      {
+        "text": "buffer overflow"
+      },
+      {
+        "text": "race condition"
+      },
+      {
+        "text": "memory leak"
+      }
+    ],
+    "answer": 2,
+    "solution": "Languages such as C and C++ do not check array bounds automatically."
+  },
+  {
+    "id": "cyber-security-5-10",
+    "detail": "Software development security",
+    "question": "An attack that makes a logged-in user's browser send an unwanted request to a trusted site is",
+    "options": [
+      {
+        "text": "pharming"
+      },
+      {
+        "text": "cross-site scripting (XSS)"
+      },
+      {
+        "text": "clickbait"
+      },
+      {
+        "text": "cross-site request forgery (CSRF)"
+      },
+      {
+        "text": "SQL injection"
+      }
+    ],
+    "answer": 3,
+    "solution": "Anti-CSRF tokens and SameSite cookies are defences."
+  },
+  {
+    "id": "cyber-security-5-11",
+    "detail": "Software development security",
+    "question": "Which category is ranked first in the OWASP Top 10:2025?",
+    "options": [
+      {
+        "text": "Security misconfiguration"
+      },
+      {
+        "text": "Insecure design"
+      },
+      {
+        "text": "Broken access control"
+      },
+      {
+        "text": "Cryptographic failures"
+      },
+      {
+        "text": "Injection"
+      }
+    ],
+    "answer": 2,
+    "solution": "It was also first in the 2021 list. Security misconfiguration is now second."
+  },
+  {
+    "id": "cyber-security-5-12",
+    "detail": "Software development security",
+    "question": "SAST and DAST differ because SAST",
+    "options": [
+      {
+        "text": "checks only network cables"
+      },
+      {
+        "text": "analyses source code without running it"
+      },
+      {
+        "text": "needs a production server"
+      },
+      {
+        "text": "is done only by users"
+      },
+      {
+        "text": "attacks the running application"
+      }
+    ],
+    "answer": 1,
+    "solution": "Static = code at rest; dynamic = running application."
+  },
+  {
+    "id": "cyber-security-5-13",
+    "detail": "Software development security",
+    "question": "Testing new code to make sure that existing features still work is",
+    "options": [
+      {
+        "text": "acceptance testing"
+      },
+      {
+        "text": "fuzz testing"
+      },
+      {
+        "text": "regression testing"
+      },
+      {
+        "text": "smoke detection"
+      },
+      {
+        "text": "stress testing"
+      }
+    ],
+    "answer": 2,
+    "solution": "It is needed after every security patch as well."
+  },
+  {
+    "id": "cyber-security-5-14",
+    "detail": "Software development security",
+    "question": "Threat modelling using STRIDE is mainly done in which phase?",
+    "options": [
+      {
+        "text": "Design"
+      },
+      {
+        "text": "Disposal"
+      },
+      {
+        "text": "Maintenance only"
+      },
+      {
+        "text": "Installation"
+      },
+      {
+        "text": "User training"
+      }
+    ],
+    "answer": 0,
+    "solution": "Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege."
+  },
+  {
+    "id": "cyber-security-6-8",
+    "detail": "Systems audit",
+    "question": "The risk that a material error exists, assuming there are no related controls, is",
+    "options": [
+      {
+        "text": "detection risk"
+      },
+      {
+        "text": "inherent risk"
+      },
+      {
+        "text": "control risk"
+      },
+      {
+        "text": "residual risk"
+      },
+      {
+        "text": "sampling risk"
+      }
+    ],
+    "answer": 1,
+    "solution": "It depends on the nature of the business or process."
+  },
+  {
+    "id": "cyber-security-6-9",
+    "detail": "Systems audit",
+    "question": "The risk that the auditor's procedures will not find a material error is",
+    "options": [
+      {
+        "text": "business risk"
+      },
+      {
+        "text": "control risk"
+      },
+      {
+        "text": "compliance risk"
+      },
+      {
+        "text": "inherent risk"
+      },
+      {
+        "text": "detection risk"
+      }
+    ],
+    "answer": 4,
+    "solution": "It is the only component the auditor controls directly."
+  },
+  {
+    "id": "cyber-security-6-10",
+    "detail": "Systems audit",
+    "question": "Testing whether controls are working as designed is called",
+    "options": [
+      {
+        "text": "substantive testing"
+      },
+      {
+        "text": "load testing"
+      },
+      {
+        "text": "variable sampling"
+      },
+      {
+        "text": "compliance testing"
+      },
+      {
+        "text": "regression testing"
+      }
+    ],
+    "answer": 3,
+    "solution": "Substantive testing checks the correctness of actual data and transactions."
+  },
+  {
+    "id": "cyber-security-6-11",
+    "detail": "Systems audit",
+    "question": "Which is an example of a substantive test?",
+    "options": [
+      {
+        "text": "Checking whether password rules are enabled"
+      },
+      {
+        "text": "Recalculating interest on a sample of accounts"
+      },
+      {
+        "text": "Verifying that changes were approved"
+      },
+      {
+        "text": "Checking that firewall rules are documented"
+      },
+      {
+        "text": "Reviewing the list of users with administrator rights"
+      }
+    ],
+    "answer": 1,
+    "solution": "It verifies the accuracy of amounts, not of controls."
+  },
+  {
+    "id": "cyber-security-6-12",
+    "detail": "Systems audit",
+    "question": "What should an auditor do first when no written security procedures exist?",
+    "options": [
+      {
+        "text": "Stop the audit"
+      },
+      {
+        "text": "Identify and evaluate the practices actually followed"
+      },
+      {
+        "text": "Ignore the issue"
+      },
+      {
+        "text": "Report the staff to the police"
+      },
+      {
+        "text": "Write the procedures personally"
+      }
+    ],
+    "answer": 1,
+    "solution": "Writing the procedures would harm the auditor's independence."
+  },
+  {
+    "id": "cyber-security-6-13",
+    "detail": "Systems audit",
+    "question": "In a risk-based audit approach, audit effort is",
+    "options": [
+      {
+        "text": "decided by the staff being audited"
+      },
+      {
+        "text": "divided equally among all areas"
+      },
+      {
+        "text": "focused on areas with the highest risk"
+      },
+      {
+        "text": "spent only on hardware"
+      },
+      {
+        "text": "limited to the smallest department"
+      }
+    ],
+    "answer": 2,
+    "solution": "It uses limited audit resources effectively."
+  },
+  {
+    "id": "cyber-security-6-14",
+    "detail": "Network audit",
+    "question": "Which log practice best protects audit evidence?",
+    "options": [
+      {
+        "text": "Storing logs only on the same server"
+      },
+      {
+        "text": "Letting administrators edit logs"
+      },
+      {
+        "text": "Deleting logs every day"
+      },
+      {
+        "text": "Turning off time synchronisation"
+      },
+      {
+        "text": "Sending logs to a separate, write-protected server"
+      }
+    ],
+    "answer": 4,
+    "solution": "Synchronised clocks (NTP) are also needed to correlate events."
+  }
+]

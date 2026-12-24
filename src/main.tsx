@@ -14,6 +14,7 @@ import { NotFound } from './pages/NotFound'
 import { Practice } from './pages/Practice'
 import { Privacy } from './pages/Privacy'
 import { Progress } from './pages/Progress'
+import { Saved } from './pages/Saved'
 import { SignIn } from './pages/SignIn'
 
 function ScrollToTop() {
@@ -36,6 +37,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="sign-in" element={<SignIn />} />
           <Route path="mock-test" element={<MockTest />} />
           <Route path="mock-test/:mockId" element={<MockPaper />} />
+          <Route path="saved" element={<Saved />} />
           <Route path="progress" element={<Progress />} />
           <Route path="account" element={<Account />} />
           <Route path="privacy" element={<Privacy />} />

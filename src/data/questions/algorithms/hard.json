@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "algorithms-1-15",
+    "detail": "Searching",
+    "question": "Using binary search with mid = (low + high) / 2 rounded down, how many elements are compared to find 23 in the array below?\n\n```data\n2  5  8  12  16  23  38  56  72  91\n```",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      }
+    ],
+    "answer": 2,
+    "solution": "Compared: 16, 56, 23."
+  },
+  {
+    "id": "algorithms-1-16",
+    "detail": "Complexity analysis",
+    "question": "The solution of T(n) = 4T(n/2) + n is",
+    "options": [
+      {
+        "text": "Θ(n)"
+      },
+      {
+        "text": "Θ(n^{3})"
+      },
+      {
+        "text": "Θ(n^{2})"
+      },
+      {
+        "text": "Θ(n^{2} log n)"
+      },
+      {
+        "text": "Θ(n log n)"
+      }
+    ],
+    "answer": 2,
+    "solution": "Master theorem: n^{log2 4} = n² dominates n."
+  },
+  {
+    "id": "algorithms-1-17",
+    "detail": "Complexity analysis",
+    "question": "What is the time complexity?\n\n```c\ni = n;\nwhile (i > 0) {\n    for (j = 0; j < i; j++) sum++;\n    i = i / 2;\n}\n```",
+    "options": [
+      {
+        "text": "O(n^{2})"
+      },
+      {
+        "text": "O(1)"
+      },
+      {
+        "text": "O(log n)"
+      },
+      {
+        "text": "O(n)"
+      },
+      {
+        "text": "O(n log n)"
+      }
+    ],
+    "answer": 3,
+    "solution": "n + n/2 + n/4 + ... < 2n."
+  },
+  {
+    "id": "algorithms-1-18",
+    "detail": "Complexity analysis",
+    "question": "An algorithm takes n log2 n steps. It needs 10 seconds for n = 1024. The approximate time for n = 1024 x 1024 is",
+    "options": [
+      {
+        "text": "20480 seconds"
+      },
+      {
+        "text": "1024 seconds"
+      },
+      {
+        "text": "10240 seconds"
+      },
+      {
+        "text": "200 seconds"
+      },
+      {
+        "text": "2048 seconds"
+      }
+    ],
+    "answer": 0,
+    "solution": "n grows 1024 times and log n doubles: 10 x 1024 x 2."
+  },
+  {
+    "id": "algorithms-1-19",
+    "detail": "Complexity analysis",
+    "question": "Which statement is correct?",
+    "options": [
+      {
+        "text": "n! is O(2^{n})"
+      },
+      {
+        "text": "2^{2n} is O(2^{n})"
+      },
+      {
+        "text": "n log n is O(n)"
+      },
+      {
+        "text": "2^{n+1} is O(2^{n})"
+      },
+      {
+        "text": "n^{2} is O(n)"
+      }
+    ],
+    "answer": 3,
+    "solution": "2^{n+1} = 2 x 2^{n}, only a constant factor."
+  },
+  {
+    "id": "algorithms-1-20",
+    "detail": "Searching",
+    "question": "For which input is linear search better than binary search?",
+    "options": [
+      {
+        "text": "A B+ tree index"
+      },
+      {
+        "text": "A sorted file with random access"
+      },
+      {
+        "text": "An unsorted array that is searched only once"
+      },
+      {
+        "text": "A sorted array of one million elements"
+      },
+      {
+        "text": "A sorted array searched many times"
+      }
+    ],
+    "answer": 2,
+    "solution": "Sorting first costs O(n log n), more than one O(n) scan."
+  },
+  {
+    "id": "algorithms-2-15",
+    "detail": "Sorting",
+    "question": "The minimum number of comparisons needed in the worst case to sort 5 elements with a comparison sort is at least",
+    "options": [
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "7"
+      },
+      {
+        "text": "10"
+      }
+    ],
+    "answer": 3,
+    "solution": "ceil(log2(5!)) = ceil(6.9) = 7."
+  },
+  {
+    "id": "algorithms-2-16",
+    "detail": "Sorting",
+    "question": "What is the array after one Lomuto partition with the LAST element as pivot?\n\n```data\n8  3  7  1  5\n```",
+    "options": [
+      {
+        "text": "3 1 5 8 7"
+      },
+      {
+        "text": "3 1 5 7 8"
+      },
+      {
+        "text": "1 3 5 8 7"
+      },
+      {
+        "text": "3 1 7 8 5"
+      },
+      {
+        "text": "1 3 5 7 8"
+      }
+    ],
+    "answer": 0,
+    "solution": "3 and 1 move to the left part, and then the pivot 5 is swapped into place."
+  },
+  {
+    "id": "algorithms-2-17",
+    "detail": "Sorting",
+    "question": "If quick sort always splits the array in the ratio 9 : 1, its time complexity is",
+    "options": [
+      {
+        "text": "O(n log log n)"
+      },
+      {
+        "text": "O(n log n)"
+      },
+      {
+        "text": "O(n)"
+      },
+      {
+        "text": "O(9^{n})"
+      },
+      {
+        "text": "O(n^{2})"
+      }
+    ],
+    "answer": 1,
+    "solution": "Any constant ratio gives O(log n) levels, each costing O(n)."
+  },
+  {
+    "id": "algorithms-2-18",
+    "detail": "Sorting",
+    "question": "The array [4, 10, 3, 5, 1] is converted into a max heap with the bottom-up build-heap method. The result is",
+    "options": [
+      {
+        "text": "10 4 3 5 1"
+      },
+      {
+        "text": "5 10 3 4 1"
+      },
+      {
+        "text": "10 5 4 3 1"
+      },
+      {
+        "text": "10 5 3 1 4"
+      },
+      {
+        "text": "10 5 3 4 1"
+      }
+    ],
+    "answer": 4,
+    "solution": "10 moves to the root, then 4 sinks below 5."
+  },
+  {
+    "id": "algorithms-2-19",
+    "detail": "Sorting",
+    "question": "The time to build a heap of n elements with the bottom-up method, and to sort using that heap, are",
+    "options": [
+      {
+        "text": "O(n) and O(n log n)"
+      },
+      {
+        "text": "O(log n) and O(n)"
+      },
+      {
+        "text": "O(n log n) and O(n)"
+      },
+      {
+        "text": "O(n^{2}) and O(n log n)"
+      },
+      {
+        "text": "O(n) and O(n)"
+      }
+    ],
+    "answer": 0,
+    "solution": "Most nodes are near the bottom, so they sink only a little."
+  },
+  {
+    "id": "algorithms-2-20",
+    "detail": "Sorting",
+    "question": "Insertion sort on an array of n elements in reverse order makes how many comparisons?",
+    "options": [
+      {
+        "text": "n(n − 1) / 2"
+      },
+      {
+        "text": "n − 1"
+      },
+      {
+        "text": "n / 2"
+      },
+      {
+        "text": "n log n"
+      },
+      {
+        "text": "n^{2}"
+      }
+    ],
+    "answer": 0,
+    "solution": "Element i is compared with all i − 1 elements before it."
+  },
+  {
+    "id": "algorithms-3-15",
+    "detail": "Hashing",
+    "question": "Keys 43, 36, 92, 87, 11, 4, 71, 13, 14 are inserted into a table of size 11 with h(k) = k mod 11 and linear probing. Key 14 is stored in slot",
+    "options": [
+      {
+        "text": "3"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "7"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "9"
+      }
+    ],
+    "answer": 2,
+    "solution": "14 mod 11 = 3, but slots 3 to 6 are already filled."
+  },
+  {
+    "id": "algorithms-3-16",
+    "detail": "Hashing",
+    "question": "Keys 5, 15, 25 are inserted into a table of size 10 with h(k) = k mod 10 and quadratic probing (h + i²) mod 10. Key 25 is stored in slot",
+    "options": [
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "7"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "9"
+      }
+    ],
+    "answer": 4,
+    "solution": "Tried: 5, 6, then 5 + 4 = 9."
+  },
+  {
+    "id": "algorithms-3-17",
+    "detail": "Hashing",
+    "question": "Table size is 7, h1(k) = k mod 7 and h2(k) = 5 − (k mod 5). After inserting 10 and 17 with double hashing, 17 is in slot",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      }
+    ],
+    "answer": 4,
+    "solution": "Both hash to 3; h2(17) = 5 − 2 = 3, so the next probe is 3 + 3 = 6."
+  },
+  {
+    "id": "algorithms-3-18",
+    "detail": "Hashing",
+    "question": "In a hash table with load factor α under uniform hashing and open addressing, the expected number of probes for an unsuccessful search is at most",
+    "options": [
+      {
+        "text": "1 + α"
+      },
+      {
+        "text": "1 / (1 − α)"
+      },
+      {
+        "text": "α / (1 − α)"
+      },
+      {
+        "text": "1 / α"
+      },
+      {
+        "text": "α / 2"
+      }
+    ],
+    "answer": 1,
+    "solution": "At α = 0.9 this is 10 probes. With chaining it is about 1 + α."
+  },
+  {
+    "id": "algorithms-3-19",
+    "detail": "Hashing",
+    "question": "The minimum number of people needed for more than a 50% chance that two share a birthday is 23. This fact is used to explain why",
+    "options": [
+      {
+        "text": "hashing is always O(n)"
+      },
+      {
+        "text": "hash tables must have 365 slots"
+      },
+      {
+        "text": "chaining is impossible"
+      },
+      {
+        "text": "collisions occur much earlier than expected"
+      },
+      {
+        "text": "hash values must be even"
+      }
+    ],
+    "answer": 3,
+    "solution": "It also underlies the birthday attack on cryptographic hash functions."
+  },
+  {
+    "id": "algorithms-3-20",
+    "detail": "Hashing",
+    "question": "A table of size 8 is filled using linear probing. The final table has keys in slots 2, 3, 4 and 7. If all slots are equally likely as the hash value of the next key, the probability that it goes into slot 5 is",
+    "options": [
+      {
+        "text": "3/8"
+      },
+      {
+        "text": "5/8"
+      },
+      {
+        "text": "2/8"
+      },
+      {
+        "text": "4/8"
+      },
+      {
+        "text": "1/8"
+      }
+    ],
+    "answer": 3,
+    "solution": "Hash values 2, 3, 4 and 5 all lead to slot 5. This is primary clustering."
+  },
+  {
+    "id": "algorithms-4-15",
+    "detail": "Tree and graph traversals",
+    "question": "Preorder is A B D E C F and inorder is D B E A C F. The postorder traversal is",
+    "options": [
+      {
+        "text": "D E F B C A"
+      },
+      {
+        "text": "D B E F C A"
+      },
+      {
+        "text": "D E B C F A"
+      },
+      {
+        "text": "E D B F C A"
+      },
+      {
+        "text": "D E B F C A"
+      }
+    ],
+    "answer": 4,
+    "solution": "A is the root, with {D, B, E} on the left and {C, F} on the right."
+  },
+  {
+    "id": "algorithms-4-16",
+    "detail": "Tree and graph traversals",
+    "question": "The preorder traversal of a BST is 30, 20, 10, 25, 40, 35, 50. Its postorder traversal is",
+    "options": [
+      {
+        "text": "25 10 20 35 50 40 30"
+      },
+      {
+        "text": "10 25 20 50 35 40 30"
+      },
+      {
+        "text": "50 35 40 25 10 20 30"
+      },
+      {
+        "text": "10 20 25 30 35 40 50"
+      },
+      {
+        "text": "10 25 20 35 50 40 30"
+      }
+    ],
+    "answer": 4,
+    "solution": "Inorder is simply the sorted order, so the tree is unique."
+  },
+  {
+    "id": "algorithms-4-17",
+    "detail": "Trees and heaps",
+    "question": "The number of structurally different binary search trees with 4 distinct keys is",
+    "options": [
+      {
+        "text": "5"
+      },
+      {
+        "text": "14"
+      },
+      {
+        "text": "16"
+      },
+      {
+        "text": "24"
+      },
+      {
+        "text": "42"
+      }
+    ],
+    "answer": 1,
+    "solution": "Catalan number: C(2n, n) / (n + 1)."
+  },
+  {
+    "id": "algorithms-4-18",
+    "detail": "Trees and heaps",
+    "question": "Keys 10, 20, 30 are inserted in this order into an empty AVL tree. Which rotation is needed and what is the new root?",
+    "options": [
+      {
+        "text": "No rotation, 10"
+      },
+      {
+        "text": "Single left rotation, 30"
+      },
+      {
+        "text": "Left-right rotation, 20"
+      },
+      {
+        "text": "Single right rotation, 20"
+      },
+      {
+        "text": "Single left rotation, 20"
+      }
+    ],
+    "answer": 4,
+    "solution": "The right-right case is fixed with one left rotation."
+  },
+  {
+    "id": "algorithms-4-19",
+    "detail": "Trees and heaps",
+    "question": "The minimum number of nodes in an AVL tree of height 4, where a single node has height 1, is",
+    "options": [
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "7"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "12"
+      }
+    ],
+    "answer": 2,
+    "solution": "N(h) = N(h − 1) + N(h − 2) + 1 gives 1, 2, 4, 7."
+  },
+  {
+    "id": "algorithms-4-20",
+    "detail": "Trees and heaps",
+    "question": "The maximum element is removed from the max heap [50, 30, 40, 10, 20, 35]. The heap array becomes",
+    "options": [
+      {
+        "text": "40 30 35 10 20"
+      },
+      {
+        "text": "30 20 40 10 35"
+      },
+      {
+        "text": "35 30 40 10 20"
+      },
+      {
+        "text": "40 35 30 10 20"
+      },
+      {
+        "text": "40 30 10 20 35"
+      }
+    ],
+    "answer": 0,
+    "solution": "The last element, 35, moves to the root and then swaps with 40."
+  },
+  {
+    "id": "algorithms-5-15",
+    "detail": "Connected components",
+    "question": "How many strongly connected components does this directed graph have?\n\n```data\nA→B, B→C, C→A, C→D, D→E, E→F, F→D, F→G\n```",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "7"
+      }
+    ],
+    "answer": 2,
+    "solution": "{A, B, C}, {D, E, F} and {G}."
+  },
+  {
+    "id": "algorithms-5-16",
+    "detail": "Tree and graph traversals",
+    "question": "How many different topological orderings does this graph have?\n\n```data\nDirected edges: A→B, A→C, B→D, C→D, D→E\n```",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "6"
+      }
+    ],
+    "answer": 1,
+    "solution": "Only B and C can change places."
+  },
+  {
+    "id": "algorithms-5-17",
+    "detail": "Connected components",
+    "question": "The minimum number of edges that guarantees that any simple undirected graph with 6 vertices is connected is",
+    "options": [
+      {
+        "text": "5"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "11"
+      },
+      {
+        "text": "15"
+      }
+    ],
+    "answer": 3,
+    "solution": "5 vertices can use up to 10 edges while the sixth stays isolated, so 11 are needed."
+  },
+  {
+    "id": "algorithms-5-18",
+    "detail": "Tree and graph traversals",
+    "question": "Which one is NOT a possible BFS order starting from P?\n\n```data\nUndirected edges: P-Q, P-R, Q-S, R-T, S-T\n```",
+    "options": [
+      {
+        "text": "P R Q T S"
+      },
+      {
+        "text": "P Q S R T"
+      },
+      {
+        "text": "P Q R S T"
+      },
+      {
+        "text": "All of these are possible"
+      },
+      {
+        "text": "None of these is possible"
+      }
+    ],
+    "answer": 1,
+    "solution": "Both neighbours of P, Q and R, must be visited before S."
+  },
+  {
+    "id": "algorithms-5-19",
+    "detail": "Connected components",
+    "question": "Kosaraju's algorithm for strongly connected components performs",
+    "options": [
+      {
+        "text": "one BFS traversal"
+      },
+      {
+        "text": "V − 1 passes of edge relaxation"
+      },
+      {
+        "text": "a DFS from every vertex"
+      },
+      {
+        "text": "a sort of all edges by weight"
+      },
+      {
+        "text": "two DFS traversals, one on the reversed graph"
+      }
+    ],
+    "answer": 4,
+    "solution": "Time O(V + E). Tarjan's algorithm needs only one DFS."
+  },
+  {
+    "id": "algorithms-5-20",
+    "detail": "Tree and graph traversals",
+    "question": "A graph is bipartite if and only if it",
+    "options": [
+      {
+        "text": "is a tree"
+      },
+      {
+        "text": "is connected"
+      },
+      {
+        "text": "has no cycle of even length"
+      },
+      {
+        "text": "has an even number of vertices"
+      },
+      {
+        "text": "has no cycle of odd length"
+      }
+    ],
+    "answer": 4,
+    "solution": "It can be checked by 2-colouring with BFS."
+  },
+  {
+    "id": "algorithms-6-15",
+    "detail": "Spanning trees",
+    "question": "The number of different spanning trees of a complete graph with 4 vertices is",
+    "options": [
+      {
+        "text": "4"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "12"
+      },
+      {
+        "text": "16"
+      },
+      {
+        "text": "24"
+      }
+    ],
+    "answer": 3,
+    "solution": "Cayley's formula: n^{n − 2}."
+  },
+  {
+    "id": "algorithms-6-16",
+    "detail": "Spanning trees",
+    "question": "Kruskal's algorithm is run on this graph. The edges chosen, in order, have weights\n\n```data\nP-Q 3   P-R 1   Q-R 2   Q-S 6   R-S 5   S-T 4   R-T 7\n```",
+    "options": [
+      {
+        "text": "1, 3, 4, 5"
+      },
+      {
+        "text": "1, 2, 5, 7"
+      },
+      {
+        "text": "1, 2, 3, 4"
+      },
+      {
+        "text": "1, 2, 4, 5"
+      },
+      {
+        "text": "1, 2, 4, 6"
+      }
+    ],
+    "answer": 3,
+    "solution": "P-Q 3 is rejected because it would form the cycle P-Q-R."
+  },
+  {
+    "id": "algorithms-6-17",
+    "detail": "Shortest paths",
+    "question": "Dijkstra's algorithm (each vertex finalised once) is run from S on this directed graph. The distance it gives for C and the true shortest distance of C are\n\n```data\nS→A 2   S→B 3   A→C 1   B→A -2\n```",
+    "options": [
+      {
+        "text": "1 and 2"
+      },
+      {
+        "text": "2 and 2"
+      },
+      {
+        "text": "3 and 3"
+      },
+      {
+        "text": "3 and 2"
+      },
+      {
+        "text": "2 and 3"
+      }
+    ],
+    "answer": 3,
+    "solution": "A is finalised at 2 too early; its true distance is 3 − 2 = 1, so C is 2. Negative edges break the greedy choice."
+  },
+  {
+    "id": "algorithms-6-18",
+    "detail": "Shortest paths",
+    "question": "Dijkstra's algorithm with a binary heap and adjacency lists takes",
+    "options": [
+      {
+        "text": "O(V³)"
+      },
+      {
+        "text": "O((V + E) log V)"
+      },
+      {
+        "text": "O(V + E)"
+      },
+      {
+        "text": "O(V × E)"
+      },
+      {
+        "text": "O(E²)"
+      }
+    ],
+    "answer": 1,
+    "solution": "With a simple array it takes O(V²), which is better for dense graphs."
+  },
+  {
+    "id": "algorithms-6-19",
+    "detail": "Spanning trees",
+    "question": "An edge e is the heaviest edge in some cycle of a graph with distinct weights. Then e",
+    "options": [
+      {
+        "text": "belongs to every spanning tree"
+      },
+      {
+        "text": "must be the lightest edge of some cut"
+      },
+      {
+        "text": "is a bridge"
+      },
+      {
+        "text": "must belong to the minimum spanning tree"
+      },
+      {
+        "text": "cannot belong to the minimum spanning tree"
+      }
+    ],
+    "answer": 4,
+    "solution": "This is the cycle property. The cut property says the lightest edge across a cut is in the MST."
+  },
+  {
+    "id": "algorithms-6-20",
+    "detail": "Shortest paths",
+    "question": "In Floyd-Warshall, the main update for an intermediate vertex k is",
+    "options": [
+      {
+        "text": "d[i][j] = max(d[i][j], d[i][k] + d[k][j])"
+      },
+      {
+        "text": "d[i][j] = min(d[i][k], d[k][j])"
+      },
+      {
+        "text": "d[i][j] = min(d[i][j], d[i][k] + d[k][j])"
+      },
+      {
+        "text": "d[k][j] = d[i][j] + d[i][k]"
+      },
+      {
+        "text": "d[i][j] = d[i][k] × d[k][j]"
+      }
+    ],
+    "answer": 2,
+    "solution": "The loop over k must be the outermost one."
+  },
+  {
+    "id": "algorithms-7-15",
+    "detail": "Greedy",
+    "question": "Character frequencies are a: 5, b: 9, c: 12, d: 13, e: 16, f: 45. The total number of bits in the Huffman-coded message is",
+    "options": [
+      {
+        "text": "100"
+      },
+      {
+        "text": "200"
+      },
+      {
+        "text": "224"
+      },
+      {
+        "text": "248"
+      },
+      {
+        "text": "300"
+      }
+    ],
+    "answer": 2,
+    "solution": "Add all merged weights: 14 + 25 + 30 + 55 + 100."
+  },
+  {
+    "id": "algorithms-7-16",
+    "detail": "Dynamic programming",
+    "question": "Matrices A (10 × 20), B (20 × 5) and C (5 × 30) are multiplied. The minimum number of scalar multiplications is",
+    "options": [
+      {
+        "text": "1000"
+      },
+      {
+        "text": "2500"
+      },
+      {
+        "text": "4500"
+      },
+      {
+        "text": "6000"
+      },
+      {
+        "text": "9000"
+      }
+    ],
+    "answer": 1,
+    "solution": "(AB)C = 1000 + 1500 = 2500; A(BC) = 3000 + 6000 = 9000."
+  },
+  {
+    "id": "algorithms-7-17",
+    "detail": "Greedy",
+    "question": "With coins of value 1, 3 and 4, the greedy method and the optimal method use how many coins to make 6?",
+    "options": [
+      {
+        "text": "2 and 2"
+      },
+      {
+        "text": "3 and 2"
+      },
+      {
+        "text": "3 and 3"
+      },
+      {
+        "text": "6 and 2"
+      },
+      {
+        "text": "2 and 3"
+      }
+    ],
+    "answer": 1,
+    "solution": "Greedy takes 4 + 1 + 1, but 3 + 3 is better."
+  },
+  {
+    "id": "algorithms-7-18",
+    "detail": "Divide and conquer",
+    "question": "Strassen's matrix multiplication uses how many recursive multiplications of half-size matrices?",
+    "options": [
+      {
+        "text": "4"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "7"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "9"
+      }
+    ],
+    "answer": 2,
+    "solution": "T(n) = 7T(n/2) + O(n²), about O(n^{2.81}), against 8 in the simple method."
+  },
+  {
+    "id": "algorithms-7-19",
+    "detail": "Greedy",
+    "question": "Jobs (deadline, profit) are J1 (2, 100), J2 (1, 19), J3 (2, 27), J4 (1, 25), J5 (3, 15). Each job takes 1 unit. The maximum total profit is",
+    "options": [
+      {
+        "text": "125"
+      },
+      {
+        "text": "127"
+      },
+      {
+        "text": "140"
+      },
+      {
+        "text": "142"
+      },
+      {
+        "text": "146"
+      }
+    ],
+    "answer": 3,
+    "solution": "J3 and J1 use slots 1 and 2, and J5 uses slot 3: 27 + 100 + 15."
+  },
+  {
+    "id": "algorithms-7-20",
+    "detail": "Backtracking and hard problems",
+    "question": "Which problem has no known polynomial-time algorithm?",
+    "options": [
+      {
+        "text": "Shortest path with non-negative weights"
+      },
+      {
+        "text": "Travelling salesman problem"
+      },
+      {
+        "text": "Longest common subsequence of two strings"
+      },
+      {
+        "text": "Sorting"
+      },
+      {
+        "text": "Minimum spanning tree"
+      }
+    ],
+    "answer": 1,
+    "solution": "It is NP-hard; the dynamic programming solution takes O(n² 2^{n})."
+  }
+]

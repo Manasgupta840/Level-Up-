@@ -1,0 +1,1178 @@
+[
+  {
+    "id": "algorithms-1-1",
+    "detail": "Complexity analysis",
+    "question": "Which notation gives an asymptotic upper bound on running time?",
+    "options": [
+      {
+        "text": "Sigma (Σ)"
+      },
+      {
+        "text": "Big O"
+      },
+      {
+        "text": "Little omega (ω)"
+      },
+      {
+        "text": "Big Omega (Ω)"
+      },
+      {
+        "text": "Theta (Θ)"
+      }
+    ],
+    "answer": 1,
+    "solution": "Ω gives a lower bound and Θ gives a tight bound."
+  },
+  {
+    "id": "algorithms-1-2",
+    "detail": "Searching",
+    "question": "The worst-case time complexity of linear search in an array of n elements is",
+    "options": [
+      {
+        "text": "O(log n)"
+      },
+      {
+        "text": "O(n log n)"
+      },
+      {
+        "text": "O(1)"
+      },
+      {
+        "text": "O(n^{2})"
+      },
+      {
+        "text": "O(n)"
+      }
+    ],
+    "answer": 4,
+    "solution": "The element may be last or absent."
+  },
+  {
+    "id": "algorithms-1-3",
+    "detail": "Searching",
+    "question": "Binary search requires the array to be",
+    "options": [
+      {
+        "text": "stored in a linked list"
+      },
+      {
+        "text": "free of duplicates"
+      },
+      {
+        "text": "sorted"
+      },
+      {
+        "text": "of even length"
+      },
+      {
+        "text": "made up of integers only"
+      }
+    ],
+    "answer": 2,
+    "solution": "It also needs direct (random) access to elements."
+  },
+  {
+    "id": "algorithms-1-4",
+    "detail": "Searching",
+    "question": "The worst-case time complexity of binary search is",
+    "options": [
+      {
+        "text": "O(n)"
+      },
+      {
+        "text": "O(1)"
+      },
+      {
+        "text": "O(log n)"
+      },
+      {
+        "text": "O(√n)"
+      },
+      {
+        "text": "O(n log n)"
+      }
+    ],
+    "answer": 2,
+    "solution": "The search range is halved each time."
+  },
+  {
+    "id": "algorithms-1-5",
+    "detail": "Complexity analysis",
+    "question": "Which is the correct increasing order of growth?",
+    "options": [
+      {
+        "text": "n, log n, n log n, n^{2}"
+      },
+      {
+        "text": "log n, n log n, n, n^{2}"
+      },
+      {
+        "text": "n, n log n, log n, n^{2}"
+      },
+      {
+        "text": "n^{2}, n log n, n, log n"
+      },
+      {
+        "text": "log n, n, n log n, n^{2}"
+      }
+    ],
+    "answer": 4,
+    "solution": "For large n, constants do not matter."
+  },
+  {
+    "id": "algorithms-1-6",
+    "detail": "Searching",
+    "question": "The best case of linear search occurs when the element is",
+    "options": [
+      {
+        "text": "not present"
+      },
+      {
+        "text": "repeated many times"
+      },
+      {
+        "text": "in the middle"
+      },
+      {
+        "text": "at the first position"
+      },
+      {
+        "text": "at the last position"
+      }
+    ],
+    "answer": 3,
+    "solution": "Only one comparison is needed: O(1)."
+  },
+  {
+    "id": "algorithms-1-7",
+    "detail": "Complexity analysis",
+    "question": "Accessing the i-th element of an array takes",
+    "options": [
+      {
+        "text": "O(i) time"
+      },
+      {
+        "text": "O(log n) time"
+      },
+      {
+        "text": "O(n^{2}) time"
+      },
+      {
+        "text": "O(n) time"
+      },
+      {
+        "text": "O(1) time"
+      }
+    ],
+    "answer": 4,
+    "solution": "The address is calculated directly; a linked list needs O(n)."
+  },
+  {
+    "id": "algorithms-2-1",
+    "detail": "Sorting",
+    "question": "Which sorting algorithm repeatedly swaps adjacent elements that are out of order?",
+    "options": [
+      {
+        "text": "Selection sort"
+      },
+      {
+        "text": "Radix sort"
+      },
+      {
+        "text": "Merge sort"
+      },
+      {
+        "text": "Bubble sort"
+      },
+      {
+        "text": "Heap sort"
+      }
+    ],
+    "answer": 3,
+    "solution": "After each pass the largest remaining element reaches its place."
+  },
+  {
+    "id": "algorithms-2-2",
+    "detail": "Sorting",
+    "question": "Which sorting algorithm finds the smallest remaining element and puts it in place?",
+    "options": [
+      {
+        "text": "Selection sort"
+      },
+      {
+        "text": "Quick sort"
+      },
+      {
+        "text": "Bubble sort"
+      },
+      {
+        "text": "Insertion sort"
+      },
+      {
+        "text": "Merge sort"
+      }
+    ],
+    "answer": 0,
+    "solution": "It makes at most n − 1 swaps."
+  },
+  {
+    "id": "algorithms-2-3",
+    "detail": "Sorting",
+    "question": "The worst-case time complexity of merge sort is",
+    "options": [
+      {
+        "text": "O(n log n)"
+      },
+      {
+        "text": "O(n)"
+      },
+      {
+        "text": "O(n^{2})"
+      },
+      {
+        "text": "O(log n)"
+      },
+      {
+        "text": "O(n^{2} log n)"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is the same in the best, average and worst cases."
+  },
+  {
+    "id": "algorithms-2-4",
+    "detail": "Sorting",
+    "question": "The worst-case time complexity of quick sort is",
+    "options": [
+      {
+        "text": "O(log n)"
+      },
+      {
+        "text": "O(n)"
+      },
+      {
+        "text": "O(n log n)"
+      },
+      {
+        "text": "O(2^{n})"
+      },
+      {
+        "text": "O(n^{2})"
+      }
+    ],
+    "answer": 4,
+    "solution": "It occurs when the pivot is always the smallest or largest element."
+  },
+  {
+    "id": "algorithms-2-5",
+    "detail": "Sorting",
+    "question": "A sorting algorithm is stable if",
+    "options": [
+      {
+        "text": "it always takes the same time"
+      },
+      {
+        "text": "it never fails"
+      },
+      {
+        "text": "it uses no extra memory"
+      },
+      {
+        "text": "it works only on sorted data"
+      },
+      {
+        "text": "equal elements keep their original relative order"
+      }
+    ],
+    "answer": 4,
+    "solution": "Merge, insertion and bubble sort are stable."
+  },
+  {
+    "id": "algorithms-2-6",
+    "detail": "Sorting",
+    "question": "Which design technique is used by quick sort and merge sort?",
+    "options": [
+      {
+        "text": "Divide and conquer"
+      },
+      {
+        "text": "Dynamic programming"
+      },
+      {
+        "text": "Greedy"
+      },
+      {
+        "text": "Backtracking"
+      },
+      {
+        "text": "Branch and bound"
+      }
+    ],
+    "answer": 0,
+    "solution": "Merge sort works while combining; quick sort works while dividing."
+  },
+  {
+    "id": "algorithms-2-7",
+    "detail": "Sorting",
+    "question": "The auxiliary space complexity of selection sort is",
+    "options": [
+      {
+        "text": "O(n log n)"
+      },
+      {
+        "text": "O(1)"
+      },
+      {
+        "text": "O(n)"
+      },
+      {
+        "text": "O(n^{2})"
+      },
+      {
+        "text": "O(log n)"
+      }
+    ],
+    "answer": 1,
+    "solution": "It sorts in place."
+  },
+  {
+    "id": "algorithms-3-1",
+    "detail": "Hashing",
+    "question": "The average time to search for a key in a good hash table is",
+    "options": [
+      {
+        "text": "O(n log n)"
+      },
+      {
+        "text": "O(log n)"
+      },
+      {
+        "text": "O(n^{2})"
+      },
+      {
+        "text": "O(1)"
+      },
+      {
+        "text": "O(n)"
+      }
+    ],
+    "answer": 3,
+    "solution": "In the worst case, with many collisions, it becomes O(n)."
+  },
+  {
+    "id": "algorithms-3-2",
+    "detail": "Hashing",
+    "question": "A collision occurs when",
+    "options": [
+      {
+        "text": "the table is empty"
+      },
+      {
+        "text": "two different keys map to the same slot"
+      },
+      {
+        "text": "a key is searched twice"
+      },
+      {
+        "text": "a key is deleted"
+      },
+      {
+        "text": "two keys have different hash values"
+      }
+    ],
+    "answer": 1,
+    "solution": "A perfect hash function has no collisions."
+  },
+  {
+    "id": "algorithms-3-3",
+    "detail": "Hashing",
+    "question": "With h(k) = k mod 10, the key 87 goes to slot",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "7"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "15"
+      }
+    ],
+    "answer": 1,
+    "solution": "The remainder of 87 / 10."
+  },
+  {
+    "id": "algorithms-3-4",
+    "detail": "Hashing",
+    "question": "Storing all colliding keys in a linked list at that slot is called",
+    "options": [
+      {
+        "text": "linear probing"
+      },
+      {
+        "text": "double hashing"
+      },
+      {
+        "text": "separate chaining"
+      },
+      {
+        "text": "open addressing"
+      },
+      {
+        "text": "rehashing"
+      }
+    ],
+    "answer": 2,
+    "solution": "It is also called open hashing."
+  },
+  {
+    "id": "algorithms-3-5",
+    "detail": "Hashing",
+    "question": "The load factor of a hash table with n keys and m slots is",
+    "options": [
+      {
+        "text": "n × m"
+      },
+      {
+        "text": "n + m"
+      },
+      {
+        "text": "n − m"
+      },
+      {
+        "text": "m / n"
+      },
+      {
+        "text": "n / m"
+      }
+    ],
+    "answer": 4,
+    "solution": "With open addressing it cannot exceed 1."
+  },
+  {
+    "id": "algorithms-3-6",
+    "detail": "Hashing",
+    "question": "In linear probing, if slot h is occupied, the next slot tried is",
+    "options": [
+      {
+        "text": "h + 2"
+      },
+      {
+        "text": "a random slot"
+      },
+      {
+        "text": "h²"
+      },
+      {
+        "text": "2h"
+      },
+      {
+        "text": "h + 1"
+      }
+    ],
+    "answer": 4,
+    "solution": "Taken modulo the table size, so it wraps around."
+  },
+  {
+    "id": "algorithms-3-7",
+    "detail": "Hashing",
+    "question": "Which is a desirable property of a hash function?",
+    "options": [
+      {
+        "text": "It always returns the same slot"
+      },
+      {
+        "text": "It sorts the keys"
+      },
+      {
+        "text": "It is slow to compute"
+      },
+      {
+        "text": "It returns different values for the same key"
+      },
+      {
+        "text": "It spreads keys uniformly over the table"
+      }
+    ],
+    "answer": 4,
+    "solution": "It must be deterministic and fast."
+  },
+  {
+    "id": "algorithms-4-1",
+    "detail": "Tree and graph traversals",
+    "question": "The order \"left, root, right\" is",
+    "options": [
+      {
+        "text": "inorder traversal"
+      },
+      {
+        "text": "preorder traversal"
+      },
+      {
+        "text": "level order traversal"
+      },
+      {
+        "text": "postorder traversal"
+      },
+      {
+        "text": "reverse traversal"
+      }
+    ],
+    "answer": 0,
+    "solution": "The position of the root gives the name."
+  },
+  {
+    "id": "algorithms-4-2",
+    "detail": "Tree and graph traversals",
+    "question": "Inorder traversal of a binary search tree gives the keys in",
+    "options": [
+      {
+        "text": "ascending order"
+      },
+      {
+        "text": "level order"
+      },
+      {
+        "text": "random order"
+      },
+      {
+        "text": "order of insertion"
+      },
+      {
+        "text": "descending order"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is an easy way to check whether a tree is a BST."
+  },
+  {
+    "id": "algorithms-4-3",
+    "detail": "Tree and graph traversals",
+    "question": "Which data structure is used for level order traversal?",
+    "options": [
+      {
+        "text": "Heap"
+      },
+      {
+        "text": "Hash table"
+      },
+      {
+        "text": "Queue"
+      },
+      {
+        "text": "Graph matrix"
+      },
+      {
+        "text": "Stack"
+      }
+    ],
+    "answer": 2,
+    "solution": "Level order traversal is BFS on a tree."
+  },
+  {
+    "id": "algorithms-4-4",
+    "detail": "Trees and heaps",
+    "question": "The maximum number of nodes in a binary tree with 4 levels is",
+    "options": [
+      {
+        "text": "7"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "15"
+      },
+      {
+        "text": "16"
+      },
+      {
+        "text": "31"
+      }
+    ],
+    "answer": 2,
+    "solution": "2^{4} − 1."
+  },
+  {
+    "id": "algorithms-4-5",
+    "detail": "Trees and heaps",
+    "question": "A tree with n nodes has how many edges?",
+    "options": [
+      {
+        "text": "n − 1"
+      },
+      {
+        "text": "2n"
+      },
+      {
+        "text": "n + 1"
+      },
+      {
+        "text": "n / 2"
+      },
+      {
+        "text": "n"
+      }
+    ],
+    "answer": 0,
+    "solution": "Every node except the root has exactly one parent edge."
+  },
+  {
+    "id": "algorithms-4-6",
+    "detail": "Trees and heaps",
+    "question": "In a max heap, the largest element is at the",
+    "options": [
+      {
+        "text": "right child of the root"
+      },
+      {
+        "text": "last leaf"
+      },
+      {
+        "text": "middle level"
+      },
+      {
+        "text": "root"
+      },
+      {
+        "text": "leftmost leaf"
+      }
+    ],
+    "answer": 3,
+    "solution": "Every parent is greater than or equal to its children."
+  },
+  {
+    "id": "algorithms-4-7",
+    "detail": "Tree and graph traversals",
+    "question": "The order \"left, right, root\" is",
+    "options": [
+      {
+        "text": "spiral traversal"
+      },
+      {
+        "text": "preorder traversal"
+      },
+      {
+        "text": "inorder traversal"
+      },
+      {
+        "text": "postorder traversal"
+      },
+      {
+        "text": "level order traversal"
+      }
+    ],
+    "answer": 3,
+    "solution": "It is used for deleting a tree and evaluating expression trees."
+  },
+  {
+    "id": "algorithms-5-1",
+    "detail": "Tree and graph traversals",
+    "question": "Breadth-first search (BFS) uses which data structure?",
+    "options": [
+      {
+        "text": "Heap"
+      },
+      {
+        "text": "Priority queue"
+      },
+      {
+        "text": "Queue"
+      },
+      {
+        "text": "Tree"
+      },
+      {
+        "text": "Stack"
+      }
+    ],
+    "answer": 2,
+    "solution": "DFS uses a stack or recursion."
+  },
+  {
+    "id": "algorithms-5-2",
+    "detail": "Tree and graph traversals",
+    "question": "Depth-first search (DFS) can be implemented using",
+    "options": [
+      {
+        "text": "a priority queue only"
+      },
+      {
+        "text": "hashing only"
+      },
+      {
+        "text": "sorting"
+      },
+      {
+        "text": "a queue only"
+      },
+      {
+        "text": "recursion or a stack"
+      }
+    ],
+    "answer": 4,
+    "solution": "Recursion uses the system stack."
+  },
+  {
+    "id": "algorithms-5-3",
+    "detail": "Tree and graph traversals",
+    "question": "In an undirected graph, the sum of the degrees of all vertices equals",
+    "options": [
+      {
+        "text": "the number of vertices"
+      },
+      {
+        "text": "twice the number of edges"
+      },
+      {
+        "text": "the square of the number of edges"
+      },
+      {
+        "text": "half the number of edges"
+      },
+      {
+        "text": "the number of edges"
+      }
+    ],
+    "answer": 1,
+    "solution": "This is the handshaking lemma."
+  },
+  {
+    "id": "algorithms-5-4",
+    "detail": "Tree and graph traversals",
+    "question": "The time complexity of BFS and DFS with adjacency lists is",
+    "options": [
+      {
+        "text": "O(V + E)"
+      },
+      {
+        "text": "O(E²)"
+      },
+      {
+        "text": "O(log V)"
+      },
+      {
+        "text": "O(V × E)"
+      },
+      {
+        "text": "O(V²) always"
+      }
+    ],
+    "answer": 0,
+    "solution": "With an adjacency matrix it is O(V²)."
+  },
+  {
+    "id": "algorithms-5-5",
+    "detail": "Connected components",
+    "question": "A connected component of an undirected graph is",
+    "options": [
+      {
+        "text": "a set of vertices with no edges"
+      },
+      {
+        "text": "the shortest path between two vertices"
+      },
+      {
+        "text": "a maximal set of vertices reachable from each other"
+      },
+      {
+        "text": "a pair of adjacent vertices"
+      },
+      {
+        "text": "any cycle in the graph"
+      }
+    ],
+    "answer": 2,
+    "solution": "A connected graph has exactly one component."
+  },
+  {
+    "id": "algorithms-5-6",
+    "detail": "Tree and graph traversals",
+    "question": "Which traversal finds the shortest path in an unweighted graph?",
+    "options": [
+      {
+        "text": "BFS"
+      },
+      {
+        "text": "DFS"
+      },
+      {
+        "text": "Topological sort"
+      },
+      {
+        "text": "Postorder"
+      },
+      {
+        "text": "Inorder"
+      }
+    ],
+    "answer": 0,
+    "solution": "It visits vertices in increasing order of number of edges from the source."
+  },
+  {
+    "id": "algorithms-5-7",
+    "detail": "Tree and graph traversals",
+    "question": "The maximum number of edges in a simple undirected graph with 6 vertices is",
+    "options": [
+      {
+        "text": "6"
+      },
+      {
+        "text": "12"
+      },
+      {
+        "text": "15"
+      },
+      {
+        "text": "30"
+      },
+      {
+        "text": "36"
+      }
+    ],
+    "answer": 2,
+    "solution": "n(n − 1) / 2."
+  },
+  {
+    "id": "algorithms-6-1",
+    "detail": "Spanning trees",
+    "question": "A spanning tree of a connected graph with n vertices has",
+    "options": [
+      {
+        "text": "n − 1 edges"
+      },
+      {
+        "text": "n edges"
+      },
+      {
+        "text": "n / 2 edges"
+      },
+      {
+        "text": "2n edges"
+      },
+      {
+        "text": "n + 1 edges"
+      }
+    ],
+    "answer": 0,
+    "solution": "It connects all vertices without any cycle."
+  },
+  {
+    "id": "algorithms-6-2",
+    "detail": "Spanning trees",
+    "question": "Which algorithm builds a minimum spanning tree by picking the cheapest edge that does not form a cycle?",
+    "options": [
+      {
+        "text": "Kruskal's algorithm"
+      },
+      {
+        "text": "Bellman-Ford algorithm"
+      },
+      {
+        "text": "Floyd-Warshall algorithm"
+      },
+      {
+        "text": "Dijkstra's algorithm"
+      },
+      {
+        "text": "Kosaraju's algorithm"
+      }
+    ],
+    "answer": 0,
+    "solution": "It uses the union-find data structure to detect cycles."
+  },
+  {
+    "id": "algorithms-6-3",
+    "detail": "Spanning trees",
+    "question": "Prim's algorithm grows",
+    "options": [
+      {
+        "text": "a shortest path from a source"
+      },
+      {
+        "text": "a single tree from a starting vertex"
+      },
+      {
+        "text": "a topological order"
+      },
+      {
+        "text": "many trees that later join"
+      },
+      {
+        "text": "a set of cycles"
+      }
+    ],
+    "answer": 1,
+    "solution": "Kruskal's algorithm grows a forest."
+  },
+  {
+    "id": "algorithms-6-4",
+    "detail": "Shortest paths",
+    "question": "Dijkstra's algorithm finds",
+    "options": [
+      {
+        "text": "the longest path"
+      },
+      {
+        "text": "shortest paths between all pairs in one run"
+      },
+      {
+        "text": "a minimum spanning tree"
+      },
+      {
+        "text": "shortest paths from one source to all vertices"
+      },
+      {
+        "text": "connected components"
+      }
+    ],
+    "answer": 3,
+    "solution": "All edge weights must be non-negative."
+  },
+  {
+    "id": "algorithms-6-5",
+    "detail": "Shortest paths",
+    "question": "Which algorithm handles negative edge weights in single-source shortest paths?",
+    "options": [
+      {
+        "text": "Dijkstra"
+      },
+      {
+        "text": "Kruskal"
+      },
+      {
+        "text": "BFS"
+      },
+      {
+        "text": "Bellman-Ford"
+      },
+      {
+        "text": "Prim"
+      }
+    ],
+    "answer": 3,
+    "solution": "It can also detect negative cycles."
+  },
+  {
+    "id": "algorithms-6-6",
+    "detail": "Shortest paths",
+    "question": "Floyd-Warshall solves the",
+    "options": [
+      {
+        "text": "minimum spanning tree problem"
+      },
+      {
+        "text": "single-source shortest path problem only"
+      },
+      {
+        "text": "graph colouring problem"
+      },
+      {
+        "text": "all-pairs shortest path problem"
+      },
+      {
+        "text": "topological sorting problem"
+      }
+    ],
+    "answer": 3,
+    "solution": "It uses dynamic programming in O(V³) time."
+  },
+  {
+    "id": "algorithms-6-7",
+    "detail": "Spanning trees",
+    "question": "Kruskal's and Prim's algorithms follow which design approach?",
+    "options": [
+      {
+        "text": "Brute force"
+      },
+      {
+        "text": "Backtracking"
+      },
+      {
+        "text": "Divide and conquer"
+      },
+      {
+        "text": "Dynamic programming"
+      },
+      {
+        "text": "Greedy"
+      }
+    ],
+    "answer": 4,
+    "solution": "The locally cheapest safe edge is always part of some MST."
+  },
+  {
+    "id": "algorithms-7-1",
+    "detail": "Greedy",
+    "question": "Making the locally best choice at each step describes the",
+    "options": [
+      {
+        "text": "greedy method"
+      },
+      {
+        "text": "brute force method"
+      },
+      {
+        "text": "backtracking method"
+      },
+      {
+        "text": "dynamic programming method"
+      },
+      {
+        "text": "divide and conquer method"
+      }
+    ],
+    "answer": 0,
+    "solution": "It does not always give the overall best answer."
+  },
+  {
+    "id": "algorithms-7-2",
+    "detail": "Dynamic programming",
+    "question": "Dynamic programming is useful when a problem has",
+    "options": [
+      {
+        "text": "overlapping subproblems and optimal substructure"
+      },
+      {
+        "text": "unsorted input"
+      },
+      {
+        "text": "no recursive structure"
+      },
+      {
+        "text": "independent subproblems only"
+      },
+      {
+        "text": "only one possible solution"
+      }
+    ],
+    "answer": 0,
+    "solution": "Results of subproblems are stored and reused."
+  },
+  {
+    "id": "algorithms-7-3",
+    "detail": "Dynamic programming",
+    "question": "Storing results of function calls to avoid recomputation is called",
+    "options": [
+      {
+        "text": "backtracking"
+      },
+      {
+        "text": "polling"
+      },
+      {
+        "text": "recursion"
+      },
+      {
+        "text": "memoisation"
+      },
+      {
+        "text": "normalisation"
+      }
+    ],
+    "answer": 3,
+    "solution": "It is the top-down form of dynamic programming; tabulation is bottom-up."
+  },
+  {
+    "id": "algorithms-7-4",
+    "detail": "Divide and conquer",
+    "question": "Which algorithm is based on divide and conquer?",
+    "options": [
+      {
+        "text": "Dijkstra's algorithm"
+      },
+      {
+        "text": "Bellman-Ford algorithm"
+      },
+      {
+        "text": "Binary search"
+      },
+      {
+        "text": "Huffman coding"
+      },
+      {
+        "text": "Kruskal's algorithm"
+      }
+    ],
+    "answer": 2,
+    "solution": "Merge sort, quick sort and Strassen's multiplication are others."
+  },
+  {
+    "id": "algorithms-7-5",
+    "detail": "Greedy",
+    "question": "Huffman coding is used for",
+    "options": [
+      {
+        "text": "sorting"
+      },
+      {
+        "text": "searching"
+      },
+      {
+        "text": "encryption"
+      },
+      {
+        "text": "error correction"
+      },
+      {
+        "text": "lossless data compression"
+      }
+    ],
+    "answer": 4,
+    "solution": "Frequent symbols get shorter codes."
+  },
+  {
+    "id": "algorithms-7-6",
+    "detail": "Greedy",
+    "question": "Which problem is solved optimally by the greedy method?",
+    "options": [
+      {
+        "text": "Longest common subsequence"
+      },
+      {
+        "text": "Fractional knapsack"
+      },
+      {
+        "text": "Travelling salesman problem"
+      },
+      {
+        "text": "0/1 knapsack"
+      },
+      {
+        "text": "Matrix chain multiplication"
+      }
+    ],
+    "answer": 1,
+    "solution": "Items are taken in decreasing order of value per unit weight."
+  },
+  {
+    "id": "algorithms-7-7",
+    "detail": "Backtracking and hard problems",
+    "question": "The N-Queens problem is commonly solved using",
+    "options": [
+      {
+        "text": "hashing"
+      },
+      {
+        "text": "the greedy method"
+      },
+      {
+        "text": "binary search"
+      },
+      {
+        "text": "sorting"
+      },
+      {
+        "text": "backtracking"
+      }
+    ],
+    "answer": 4,
+    "solution": "Partial solutions that break a rule are abandoned."
+  }
+]

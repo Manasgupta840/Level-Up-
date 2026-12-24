@@ -1,0 +1,674 @@
+[
+  {
+    "id": "data-warehousing-1-1",
+    "detail": "Warehouse basics",
+    "question": "A data warehouse is mainly used for",
+    "options": [
+      {
+        "text": "storing temporary files"
+      },
+      {
+        "text": "analysis and decision support"
+      },
+      {
+        "text": "sending emails"
+      },
+      {
+        "text": "daily transaction processing"
+      },
+      {
+        "text": "writing application code"
+      }
+    ],
+    "answer": 1,
+    "solution": "It integrates data from many sources over time."
+  },
+  {
+    "id": "data-warehousing-1-2",
+    "detail": "Warehouse basics",
+    "question": "Which of these is NOT one of Inmon's four characteristics of a data warehouse?",
+    "options": [
+      {
+        "text": "Subject-oriented"
+      },
+      {
+        "text": "Time-variant"
+      },
+      {
+        "text": "Integrated"
+      },
+      {
+        "text": "Volatile"
+      },
+      {
+        "text": "All of these are characteristics"
+      }
+    ],
+    "answer": 3,
+    "solution": "The fourth is NON-volatile: data is loaded and read, not constantly changed."
+  },
+  {
+    "id": "data-warehousing-1-3",
+    "detail": "Data mart",
+    "question": "A subset of a data warehouse that serves one department is a",
+    "options": [
+      {
+        "text": "data cube"
+      },
+      {
+        "text": "data dictionary"
+      },
+      {
+        "text": "data set"
+      },
+      {
+        "text": "data mart"
+      },
+      {
+        "text": "data lake"
+      }
+    ],
+    "answer": 3,
+    "solution": "For example, a sales data mart."
+  },
+  {
+    "id": "data-warehousing-1-4",
+    "detail": "Metadata",
+    "question": "Metadata is",
+    "options": [
+      {
+        "text": "encrypted data"
+      },
+      {
+        "text": "deleted data"
+      },
+      {
+        "text": "duplicate data"
+      },
+      {
+        "text": "random data"
+      },
+      {
+        "text": "data about data"
+      }
+    ],
+    "answer": 4,
+    "solution": "It describes source, meaning, structure and transformation rules."
+  },
+  {
+    "id": "data-warehousing-1-5",
+    "detail": "Warehouse basics",
+    "question": "OLTP systems are designed mainly for",
+    "options": [
+      {
+        "text": "data mining"
+      },
+      {
+        "text": "long-term archiving"
+      },
+      {
+        "text": "trend reports"
+      },
+      {
+        "text": "complex historical analysis"
+      },
+      {
+        "text": "fast day-to-day transactions"
+      }
+    ],
+    "answer": 4,
+    "solution": "Examples: ATM withdrawal, ticket booking."
+  },
+  {
+    "id": "data-warehousing-1-6",
+    "detail": "Warehouse basics",
+    "question": "Granularity in a data warehouse means the",
+    "options": [
+      {
+        "text": "number of users"
+      },
+      {
+        "text": "speed of loading"
+      },
+      {
+        "text": "number of servers"
+      },
+      {
+        "text": "age of the data"
+      },
+      {
+        "text": "level of detail of the data"
+      }
+    ],
+    "answer": 4,
+    "solution": "Daily sales are finer in grain than monthly sales."
+  },
+  {
+    "id": "data-warehousing-1-7",
+    "detail": "Warehouse basics",
+    "question": "Who is known as the father of data warehousing?",
+    "options": [
+      {
+        "text": "E. F. Codd"
+      },
+      {
+        "text": "Dennis Ritchie"
+      },
+      {
+        "text": "Bill Inmon"
+      },
+      {
+        "text": "Charles Babbage"
+      },
+      {
+        "text": "Tim Berners-Lee"
+      }
+    ],
+    "answer": 2,
+    "solution": "Ralph Kimball is known for dimensional modelling."
+  },
+  {
+    "id": "data-warehousing-2-1",
+    "detail": "Data extraction",
+    "question": "ETL stands for",
+    "options": [
+      {
+        "text": "Extract, Transform, Load"
+      },
+      {
+        "text": "Edit, Transfer, Link"
+      },
+      {
+        "text": "Extract, Test, Load"
+      },
+      {
+        "text": "Enter, Transform, Leave"
+      },
+      {
+        "text": "Export, Transfer, Load"
+      }
+    ],
+    "answer": 0,
+    "solution": "In ELT, data is loaded first and transformed inside the target system."
+  },
+  {
+    "id": "data-warehousing-2-2",
+    "detail": "Data extraction",
+    "question": "Reading data from source systems is the",
+    "options": [
+      {
+        "text": "reporting step"
+      },
+      {
+        "text": "loading step"
+      },
+      {
+        "text": "transformation step"
+      },
+      {
+        "text": "mining step"
+      },
+      {
+        "text": "extraction step"
+      }
+    ],
+    "answer": 4,
+    "solution": "Sources can be databases, files, APIs and so on."
+  },
+  {
+    "id": "data-warehousing-2-3",
+    "detail": "Data cleaning",
+    "question": "Removing duplicates and correcting errors in data is called",
+    "options": [
+      {
+        "text": "data slicing"
+      },
+      {
+        "text": "data loading"
+      },
+      {
+        "text": "data cleaning"
+      },
+      {
+        "text": "data hiding"
+      },
+      {
+        "text": "data mining"
+      }
+    ],
+    "answer": 2,
+    "solution": "It is also called data scrubbing or cleansing."
+  },
+  {
+    "id": "data-warehousing-2-4",
+    "detail": "Data transformation",
+    "question": "Converting \"01-Jan-26\" and \"2026/01/01\" into one standard format is an example of",
+    "options": [
+      {
+        "text": "transformation"
+      },
+      {
+        "text": "loading"
+      },
+      {
+        "text": "extraction"
+      },
+      {
+        "text": "indexing"
+      },
+      {
+        "text": "backup"
+      }
+    ],
+    "answer": 0,
+    "solution": "Standardising, joining, deriving and aggregating are all transformations."
+  },
+  {
+    "id": "data-warehousing-2-5",
+    "detail": "Data loading",
+    "question": "Writing the prepared data into the warehouse tables is",
+    "options": [
+      {
+        "text": "profiling"
+      },
+      {
+        "text": "querying"
+      },
+      {
+        "text": "extraction"
+      },
+      {
+        "text": "loading"
+      },
+      {
+        "text": "cleaning"
+      }
+    ],
+    "answer": 3,
+    "solution": "Dimension tables are normally loaded before fact tables."
+  },
+  {
+    "id": "data-warehousing-2-6",
+    "detail": "Data loading",
+    "question": "The first load of all historical data into a new warehouse is the",
+    "options": [
+      {
+        "text": "refresh of one row"
+      },
+      {
+        "text": "trickle load"
+      },
+      {
+        "text": "partial load"
+      },
+      {
+        "text": "initial (full) load"
+      },
+      {
+        "text": "incremental load"
+      }
+    ],
+    "answer": 3,
+    "solution": "Later loads are usually incremental."
+  },
+  {
+    "id": "data-warehousing-2-7",
+    "detail": "Data cleaning",
+    "question": "Which of these is a data quality problem?",
+    "options": [
+      {
+        "text": "A star schema"
+      },
+      {
+        "text": "A daily backup"
+      },
+      {
+        "text": "Missing values in the city column"
+      },
+      {
+        "text": "An index on a table"
+      },
+      {
+        "text": "A primary key in a table"
+      }
+    ],
+    "answer": 2,
+    "solution": "Others: duplicates, wrong formats, out-of-range values, inconsistent codes."
+  },
+  {
+    "id": "data-warehousing-3-1",
+    "detail": "Data models",
+    "question": "In a star schema, the central table is the",
+    "options": [
+      {
+        "text": "dimension table"
+      },
+      {
+        "text": "metadata table"
+      },
+      {
+        "text": "staging table"
+      },
+      {
+        "text": "lookup table"
+      },
+      {
+        "text": "fact table"
+      }
+    ],
+    "answer": 4,
+    "solution": "It is surrounded by dimension tables."
+  },
+  {
+    "id": "data-warehousing-3-2",
+    "detail": "Data models",
+    "question": "A fact table mainly contains",
+    "options": [
+      {
+        "text": "descriptions of products"
+      },
+      {
+        "text": "user passwords"
+      },
+      {
+        "text": "only text columns"
+      },
+      {
+        "text": "only primary keys of employees"
+      },
+      {
+        "text": "measures and foreign keys to dimensions"
+      }
+    ],
+    "answer": 4,
+    "solution": "Example measures: quantity and sales amount."
+  },
+  {
+    "id": "data-warehousing-3-3",
+    "detail": "Data models",
+    "question": "Which of these is a dimension table?",
+    "options": [
+      {
+        "text": "Product (name, brand, category)"
+      },
+      {
+        "text": "Orders (units, revenue)"
+      },
+      {
+        "text": "Sales (quantity, amount)"
+      },
+      {
+        "text": "Payments (amount paid)"
+      },
+      {
+        "text": "Clicks (count)"
+      }
+    ],
+    "answer": 0,
+    "solution": "Dimensions describe the who, what, where and when of facts."
+  },
+  {
+    "id": "data-warehousing-3-4",
+    "detail": "Data models",
+    "question": "A schema in which dimension tables are normalised into further tables is a",
+    "options": [
+      {
+        "text": "network schema"
+      },
+      {
+        "text": "snowflake schema"
+      },
+      {
+        "text": "galaxy schema"
+      },
+      {
+        "text": "star schema"
+      },
+      {
+        "text": "flat schema"
+      }
+    ],
+    "answer": 1,
+    "solution": "It saves some space but needs more joins."
+  },
+  {
+    "id": "data-warehousing-3-5",
+    "detail": "Data models",
+    "question": "A schema with several fact tables sharing dimension tables is a",
+    "options": [
+      {
+        "text": "fact constellation (galaxy) schema"
+      },
+      {
+        "text": "hierarchical schema"
+      },
+      {
+        "text": "single table schema"
+      },
+      {
+        "text": "snowflake schema"
+      },
+      {
+        "text": "star schema"
+      }
+    ],
+    "answer": 0,
+    "solution": "For example, Sales and Shipping facts sharing Time and Product."
+  },
+  {
+    "id": "data-warehousing-3-6",
+    "detail": "Data models",
+    "question": "Compared with a snowflake schema, a star schema",
+    "options": [
+      {
+        "text": "has normalised dimensions"
+      },
+      {
+        "text": "needs more joins"
+      },
+      {
+        "text": "cannot be queried with SQL"
+      },
+      {
+        "text": "needs fewer joins"
+      },
+      {
+        "text": "has no fact table"
+      }
+    ],
+    "answer": 3,
+    "solution": "So queries are simpler and usually faster."
+  },
+  {
+    "id": "data-warehousing-3-7",
+    "detail": "Data models",
+    "question": "Which dimension is present in almost every data warehouse?",
+    "options": [
+      {
+        "text": "Time (date)"
+      },
+      {
+        "text": "Vehicle"
+      },
+      {
+        "text": "Weather"
+      },
+      {
+        "text": "Employee grade"
+      },
+      {
+        "text": "Supplier"
+      }
+    ],
+    "answer": 0,
+    "solution": "Analysis over time is a main purpose of a warehouse."
+  },
+  {
+    "id": "data-warehousing-4-1",
+    "detail": "Data cube and OLAP",
+    "question": "OLAP stands for",
+    "options": [
+      {
+        "text": "Open Link Access Protocol"
+      },
+      {
+        "text": "Offline Analytical Processing"
+      },
+      {
+        "text": "Online Application Process"
+      },
+      {
+        "text": "Online Analytical Processing"
+      },
+      {
+        "text": "Online Array Programming"
+      }
+    ],
+    "answer": 3,
+    "solution": "It is used for multidimensional analysis."
+  },
+  {
+    "id": "data-warehousing-4-2",
+    "detail": "Data cube and OLAP",
+    "question": "Moving from yearly sales to monthly sales is",
+    "options": [
+      {
+        "text": "slice"
+      },
+      {
+        "text": "dice"
+      },
+      {
+        "text": "roll-up"
+      },
+      {
+        "text": "pivot"
+      },
+      {
+        "text": "drill-down"
+      }
+    ],
+    "answer": 4,
+    "solution": "It goes from summary to more detail."
+  },
+  {
+    "id": "data-warehousing-4-3",
+    "detail": "Data cube and OLAP",
+    "question": "Moving from city-level sales to state-level sales is",
+    "options": [
+      {
+        "text": "roll-up"
+      },
+      {
+        "text": "slice"
+      },
+      {
+        "text": "pivot"
+      },
+      {
+        "text": "drill-down"
+      },
+      {
+        "text": "dice"
+      }
+    ],
+    "answer": 0,
+    "solution": "It aggregates along a concept hierarchy."
+  },
+  {
+    "id": "data-warehousing-4-4",
+    "detail": "Data cube and OLAP",
+    "question": "Selecting one value of one dimension, such as Year = 2026, is called",
+    "options": [
+      {
+        "text": "drill-down"
+      },
+      {
+        "text": "pivot"
+      },
+      {
+        "text": "dice"
+      },
+      {
+        "text": "roll-up"
+      },
+      {
+        "text": "slice"
+      }
+    ],
+    "answer": 4,
+    "solution": "It produces a sub-cube with one dimension fewer."
+  },
+  {
+    "id": "data-warehousing-4-5",
+    "detail": "Data cube and OLAP",
+    "question": "Rotating the axes of a cube to see the data from a different angle is",
+    "options": [
+      {
+        "text": "roll-up"
+      },
+      {
+        "text": "pivot"
+      },
+      {
+        "text": "drill-through"
+      },
+      {
+        "text": "slice"
+      },
+      {
+        "text": "dice"
+      }
+    ],
+    "answer": 1,
+    "solution": "Rows and columns are exchanged; no data is changed."
+  },
+  {
+    "id": "data-warehousing-4-6",
+    "detail": "Data cube and OLAP",
+    "question": "In a data cube, the edges represent ____ and the cells contain ____.",
+    "options": [
+      {
+        "text": "rows, columns"
+      },
+      {
+        "text": "users, reports"
+      },
+      {
+        "text": "keys, indexes"
+      },
+      {
+        "text": "measures, dimensions"
+      },
+      {
+        "text": "dimensions, measures"
+      }
+    ],
+    "answer": 4,
+    "solution": "A cube may have more than three dimensions."
+  },
+  {
+    "id": "data-warehousing-4-7",
+    "detail": "Data cube and OLAP",
+    "question": "Which is a typical concept hierarchy for time?",
+    "options": [
+      {
+        "text": "Day, month, quarter, year"
+      },
+      {
+        "text": "Red, green, blue"
+      },
+      {
+        "text": "Item, brand, category"
+      },
+      {
+        "text": "Employee, department"
+      },
+      {
+        "text": "City, state, country"
+      }
+    ],
+    "answer": 0,
+    "solution": "Hierarchies are used by roll-up and drill-down."
+  }
+]

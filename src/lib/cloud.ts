@@ -11,7 +11,7 @@ import {
 } from 'firebase/firestore/lite'
 import { firebaseConfig, useEmulator } from './firebaseConfig'
 import { claimMocks, forgetMocks } from './mocks'
-import { claim, forgetProgress, getState, hasUnsaved, markSaved, merge, onAnswerChange, type SetAnswers } from './store'
+import { claim, forgetProgress, getState, hasUnsaved, markSaved, merge, onAnswerChange, type SetAnswers, type SetBookmarks } from './store'
 
 if (!firebaseConfig) throw new Error('Firebase is not set up')
 const app = initializeApp(firebaseConfig)
@@ -55,16 +55,22 @@ async function pull(uid: string) {
 
 /** Sends only the changed answers, so devices do not overwrite each other's work. */
 async function push(uid: string) {
-  const { dirty, answers, owner } = getState()
-  if (owner !== uid || !Object.keys(dirty).length) return
+  const { dirty, dirtySaved, answers, saved, owner } = getState()
+  if (owner !== uid || !hasUnsaved()) return
   const sent: Record<string, SetAnswers> = {}
+  const sentBookmarks: Record<string, SetBookmarks> = {}
   const batch = writeBatch(db)
-  for (const [key, ids] of Object.entries(dirty)) {
-    sent[key] = Object.fromEntries(ids.filter((id) => answers[key]?.[id]).map((id) => [id, answers[key][id]]))
-    batch.set(doc(progressOf(uid), docId(key)), { answers: sent[key], updatedAt: serverTimestamp() }, { merge: true })
+  for (const key of new Set([...Object.keys(dirty), ...Object.keys(dirtySaved)])) {
+    sent[key] = Object.fromEntries((dirty[key] ?? []).filter((id) => answers[key]?.[id]).map((id) => [id, answers[key][id]]))
+    sentBookmarks[key] = Object.fromEntries((dirtySaved[key] ?? []).filter((id) => saved[key]?.[id]).map((id) => [id, saved[key][id]]))
+    // Merging works field by field, so a saved mark leaves the answer beside it alone, and the other way round.
+    const entries: Record<string, object> = { ...sent[key] }
+    for (const [id, mark] of Object.entries(sentBookmarks[key])) entries[id] = { ...entries[id], ...mark }
+    if (!Object.keys(entries).length) continue // An empty map would replace everything saved before.
+    batch.set(doc(progressOf(uid), docId(key)), { answers: entries, updatedAt: serverTimestamp() }, { merge: true })
   }
   await batch.commit()
-  markSaved(uid, sent)
+  markSaved(uid, sent, sentBookmarks)
 }
 
 /** Runs one sync at a time. Resolves to false when it did not reach the server. */

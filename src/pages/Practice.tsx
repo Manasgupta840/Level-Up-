@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router'
 import { LevelMark } from '../components/LevelMark'
+import { Pager } from '../components/Pager'
 import { ResultBar } from '../components/ProgressChart'
 import { QuestionCard } from '../components/QuestionCard'
 import { InlineText } from '../components/RichText'
 import { LEVELS, LEVEL_NAME, countOf, loadQuestions, topics, type Level, type Question, type Topic } from '../lib/data'
-import { answersIn, clearSet, rememberPlace, setAnswer, useProgress } from '../lib/store'
+import { answersIn, bookmarksIn, clearSet, rememberPlace, setAnswer, setSaved, useProgress } from '../lib/store'
 import { NotFound } from './NotFound'
 
 const PAGE_SIZE = 20
@@ -24,8 +25,9 @@ function PracticeSet({ topic, level }: { topic: Topic; level: Level }) {
   const [failed, setFailed] = useState(false)
   const [confirmClear, setConfirmClear] = useState(false)
   const [params, setParams] = useSearchParams()
-  const saved = answersIn(useProgress(), topic.id, level)
-  const answers = Object.fromEntries(Object.entries(saved).filter(([, a]) => a.s >= 0)) // Leaves out cleared answers.
+  const progress = useProgress()
+  const bookmarks = bookmarksIn(progress, topic.id, level)
+  const answers = Object.fromEntries(Object.entries(answersIn(progress, topic.id, level)).filter(([, a]) => a.s >= 0)) // Leaves out cleared answers.
 
   useEffect(() => {
     let live = true
@@ -169,7 +171,16 @@ function PracticeSet({ topic, level }: { topic: Topic; level: Level }) {
             )}
             <div className="space-y-5">
               {current.map(({ q, number }) => (
-                <QuestionCard key={q.id} q={q} number={number} answer={answers[q.id]} onChange={(a) => setAnswer(topic.id, level, q.id, a)} />
+                <QuestionCard
+                  key={q.id}
+                  q={q}
+                  number={number}
+                  topic={topic}
+                  answer={answers[q.id]}
+                  onChange={(a) => setAnswer(topic.id, level, q.id, a)}
+                  saved={bookmarks[q.id]?.b}
+                  onSave={(b) => setSaved(topic.id, level, q.id, b)}
+                />
               ))}
             </div>
             {pages > 1 && <Pager page={page} pages={pages} onGo={(p) => go({ page: p })} />}
@@ -177,22 +188,5 @@ function PracticeSet({ topic, level }: { topic: Topic; level: Level }) {
         </div>
       )}
     </>
-  )
-}
-
-function Pager({ page, pages, onGo }: { page: number; pages: number; onGo: (page: number) => void }) {
-  const near = Array.from({ length: pages }, (_, i) => i + 1).filter((p) => p === 1 || p === pages || Math.abs(p - page) <= 1)
-  const btn = 'min-h-11 min-w-11 rounded-md px-3 font-semibold tabular-nums'
-  return (
-    <nav aria-label="Pages" className="mt-8 flex flex-wrap items-center justify-center gap-1">
-      <button type="button" disabled={page === 1} onClick={() => onGo(page - 1)} className={`${btn} hover:bg-sunken disabled:cursor-not-allowed disabled:text-muted disabled:hover:bg-transparent`}>Previous</button>
-      {near.map((p, i) => (
-        <span key={p} className="flex items-center gap-1">
-          {i > 0 && p - near[i - 1] > 1 && <span aria-hidden className="px-1 text-muted">…</span>}
-          <button type="button" aria-label={`Page ${p}`} aria-current={p === page ? 'page' : undefined} onClick={() => onGo(p)} className={`${btn} ${p === page ? 'bg-brand text-on-brand' : 'hover:bg-sunken'}`}>{p}</button>
-        </span>
-      ))}
-      <button type="button" disabled={page === pages} onClick={() => onGo(page + 1)} className={`${btn} hover:bg-sunken disabled:cursor-not-allowed disabled:text-muted disabled:hover:bg-transparent`}>Next</button>
-    </nav>
   )
 }

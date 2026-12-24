@@ -1,0 +1,578 @@
+[
+  {
+    "id": "data-warehousing-1-15",
+    "detail": "Data mart",
+    "question": "Kimball's approach to building a data warehouse is usually described as",
+    "options": [
+      {
+        "text": "using only normalised 3NF tables"
+      },
+      {
+        "text": "bottom-up, starting with data marts"
+      },
+      {
+        "text": "without any dimensional model"
+      },
+      {
+        "text": "based only on a data lake"
+      },
+      {
+        "text": "top-down, starting with an enterprise warehouse"
+      }
+    ],
+    "answer": 1,
+    "solution": "Inmon's approach is top-down. Kimball links marts through conformed dimensions."
+  },
+  {
+    "id": "data-warehousing-1-16",
+    "detail": "Warehouse basics",
+    "question": "A data lake differs from a data warehouse because it",
+    "options": [
+      {
+        "text": "is always smaller"
+      },
+      {
+        "text": "stores only cleaned, structured data"
+      },
+      {
+        "text": "cannot store images or logs"
+      },
+      {
+        "text": "applies the schema before loading"
+      },
+      {
+        "text": "stores raw data and applies the schema on reading"
+      }
+    ],
+    "answer": 4,
+    "solution": "A warehouse uses schema on write."
+  },
+  {
+    "id": "data-warehousing-1-17",
+    "detail": "Warehouse basics",
+    "question": "A warehouse stores daily sales for 100 products in 50 shops. If the grain is changed to monthly (30 days), the maximum number of fact rows per month falls from",
+    "options": [
+      {
+        "text": "150,000 to 30"
+      },
+      {
+        "text": "150,000 to 5,000"
+      },
+      {
+        "text": "5,000 to 150,000"
+      },
+      {
+        "text": "15,000 to 5,000"
+      },
+      {
+        "text": "150,000 to 50,000"
+      }
+    ],
+    "answer": 1,
+    "solution": "100 x 50 x 30 against 100 x 50. Daily detail is then lost."
+  },
+  {
+    "id": "data-warehousing-1-18",
+    "detail": "Warehouse basics",
+    "question": "An operational data store (ODS) differs from a data warehouse mainly because it holds",
+    "options": [
+      {
+        "text": "only metadata"
+      },
+      {
+        "text": "only historical data for many years"
+      },
+      {
+        "text": "only aggregated yearly data"
+      },
+      {
+        "text": "only unstructured files"
+      },
+      {
+        "text": "current, frequently updated, integrated data"
+      }
+    ],
+    "answer": 4,
+    "solution": "It is used for short-term operational reporting."
+  },
+  {
+    "id": "data-warehousing-1-19",
+    "detail": "Data mart",
+    "question": "Which statement about data marts is INCORRECT?",
+    "options": [
+      {
+        "text": "A dependent data mart helps consistency"
+      },
+      {
+        "text": "A data mart always holds more subjects than the warehouse"
+      },
+      {
+        "text": "A data mart usually serves one business area"
+      },
+      {
+        "text": "Many independent data marts can create data silos"
+      },
+      {
+        "text": "A data mart is usually faster to build than a warehouse"
+      }
+    ],
+    "answer": 1,
+    "solution": "A data mart covers a single subject; the warehouse covers the enterprise."
+  },
+  {
+    "id": "data-warehousing-1-20",
+    "detail": "Metadata",
+    "question": "Tracing where a report's figure came from and how it was transformed is called",
+    "options": [
+      {
+        "text": "data slicing"
+      },
+      {
+        "text": "data lineage"
+      },
+      {
+        "text": "data mining"
+      },
+      {
+        "text": "data masking"
+      },
+      {
+        "text": "data partitioning"
+      }
+    ],
+    "answer": 1,
+    "solution": "Lineage is kept in metadata and is important for audits."
+  },
+  {
+    "id": "data-warehousing-2-15",
+    "detail": "Data transformation",
+    "question": "Values range from 20 to 120. The min-max normalised value (0 to 1) of 45 is",
+    "options": [
+      {
+        "text": "0.20"
+      },
+      {
+        "text": "0.45"
+      },
+      {
+        "text": "0.25"
+      },
+      {
+        "text": "0.50"
+      },
+      {
+        "text": "0.375"
+      }
+    ],
+    "answer": 2,
+    "solution": "25 / 100."
+  },
+  {
+    "id": "data-warehousing-2-16",
+    "detail": "Data transformation",
+    "question": "Marks have mean 60 and standard deviation 8. The z-score of 76 is",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "1.27"
+      },
+      {
+        "text": "16"
+      },
+      {
+        "text": "1.5"
+      },
+      {
+        "text": "8"
+      }
+    ],
+    "answer": 0,
+    "solution": "(76 − 60) / 8."
+  },
+  {
+    "id": "data-warehousing-2-17",
+    "detail": "Data cleaning",
+    "question": "Sorted data 4, 8, 15, 21, 21, 24, 25, 28, 34 is divided into 3 equal-frequency bins and smoothed by bin means. The first bin becomes",
+    "options": [
+      {
+        "text": "4, 8, 15"
+      },
+      {
+        "text": "8, 8, 8"
+      },
+      {
+        "text": "15, 15, 15"
+      },
+      {
+        "text": "9, 9, 9"
+      },
+      {
+        "text": "4, 4, 15"
+      }
+    ],
+    "answer": 3,
+    "solution": "(4 + 8 + 15) / 3 = 9. Smoothing by boundaries would give 4, 4, 15."
+  },
+  {
+    "id": "data-warehousing-2-18",
+    "detail": "Data transformation",
+    "question": "Why is ELT popular in cloud data warehouses?",
+    "options": [
+      {
+        "text": "It never stores raw data"
+      },
+      {
+        "text": "The powerful target system can transform data after loading"
+      },
+      {
+        "text": "It does not need any transformation"
+      },
+      {
+        "text": "It removes the need for metadata"
+      },
+      {
+        "text": "It works only with small data"
+      }
+    ],
+    "answer": 1,
+    "solution": "Raw data also stays available for new transformations."
+  },
+  {
+    "id": "data-warehousing-2-19",
+    "detail": "Data extraction",
+    "question": "A timestamp-based incremental extraction misses which kind of change?",
+    "options": [
+      {
+        "text": "Newly inserted rows"
+      },
+      {
+        "text": "Rows updated yesterday"
+      },
+      {
+        "text": "Rows physically deleted from the source"
+      },
+      {
+        "text": "Rows with a new timestamp"
+      },
+      {
+        "text": "Rows updated twice"
+      }
+    ],
+    "answer": 2,
+    "solution": "A deleted row has no timestamp to read; log-based CDC captures deletes."
+  },
+  {
+    "id": "data-warehousing-2-20",
+    "detail": "Data loading",
+    "question": "Fact rows arrive for a customer who is not yet in the customer dimension. A common way to handle this is to",
+    "options": [
+      {
+        "text": "store the customer's name in the fact row for ever"
+      },
+      {
+        "text": "set all measures to zero"
+      },
+      {
+        "text": "stop all future loads"
+      },
+      {
+        "text": "delete the fact table"
+      },
+      {
+        "text": "insert a placeholder dimension row and update it later"
+      }
+    ],
+    "answer": 4,
+    "solution": "This is called a late-arriving (inferred) dimension member."
+  },
+  {
+    "id": "data-warehousing-3-15",
+    "detail": "Data models",
+    "question": "An invoice number stored in the fact table with no dimension table of its own is a",
+    "options": [
+      {
+        "text": "degenerate dimension"
+      },
+      {
+        "text": "semi-additive fact"
+      },
+      {
+        "text": "conformed dimension"
+      },
+      {
+        "text": "bridge table"
+      },
+      {
+        "text": "junk dimension"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is useful for grouping the lines of one invoice."
+  },
+  {
+    "id": "data-warehousing-3-16",
+    "detail": "Data models",
+    "question": "Order date, ship date and delivery date all refer to the same Date dimension table. Date is then a",
+    "options": [
+      {
+        "text": "slowly changing fact"
+      },
+      {
+        "text": "junk dimension"
+      },
+      {
+        "text": "shrunken fact"
+      },
+      {
+        "text": "role-playing dimension"
+      },
+      {
+        "text": "degenerate dimension"
+      }
+    ],
+    "answer": 3,
+    "solution": "Views or aliases are used for each role."
+  },
+  {
+    "id": "data-warehousing-3-17",
+    "detail": "Data models",
+    "question": "A fact table that has no measures, such as one recording student attendance, is a",
+    "options": [
+      {
+        "text": "staging table"
+      },
+      {
+        "text": "degenerate dimension"
+      },
+      {
+        "text": "factless fact table"
+      },
+      {
+        "text": "junk dimension"
+      },
+      {
+        "text": "snapshot table"
+      }
+    ],
+    "answer": 2,
+    "solution": "It records that an event happened; analysis is by counting rows."
+  },
+  {
+    "id": "data-warehousing-3-18",
+    "detail": "Data models",
+    "question": "Several low-cardinality flags, such as payment type and gift wrap (Y/N), are combined into one table called a",
+    "options": [
+      {
+        "text": "fact constellation"
+      },
+      {
+        "text": "junk dimension"
+      },
+      {
+        "text": "conformed dimension"
+      },
+      {
+        "text": "bridge table"
+      },
+      {
+        "text": "degenerate dimension"
+      }
+    ],
+    "answer": 1,
+    "solution": "It keeps the fact table narrow."
+  },
+  {
+    "id": "data-warehousing-3-19",
+    "detail": "Data models",
+    "question": "Total balance of an account for a month is calculated by adding its 30 daily balances. This is wrong because balance is",
+    "options": [
+      {
+        "text": "a dimension attribute"
+      },
+      {
+        "text": "semi-additive, so it cannot be added over time"
+      },
+      {
+        "text": "a surrogate key"
+      },
+      {
+        "text": "stored only in OLTP systems"
+      },
+      {
+        "text": "fully additive"
+      }
+    ],
+    "answer": 1,
+    "solution": "Use the closing or average balance. It can be added across accounts on the same day."
+  },
+  {
+    "id": "data-warehousing-3-20",
+    "detail": "Data models",
+    "question": "A star schema has a fact table of 1,000,000 rows and dimensions Product (500 rows), Store (20 rows) and Date (365 rows). The maximum number of rows possible at the product-store-day grain is",
+    "options": [
+      {
+        "text": "10,000"
+      },
+      {
+        "text": "182,500"
+      },
+      {
+        "text": "3,650,000"
+      },
+      {
+        "text": "1,000,000"
+      },
+      {
+        "text": "885"
+      }
+    ],
+    "answer": 2,
+    "solution": "500 x 20 x 365. The actual table is about 27% filled, since not all combinations occur."
+  },
+  {
+    "id": "data-warehousing-4-15",
+    "detail": "Data cube and OLAP",
+    "question": "A cube has 3 dimensions with 4, 3 and 2 hierarchy levels (excluding \"all\"). The total number of cuboids is",
+    "options": [
+      {
+        "text": "8"
+      },
+      {
+        "text": "24"
+      },
+      {
+        "text": "27"
+      },
+      {
+        "text": "60"
+      },
+      {
+        "text": "120"
+      }
+    ],
+    "answer": 3,
+    "solution": "Product of (levels + 1): 5 x 4 x 3."
+  },
+  {
+    "id": "data-warehousing-4-16",
+    "detail": "Data cube and OLAP",
+    "question": "What is the total for Pune after rolling up over quarters?\n\n```data\nCity    Q1   Q2   Q3   Q4\nDelhi   20   30   25   25\nPune    10   15   20   35\nSurat   5    10   15   10\n```",
+    "options": [
+      {
+        "text": "40"
+      },
+      {
+        "text": "70"
+      },
+      {
+        "text": "80"
+      },
+      {
+        "text": "100"
+      },
+      {
+        "text": "220"
+      }
+    ],
+    "answer": 2,
+    "solution": "10 + 15 + 20 + 35."
+  },
+  {
+    "id": "data-warehousing-4-17",
+    "detail": "Data cube and OLAP",
+    "question": "For the table below, dicing with City in (Delhi, Surat) and Quarter in (Q2, Q3) gives a total of\n\n```data\nCity    Q1   Q2   Q3   Q4\nDelhi   20   30   25   25\nPune    10   15   20   35\nSurat   5    10   15   10\n```",
+    "options": [
+      {
+        "text": "55"
+      },
+      {
+        "text": "80"
+      },
+      {
+        "text": "90"
+      },
+      {
+        "text": "115"
+      },
+      {
+        "text": "140"
+      }
+    ],
+    "answer": 1,
+    "solution": "30 + 25 + 10 + 15."
+  },
+  {
+    "id": "data-warehousing-4-18",
+    "detail": "Data cube and OLAP",
+    "question": "Which measure is holistic, so that it cannot be computed from the results of sub-parts alone?",
+    "options": [
+      {
+        "text": "Maximum"
+      },
+      {
+        "text": "Median"
+      },
+      {
+        "text": "Count"
+      },
+      {
+        "text": "Sum"
+      },
+      {
+        "text": "Average"
+      }
+    ],
+    "answer": 1,
+    "solution": "Sum, count and max are distributive; average is algebraic (sum / count)."
+  },
+  {
+    "id": "data-warehousing-4-19",
+    "detail": "Data cube and OLAP",
+    "question": "Which SQL extension computes subtotals for ALL combinations of the grouping columns?",
+    "options": [
+      {
+        "text": "`ORDER BY CUBE`"
+      },
+      {
+        "text": "`PARTITION BY`"
+      },
+      {
+        "text": "`GROUP BY ROLLUP`"
+      },
+      {
+        "text": "`GROUP BY CUBE`"
+      },
+      {
+        "text": "`HAVING ALL`"
+      }
+    ],
+    "answer": 3,
+    "solution": "ROLLUP gives subtotals only along one hierarchy."
+  },
+  {
+    "id": "data-warehousing-4-20",
+    "detail": "Data cube and OLAP",
+    "question": "A cube with dimensions of size 100, 50 and 40 has 10,000 non-empty cells. Its sparsity (share of empty cells) is",
+    "options": [
+      {
+        "text": "5%"
+      },
+      {
+        "text": "50%"
+      },
+      {
+        "text": "95%"
+      },
+      {
+        "text": "80%"
+      },
+      {
+        "text": "90%"
+      }
+    ],
+    "answer": 2,
+    "solution": "200,000 possible cells; 10,000 / 200,000 = 5% are filled."
+  }
+]

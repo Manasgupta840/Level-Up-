@@ -1,0 +1,1178 @@
+[
+  {
+    "id": "networking-concepts-1-8",
+    "detail": "ISO/OSI stack",
+    "question": "The original TCP/IP model combines which OSI layers into its application layer?",
+    "options": [
+      {
+        "text": "Presentation and network"
+      },
+      {
+        "text": "Session and transport"
+      },
+      {
+        "text": "Data link and physical"
+      },
+      {
+        "text": "Application and transport"
+      },
+      {
+        "text": "Application, presentation and session"
+      }
+    ],
+    "answer": 4,
+    "solution": "Data link and physical are combined into the network access (link) layer."
+  },
+  {
+    "id": "networking-concepts-1-9",
+    "detail": "ISO/OSI stack",
+    "question": "The correct order of encapsulation at the sender is",
+    "options": [
+      {
+        "text": "data, packet, segment, frame, bits"
+      },
+      {
+        "text": "data, segment, frame, packet, bits"
+      },
+      {
+        "text": "data, segment, packet, frame, bits"
+      },
+      {
+        "text": "data, frame, packet, segment, bits"
+      },
+      {
+        "text": "bits, frame, packet, segment, data"
+      }
+    ],
+    "answer": 2,
+    "solution": "The receiver removes the headers in reverse order."
+  },
+  {
+    "id": "networking-concepts-1-10",
+    "detail": "ISO/OSI stack",
+    "question": "Which protocol maps an IP address to a MAC address?",
+    "options": [
+      {
+        "text": "DNS"
+      },
+      {
+        "text": "ARP"
+      },
+      {
+        "text": "ICMP"
+      },
+      {
+        "text": "DHCP"
+      },
+      {
+        "text": "RARP"
+      }
+    ],
+    "answer": 1,
+    "solution": "The ARP request is broadcast and the reply is unicast."
+  },
+  {
+    "id": "networking-concepts-1-11",
+    "detail": "ISO/OSI stack",
+    "question": "Which protocol is used by the ping command?",
+    "options": [
+      {
+        "text": "UDP"
+      },
+      {
+        "text": "SNMP"
+      },
+      {
+        "text": "ARP"
+      },
+      {
+        "text": "TCP"
+      },
+      {
+        "text": "ICMP"
+      }
+    ],
+    "answer": 4,
+    "solution": "It sends Echo Request and expects Echo Reply."
+  },
+  {
+    "id": "networking-concepts-1-12",
+    "detail": "ISO/OSI stack",
+    "question": "Dialog control and synchronisation points are functions of the",
+    "options": [
+      {
+        "text": "presentation layer"
+      },
+      {
+        "text": "network layer"
+      },
+      {
+        "text": "transport layer"
+      },
+      {
+        "text": "session layer"
+      },
+      {
+        "text": "data link layer"
+      }
+    ],
+    "answer": 3,
+    "solution": "Checkpoints allow a long transfer to resume after a failure."
+  },
+  {
+    "id": "networking-concepts-1-13",
+    "detail": "ISO/OSI stack",
+    "question": "Which two sublayers make up the IEEE 802 data link layer?",
+    "options": [
+      {
+        "text": "LLC and MAC"
+      },
+      {
+        "text": "IP and ICMP"
+      },
+      {
+        "text": "PCS and PMA"
+      },
+      {
+        "text": "TCP and UDP"
+      },
+      {
+        "text": "ARP and RARP"
+      }
+    ],
+    "answer": 0,
+    "solution": "MAC handles access to the medium, LLC handles the interface to upper layers."
+  },
+  {
+    "id": "networking-concepts-1-14",
+    "detail": "ISO/OSI stack",
+    "question": "As a packet moves from source to destination through several routers (without NAT),",
+    "options": [
+      {
+        "text": "IP addresses stay the same but MAC addresses change at each hop"
+      },
+      {
+        "text": "MAC addresses stay the same but IP addresses change"
+      },
+      {
+        "text": "only the port numbers change"
+      },
+      {
+        "text": "both stay the same"
+      },
+      {
+        "text": "both change at each hop"
+      }
+    ],
+    "answer": 0,
+    "solution": "Each router builds a new frame for the next link."
+  },
+  {
+    "id": "networking-concepts-2-8",
+    "detail": "LAN technologies (Ethernet, Token ring)",
+    "question": "The minimum and maximum sizes of an Ethernet frame (without VLAN tag, excluding preamble) are",
+    "options": [
+      {
+        "text": "64 and 1500 bytes"
+      },
+      {
+        "text": "64 and 1518 bytes"
+      },
+      {
+        "text": "128 and 1522 bytes"
+      },
+      {
+        "text": "48 and 1518 bytes"
+      },
+      {
+        "text": "46 and 1500 bytes"
+      }
+    ],
+    "answer": 1,
+    "solution": "Payload is 46 to 1500 bytes plus 18 bytes of header and trailer."
+  },
+  {
+    "id": "networking-concepts-2-9",
+    "detail": "LAN technologies (Ethernet, Token ring)",
+    "question": "Why does Ethernet with CSMA/CD need a minimum frame size?",
+    "options": [
+      {
+        "text": "To identify the vendor"
+      },
+      {
+        "text": "To allow full-duplex working"
+      },
+      {
+        "text": "So that a collision is detected before transmission ends"
+      },
+      {
+        "text": "To reduce the cost of cables"
+      },
+      {
+        "text": "To store the IP address"
+      }
+    ],
+    "answer": 2,
+    "solution": "Transmission time must be at least twice the propagation delay."
+  },
+  {
+    "id": "networking-concepts-2-10",
+    "detail": "LAN technologies (Ethernet, Token ring)",
+    "question": "The number of cables needed for a full mesh of 6 devices is",
+    "options": [
+      {
+        "text": "6"
+      },
+      {
+        "text": "12"
+      },
+      {
+        "text": "15"
+      },
+      {
+        "text": "30"
+      },
+      {
+        "text": "36"
+      }
+    ],
+    "answer": 2,
+    "solution": "n(n − 1) / 2."
+  },
+  {
+    "id": "networking-concepts-2-11",
+    "detail": "LAN technologies (Ethernet, Token ring)",
+    "question": "In CSMA/CD, after a collision, a station waits for a random time given by",
+    "options": [
+      {
+        "text": "the token holding time"
+      },
+      {
+        "text": "binary exponential backoff"
+      },
+      {
+        "text": "round robin"
+      },
+      {
+        "text": "slow start"
+      },
+      {
+        "text": "the spanning tree protocol"
+      }
+    ],
+    "answer": 1,
+    "solution": "After the nth collision, it picks a slot from 0 to 2^{n} − 1 (n limited to 10)."
+  },
+  {
+    "id": "networking-concepts-2-12",
+    "detail": "LAN technologies (Ethernet, Token ring)",
+    "question": "A VLAN is used to",
+    "options": [
+      {
+        "text": "divide a switch into separate broadcast domains"
+      },
+      {
+        "text": "connect two countries"
+      },
+      {
+        "text": "encrypt email"
+      },
+      {
+        "text": "assign IP addresses automatically"
+      },
+      {
+        "text": "increase the length of a cable"
+      }
+    ],
+    "answer": 0,
+    "solution": "Traffic between VLANs needs a router or a layer 3 switch."
+  },
+  {
+    "id": "networking-concepts-2-13",
+    "detail": "LAN technologies (Ethernet, Token ring)",
+    "question": "In a token ring, which station removes orphan frames and generates a new token if it is lost?",
+    "options": [
+      {
+        "text": "The active monitor"
+      },
+      {
+        "text": "The hub"
+      },
+      {
+        "text": "The default gateway"
+      },
+      {
+        "text": "The DHCP server"
+      },
+      {
+        "text": "The root bridge"
+      }
+    ],
+    "answer": 0,
+    "solution": "One station is elected as the active monitor."
+  },
+  {
+    "id": "networking-concepts-2-14",
+    "detail": "LAN technologies (Ethernet, Token ring)",
+    "question": "Which statement about 100BASE-TX is correct?",
+    "options": [
+      {
+        "text": "It is 100 Mbps Ethernet over twisted-pair cable"
+      },
+      {
+        "text": "It is 100 kbps Ethernet over fibre"
+      },
+      {
+        "text": "It uses coaxial cable"
+      },
+      {
+        "text": "It supports 100 km of cable"
+      },
+      {
+        "text": "It allows only 100 users"
+      }
+    ],
+    "answer": 0,
+    "solution": "BASE means baseband signalling."
+  },
+  {
+    "id": "networking-concepts-3-8",
+    "detail": "Switches, gateways and routers",
+    "question": "What does a switch do with a frame whose destination MAC address is not in its table?",
+    "options": [
+      {
+        "text": "Floods it to all ports except the one it came from"
+      },
+      {
+        "text": "Sends it only to the router"
+      },
+      {
+        "text": "Stores it until the address is learnt"
+      },
+      {
+        "text": "Sends it back to the sender"
+      },
+      {
+        "text": "Drops it"
+      }
+    ],
+    "answer": 0,
+    "solution": "It learns from the SOURCE address of each frame."
+  },
+  {
+    "id": "networking-concepts-3-9",
+    "detail": "Switches, gateways and routers",
+    "question": "A 24-port switch (no VLANs, all devices full duplex) has how many collision domains and broadcast domains?",
+    "options": [
+      {
+        "text": "1 and 24"
+      },
+      {
+        "text": "1 and 1"
+      },
+      {
+        "text": "0 and 24"
+      },
+      {
+        "text": "24 and 1"
+      },
+      {
+        "text": "24 and 24"
+      }
+    ],
+    "answer": 3,
+    "solution": "Each switch port is a separate collision domain; only routers and VLANs split broadcast domains."
+  },
+  {
+    "id": "networking-concepts-3-10",
+    "detail": "Switches, gateways and routers",
+    "question": "Which device separates broadcast domains?",
+    "options": [
+      {
+        "text": "Router"
+      },
+      {
+        "text": "Repeater"
+      },
+      {
+        "text": "Hub"
+      },
+      {
+        "text": "Bridge"
+      },
+      {
+        "text": "Layer 2 switch without VLANs"
+      }
+    ],
+    "answer": 0,
+    "solution": "Routers do not forward broadcasts by default."
+  },
+  {
+    "id": "networking-concepts-3-11",
+    "detail": "Switches, gateways and routers",
+    "question": "The Spanning Tree Protocol (STP) is used in switched networks to",
+    "options": [
+      {
+        "text": "assign IP addresses"
+      },
+      {
+        "text": "encrypt frames"
+      },
+      {
+        "text": "increase cable length"
+      },
+      {
+        "text": "find the shortest route on the Internet"
+      },
+      {
+        "text": "prevent loops"
+      }
+    ],
+    "answer": 4,
+    "solution": "Without it, redundant links would cause broadcast storms."
+  },
+  {
+    "id": "networking-concepts-3-12",
+    "detail": "Switches, gateways and routers",
+    "question": "OSPF is an example of a",
+    "options": [
+      {
+        "text": "distance-vector routing protocol"
+      },
+      {
+        "text": "link-state routing protocol"
+      },
+      {
+        "text": "static routing method"
+      },
+      {
+        "text": "transport protocol"
+      },
+      {
+        "text": "path-vector routing protocol"
+      }
+    ],
+    "answer": 1,
+    "solution": "RIP is distance vector and BGP is path vector."
+  },
+  {
+    "id": "networking-concepts-3-13",
+    "detail": "Switches, gateways and routers",
+    "question": "Which routing protocol is used between autonomous systems on the Internet?",
+    "options": [
+      {
+        "text": "OSPF"
+      },
+      {
+        "text": "RIP"
+      },
+      {
+        "text": "EIGRP"
+      },
+      {
+        "text": "BGP"
+      },
+      {
+        "text": "ARP"
+      }
+    ],
+    "answer": 3,
+    "solution": "The others are interior gateway protocols, except ARP, which is not a routing protocol."
+  },
+  {
+    "id": "networking-concepts-3-14",
+    "detail": "Switches, gateways and routers",
+    "question": "The maximum usable hop count in RIP is",
+    "options": [
+      {
+        "text": "15"
+      },
+      {
+        "text": "16"
+      },
+      {
+        "text": "30"
+      },
+      {
+        "text": "100"
+      },
+      {
+        "text": "255"
+      }
+    ],
+    "answer": 0,
+    "solution": "16 hops means unreachable."
+  },
+  {
+    "id": "networking-concepts-4-8",
+    "detail": "IP",
+    "question": "How many usable host addresses are there in a /26 network?",
+    "options": [
+      {
+        "text": "30"
+      },
+      {
+        "text": "60"
+      },
+      {
+        "text": "62"
+      },
+      {
+        "text": "64"
+      },
+      {
+        "text": "126"
+      }
+    ],
+    "answer": 2,
+    "solution": "2^{6} − 2; network and broadcast addresses are not used."
+  },
+  {
+    "id": "networking-concepts-4-9",
+    "detail": "IP",
+    "question": "The network address of host 192.168.10.77 with mask 255.255.255.224 is",
+    "options": [
+      {
+        "text": "192.168.10.96"
+      },
+      {
+        "text": "192.168.10.32"
+      },
+      {
+        "text": "192.168.10.0"
+      },
+      {
+        "text": "192.168.10.76"
+      },
+      {
+        "text": "192.168.10.64"
+      }
+    ],
+    "answer": 4,
+    "solution": "The block size is 256 − 224 = 32, and 77 lies in 64 to 95."
+  },
+  {
+    "id": "networking-concepts-4-10",
+    "detail": "IP",
+    "question": "The broadcast address of 172.16.20.10/22 is",
+    "options": [
+      {
+        "text": "172.16.22.255"
+      },
+      {
+        "text": "172.16.21.255"
+      },
+      {
+        "text": "172.16.255.255"
+      },
+      {
+        "text": "172.16.20.255"
+      },
+      {
+        "text": "172.16.23.255"
+      }
+    ],
+    "answer": 4,
+    "solution": "The block is 4 in the third octet: 20 to 23."
+  },
+  {
+    "id": "networking-concepts-4-11",
+    "detail": "IP",
+    "question": "A class C network must be divided into 5 subnets with 16 hosts each. The suitable mask is",
+    "options": [
+      {
+        "text": "255.255.255.128"
+      },
+      {
+        "text": "255.255.255.248"
+      },
+      {
+        "text": "255.255.255.240"
+      },
+      {
+        "text": "255.255.255.192"
+      },
+      {
+        "text": "255.255.255.224"
+      }
+    ],
+    "answer": 4,
+    "solution": "/27 gives 8 subnets of 30 hosts; /28 gives only 14 hosts."
+  },
+  {
+    "id": "networking-concepts-4-12",
+    "detail": "IP",
+    "question": "What does NAT do?",
+    "options": [
+      {
+        "text": "Translates private addresses to public addresses and back"
+      },
+      {
+        "text": "Assigns addresses to hosts"
+      },
+      {
+        "text": "Converts IP addresses to MAC addresses"
+      },
+      {
+        "text": "Encrypts IP packets"
+      },
+      {
+        "text": "Converts domain names to IP addresses"
+      }
+    ],
+    "answer": 0,
+    "solution": "It lets many private hosts share one public address (PAT)."
+  },
+  {
+    "id": "networking-concepts-4-13",
+    "detail": "IP",
+    "question": "The purpose of the TTL field in the IPv4 header is to",
+    "options": [
+      {
+        "text": "encrypt the data"
+      },
+      {
+        "text": "identify the sender"
+      },
+      {
+        "text": "prevent packets from circulating forever"
+      },
+      {
+        "text": "count the number of fragments"
+      },
+      {
+        "text": "measure the speed of the link"
+      }
+    ],
+    "answer": 2,
+    "solution": "Each router reduces it by 1; at 0 the packet is dropped and ICMP Time Exceeded is sent."
+  },
+  {
+    "id": "networking-concepts-4-14",
+    "detail": "IP",
+    "question": "Which IPv6 address is the correct short form of 2001:0db8:0000:0000:0000:ff00:0042:8329?",
+    "options": [
+      {
+        "text": "2001:db8:::ff00:42:8329"
+      },
+      {
+        "text": "2001:db8::ff00::42:8329"
+      },
+      {
+        "text": "21:db8::ff00:42:8329"
+      },
+      {
+        "text": "2001:db8::ff:42:8329"
+      },
+      {
+        "text": "2001:db8::ff00:42:8329"
+      }
+    ],
+    "answer": 4,
+    "solution": "Only leading zeros may be dropped, and :: may be used once."
+  },
+  {
+    "id": "networking-concepts-5-8",
+    "detail": "TCP/UDP",
+    "question": "The minimum size of a TCP header is",
+    "options": [
+      {
+        "text": "20 bytes"
+      },
+      {
+        "text": "40 bytes"
+      },
+      {
+        "text": "60 bytes"
+      },
+      {
+        "text": "8 bytes"
+      },
+      {
+        "text": "16 bytes"
+      }
+    ],
+    "answer": 0,
+    "solution": "With options it can grow to 60 bytes."
+  },
+  {
+    "id": "networking-concepts-5-9",
+    "detail": "TCP/UDP",
+    "question": "Which TCP flag is used to end a connection normally?",
+    "options": [
+      {
+        "text": "SYN"
+      },
+      {
+        "text": "FIN"
+      },
+      {
+        "text": "RST"
+      },
+      {
+        "text": "PSH"
+      },
+      {
+        "text": "URG"
+      }
+    ],
+    "answer": 1,
+    "solution": "RST aborts a connection immediately."
+  },
+  {
+    "id": "networking-concepts-5-10",
+    "detail": "TCP/UDP",
+    "question": "The window size field in the TCP header is used for",
+    "options": [
+      {
+        "text": "routing"
+      },
+      {
+        "text": "flow control"
+      },
+      {
+        "text": "addressing"
+      },
+      {
+        "text": "error detection"
+      },
+      {
+        "text": "encryption"
+      }
+    ],
+    "answer": 1,
+    "solution": "The receiver tells how much data it can accept."
+  },
+  {
+    "id": "networking-concepts-5-11",
+    "detail": "TCP/UDP",
+    "question": "In TCP slow start, the congestion window for each round trip without loss",
+    "options": [
+      {
+        "text": "stays the same"
+      },
+      {
+        "text": "doubles"
+      },
+      {
+        "text": "becomes zero"
+      },
+      {
+        "text": "increases by one segment"
+      },
+      {
+        "text": "is halved"
+      }
+    ],
+    "answer": 1,
+    "solution": "After the threshold (ssthresh), it grows by about one segment per round trip."
+  },
+  {
+    "id": "networking-concepts-5-12",
+    "detail": "TCP/UDP",
+    "question": "Which feature is provided by TCP but NOT by UDP?",
+    "options": [
+      {
+        "text": "Checksum"
+      },
+      {
+        "text": "Retransmission of lost data"
+      },
+      {
+        "text": "Port numbers"
+      },
+      {
+        "text": "Carrying data in IP packets"
+      },
+      {
+        "text": "Multiplexing of applications"
+      }
+    ],
+    "answer": 1,
+    "solution": "TCP also gives ordering, flow control and congestion control."
+  },
+  {
+    "id": "networking-concepts-5-13",
+    "detail": "TCP/UDP",
+    "question": "A TCP segment has sequence number 1000 and carries 500 bytes. The acknowledgement number sent for it is",
+    "options": [
+      {
+        "text": "500"
+      },
+      {
+        "text": "1000"
+      },
+      {
+        "text": "1001"
+      },
+      {
+        "text": "1500"
+      },
+      {
+        "text": "1501"
+      }
+    ],
+    "answer": 3,
+    "solution": "It is the number of the next byte expected."
+  },
+  {
+    "id": "networking-concepts-5-14",
+    "detail": "TCP/UDP",
+    "question": "In TCP, three duplicate acknowledgements lead to",
+    "options": [
+      {
+        "text": "doubling of the window"
+      },
+      {
+        "text": "a new three-way handshake"
+      },
+      {
+        "text": "fast retransmit of the missing segment"
+      },
+      {
+        "text": "a switch to UDP"
+      },
+      {
+        "text": "immediate closing of the connection"
+      }
+    ],
+    "answer": 2,
+    "solution": "Loss is repaired without waiting for the timeout."
+  },
+  {
+    "id": "networking-concepts-6-8",
+    "detail": "Application layer protocols (DNS, SMTP, POP, FTP, HTTP)",
+    "question": "Which HTTP status code means \"Not Found\"?",
+    "options": [
+      {
+        "text": "200"
+      },
+      {
+        "text": "301"
+      },
+      {
+        "text": "403"
+      },
+      {
+        "text": "404"
+      },
+      {
+        "text": "500"
+      }
+    ],
+    "answer": 3,
+    "solution": "2xx success, 3xx redirection, 4xx client error, 5xx server error."
+  },
+  {
+    "id": "networking-concepts-6-9",
+    "detail": "Application layer protocols (DNS, SMTP, POP, FTP, HTTP)",
+    "question": "HTTP is called a stateless protocol because",
+    "options": [
+      {
+        "text": "the server keeps no information about earlier requests"
+      },
+      {
+        "text": "it has no headers"
+      },
+      {
+        "text": "it cannot send images"
+      },
+      {
+        "text": "it does not use TCP"
+      },
+      {
+        "text": "it works without a server"
+      }
+    ],
+    "answer": 0,
+    "solution": "Cookies and sessions are used to keep state."
+  },
+  {
+    "id": "networking-concepts-6-10",
+    "detail": "Application layer protocols (DNS, SMTP, POP, FTP, HTTP)",
+    "question": "Which DNS record maps a domain name to its mail server?",
+    "options": [
+      {
+        "text": "NS"
+      },
+      {
+        "text": "CNAME"
+      },
+      {
+        "text": "A"
+      },
+      {
+        "text": "MX"
+      },
+      {
+        "text": "AAAA"
+      }
+    ],
+    "answer": 3,
+    "solution": "A gives IPv4, AAAA gives IPv6, CNAME is an alias, NS gives the name server."
+  },
+  {
+    "id": "networking-concepts-6-11",
+    "detail": "Application layer protocols (DNS, SMTP, POP, FTP, HTTP)",
+    "question": "Which of these is an SMTP command?",
+    "options": [
+      {
+        "text": "`GET`"
+      },
+      {
+        "text": "`STOR`"
+      },
+      {
+        "text": "`RCPT TO`"
+      },
+      {
+        "text": "`LIST`"
+      },
+      {
+        "text": "`RETR`"
+      }
+    ],
+    "answer": 2,
+    "solution": "Others: HELO/EHLO, MAIL FROM, DATA, QUIT."
+  },
+  {
+    "id": "networking-concepts-6-12",
+    "detail": "Application layer protocols (DNS, SMTP, POP, FTP, HTTP)",
+    "question": "The default ports of SMTP, POP3 and IMAP (without encryption) are",
+    "options": [
+      {
+        "text": "110, 25, 143"
+      },
+      {
+        "text": "21, 25, 80"
+      },
+      {
+        "text": "25, 143, 110"
+      },
+      {
+        "text": "587, 993, 995"
+      },
+      {
+        "text": "25, 110, 143"
+      }
+    ],
+    "answer": 4,
+    "solution": "Over TLS, IMAP uses 993 and POP3 uses 995."
+  },
+  {
+    "id": "networking-concepts-6-13",
+    "detail": "Application layer protocols (DNS, SMTP, POP, FTP, HTTP)",
+    "question": "Which HTTP method is designed to submit data in the request body, to be processed by the server?",
+    "options": [
+      {
+        "text": "`HEAD`"
+      },
+      {
+        "text": "`OPTIONS`"
+      },
+      {
+        "text": "`POST`"
+      },
+      {
+        "text": "`GET`"
+      },
+      {
+        "text": "`TRACE`"
+      }
+    ],
+    "answer": 2,
+    "solution": "GET places parameters in the URL and should not change data."
+  },
+  {
+    "id": "networking-concepts-6-14",
+    "detail": "Application layer protocols (DNS, SMTP, POP, FTP, HTTP)",
+    "question": "MIME is used in email to",
+    "options": [
+      {
+        "text": "route messages between servers"
+      },
+      {
+        "text": "encrypt messages"
+      },
+      {
+        "text": "compress the mailbox"
+      },
+      {
+        "text": "find the receiver's IP address"
+      },
+      {
+        "text": "send non-text content such as images and attachments"
+      }
+    ],
+    "answer": 4,
+    "solution": "Multipurpose Internet Mail Extensions."
+  },
+  {
+    "id": "networking-concepts-7-8",
+    "detail": "Firewalls",
+    "question": "A stateful firewall differs from a stateless one because it",
+    "options": [
+      {
+        "text": "does not check port numbers"
+      },
+      {
+        "text": "never blocks packets"
+      },
+      {
+        "text": "works only at the physical layer"
+      },
+      {
+        "text": "tracks active connections in a state table"
+      },
+      {
+        "text": "checks only the first bit of a packet"
+      }
+    ],
+    "answer": 3,
+    "solution": "Replies to allowed outgoing requests are let in automatically."
+  },
+  {
+    "id": "networking-concepts-7-9",
+    "detail": "Firewalls",
+    "question": "Which firewall can block SQL injection and cross-site scripting attempts against a website?",
+    "options": [
+      {
+        "text": "NAT router"
+      },
+      {
+        "text": "Circuit-level gateway"
+      },
+      {
+        "text": "Web application firewall (WAF)"
+      },
+      {
+        "text": "Stateless packet filter"
+      },
+      {
+        "text": "Layer 2 switch"
+      }
+    ],
+    "answer": 2,
+    "solution": "It inspects HTTP requests at the application layer."
+  },
+  {
+    "id": "networking-concepts-7-10",
+    "detail": "Firewalls",
+    "question": "To allow internal users to browse HTTPS sites, the firewall must permit outgoing traffic to",
+    "options": [
+      {
+        "text": "TCP port 21"
+      },
+      {
+        "text": "TCP port 443"
+      },
+      {
+        "text": "TCP port 23"
+      },
+      {
+        "text": "UDP port 69"
+      },
+      {
+        "text": "TCP port 25"
+      }
+    ],
+    "answer": 1,
+    "solution": "DNS (port 53) is normally needed as well."
+  },
+  {
+    "id": "networking-concepts-7-11",
+    "detail": "Firewalls",
+    "question": "Which attack is a traditional firewall LEAST able to stop?",
+    "options": [
+      {
+        "text": "Traffic to an unused port"
+      },
+      {
+        "text": "Traffic from a blocked IP address"
+      },
+      {
+        "text": "An Internet scan of closed ports"
+      },
+      {
+        "text": "An insider copying files to a USB drive"
+      },
+      {
+        "text": "Incoming Telnet connections"
+      }
+    ],
+    "answer": 3,
+    "solution": "Traffic that does not pass through the firewall cannot be checked."
+  },
+  {
+    "id": "networking-concepts-7-12",
+    "detail": "Firewalls",
+    "question": "Firewall rules are normally processed",
+    "options": [
+      {
+        "text": "in alphabetical order"
+      },
+      {
+        "text": "from top to bottom, and the first match is applied"
+      },
+      {
+        "text": "only once a day"
+      },
+      {
+        "text": "in random order"
+      },
+      {
+        "text": "from bottom to top, and all matches are applied"
+      }
+    ],
+    "answer": 1,
+    "solution": "Specific rules must therefore be placed above general ones."
+  },
+  {
+    "id": "networking-concepts-7-13",
+    "detail": "Firewalls",
+    "question": "A next-generation firewall (NGFW) adds which feature to a stateful firewall?",
+    "options": [
+      {
+        "text": "Application awareness and integrated intrusion prevention"
+      },
+      {
+        "text": "Storage of user files"
+      },
+      {
+        "text": "Conversion of analog signals"
+      },
+      {
+        "text": "Removal of all rules"
+      },
+      {
+        "text": "Automatic cable testing"
+      }
+    ],
+    "answer": 0,
+    "solution": "It performs deep packet inspection and can identify users and applications."
+  },
+  {
+    "id": "networking-concepts-7-14",
+    "detail": "Firewalls",
+    "question": "A circuit-level gateway works mainly by checking",
+    "options": [
+      {
+        "text": "file signatures"
+      },
+      {
+        "text": "the MAC address table"
+      },
+      {
+        "text": "the colour of cables"
+      },
+      {
+        "text": "the TCP handshake and session validity"
+      },
+      {
+        "text": "the text of emails"
+      }
+    ],
+    "answer": 3,
+    "solution": "It works at the session layer and does not inspect the content."
+  }
+]
