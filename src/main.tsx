@@ -8,6 +8,8 @@ import { AccountProvider } from './lib/account'
 import { Layout } from './components/Layout'
 import { Account } from './pages/Account'
 import { Home } from './pages/Home'
+import { MockPaper } from './pages/MockPaper'
+import { MockTest } from './pages/MockTest'
 import { NotFound } from './pages/NotFound'
 import { Practice } from './pages/Practice'
 import { Privacy } from './pages/Privacy'
@@ -32,6 +34,8 @@ createRoot(document.getElementById('root')!).render(
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="sign-in" element={<SignIn />} />
+          <Route path="mock-test" element={<MockTest />} />
+          <Route path="mock-test/:mockId" element={<MockPaper />} />
           <Route path="progress" element={<Progress />} />
           <Route path="account" element={<Account />} />
           <Route path="privacy" element={<Privacy />} />
