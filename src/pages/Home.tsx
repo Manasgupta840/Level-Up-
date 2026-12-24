@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { LevelMark } from '../components/LevelMark'
 import { TopicLink } from '../components/TopicLink'
-import { LEVELS, LEVEL_NAME, countOf, exam, paper, topicCount, topics, totalMarks, type Level } from '../lib/data'
+import { LEVELS, LEVEL_NAME, countOf, exam, mock, paper, topicCount, topics, totalMarks, type Level } from '../lib/data'
 import { resultsIn, useProgress } from '../lib/store'
 
 export function Home() {
@@ -57,6 +57,14 @@ export function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="mock" className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-lg border border-line bg-surface px-4 py-5 sm:px-6">
+        <div>
+          <h2 id="mock" className="text-lg font-semibold">Full mock test</h2>
+          <p className="text-muted">A new timed paper every time: {mock.questions} questions in {mock.minutes} minutes, marked like the real one.</p>
+        </div>
+        <Link to="/mock-test" className="flex min-h-11 items-center rounded-md border border-control px-5 font-semibold hover:border-brand hover:bg-brand-soft">Take a mock test</Link>
       </section>
 
       <section aria-label="Topics" className="mt-8">

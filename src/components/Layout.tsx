@@ -64,16 +64,18 @@ export function Layout() {
     <div className="flex min-h-dvh flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-surface focus:p-3">Skip to content</a>
       <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-1.5 sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-4 py-1.5 sm:px-6">
           <Link to="/" className="flex min-h-11 items-center gap-2.5 text-lg font-bold">
             <img src="/favicon.svg" alt="" className="size-7" />
-            <span className="sr-only sm:not-sr-only">Level Up</span>
+            Level Up
           </Link>
+          {/* On phones the tabs get their own row. */}
+          <nav aria-label="Main" className="order-last flex w-full items-center gap-1 sm:order-none sm:mr-1 sm:ml-auto sm:w-auto">
+            <NavLink to="/" end className={tab}>Home</NavLink>
+            <NavLink to="/mock-test" className={tab}>Mock test</NavLink>
+            <NavLink to="/progress" className={tab}>Progress</NavLink>
+          </nav>
           <div className="flex items-center">
-            <nav aria-label="Main" className="flex items-center gap-1">
-              <NavLink to="/" end className={tab}>Home</NavLink>
-              <NavLink to="/progress" className={tab}>Progress</NavLink>
-            </nav>
             <ThemeToggle />
             <AccountLink />
           </div>

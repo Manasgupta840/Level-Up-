@@ -37,6 +37,13 @@ npm run build      # check and build into dist/
 - Text can use `` `code` ``, code blocks with three backticks, `**bold**`, subscripts as `_{x}`, maths as `\( x^2 \)`, and tables whose lines start with `|`.
 - Questions with `"sample": true` are placeholders to replace.
 
+## Mock tests
+
+The `mock` part of `src/data/syllabus.json` sets the paper pattern. Questions, marks, minutes, penalty and cut-off follow SEBI's Phase I handouts for the IT stream (2022 and 2024). SEBI does not publish an easy/medium/hard split, so `mix` is our own choice.
+
+- Questions are shared out by topic marks. A topic joins once it has `minimumBank` questions. Until then, the other topics share its marks.
+- `src/lib/paper.ts` picks the questions, and `src/lib/mocks.ts` saves papers in the browser. They are not synced to accounts.
+
 ## Hosting on Cloudflare Pages
 
 Build command `npm run build`, output folder `dist`.

@@ -20,7 +20,8 @@ export type Question = {
   sample?: boolean
 }
 
-export const { exam, paper } = syllabus
+/** `mock` is the pattern of the real paper: penalty is the share of a question's marks lost, cutoff the share needed. */
+export const { exam, paper, mock } = syllabus
 export const topics: Topic[] = syllabus.topics
 export const totalMarks = topics.reduce((sum, t) => sum + t.weightage, 0)
 export const countOf = (topic: string, level: Level) => counts[topic]?.[level] ?? 0

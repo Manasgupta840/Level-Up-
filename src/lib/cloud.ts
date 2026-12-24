@@ -10,6 +10,7 @@ import {
   serverTimestamp, where, writeBatch,
 } from 'firebase/firestore/lite'
 import { firebaseConfig, useEmulator } from './firebaseConfig'
+import { claimMocks, forgetMocks } from './mocks'
 import { claim, forgetProgress, getState, hasUnsaved, markSaved, merge, onAnswerChange, type SetAnswers } from './store'
 
 if (!firebaseConfig) throw new Error('Firebase is not set up')
@@ -102,7 +103,10 @@ export function start(listener: Listener) {
   }
   const stops = [
     onAuthStateChanged(auth, (user) => {
-      if (user) claim(user.uid)
+      if (user) {
+        claim(user.uid)
+        claimMocks(user.uid)
+      }
       listener.user(user)
       if (user) pullNow()
     }),
@@ -155,5 +159,6 @@ export async function deleteAccount() {
   snap.forEach((d) => batch.delete(d.ref))
   await batch.commit()
   await deleteUser(user)
+  forgetMocks(user.uid)
   forgetProgress()
 }

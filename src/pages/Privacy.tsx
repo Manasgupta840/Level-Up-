@@ -12,10 +12,11 @@ export function Privacy() {
       <h2>With an account</h2>
       <p>When you sign in with Google, we receive your name, email address and profile picture link. We never receive your password. We also save which options you chose, whether they were right, and when.</p>
       <p>We use this only to sign you in and show your progress on your devices. We do not sell it or use it for advertising.</p>
+      <p>Mock test papers and scores are the exception. They stay in the browser you took them in, even when you are signed in.</p>
       <h2>Where it is kept</h2>
       <p>Accounts and progress are stored with Google Firebase, which processes them for us. Other students cannot see your progress.</p>
       <h2>Deleting your data</h2>
-      <p>Sign in, open your account and choose “Delete my account”. This removes your account and saved progress. To remove progress saved without an account, clear this site’s data in your browser.</p>
+      <p>Sign in, open your account and choose “Delete my account”. This removes your account, your saved progress and the mock tests in this browser. To remove progress saved without an account, clear this site’s data in your browser.</p>
     </div>
   )
 }

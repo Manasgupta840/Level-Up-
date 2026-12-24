@@ -1,6 +1,11 @@
 {
   "exam": "SEBI Grade A",
   "paper": "Phase I, Paper 2: Information Technology",
+  "mock": {
+    "questions": 50, "marks": 2, "minutes": 40, "penalty": 0.25, "cutoff": 0.4,
+    "mix": { "easy": 15, "medium": 25, "hard": 10 },
+    "minimumBank": 10
+  },
   "topics": [
     { "id": "database-concepts", "name": "Database Concepts", "weightage": 10,
       "details": ["Database basics and relational model", "ER model", "Relational algebra", "Tuple and domain relational calculus", "Keys and integrity constraints", "Functional dependencies and decomposition", "Normal forms", "File organisation and indexing", "B trees and B+ trees", "Transactions", "Concurrency control"],
