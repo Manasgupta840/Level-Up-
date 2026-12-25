@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router'
 import { InlineText, RichText } from './RichText'
-import type { Question, Topic } from '../lib/data'
+import { minutesOf, type Question, type Topic } from '../lib/data'
 import type { Answer } from '../lib/store'
 
 const LETTERS = 'ABCDEFGH'
@@ -34,6 +35,8 @@ type Props = {
   topic?: Topic
   /** Replaces the sub-topic beside the question number. */
   label?: ReactNode
+  /** Shown on its own sub-topic page, so a link to the article is not needed. */
+  onOwnPage?: boolean
   saved?: boolean
   onSave?: (saved: boolean) => void
   answer?: Pick<Answer, 's' | 'c'>
@@ -42,17 +45,19 @@ type Props = {
   mode?: 'practice' | 'exam' | 'review'
 }
 
-export function QuestionCard({ q, number, topic, label, saved = false, onSave, answer, onChange, mode = 'practice' }: Props) {
+export function QuestionCard({ q, number, topic, label, onOwnPage = false, saved = false, onSave, answer, onChange, mode = 'practice' }: Props) {
   const checked = answer?.c ?? false
   const right = checked && answer?.s === q.answer
   const blank = checked && answer?.s === -1
+  const detail = topic?.details.find((d) => d.name === q.detail)
+  const article = detail && !onOwnPage && mode !== 'exam' && minutesOf(topic!.id, detail.id) ? `/study/${topic!.id}/${detail.id}` : undefined
 
   return (
     <article id={`q${number}`} tabIndex={-1} aria-labelledby={`q${number}-title`} className="scroll-mt-4 rounded-lg border border-line bg-surface p-4 sm:p-6">
       <div className="flex items-start justify-between gap-x-4">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-4">
           <h2 id={`q${number}-title`} className="font-bold text-brand">Question {number}</h2>
-          {mode !== 'exam' && (label ?? (q.detail && <span className="text-sm text-muted">{q.detail}</span>))}
+          {mode !== 'exam' && (label ?? (q.detail && (article ? <Link to={article} className="text-sm text-muted underline hover:text-brand">{q.detail}</Link> : <span className="text-sm text-muted">{q.detail}</span>)))}
         </div>
         {onSave && <SaveButton number={number} saved={saved} onSave={onSave} />}
       </div>
@@ -130,6 +135,7 @@ export function QuestionCard({ q, number, topic, label, saved = false, onSave, a
               <RichText text={q.solution} />
               {q.solutionImage && <Figure src={q.solutionImage} alt={q.solutionImageAlt ?? 'Diagram for this solution'} />}
             </div>
+            {article && <Link to={article} className="mt-2 inline-flex min-h-11 items-center font-semibold text-brand hover:underline">Read this topic: {detail!.name}</Link>}
           </div>
         )}
       </div>

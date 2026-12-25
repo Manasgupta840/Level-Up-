@@ -42,7 +42,7 @@ function PracticeSet({ topic, level }: { topic: Topic; level: Level }) {
   }, [topic, level])
 
   const numbered = (questions ?? []).map((q, i) => ({ q, number: i + 1 }))
-  const details = topic.details.filter((d) => numbered.some(({ q }) => q.detail === d))
+  const details = topic.details.map((d) => d.name).filter((d) => numbered.some(({ q }) => q.detail === d))
   const detail = details.find((d) => d === params.get('detail')) ?? ''
   const shown = detail ? numbered.filter(({ q }) => q.detail === detail) : numbered
   const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE))

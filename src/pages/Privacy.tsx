@@ -8,15 +8,15 @@ export function Privacy() {
     <div className="max-w-[70ch] space-y-3 [&_h2]:pt-4 [&_h2]:text-xl [&_h2]:font-bold">
       <h1 className="text-3xl font-bold">Privacy</h1>
       <h2>Without an account</h2>
-      <p>Your answers, saved questions and theme choice are kept only in your browser. We do not receive them.</p>
+      <p>Your answers, saved questions, notes, read marks and theme choice are kept only in your browser. We do not receive them.</p>
       <h2>With an account</h2>
-      <p>When you sign in with Google, we receive your name, email address and profile picture link. We never receive your password. We also save which options you chose, whether they were right, which questions you saved for later, and when.</p>
-      <p>We use this only to sign you in and show your progress on your devices. We do not sell it or use it for advertising.</p>
+      <p>When you sign in with Google, we receive your name, email address and profile picture link. We never receive your password. We also save which options you chose, whether they were right, which questions you saved for later, your study notes, which articles you marked as read, and when.</p>
+      <p>We use this only to sign you in and show your progress and notes on your devices. We do not sell it or use it for advertising.</p>
       <p>Mock test papers and scores are the exception. They stay in the browser you took them in, even when you are signed in.</p>
       <h2>Where it is kept</h2>
-      <p>Accounts and progress are stored with Google Firebase, which processes them for us. Other students cannot see your progress.</p>
+      <p>Accounts, progress and notes are stored with Google Firebase, which processes them for us. Other students cannot see your progress or notes.</p>
       <h2>Deleting your data</h2>
-      <p>Sign in, open your account and choose “Delete my account”. This removes your account, your saved progress and the mock tests in this browser. To remove progress saved without an account, clear this site’s data in your browser.</p>
+      <p>Sign in, open your account and choose “Delete my account”. This removes your account, your saved progress, your notes and the mock tests in this browser. To remove progress and notes saved without an account, clear this site’s data in your browser.</p>
     </div>
   )
 }

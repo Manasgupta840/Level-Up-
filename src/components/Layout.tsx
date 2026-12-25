@@ -56,7 +56,7 @@ function AccountLink() {
 }
 
 const tab = ({ isActive }: { isActive: boolean }) =>
-  `flex min-h-11 items-center rounded-md px-2 font-medium sm:px-3 ${isActive ? 'bg-brand-soft text-brand' : 'hover:bg-sunken'}`
+  `flex min-h-11 items-center rounded-md px-2 text-[0.9rem] font-medium whitespace-nowrap sm:px-3 sm:text-base ${isActive ? 'bg-brand-soft text-brand' : 'hover:bg-sunken'}`
 
 export function Layout() {
   const { user } = useAccount()
@@ -70,8 +70,9 @@ export function Layout() {
             Level Up
           </Link>
           {/* On phones the tabs get their own row. */}
-          <nav aria-label="Main" className="order-last flex w-full items-center gap-1 sm:order-none sm:mr-1 sm:ml-auto sm:w-auto">
+          <nav aria-label="Main" className="order-last flex w-full items-center justify-between md:order-none md:gap-1 md:mr-1 md:ml-auto md:w-auto">
             <NavLink to="/" end className={tab}>Home</NavLink>
+            <NavLink to="/study" className={tab}>Study</NavLink>
             <NavLink to="/mock-test" className={tab}>Mock test</NavLink>
             <NavLink to="/saved" className={tab}>Saved</NavLink>
             <NavLink to="/progress" className={tab}>Progress</NavLink>
@@ -87,7 +88,7 @@ export function Layout() {
       </main>
       <footer className="border-t border-line">
         <p className="mx-auto max-w-6xl px-4 py-5 text-sm text-muted sm:px-6">
-          {user ? 'Your answers and saved questions are kept in your account.' : 'Your answers and saved questions are kept only in this browser.'} <Link to="/privacy" className="underline">Privacy</Link>. Level Up is an independent practice site and is not affiliated with SEBI.
+          {user ? 'Your answers, saved questions and notes are kept in your account.' : 'Your answers, saved questions and notes are kept only in this browser.'} <Link to="/privacy" className="underline">Privacy</Link>. Level Up is an independent practice site and is not affiliated with SEBI.
         </p>
       </footer>
     </div>

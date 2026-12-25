@@ -16,6 +16,8 @@ import { Privacy } from './pages/Privacy'
 import { Progress } from './pages/Progress'
 import { Saved } from './pages/Saved'
 import { SignIn } from './pages/SignIn'
+import { Study } from './pages/Study'
+import { StudyTopic } from './pages/StudyTopic'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -35,6 +37,9 @@ createRoot(document.getElementById('root')!).render(
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="sign-in" element={<SignIn />} />
+          <Route path="study" element={<Study />} />
+          <Route path="study/:topicId" element={<StudyTopic />} />
+          <Route path="study/:topicId/:detailId" element={<StudyTopic />} />
           <Route path="mock-test" element={<MockTest />} />
           <Route path="mock-test/:mockId" element={<MockPaper />} />
           <Route path="saved" element={<Saved />} />

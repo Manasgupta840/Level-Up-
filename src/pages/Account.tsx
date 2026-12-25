@@ -4,8 +4,8 @@ import { useAccount } from '../lib/account'
 
 const SYNC_TEXT = {
   saving: 'Saving your progress…',
-  saved: 'All your progress is saved to your account.',
-  failed: 'Your latest answers are not saved to your account yet. They are safe in this browser.',
+  saved: 'All your progress and notes are saved to your account.',
+  failed: 'Your latest answers or notes are not saved to your account yet. They are safe in this browser.',
 }
 
 export function Account() {
@@ -56,11 +56,11 @@ export function Account() {
         <Link to="/progress" className="inline-flex min-h-11 items-center rounded-md bg-brand px-5 font-semibold text-on-brand hover:opacity-90">See my progress</Link>
         <button type="button" disabled={busy} onClick={() => signOut(false)} className={plain}>Sign out</button>
       </div>
-      <p className="mt-2 text-sm text-muted">Signing out removes your progress from this browser. It stays in your account.</p>
+      <p className="mt-2 text-sm text-muted">Signing out removes your progress and notes from this browser. They stay in your account.</p>
 
       {step === 'unsaved' && (
         <div role="alert" className="mt-4 rounded-lg border border-wrong p-4">
-          <p className="font-semibold">Some answers are not saved to your account.</p>
+          <p className="font-semibold">Some answers or notes are not saved to your account.</p>
           <p>Connect to the internet and try again, or you will lose them.</p>
           <div className="mt-3 flex flex-wrap gap-3">
             <button type="button" onClick={() => setStep('none')} className={plain}>Stay signed in</button>
@@ -71,7 +71,7 @@ export function Account() {
 
       <section aria-labelledby="delete" className="mt-10 border-t border-line pt-6">
         <h2 id="delete" className="text-xl font-bold">Delete account</h2>
-        <p className="mt-1 text-muted">This permanently deletes your account and all saved progress. It cannot be undone.</p>
+        <p className="mt-1 text-muted">This permanently deletes your account, all saved progress and your notes. It cannot be undone.</p>
         {step === 'delete' ? (
           <div className="mt-4">
             <p>Google will ask you to confirm it is you.</p>

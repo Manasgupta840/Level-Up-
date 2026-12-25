@@ -12,6 +12,7 @@ import {
 import { firebaseConfig, useEmulator } from './firebaseConfig'
 import { claimMocks, forgetMocks } from './mocks'
 import { claim, forgetProgress, getState, hasUnsaved, markSaved, merge, onAnswerChange, type SetAnswers, type SetBookmarks } from './store'
+import { claimStudy, forgetStudy, getStudy, hasUnsavedStudy, markStudySaved, mergeStudy, onStudyChange, type Entry } from './study'
 
 if (!firebaseConfig) throw new Error('Firebase is not set up')
 const app = initializeApp(firebaseConfig)
@@ -30,6 +31,7 @@ const SAVE_DELAY = 4000 // Groups quick answers into one save.
 const OVERLAP = 60_000 // Re-reads the last minute, in case two devices saved together.
 
 const progressOf = (uid: string) => collection(db, 'users', uid, 'progress')
+const notesOf = (uid: string) => collection(db, 'users', uid, 'notes')
 const docId = (key: string) => key.replace('/', '__')
 const keyOf = (id: string) => id.replace('__', '/')
 
@@ -73,6 +75,38 @@ async function push(uid: string) {
   markSaved(uid, sent, sentBookmarks)
 }
 
+/** Notes and read marks, one small document per sub-topic. */
+async function pullStudy(uid: string) {
+  const { syncedTo } = getStudy()
+  const col = notesOf(uid)
+  const snap = await getDocs(syncedTo ? query(col, where('updatedAt', '>', Timestamp.fromMillis(syncedTo - OVERLAP))) : col)
+  let newest = syncedTo
+  const entries: Record<string, Entry> = {}
+  snap.forEach((d) => {
+    const { updatedAt, ...entry } = d.data()
+    entries[keyOf(d.id)] = entry
+    if (updatedAt instanceof Timestamp) newest = Math.max(newest, updatedAt.toMillis())
+  })
+  mergeStudy(uid, entries, newest)
+}
+
+async function pushStudy(uid: string) {
+  const { dirty, items, owner } = getStudy()
+  if (owner !== uid || !hasUnsavedStudy()) return
+  const sent: Record<string, Entry> = {}
+  const batch = writeBatch(db)
+  for (const [key, parts] of Object.entries(dirty)) {
+    const { n, nt, r, rt } = items[key]
+    // Only the changed part is sent, so marking an article as read cannot bring back an old note.
+    sent[key] = { ...(parts.includes('n') && { n, nt }), ...(parts.includes('r') && { r, rt }) }
+    batch.set(doc(notesOf(uid), docId(key)), { ...sent[key], updatedAt: serverTimestamp() }, { merge: true })
+  }
+  await batch.commit()
+  markStudySaved(uid, sent)
+}
+
+const anyUnsaved = () => hasUnsaved() || hasUnsavedStudy()
+
 /** Runs one sync at a time. Resolves to false when it did not reach the server. */
 function sync(withPull: boolean): Promise<boolean> {
   clearTimeout(timer)
@@ -83,7 +117,11 @@ function sync(withPull: boolean): Promise<boolean> {
     try {
       if (withPull) await pull(uid)
       await push(uid)
-      report(hasUnsaved() ? 'saving' : 'saved')
+      // Notes go after the answers, so a problem with a note never holds answers back.
+      // Notes written as a guest must meet the account's notes before they are sent.
+      if (withPull || getStudy().guest.length) await pullStudy(uid)
+      await pushStudy(uid)
+      report(anyUnsaved() ? 'saving' : 'saved')
       retryDelay = 3000
       return true
     } catch (e) {
@@ -107,25 +145,28 @@ export function start(listener: Listener) {
     lastPull = Date.now()
     void sync(true)
   }
+  const saveSoon = () => {
+    clearTimeout(timer)
+    if (!auth.currentUser) return
+    report('saving')
+    timer = setTimeout(() => void sync(false), SAVE_DELAY)
+  }
   const stops = [
     onAuthStateChanged(auth, (user) => {
       if (user) {
         claim(user.uid)
         claimMocks(user.uid)
+        claimStudy(user.uid)
       }
       listener.user(user)
       if (user) pullNow()
     }),
-    onAnswerChange(() => {
-      clearTimeout(timer)
-      if (!auth.currentUser) return
-      report('saving')
-      timer = setTimeout(() => void sync(false), SAVE_DELAY)
-    }),
+    onAnswerChange(saveSoon),
+    onStudyChange(saveSoon),
   ]
   const visibility = () => {
     if (document.visibilityState === 'hidden') {
-      if (hasUnsaved()) void sync(false)
+      if (anyUnsaved()) void sync(false)
     } else if (Date.now() - lastPull > 5 * 60_000) pullNow()
   }
   document.addEventListener('visibilitychange', visibility)
@@ -144,12 +185,13 @@ google.setCustomParameters({ prompt: 'select_account' })
 export const signIn = () => signInWithPopup(auth, google)
 export const retry = () => sync(true)
 
-/** Returns false, and stays signed in, when some answers are not saved yet. */
+/** Returns false, and stays signed in, when some answers or notes are not saved yet. */
 export async function signOut(force = false) {
-  if (!force && hasUnsaved() && (!(await sync(false)) || hasUnsaved())) return false
+  if (!force && anyUnsaved() && (!(await sync(false)) || anyUnsaved())) return false
   await authSignOut(auth)
   // The next person on this device must not inherit this progress.
   forgetProgress()
+  forgetStudy()
   return true
 }
 
@@ -160,11 +202,12 @@ export async function deleteAccount() {
   await reauthenticateWithPopup(user, google)
   clearTimeout(timer)
   await queue
-  const snap = await getDocs(progressOf(user.uid))
+  const snaps = await Promise.all([getDocs(progressOf(user.uid)), getDocs(notesOf(user.uid))])
   const batch = writeBatch(db)
-  snap.forEach((d) => batch.delete(d.ref))
+  for (const snap of snaps) snap.forEach((d) => batch.delete(d.ref))
   await batch.commit()
   await deleteUser(user)
   forgetMocks(user.uid)
   forgetProgress()
+  forgetStudy()
 }
