@@ -1,7 +1,8 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 
 /* Question text is shown exactly as written, apart from these marks:
-   ``` code blocks, `code`, **bold**, _{subscript}, ^{superscript}, \( maths \), and tables whose lines start with |.
+   ``` code blocks, `code`, **bold** (which can hold the other marks), _{subscript}, ^{superscript}, \( maths \), and tables whose lines start with |.
+   Articles can also use ## and ### headings, and lists whose lines start with "- " or "1. ".
    Dollar signs are left alone because shell and regex questions need them. */
 
 function Maths({ tex }: { tex: string }) {
@@ -21,7 +22,7 @@ function Maths({ tex }: { tex: string }) {
 }
 
 function inline(text: string): ReactNode[] {
-  return text.split(/(`[^`\n]+`|\\\(.+?\\\)|[_^]\{[^{}\n]+\}|\*\*\S(?:[^*]*\S)?\*\*)/g).map((part, i) => {
+  return text.split(/(`[^`\n]+`|\\\(.+?\\\)|[_^]\{[^{}\n]+\}|\*\*(?=\S)(?:`[^`\n]+`|[^*`])*?(?:`[^`\n]+`|[^*`\s])\*\*)/g).map((part, i) => {
     if (i % 2 === 0) return part
     if (part[0] === '`')
       return (
@@ -32,7 +33,7 @@ function inline(text: string): ReactNode[] {
     if (part[0] === '\\') return <Maths key={i + part} tex={part.slice(2, -2).trim()} />
     if (part[0] === '^') return <sup key={i}>{part.slice(2, -1)}</sup>
     if (part[0] === '_') return <sub key={i}>{part.slice(2, -1)}</sub>
-    return <strong key={i}>{part.slice(2, -2)}</strong>
+    return <strong key={i}>{inline(part.slice(2, -2))}</strong>
   })
 }
 
@@ -64,7 +65,24 @@ export function InlineText({ text }: { text: string }) {
 
 const LANGUAGE: Record<string, string> = { c: 'C', 'c++': 'C++', java: 'Java', python: 'Python', r: 'R', sql: 'SQL', bash: 'Shell', prolog: 'Prolog', pseudocode: 'Pseudocode', data: 'Data', schedule: 'Schedule', transaction: 'Transaction', tuplecalculus: 'Tuple calculus' }
 
-export function RichText({ text }: { text: string }) {
+const BULLET = /^- /
+const NUMBER = /^\d+\. /
+
+/** Headings and lists. Kept to articles, so question text is never changed by accident. */
+function articleBlock(lines: string[], key: string): ReactNode {
+  const heading = lines.length === 1 && lines[0].match(/^(##|###) (.+)$/)
+  if (heading)
+    return heading[1] === '##' ? (
+      <h2 key={key} className="mt-10 border-b border-line pb-2 text-2xl font-bold first:mt-0">{inline(heading[2])}</h2>
+    ) : (
+      <h3 key={key} className="mt-7 text-xl font-semibold">{inline(heading[2])}</h3>
+    )
+  if (lines.every((l) => BULLET.test(l))) return <ul key={key} className="list-disc space-y-1.5 pl-6">{lines.map((l, i) => <li key={i}>{inline(l.replace(BULLET, ''))}</li>)}</ul>
+  if (lines.every((l) => NUMBER.test(l))) return <ol key={key} className="list-decimal space-y-1.5 pl-6">{lines.map((l, i) => <li key={i}>{inline(l.replace(NUMBER, ''))}</li>)}</ol>
+  return null
+}
+
+export function RichText({ text, article = false }: { text: string; article?: boolean }) {
   const blocks: ReactNode[] = []
   // Splits into: text, language, code, text, language, code, ...
   const chunks = text.split(/```([a-z+]*)\n([\s\S]*?)\n?```/g)
@@ -84,9 +102,11 @@ export function RichText({ text }: { text: string }) {
       if (!para.trim()) return
       const lines = para.replace(/^\n+|\n+$/g, '').split('\n')
       const key = `${i}-${j}`
-      if (lines.length > 1 && lines.every((l) => l.trim().startsWith('|'))) blocks.push(<Table key={key} lines={lines} />)
+      const special = article && articleBlock(lines, key)
+      if (special) blocks.push(special)
+      else if (lines.length > 1 && lines.every((l) => l.trim().startsWith('|'))) blocks.push(<Table key={key} lines={lines} />)
       else blocks.push(<p key={key} className="whitespace-pre-line">{inline(lines.join('\n'))}</p>)
     })
   })
-  return <div className="space-y-3">{blocks}</div>
+  return <div className={article ? 'flow-root [&>*+*]:mt-4 [&>h2+h3]:mt-5' : 'space-y-3'}>{blocks}</div>
 }

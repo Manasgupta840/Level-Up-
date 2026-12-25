@@ -13,6 +13,7 @@ npm run build      # check and build into dist/
 
 - `src/data/syllabus.json`: topics, marks and sub-topics ("details")
 - `src/data/questions/<topic>/<easy|medium|hard>.json`: questions
+- `src/data/articles/<topic>/<sub-topic id>.md`: study articles
 - `public/images/<topic>/`: images, for example `medium-001.webp`
 
 ## A question
@@ -32,11 +33,27 @@ npm run build      # check and build into dist/
 ```
 
 - `answer` starts at 0, so 0 is A and 1 is B.
-- `detail` must match the syllabus text. Images are optional, and options can also have an `image`.
+- `detail` must match the sub-topic's `name` in the syllabus. A sub-topic's name can change, but **never change its `id`**, because students' notes and the article file use it. Images are optional, and options can also have an `image`.
 - Never change an `id` after publishing, because students' saved answers use it.
 - Text can use `` `code` ``, code blocks with three backticks, `**bold**`, subscripts as `_{x}`, superscripts as `^{x}`, maths as `\( x^2 \)`, and tables whose lines start with `|`.
 - `"tables": true` shows the topic's shared `tables` from `syllabus.json` under the question, such as Emp and Dept in SQL.
 - Questions with `"sample": true` are placeholders to replace.
+
+## A study article
+
+The file name is the sub-topic's `id`. A sub-topic without a file shows "Soon". Every article has these parts, in this order:
+
+```text
+## Explanation
+## Worked example
+## Common exam traps
+## Quick revision points
+```
+
+- Articles can use the same marks as questions, plus `###` headings and lists starting with `- ` or `1. `.
+- Leave a blank line between headings, paragraphs, lists and tables.
+- Write originals. Do not copy from books or websites.
+- `npm run validate` checks all of this except the last point.
 
 ## Mock tests
 
@@ -52,5 +69,6 @@ Build command `npm run build`, output folder `dist`.
 ## Accounts and progress
 
 - `src/lib/store.ts`: answers and saved questions in the browser. Works without an account.
+- `src/lib/study.ts`: notes and read marks in the browser.
 - `src/lib/cloud.ts`: sign-in and syncing. Downloaded only when needed.
-- `firestore.rules`: lets each student reach only their own progress. Publish it in Firebase after every change.
+- `firestore.rules`: lets each student reach only their own progress and notes, and change only their own leaderboard entry. Publish it in Firebase after every change.

@@ -76,7 +76,7 @@ export function Home() {
                 <div>
                   <h3 className="text-lg font-semibold"><TopicLink topic={t} /></h3>
                   <p className="mt-1 text-sm text-muted">
-                    <span className="font-semibold text-ink">{t.weightage} marks.</span> {t.details.join(', ')}
+                    <span className="font-semibold text-ink">{t.weightage} marks.</span> {t.details.map((d) => d.name).join(', ')}
                   </p>
                 </div>
               </div>

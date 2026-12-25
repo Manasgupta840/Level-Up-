@@ -1,8 +1,10 @@
 import { useSyncExternalStore } from 'react'
 import { LEVELS, topics, type Level } from './data'
 
-/** s: selected option (-1 when cleared), c: checked, r: was right, t: time of the last change */
-export type Answer = { s: number; c: boolean; r: boolean; t: number }
+/** s: selected option (-1 when cleared), c: checked, r: was right, t: time of the last change.
+    f: was right the first time, ft: when that was. These stay when the question is tried again or cleared. */
+export type Answer = { s: number; c: boolean; r: boolean; t: number; f?: boolean; ft?: number }
+type First = { f: boolean; ft: number }
 export type SetAnswers = Record<string, Answer>
 /** b: saved for later (false once removed), bt: time of that change. Kept apart from answers, so neither can overwrite the other. */
 export type Bookmark = { b: boolean; bt: number }
@@ -73,6 +75,12 @@ export function resultsIn(s: State, topic: string, level: Level) {
   return { checked: checked.length, correct: checked.filter((a) => a.r).length }
 }
 
+/** The first result, which is the one that counts on the leaderboard. Answers from before it was recorded use their current result. */
+export function firstOf(a?: Answer): First | undefined {
+  if (typeof a?.f === 'boolean' && Number.isFinite(a.ft)) return { f: a.f, ft: a.ft! }
+  return a?.c ? { f: a.r, ft: a.t } : undefined
+}
+
 export function useProgress() {
   return useSyncExternalStore(
     (l) => {
@@ -86,7 +94,8 @@ export function useProgress() {
 /** Writes answers and, for signed-in students, queues them to be saved. */
 function change(topic: string, level: Level, changes: SetAnswers) {
   const key = setKey(topic, level)
-  const next = { ...state, answers: { ...state.answers, [key]: { ...state.answers[key], ...changes } } }
+  const kept = Object.fromEntries(Object.entries(changes).map(([id, a]) => [id, { ...a, ...(firstOf(state.answers[key]?.[id]) ?? firstOf(a)) }]))
+  const next = { ...state, answers: { ...state.answers, [key]: { ...state.answers[key], ...kept } } }
   // A choice that has not been checked stays on this device, unless it replaces something already queued or saved.
   const ids = Object.keys(changes).filter((id) => {
     const before = state.answers[key]?.[id]
@@ -139,7 +148,7 @@ export function claim(uid: string) {
   if (state.owner) return update({ ...empty(), owner: uid })
   const dirty: State['dirty'] = {}
   for (const [key, set] of Object.entries(state.answers)) {
-    const ids = Object.keys(set).filter((id) => set[id].c)
+    const ids = Object.keys(set).filter((id) => firstOf(set[id]))
     if (ids.length) dirty[key] = ids
   }
   const dirtySaved = Object.fromEntries(Object.entries(state.saved).map(([key, set]) => [key, Object.keys(set)]))
@@ -157,7 +166,7 @@ const isBookmark = (a: unknown): a is Bookmark => {
   return !!x && typeof x.b === 'boolean' && Number.isFinite(x.bt)
 }
 
-/** Adds answers and saved questions from the account. For each question the latest change wins. */
+/** Adds answers and saved questions from the account. For each question the latest change wins, but the earliest first result. */
 export function merge(uid: string, sets: Record<string, Record<string, unknown>>, syncedTo: number) {
   if (state.owner !== uid) return
   const answers = { ...state.answers }
@@ -173,9 +182,17 @@ export function merge(uid: string, sets: Record<string, Record<string, unknown>>
         localSaved[id] = { b: a.b, bt: a.bt }
         if (dirtySaved[key]) dirtySaved[key] = dirtySaved[key].filter((d) => d !== id)
       }
-      if (!isAnswer(a) || (local[id] && local[id].t >= a.t)) continue
-      local[id] = { s: a.s, c: a.c, r: a.r, t: a.t }
-      if (dirty[key]) dirty[key] = dirty[key].filter((d) => d !== id)
+      if (!isAnswer(a)) continue
+      const mine = firstOf(local[id])
+      const theirs = firstOf(a)
+      const first = mine && theirs ? (mine.ft < theirs.ft ? mine : theirs) : (mine ?? theirs)
+      if (!local[id] || local[id].t < a.t) {
+        local[id] = { s: a.s, c: a.c, r: a.r, t: a.t }
+        if (dirty[key]) dirty[key] = dirty[key].filter((d) => d !== id)
+      }
+      local[id] = { ...local[id], ...first }
+      // The account has a later first result, or none, so send it ours.
+      if (first && first.ft < (theirs?.ft ?? Infinity)) dirty[key] = [...new Set([...(dirty[key] ?? []), id])]
     }
     answers[key] = local
     saved[key] = localSaved
@@ -190,7 +207,7 @@ export function markSaved(uid: string, sent: Record<string, SetAnswers>, sentBoo
   if (state.owner !== uid) return
   const dirty = { ...state.dirty }
   for (const [key, set] of Object.entries(sent)) {
-    const left = (dirty[key] ?? []).filter((id) => set[id]?.t !== state.answers[key]?.[id]?.t)
+    const left = (dirty[key] ?? []).filter((id) => set[id]?.t !== state.answers[key]?.[id]?.t || set[id]?.ft !== state.answers[key]?.[id]?.ft)
     if (left.length) dirty[key] = left
     else delete dirty[key]
   }
