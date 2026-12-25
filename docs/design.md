@@ -4,7 +4,7 @@ Updated 25 December 2026.
 
 | Part | Status |
 |---|---|
-| 1. Study: articles, practice and notes per sub-topic | Built, with the 11 Database Concepts articles. 83 articles still to write |
+| 1. Study: articles, practice and notes per sub-topic | Built, with all 94 articles and a progress bar. The articles still need a review by a person |
 | 2. Leaderboard | Proposed, waiting for the decisions at the end of part 2 |
 | 3. AI | To be discussed after the leaderboard |
 
@@ -56,7 +56,7 @@ Articles are original writing, never copied from books or websites. Each one is 
 ### Next
 
 1. Try it and correct the article format.
-2. The other 83 articles, starting with Programming Concepts (30 of 100 marks).
+2. A person who knows the subject reviews the 94 articles, starting with Programming Concepts (30 of 100 marks).
 
 ## 2. Leaderboard (proposed)
 

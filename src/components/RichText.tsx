@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 
 /* Question text is shown exactly as written, apart from these marks:
-   ``` code blocks, `code`, **bold**, _{subscript}, ^{superscript}, \( maths \), and tables whose lines start with |.
+   ``` code blocks, `code`, **bold** (which can hold the other marks), _{subscript}, ^{superscript}, \( maths \), and tables whose lines start with |.
    Articles can also use ## and ### headings, and lists whose lines start with "- " or "1. ".
    Dollar signs are left alone because shell and regex questions need them. */
 
@@ -22,7 +22,7 @@ function Maths({ tex }: { tex: string }) {
 }
 
 function inline(text: string): ReactNode[] {
-  return text.split(/(`[^`\n]+`|\\\(.+?\\\)|[_^]\{[^{}\n]+\}|\*\*\S(?:[^*]*\S)?\*\*)/g).map((part, i) => {
+  return text.split(/(`[^`\n]+`|\\\(.+?\\\)|[_^]\{[^{}\n]+\}|\*\*(?=\S)(?:`[^`\n]+`|[^*`])*?(?:`[^`\n]+`|[^*`\s])\*\*)/g).map((part, i) => {
     if (i % 2 === 0) return part
     if (part[0] === '`')
       return (
@@ -33,7 +33,7 @@ function inline(text: string): ReactNode[] {
     if (part[0] === '\\') return <Maths key={i + part} tex={part.slice(2, -2).trim()} />
     if (part[0] === '^') return <sup key={i}>{part.slice(2, -1)}</sup>
     if (part[0] === '_') return <sub key={i}>{part.slice(2, -1)}</sub>
-    return <strong key={i}>{part.slice(2, -2)}</strong>
+    return <strong key={i}>{inline(part.slice(2, -2))}</strong>
   })
 }
 
