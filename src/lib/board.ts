@@ -58,14 +58,14 @@ function count(e: Entry, period: Period, today: number) {
   return { solved, correct, incorrect: solved - correct, accuracy: solved ? correct / solved : 0 }
 }
 
-/** Students with no answers in the period are left out. Equal results share a rank. */
+/** Equal results share a rank. Students with no answers in the period come last, with rank 0. */
 export function rank(entries: Entries, period: Period, sort: Sort, now = Date.now()): Row[] {
   const today = dayOf(now)
   const rows = Object.entries(entries)
     .map(([id, e]) => ({ id, name: e.n, rank: 0, ...count(e, period, today) }))
-    .filter((r) => r.solved > 0)
-    .sort((a, b) => b[sort] - a[sort] || b.accuracy - a.accuracy || a.name.localeCompare(b.name))
+    .sort((a, b) => Number(b.solved > 0) - Number(a.solved > 0) || b[sort] - a[sort] || b.accuracy - a.accuracy || a.name.localeCompare(b.name))
   rows.forEach((r, i) => {
+    if (!r.solved) return
     const above = rows[i - 1]
     r.rank = above && above[sort] === r[sort] && above.accuracy === r.accuracy ? above.rank : i + 1
   })
@@ -94,8 +94,6 @@ type Board = {
   sentAt: number
 }
 const KEY = 'levelup:board'
-const COPY_KEY = 'levelup:board-copy'
-const COPY_AGE = 10 * 60_000
 const listeners = new Set<() => void>()
 let state = read()
 
@@ -136,10 +134,7 @@ export const useBoard = () =>
   )
 
 export function claimBoard(uid: string) {
-  if (state.owner !== uid) {
-    dropCopy()
-    update({ owner: uid, sentAt: 0 })
-  }
+  if (state.owner !== uid) update({ owner: uid, sentAt: 0 })
 }
 
 export function setMembership(uid: string, name: string | null | undefined, sent?: Score) {
@@ -148,7 +143,6 @@ export function setMembership(uid: string, name: string | null | undefined, sent
 }
 
 export function forgetBoard() {
-  dropCopy()
   try {
     localStorage.removeItem(KEY)
   } catch {
@@ -156,35 +150,4 @@ export function forgetBoard() {
   }
   state = { sentAt: 0 }
   listeners.forEach((l) => l())
-}
-
-/* A recent copy of the whole board, so opening the page again costs nothing */
-
-let copy: { entries: Entries; at: number } | null = null
-
-export function copyOfBoard(): Entries | null {
-  try {
-    copy ??= JSON.parse(sessionStorage.getItem(COPY_KEY) ?? 'null')
-  } catch {
-    // Not readable. It is fetched again.
-  }
-  return copy && Date.now() - copy.at < COPY_AGE ? copy.entries : null
-}
-
-export function keepCopy(entries: Entries) {
-  copy = { entries, at: Date.now() }
-  try {
-    sessionStorage.setItem(COPY_KEY, JSON.stringify(copy))
-  } catch {
-    // Too large or blocked. The copy in memory still works.
-  }
-}
-
-function dropCopy() {
-  copy = null
-  try {
-    sessionStorage.removeItem(COPY_KEY)
-  } catch {
-    // Storage is blocked, so nothing was kept.
-  }
 }
