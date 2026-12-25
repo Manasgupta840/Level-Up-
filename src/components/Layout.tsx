@@ -56,7 +56,7 @@ function AccountLink() {
 }
 
 const tab = ({ isActive }: { isActive: boolean }) =>
-  `flex min-h-11 items-center rounded-md px-2 text-[0.9rem] font-medium whitespace-nowrap sm:px-3 sm:text-base ${isActive ? 'bg-brand-soft text-brand' : 'hover:bg-sunken'}`
+  `min-h-11 items-center rounded-md px-1.5 text-[0.9rem] font-medium whitespace-nowrap sm:px-3 sm:text-base ${isActive ? 'bg-brand-soft text-brand' : 'hover:bg-sunken'}`
 
 export function Layout() {
   const { user } = useAccount()
@@ -69,13 +69,14 @@ export function Layout() {
             <img src="/favicon.svg" alt="" className="size-7" />
             Level Up
           </Link>
-          {/* On phones the tabs get their own row. */}
-          <nav aria-label="Main" className="order-last flex w-full items-center justify-between md:order-none md:gap-1 md:mr-1 md:ml-auto md:w-auto">
-            <NavLink to="/" end className={tab}>Home</NavLink>
-            <NavLink to="/study" className={tab}>Study</NavLink>
-            <NavLink to="/mock-test" className={tab}>Mock test</NavLink>
-            <NavLink to="/saved" className={tab}>Saved</NavLink>
-            <NavLink to="/progress" className={tab}>Progress</NavLink>
+          {/* On phones and tablets the tabs get their own row. On phones only the logo leads home. */}
+          <nav aria-label="Main" className="order-last flex w-full items-center justify-between overflow-x-auto sm:justify-start sm:gap-1 lg:order-none lg:mr-1 lg:ml-auto lg:w-auto">
+            <NavLink to="/" end className={(s) => `hidden sm:flex ${tab(s)}`}>Home</NavLink>
+            <NavLink to="/study" className={(s) => `flex ${tab(s)}`}>Study</NavLink>
+            <NavLink to="/mock-test" aria-label="Mock test" className={(s) => `flex ${tab(s)}`}>Mock<span className="hidden sm:inline">&nbsp;test</span></NavLink>
+            <NavLink to="/saved" className={(s) => `flex ${tab(s)}`}>Saved</NavLink>
+            <NavLink to="/progress" className={(s) => `flex ${tab(s)}`}>Progress</NavLink>
+            <NavLink to="/leaderboard" className={(s) => `flex ${tab(s)}`}>Leaderboard</NavLink>
           </nav>
           <div className="flex items-center">
             <ThemeToggle />

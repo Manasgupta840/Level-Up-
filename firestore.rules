@@ -1,7 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Each student can only reach their own progress and notes. Everything else is closed.
+    // Each student can only reach their own progress and notes. The leaderboard below is the only shared data. Everything else is closed.
     match /users/{uid}/progress/{set} {
       function isOwner() {
         return request.auth != null && request.auth.uid == uid;
@@ -35,6 +35,31 @@ service cloud.firestore {
       allow create, update: if isOwner()
         && key.matches('^[a-z0-9-]{1,60}__[a-z0-9-]{1,60}$')
         && isValid();
+    }
+
+    // One document per exam, with an entry per student who joined. Matches src/lib/board.ts.
+    // n: display name, s: solved, c: correct, d: "day:solved:correct," for the last 30 days.
+    match /leaderboards/{exam} {
+      function isEntry(e) {
+        return e.keys().hasOnly(['n', 's', 'c', 'd']) && e.keys().hasAll(['n', 's', 'c', 'd'])
+          && e.n is string && e.n.size() <= 24
+          && e.n.matches('^[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N} ._-]*[\\p{L}\\p{M}\\p{N}.]$')
+          && e.s is int && e.c is int && e.c >= 0 && e.c <= e.s && e.s <= 5000
+          && e.d is string && e.d.size() <= 600
+          && e.d.matches('^([0-9]{5}:[0-9]{1,4}:[0-9]{1,4},)*$');
+      }
+      // A student can add, change or remove only their own entry.
+      function changesOwnEntry(before) {
+        let after = request.resource.data;
+        let uid = request.auth.uid;
+        return after.keys().hasOnly(['entries'])
+          && after.entries is map
+          && after.entries.diff(before).affectedKeys().hasOnly([uid])
+          && (!(uid in after.entries) || isEntry(after.entries[uid]));
+      }
+      allow get: if request.auth != null;
+      allow create: if request.auth != null && exam in ['sebi-grade-a'] && changesOwnEntry({});
+      allow update: if request.auth != null && changesOwnEntry(resource.data.entries);
     }
   }
 }

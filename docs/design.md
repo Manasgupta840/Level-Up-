@@ -5,8 +5,8 @@ Updated 25 December 2026.
 | Part | Status |
 |---|---|
 | 1. Study: articles, practice and notes per sub-topic | Built, with all 94 articles and a progress bar. The articles still need a review by a person |
-| 2. Leaderboard | Proposed, waiting for the decisions at the end of part 2 |
-| 3. AI | To be discussed after the leaderboard |
+| 2. Leaderboard | Built. It works once `firestore.rules` is published in Firebase |
+| 3. AI | To be discussed next |
 
 Everything must fit the free plans: Cloudflare Pages for the site and Firebase Spark for accounts and data. Spark has no server code of ours, so all work happens in the student's browser, guarded by `firestore.rules`.
 
@@ -58,7 +58,7 @@ Articles are original writing, never copied from books or websites. Each one is 
 1. Try it and correct the article format.
 2. A person who knows the subject reviews the 94 articles, starting with Programming Concepts (30 of 100 marks).
 
-## 2. Leaderboard (proposed)
+## 2. Leaderboard
 
 ### What the student sees
 
@@ -70,7 +70,8 @@ Articles are original writing, never copied from books or websites. Each one is 
 | 2 | Ravi (you) | 260 | 190 | 70 | 73% |
 
 - **Period:** last 7 days, last 30 days, or all time. Days follow Indian time.
-- **Sort:** correct (default), solved or incorrect. Ties go to the higher accuracy.
+- **Sort:** correct (default), solved or incorrect, by choosing the column. Ties go to the higher accuracy, and equal results share a rank.
+- The first 100 students are shown. Students with no answers in the period are left out.
 - The student's own row is always visible, even when it is far down.
 - Guests are asked to sign in.
 
@@ -87,7 +88,7 @@ Correct is the default sort because sorting by solved rewards quick guessing.
 
 Today the privacy page promises that other students cannot see your progress. So:
 
-- Joining is a choice. Nobody appears until they join and pick a display name.
+- Joining is a choice. Nobody appears until they join and pick a display name of 2 to 24 characters that no one else on the board uses.
 - Only the display name and daily counts are shared. Email, photo and individual answers are not.
 - Leaving the board or deleting the account removes the entry.
 - The privacy page is updated in the same release.
@@ -102,7 +103,8 @@ One Firestore document per exam, `leaderboards/sebi-grade-a`, holds a small entr
 | **One shared document per exam** | **1** | **Chosen** |
 
 - Opening the board reuses a copy up to 10 minutes old, which also limits downloads.
-- A student's entry is updated at most once every 10 minutes while they practise.
+- A student's entry is updated at most once every 10 minutes while they practise, or once a minute when they leave the page. Their own row is counted on their device, so they always see it up to date.
+- A score is sent without the name, and the rules refuse an entry with no name. So a student who leaves on one device is not added again by another.
 - Rules let a signed-in student change only their own entry, and limit its size and values.
 - At a few hundred bytes per student, one document should hold well over 1,000 students. Beyond that it must be split.
 
@@ -110,16 +112,19 @@ One Firestore document per exam, `leaderboards/sebi-grade-a`, holds a small entr
 
 Scores are counted in the browser, and the answers are in the site's public files. Someone technical could fake their own score, though not change anyone else's. This is fine for friendly motivation. Do not give prizes based on this board.
 
-### Changes needed
+### Where the code is
 
-- `store.ts` and `cloud.ts`: record and sync the first attempt (result and time). When devices differ, the earliest attempt wins.
-- `syllabus.json`: give the exam an `id`, so other exams can be added later.
-- `firestore.rules`, the account page (join, rename, leave), account deletion and the privacy page.
+| Part | File |
+|---|---|
+| Counting, ranking and name rules | `src/lib/board.ts` |
+| First attempt (`f` and `ft` on each answer) | `src/lib/store.ts` |
+| Sending and fetching | `src/lib/cloud.ts` |
+| Page | `src/pages/Leaderboard.tsx` |
+| Who can change what | `firestore.rules` |
 
-### Decisions needed
+To add another exam, give it its own `examId` in `syllabus.json` and add that id to the leaderboard rule.
 
-1. Count only the first attempt? Recommended: yes.
-2. Make joining a choice, with a display name? Recommended: yes.
+Names are not checked for bad language. To remove one, delete that student's entry in `leaderboards/sebi-grade-a` in the Firebase console.
 
 ## 3. AI (later)
 

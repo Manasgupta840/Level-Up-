@@ -58,6 +58,8 @@ export function Account() {
       </div>
       <p className="mt-2 text-sm text-muted">Signing out removes your progress and notes from this browser. They stay in your account.</p>
 
+      <p className="mt-6">Choose whether other students see your name and score on the <Link to="/leaderboard" className="font-semibold text-brand underline">leaderboard</Link>.</p>
+
       {step === 'unsaved' && (
         <div role="alert" className="mt-4 rounded-lg border border-wrong p-4">
           <p className="font-semibold">Some answers or notes are not saved to your account.</p>
@@ -71,7 +73,7 @@ export function Account() {
 
       <section aria-labelledby="delete" className="mt-10 border-t border-line pt-6">
         <h2 id="delete" className="text-xl font-bold">Delete account</h2>
-        <p className="mt-1 text-muted">This permanently deletes your account, all saved progress and your notes. It cannot be undone.</p>
+        <p className="mt-1 text-muted">This permanently deletes your account, all saved progress, your notes and your place on the leaderboard. It cannot be undone.</p>
         {step === 'delete' ? (
           <div className="mt-4">
             <p>Google will ask you to confirm it is you.</p>

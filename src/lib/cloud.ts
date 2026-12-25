@@ -6,9 +6,11 @@ import {
   reauthenticateWithPopup, signInWithPopup, signOut as authSignOut, type User,
 } from 'firebase/auth'
 import {
-  Timestamp, collection, connectFirestoreEmulator, doc, getDocs, getFirestore, query,
-  serverTimestamp, where, writeBatch,
+  FieldPath, Timestamp, collection, connectFirestoreEmulator, deleteField, doc, getDoc, getDocs, getFirestore, query,
+  serverTimestamp, setDoc, updateDoc, where, writeBatch,
 } from 'firebase/firestore/lite'
+import { claimBoard, copyOfBoard, forgetBoard, getBoard, keepCopy, nameProblem, scoreOf, setMembership, signatureOf, tidyName, type Entries } from './board'
+import { examId } from './data'
 import { firebaseConfig, useEmulator } from './firebaseConfig'
 import { claimMocks, forgetMocks } from './mocks'
 import { claim, forgetProgress, getState, hasUnsaved, markSaved, merge, onAnswerChange, type SetAnswers, type SetBookmarks } from './store'
@@ -39,6 +41,8 @@ let report: (s: SyncStatus) => void = () => {}
 let timer: ReturnType<typeof setTimeout> | undefined
 let queue: Promise<void> = Promise.resolve()
 let retryDelay = 3000
+/** The account whose answers have arrived on this device. Before that, a score counted here could be too low. */
+let pulled = ''
 
 /** Fetches only what changed since last time, which keeps free-plan usage low. */
 async function pull(uid: string) {
@@ -53,6 +57,7 @@ async function pull(uid: string) {
     if (data.updatedAt instanceof Timestamp) newest = Math.max(newest, data.updatedAt.toMillis())
   })
   merge(uid, sets, newest)
+  pulled = uid
 }
 
 /** Sends only the changed answers, so devices do not overwrite each other's work. */
@@ -105,10 +110,88 @@ async function pushStudy(uid: string) {
   markStudySaved(uid, sent)
 }
 
+/* The leaderboard: one shared document per exam, so opening it costs one read however many students joined. */
+
+const BOARD_GAP = 10 * 60_000 // A score is sent at most this often while practising.
+const LEAVING_GAP = 60_000 // And this often when the student leaves the page.
+const board = doc(db, 'leaderboards', examId)
+let boardTimer: ReturnType<typeof setTimeout> | undefined
+const codeOf = (e: unknown) => (e as { code?: string })?.code
+
+export async function loadBoard(fresh = false): Promise<Entries> {
+  const uid = auth.currentUser?.uid
+  if (!uid) return {}
+  const copy = copyOfBoard()
+  if (copy && !fresh && getBoard().name !== undefined) return copy
+  const entries: Entries = (await getDoc(board)).data()?.entries ?? {}
+  if (auth.currentUser?.uid !== uid) return {}
+  keepCopy(entries)
+  setMembership(uid, entries[uid]?.n ?? null)
+  return entries
+}
+
+/** Sends a joined student's score. A problem here never affects saving answers. */
+async function pushScore(uid: string, gap: number, look = false) {
+  clearTimeout(boardTimer)
+  try {
+    if (pulled !== uid) return
+    if (look && getBoard().name === undefined) await loadBoard()
+    const { name, sent, sentAt } = getBoard()
+    const score = scoreOf(getState())
+    if (!name || sent === signatureOf(score)) return
+    const wait = sentAt + gap - Date.now()
+    if (wait > 0) {
+      boardTimer = setTimeout(() => void (queue = queue.then(() => pushScore(uid, 0))), wait)
+      return
+    }
+    if (auth.currentUser?.uid !== uid) return
+    // The name is not sent. If the student left on another device, the rules refuse a score without a name, so they are not added again.
+    const at = (field: string) => new FieldPath('entries', uid, field)
+    await updateDoc(board, at('s'), score.s, at('c'), score.c, at('d'), score.d)
+    setMembership(uid, name, score)
+  } catch (e) {
+    if (codeOf(e) === 'permission-denied' || codeOf(e) === 'not-found') setMembership(uid, undefined)
+    console.warn('The leaderboard score was not updated.', e)
+  }
+}
+
+/** Joins, or changes the name. Returns a message when the name cannot be used. */
+export async function joinBoard(input: string): Promise<string> {
+  const uid = auth.currentUser?.uid
+  const name = tidyName(input)
+  const problem = nameProblem(name)
+  if (!uid || problem) return problem
+  if (pulled !== uid && !(await sync(true))) throw new Error('Progress is not loaded')
+  await queue
+  const entries = await loadBoard(true)
+  const same = (a: string) => a.toLocaleLowerCase() === name.toLocaleLowerCase()
+  if (Object.entries(entries).some(([id, e]) => id !== uid && same(String(e.n)))) return 'Another student uses this name. Choose a different one.'
+  const score = scoreOf(getState())
+  await setDoc(board, { entries: { [uid]: { n: name, ...score } } }, { merge: true })
+  keepCopy({ ...entries, [uid]: { n: name, ...score } })
+  setMembership(uid, name, score)
+  return ''
+}
+
+export async function leaveBoard() {
+  const uid = auth.currentUser?.uid
+  if (!uid) return
+  clearTimeout(boardTimer)
+  await queue
+  try {
+    await updateDoc(board, new FieldPath('entries', uid), deleteField())
+  } catch (e) {
+    if (codeOf(e) !== 'not-found') throw e
+  }
+  const { [uid]: _, ...others } = copyOfBoard() ?? {}
+  keepCopy(others)
+  setMembership(uid, null)
+}
+
 const anyUnsaved = () => hasUnsaved() || hasUnsavedStudy()
 
 /** Runs one sync at a time. Resolves to false when it did not reach the server. */
-function sync(withPull: boolean): Promise<boolean> {
+function sync(withPull: boolean, gap = BOARD_GAP): Promise<boolean> {
   clearTimeout(timer)
   const run = queue.then(async () => {
     const uid = auth.currentUser?.uid
@@ -123,6 +206,7 @@ function sync(withPull: boolean): Promise<boolean> {
       await pushStudy(uid)
       report(anyUnsaved() ? 'saving' : 'saved')
       retryDelay = 3000
+      await pushScore(uid, gap, withPull)
       return true
     } catch (e) {
       console.warn('Progress could not be saved to the account. It will be retried.', e)
@@ -157,6 +241,7 @@ export function start(listener: Listener) {
         claim(user.uid)
         claimMocks(user.uid)
         claimStudy(user.uid)
+        claimBoard(user.uid)
       }
       listener.user(user)
       if (user) pullNow()
@@ -166,7 +251,8 @@ export function start(listener: Listener) {
   ]
   const visibility = () => {
     if (document.visibilityState === 'hidden') {
-      if (anyUnsaved()) void sync(false)
+      const { name, sent } = getBoard()
+      if (anyUnsaved() || (name && auth.currentUser && sent !== signatureOf(scoreOf(getState())))) void sync(false, LEAVING_GAP)
     } else if (Date.now() - lastPull > 5 * 60_000) pullNow()
   }
   document.addEventListener('visibilitychange', visibility)
@@ -188,10 +274,16 @@ export const retry = () => sync(true)
 /** Returns false, and stays signed in, when some answers or notes are not saved yet. */
 export async function signOut(force = false) {
   if (!force && anyUnsaved() && (!(await sync(false)) || anyUnsaved())) return false
+  const uid = auth.currentUser?.uid
+  await queue
+  if (uid && !force) await pushScore(uid, 0)
+  clearTimeout(boardTimer)
   await authSignOut(auth)
   // The next person on this device must not inherit this progress.
   forgetProgress()
   forgetStudy()
+  forgetBoard()
+  pulled = ''
   return true
 }
 
@@ -202,6 +294,12 @@ export async function deleteAccount() {
   await reauthenticateWithPopup(user, google)
   clearTimeout(timer)
   await queue
+  try {
+    await leaveBoard()
+  } catch (e) {
+    // Refused only while the project has no leaderboard rules, and then there is no entry to remove.
+    if (codeOf(e) !== 'permission-denied') throw e
+  }
   const snaps = await Promise.all([getDocs(progressOf(user.uid)), getDocs(notesOf(user.uid))])
   const batch = writeBatch(db)
   for (const snap of snaps) snap.forEach((d) => batch.delete(d.ref))
@@ -210,4 +308,6 @@ export async function deleteAccount() {
   forgetMocks(user.uid)
   forgetProgress()
   forgetStudy()
+  forgetBoard()
+  pulled = ''
 }
