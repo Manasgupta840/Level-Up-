@@ -102,8 +102,9 @@ One Firestore document per exam, `leaderboards/sebi-grade-a`, holds a small entr
 | One document per student | 200 | About 250 openings use up the whole day's free reads |
 | **One shared document per exam** | **1** | **Chosen** |
 
-- Opening the board reuses a copy up to 10 minutes old, which also limits downloads.
-- A student's entry is updated at most once every 10 minutes while they practise, or once a minute when they leave the page. Their own row is counted on their device, so they always see it up to date.
+- Opening or reloading the page, or coming back to its tab, always fetches the current board. Nothing is reused, so a student who has just joined shows up straight away.
+- Everyone who joined is listed. Students with no answers in the chosen period come last, without a rank.
+- A student's entry is updated at most once every 2 minutes while they practise, or once a minute when they leave the page. Their own row is counted on their device, so they always see it up to date.
 - A score is sent without the name, and the rules refuse an entry with no name. So a student who leaves on one device is not added again by another.
 - Rules let a signed-in student change only their own entry, and limit its size and values.
 - At a few hundred bytes per student, one document should hold well over 1,000 students. Beyond that it must be split.

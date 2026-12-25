@@ -9,7 +9,7 @@ import {
   FieldPath, Timestamp, collection, connectFirestoreEmulator, deleteField, doc, getDoc, getDocs, getFirestore, query,
   serverTimestamp, setDoc, updateDoc, where, writeBatch,
 } from 'firebase/firestore/lite'
-import { claimBoard, copyOfBoard, forgetBoard, getBoard, keepCopy, nameProblem, scoreOf, setMembership, signatureOf, tidyName, type Entries } from './board'
+import { claimBoard, forgetBoard, getBoard, nameProblem, scoreOf, setMembership, signatureOf, tidyName, type Entries } from './board'
 import { examId } from './data'
 import { firebaseConfig, useEmulator } from './firebaseConfig'
 import { claimMocks, forgetMocks } from './mocks'
@@ -112,20 +112,17 @@ async function pushStudy(uid: string) {
 
 /* The leaderboard: one shared document per exam, so opening it costs one read however many students joined. */
 
-const BOARD_GAP = 10 * 60_000 // A score is sent at most this often while practising.
+const BOARD_GAP = 2 * 60_000 // A score is sent at most this often while practising.
 const LEAVING_GAP = 60_000 // And this often when the student leaves the page.
 const board = doc(db, 'leaderboards', examId)
 let boardTimer: ReturnType<typeof setTimeout> | undefined
 const codeOf = (e: unknown) => (e as { code?: string })?.code
 
-export async function loadBoard(fresh = false): Promise<Entries> {
+export async function loadBoard(): Promise<Entries> {
   const uid = auth.currentUser?.uid
   if (!uid) return {}
-  const copy = copyOfBoard()
-  if (copy && !fresh && getBoard().name !== undefined) return copy
   const entries: Entries = (await getDoc(board)).data()?.entries ?? {}
   if (auth.currentUser?.uid !== uid) return {}
-  keepCopy(entries)
   setMembership(uid, entries[uid]?.n ?? null)
   return entries
 }
@@ -163,12 +160,11 @@ export async function joinBoard(input: string): Promise<string> {
   if (!uid || problem) return problem
   if (pulled !== uid && !(await sync(true))) throw new Error('Progress is not loaded')
   await queue
-  const entries = await loadBoard(true)
+  const entries = await loadBoard()
   const same = (a: string) => a.toLocaleLowerCase() === name.toLocaleLowerCase()
   if (Object.entries(entries).some(([id, e]) => id !== uid && same(String(e.n)))) return 'Another student uses this name. Choose a different one.'
   const score = scoreOf(getState())
   await setDoc(board, { entries: { [uid]: { n: name, ...score } } }, { merge: true })
-  keepCopy({ ...entries, [uid]: { n: name, ...score } })
   setMembership(uid, name, score)
   return ''
 }
@@ -183,8 +179,6 @@ export async function leaveBoard() {
   } catch (e) {
     if (codeOf(e) !== 'not-found') throw e
   }
-  const { [uid]: _, ...others } = copyOfBoard() ?? {}
-  keepCopy(others)
   setMembership(uid, null)
 }
 

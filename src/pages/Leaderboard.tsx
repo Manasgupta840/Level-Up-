@@ -6,10 +6,10 @@ import { exam } from '../lib/data'
 import { accountsEnabled } from '../lib/firebaseConfig'
 import { useProgress } from '../lib/store'
 
-const PERIODS: { value: Period; label: string; short: string; text: string }[] = [
-  { value: 7, label: 'Last 7 days', short: '7 days', text: 'in the last 7 days' },
-  { value: 30, label: 'Last 30 days', short: '30 days', text: 'in the last 30 days' },
-  { value: 'all', label: 'All time', short: 'All time', text: 'yet' },
+const PERIODS: { value: Period; label: string; short: string }[] = [
+  { value: 7, label: 'Last 7 days', short: '7 days' },
+  { value: 30, label: 'Last 30 days', short: '30 days' },
+  { value: 'all', label: 'All time', short: 'All time' },
 ]
 const SORTS: { value: Sort; label: string }[] = [
   { value: 'solved', label: 'Solved' },
@@ -146,10 +146,10 @@ function Board({ entries, myId }: { entries: Entries; myId?: string }) {
   const [period, setPeriod] = useState<Period>(7)
   const [sort, setSort] = useState<Sort>('correct')
   const rows = useMemo(() => rank(entries, period, sort), [entries, period, sort])
-  const mine = myId && entries[myId] ? (rows.find((r) => r.id === myId) ?? { id: myId, name: entries[myId].n, rank: 0, solved: 0, correct: 0, incorrect: 0, accuracy: 0 }) : undefined
+  const mine = myId && entries[myId] ? rows.find((r) => r.id === myId) : undefined
   const top = rows.slice(0, SHOWN)
   const below = mine && !top.includes(mine) ? mine : undefined
-  const { label, text } = PERIODS.find((p) => p.value === period)!
+  const { label } = PERIODS.find((p) => p.value === period)!
 
   return (
     <section aria-label="Scores" className="mt-6">
@@ -185,7 +185,7 @@ function Board({ entries, myId }: { entries: Entries; myId?: string }) {
           </thead>
           <tbody>
             {top.map((r) => <BoardRow key={r.id} row={r} me={r.id === myId} />)}
-            {!top.length && <tr><td colSpan={6} className="border-t border-line px-4 py-6 text-center text-muted">Nobody has solved a question {text}. Yours could be the first.</td></tr>}
+            {!top.length && <tr><td colSpan={6} className="border-t border-line px-4 py-6 text-center text-muted">Nobody has joined yet. You could be the first.</td></tr>}
             {below && (
               <>
                 {top.length > 0 && <tr aria-hidden><td colSpan={6} className="border-t border-line py-1 text-center text-muted">…</td></tr>}
@@ -218,11 +218,21 @@ export function Leaderboard() {
       .then(setEntries, () => setFailed(true))
   }, [loadCloud])
   useEffect(() => {
-    if (status === 'signed-in') load()
+    if (status !== 'signed-in') return
+    load()
+    const back = () => {
+      if (document.visibilityState === 'visible') load()
+    }
+    document.addEventListener('visibilitychange', back)
+    return () => document.removeEventListener('visibilitychange', back)
   }, [status, load, unknown])
 
   // The student's own row is counted here, so it is always up to date.
-  const shown = useMemo(() => (entries && owner && name ? { ...entries, [owner]: { n: name, ...scoreOf(progress) } } : entries), [entries, owner, name, progress])
+  const shown = useMemo(() => {
+    if (!entries || !owner) return entries
+    const { [owner]: _, ...others } = entries
+    return name ? { ...others, [owner]: { n: name, ...scoreOf(progress) } } : others
+  }, [entries, owner, name, progress])
 
   return (
     <>
@@ -234,7 +244,7 @@ export function Leaderboard() {
           <p className="text-muted">You will not appear on it unless you choose to join.</p>
           {(accountsEnabled || import.meta.env.DEV) && <Link to="/sign-in" state={{ from: '/leaderboard' }} className="mt-4 inline-flex min-h-11 items-center rounded-md bg-brand px-5 font-semibold text-on-brand hover:opacity-90">Sign in</Link>}
         </div>
-      ) : failed ? (
+      ) : failed && !entries ? (
         <div role="alert" className={panel}>
           <p className="font-semibold">The leaderboard could not be loaded.</p>
           <p className="text-muted">Check your internet connection and try again.</p>
