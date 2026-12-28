@@ -101,6 +101,7 @@ function Running({ mock, questions, onTimeUp }: { mock: Mock; questions: Questio
   const q = questions.get(item.id)
   const note = topics.find((t) => t.id === item.topic)
   const last = at === items.length - 1
+  const only = topics.find((t) => t.id === mock.topic)
 
   useEffect(() => {
     if (!item.v) changeItem(mock.id, at, { v: true })
@@ -117,9 +118,10 @@ function Running({ mock, questions, onTimeUp }: { mock: Mock; questions: Questio
 
   return (
     <>
-      <h1 className="sr-only">Mock test</h1>
+      <h1 className="sr-only">Mock test{only && `: ${only.name}`}</h1>
       <div className="sticky top-0 z-10 -mx-4 -mt-8 flex items-center justify-between gap-3 border-b border-line bg-page px-4 py-2 sm:-mx-6 sm:-mt-10 sm:px-6">
         <Clock ends={mock.ends} onTimeUp={onTimeUp} />
+        {only && <p className="hidden min-w-0 truncate font-semibold sm:block">{only.name}</p>}
         <button type="button" onClick={() => dialog.current?.showModal()} className={primary}>Submit paper</button>
       </div>
 
@@ -197,6 +199,8 @@ function Result({ mock, questions }: { mock: Mock; questions: Questions }) {
   const numbered = mock.items.map((item, i) => ({ item, number: i + 1 }))
   const shown = numbered.filter(({ item }) => filter === 'all' || outcomeOf(item) === filter)
   const total = { all: mock.items.length, correct: r.correct, wrong: r.wrong, blank: r.blank }
+  const only = topics.find((t) => t.id === mock.topic)
+  const byDetail = (only?.details ?? []).map((d) => ({ id: d.id, label: <>{d.name}</>, items: mock.items.filter((i) => questions.get(i.id)?.detail === d.name) }))
   const byTopic = topics.map((t) => ({ id: t.id, label: <>{t.name}</>, items: mock.items.filter((i) => i.topic === t.id) }))
   const byLevel = LEVELS.map((l) => ({ id: l, label: <span className="inline-flex items-center gap-1.5"><LevelMark level={l} />{LEVEL_NAME[l]}</span>, items: mock.items.filter((i) => i.level === l) }))
 
@@ -204,7 +208,7 @@ function Result({ mock, questions }: { mock: Mock; questions: Questions }) {
     <>
       <Link to="/mock-test" className="inline-flex min-h-11 items-center font-medium text-brand hover:underline">All mock tests</Link>
       <h1 className="text-3xl font-bold">Your result</h1>
-      <p className="mt-1 text-muted">{new Date(mock.started).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}{mock.submitted === undefined && '. Submitted when time ran out.'}</p>
+      <p className="mt-1 text-muted">{only ? `${only.name}. ` : 'Full paper. '}{new Date(mock.started).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}{mock.submitted === undefined && '. Submitted when time ran out.'}</p>
 
       <section aria-label="Score" className="mt-5 rounded-lg border border-line bg-surface p-5 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
@@ -220,7 +224,7 @@ function Result({ mock, questions }: { mock: Mock; questions: Questions }) {
       </section>
 
       <div className="mt-8 grid items-start gap-8 lg:grid-cols-2">
-        <Breakdown title="By topic" mock={mock} rows={byTopic} />
+        {only ? <Breakdown title="By sub-topic" mock={mock} rows={byDetail} /> : <Breakdown title="By topic" mock={mock} rows={byTopic} />}
         <Breakdown title="By level" mock={mock} rows={byLevel} />
       </div>
 

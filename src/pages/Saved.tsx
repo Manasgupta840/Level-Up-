@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router'
 import { LevelMark } from '../components/LevelMark'
 import { Pager } from '../components/Pager'
 import { QuestionCard } from '../components/QuestionCard'
+import { ResetAnswers } from '../components/ResetAnswers'
 import { InlineText } from '../components/RichText'
 import { LEVELS, LEVEL_NAME, loadQuestions, topics, type Question } from '../lib/data'
 import { answersIn, bookmarksIn, setAnswer, setSaved, useProgress } from '../lib/store'
@@ -55,6 +56,10 @@ export function Saved() {
   const topic = inUse.find((t) => t.id === params.get('topic'))
   const level = LEVELS.find((l) => l === params.get('level'))
   const shown = all.filter((m) => (!topic || m.topic === topic) && (!level || m.level === level))
+  const answered = shown.flatMap((m) => {
+    const a = answersIn(progress, m.topic.id, m.level)[m.id]
+    return a && a.s >= 0 ? [{ topic: m.topic.id, level: m.level, id: m.id, wrong: a.c && a.s !== m.q.answer }] : []
+  })
   const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE))
   const page = Math.min(pages, Math.max(1, Math.floor(Number(params.get('page'))) || 1))
   const first = (page - 1) * PAGE_SIZE
@@ -104,7 +109,7 @@ export function Saved() {
         </div>
       ) : (
         <div className="max-w-4xl">
-          <p className="mt-2 text-muted tabular-nums">{savedCount} saved for revision. Use “Try again” to answer a question afresh.</p>
+          <p className="mt-2 text-muted tabular-nums">{savedCount} saved for revision.</p>
           <div className="mt-5 mb-4 flex flex-wrap items-center gap-3">
             <select aria-label="Topic" value={topic?.id ?? ''} onChange={(e) => go({ topic: e.target.value })} className={select}>
               <option value="">All topics</option>
@@ -115,6 +120,7 @@ export function Saved() {
               {LEVELS.map((l) => <option key={l} value={l}>{LEVEL_NAME[l]}</option>)}
             </select>
             {shown.length > 0 && <p className="text-muted tabular-nums">Showing {first + 1}–{first + current.length} of {shown.length}</p>}
+            <ResetAnswers answered={answered} from="these saved questions" onReset={() => go({ page: 1 })} />
           </div>
           {notes.map((t) => (
             <details key={t.id} className="mb-4 rounded-md border border-line bg-surface px-4">

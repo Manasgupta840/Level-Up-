@@ -60,6 +60,7 @@ The file name is the sub-topic's `id`. A sub-topic without a file shows "Soon". 
 The `mock` part of `src/data/syllabus.json` sets the paper pattern. Questions, marks, minutes, penalty and cut-off follow SEBI's Phase I handouts for the IT stream (2022 and 2024). SEBI does not publish an easy/medium/hard split, so `mix` is our own choice.
 
 - Questions are shared out by topic marks. A topic joins once it has `minimumBank` questions. Until then, the other topics share its marks.
+- `topic` sets the shorter paper on one topic. Its size and mix are our own choice, at the same time per question as the full paper.
 - `src/lib/paper.ts` picks the questions, and `src/lib/mocks.ts` saves papers in the browser. They are not synced to accounts.
 
 ## Hosting on Cloudflare Pages
@@ -70,5 +71,8 @@ Build command `npm run build`, output folder `dist`.
 
 - `src/lib/store.ts`: answers and saved questions in the browser. Works without an account.
 - `src/lib/study.ts`: notes and read marks in the browser.
+- `src/lib/time.ts`: study time and the daily goal in the browser.
+- `src/lib/insights.ts`: gathers the results that Analytics and Home use.
+- `src/lib/analytics.ts`: the formulas behind the Analytics page, explained in `docs/design.md`.
 - `src/lib/cloud.ts`: sign-in and syncing. Downloaded only when needed.
-- `firestore.rules`: lets each student reach only their own progress and notes, and change only their own leaderboard entry. Publish it in Firebase after every change.
+- `firestore.rules`: lets each student reach only their own progress, notes and study time, and change only their own leaderboard entry. Publish it in Firebase after every change.

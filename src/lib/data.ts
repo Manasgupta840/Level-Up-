@@ -25,7 +25,7 @@ export type Question = {
   sample?: boolean
 }
 
-/** `mock` is the pattern of the real paper: penalty is the share of a question's marks lost, cutoff the share needed. */
+/** `mock` is the pattern of the real paper: penalty is the share of a question's marks lost, cutoff the share needed, `topic` a shorter paper on one topic. */
 /** The exam id is permanent, because the leaderboard is stored under it. */
 export const { exam, examId, paper, mock } = syllabus
 export const topics: Topic[] = syllabus.topics
