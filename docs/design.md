@@ -1,12 +1,13 @@
-# Level Up design: Study, Leaderboard, AI
+# Level Up design: Study, Leaderboard, AI, Analytics
 
-Updated 25 December 2026.
+Updated 28 December 2026.
 
 | Part | Status |
 |---|---|
 | 1. Study: articles, practice and notes per sub-topic | Built, with all 94 articles and a progress bar. The articles still need a review by a person |
 | 2. Leaderboard | Built. It works once `firestore.rules` is published in Firebase |
 | 3. AI | To be discussed next |
+| 4. Analytics | Built. Study time syncs once `firestore.rules` is published in Firebase |
 
 Everything must fit the free plans: Cloudflare Pages for the site and Firebase Spark for accounts and data. Spark has no server code of ours, so all work happens in the student's browser, guarded by `firestore.rules`.
 
@@ -78,7 +79,7 @@ Articles are original writing, never copied from books or websites. Each one is 
 ### Counting rules
 
 - **Only the first attempt at each question counts.** The solution is shown after an answer is checked and "Try again" is allowed, so counting later attempts would let anyone reach 100%.
-- Each question counts once, on the day it was first checked. "Start this level again" does not change the board.
+- Each question counts once, on the day it was first checked. "Reset answers" does not change the board.
 - Answers given before this feature count with their current result, because the first attempt was not recorded.
 - Mock tests do not count at first. They are kept only in the browser and are not synced.
 
@@ -137,3 +138,45 @@ Not designed yet. What Google's pages said on 25 December 2026:
 - The terms require users to be 18 or older, and do not allow apps likely to be used by under-18s. They describe the API as for professional or business use, not consumer use. Users in the EEA, Switzerland and the UK need the paid tier.
 
 Sources: [pricing](https://ai.google.dev/gemini-api/docs/pricing), [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits), [terms](https://ai.google.dev/gemini-api/terms), [Firebase AI Logic pricing](https://firebase.google.com/docs/ai-logic/pricing), [Firestore quotas](https://firebase.google.com/docs/firestore/quotas).
+
+## 4. Analytics
+
+The Analytics page (`/analytics`) answers three questions: how ready am I, what am I forgetting, and what should I study next. Progress still shows what has been done.
+
+### What counts
+
+The first result of each question, and later ones at least a day apart. A quick "Try again" after reading the solution does not count. Answered mock questions count by the same rule, and blanks do not. An answer keeps its first (`f`, `ft`), previous (`p`, `pt`) and current result, so resetting a set for revision does not lose them. Older results in between are not kept.
+
+### Formulas
+
+| Result | How |
+|---|---|
+| Chance of a right answer | `0.2 + 0.8 / (1 + e^-(skill - difficulty))`. 0.2 is a guess between 5 options. Difficulty is -1, 0 or 1 for easy, medium or hard |
+| Skill | The average that fits the answers (item response theory, EAP). A sub-topic starts from its topic, and a topic from the student, so a few lucky answers do not look strong |
+| Exam score | For each topic: questions in the paper x (2.5 x chance - 0.5) marks. The range holds about 80% of papers, including luck. Needs 30 answers in 3 topics |
+| Score by week | The same estimate for each of the last 8 weeks, from only the results up to the end of that week. Weeks without enough answers stay empty |
+| Recall | `(1 + 19/81 x days / memory)^-0.5`, the FSRS curve. Memory starts at 3 days, grows 2.5 times after each separate day with 60% or more right, and starts again after a bad day |
+| Marks to gain | The sub-topic's share of the paper x 2.5 x (chance when strong - chance now) |
+
+Under 50% on a medium question is weak, 75% or more is strong, and a known sub-topic is due for revision when recall is under 90%. A weak one comes back 2 days after the last practice, at the top of the same list. The 2 days is our own choice. A sub-topic is never both there and in "What to study next". The Home page shows how many are due.
+
+The difficulty steps, spreads, memory growth and limits are starting values, not measured from our students. On simulated students, the 80% range held 77% to 85% of papers. That tests the calculation, not real exam results.
+
+### Study time
+
+- Counted on article and practice pages while the page is visible and was used in the last 2 minutes. Time before this feature is unknown.
+- Kept in the browser, and in one document, `users/{uid}/time/total`, when signed in. Only new seconds are sent and Firestore adds them, so two devices never overwrite each other.
+- Sent after 2 minutes of new study with the next saved answer, or after 30 seconds when leaving the page. A problem here never holds answers back.
+- If the connection breaks just after a save, those few minutes could be counted twice.
+
+### Where the code is
+
+| Part | File |
+|---|---|
+| Formulas, free of browser code | `src/lib/analytics.ts` |
+| Timer, study time and daily goal | `src/lib/time.ts` |
+| Syncing | `src/lib/cloud.ts` |
+| Gathering results, for Analytics and Home | `src/lib/insights.ts` |
+| Page and charts | `src/pages/Analytics.tsx`, `src/components/AnalyticsCharts.tsx` |
+
+Sources: [3PL model](https://www.stata.com/manuals/irtirt3pl.pdf), [FSRS](https://expertium.github.io/Algorithm.html), [study techniques](https://www.aft.org/ae/fall2013/dunlosky).

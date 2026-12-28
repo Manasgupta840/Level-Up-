@@ -76,6 +76,7 @@ export function Layout() {
             <NavLink to="/mock-test" aria-label="Mock test" className={(s) => `flex ${tab(s)}`}>Mock<span className="hidden sm:inline">&nbsp;test</span></NavLink>
             <NavLink to="/saved" className={(s) => `flex ${tab(s)}`}>Saved</NavLink>
             <NavLink to="/progress" className={(s) => `flex ${tab(s)}`}>Progress</NavLink>
+            <NavLink to="/analytics" className={(s) => `flex ${tab(s)}`}>Analytics</NavLink>
             <NavLink to="/leaderboard" className={(s) => `flex ${tab(s)}`}>Leaderboard</NavLink>
           </nav>
           <div className="flex items-center">

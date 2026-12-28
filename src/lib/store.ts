@@ -2,8 +2,9 @@ import { useSyncExternalStore } from 'react'
 import { LEVELS, topics, type Level } from './data'
 
 /** s: selected option (-1 when cleared), c: checked, r: was right, t: time of the last change.
-    f: was right the first time, ft: when that was. These stay when the question is tried again or cleared. */
-export type Answer = { s: number; c: boolean; r: boolean; t: number; f?: boolean; ft?: number }
+    f: was right the first time, ft: when that was. These stay when the question is tried again or cleared.
+    p: was right the last time before this, pt: when that was. Only tries at least a day apart, for Analytics. */
+export type Answer = { s: number; c: boolean; r: boolean; t: number; f?: boolean; ft?: number; p?: boolean; pt?: number }
 type First = { f: boolean; ft: number }
 export type SetAnswers = Record<string, Answer>
 /** b: saved for later (false once removed), bt: time of that change. Kept apart from answers, so neither can overwrite the other. */
@@ -81,6 +82,13 @@ export function firstOf(a?: Answer): First | undefined {
   return a?.c ? { f: a.r, ft: a.t } : undefined
 }
 
+const DAY = 86_400_000
+/** The result to remember once this answer is replaced or cleared. A quick second try, just after reading the solution, is not remembered. */
+function previousOf(a?: Answer): { p?: boolean; pt?: number } {
+  const kept = typeof a?.p === 'boolean' && Number.isFinite(a.pt) ? { p: a.p, pt: a.pt } : {}
+  return a?.c && a.t - (kept.pt ?? firstOf(a)!.ft) >= DAY ? { p: a.r, pt: a.t } : kept
+}
+
 export function useProgress() {
   return useSyncExternalStore(
     (l) => {
@@ -94,7 +102,7 @@ export function useProgress() {
 /** Writes answers and, for signed-in students, queues them to be saved. */
 function change(topic: string, level: Level, changes: SetAnswers) {
   const key = setKey(topic, level)
-  const kept = Object.fromEntries(Object.entries(changes).map(([id, a]) => [id, { ...a, ...(firstOf(state.answers[key]?.[id]) ?? firstOf(a)) }]))
+  const kept = Object.fromEntries(Object.entries(changes).map(([id, a]) => [id, { ...a, ...(firstOf(state.answers[key]?.[id]) ?? firstOf(a)), ...previousOf(state.answers[key]?.[id]) }]))
   const next = { ...state, answers: { ...state.answers, [key]: { ...state.answers[key], ...kept } } }
   // A choice that has not been checked stays on this device, unless it replaces something already queued or saved.
   const ids = Object.keys(changes).filter((id) => {
@@ -111,9 +119,15 @@ export function setAnswer(topic: string, level: Level, id: string, answer: { s: 
 }
 
 // Cleared answers stay as "-1" markers, so another device does not bring the old ones back.
-export function clearSet(topic: string, level: Level) {
+export function clearAnswers(items: { topic: string; level: Level; id: string }[]) {
   const t = Date.now()
-  change(topic, level, Object.fromEntries(Object.keys(answersIn(state, topic, level)).map((id) => [id, { s: -1, c: false, r: false, t }])))
+  const sets = new Map<string, { topic: string; level: Level; changes: SetAnswers }>()
+  for (const { topic, level, id } of items) {
+    const key = setKey(topic, level)
+    if (!sets.has(key)) sets.set(key, { topic, level, changes: {} })
+    sets.get(key)!.changes[id] = { s: -1, c: false, r: false, t }
+  }
+  for (const { topic, level, changes } of sets.values()) change(topic, level, changes)
 }
 
 const NO_BOOKMARKS: SetBookmarks = {}
@@ -186,11 +200,14 @@ export function merge(uid: string, sets: Record<string, Record<string, unknown>>
       const mine = firstOf(local[id])
       const theirs = firstOf(a)
       const first = mine && theirs ? (mine.ft < theirs.ft ? mine : theirs) : (mine ?? theirs)
+      // Whichever device has the later one.
+      const before = (local[id]?.pt ?? 0) > (a.pt ?? 0) ? local[id] : a
+      const previous = typeof before.p === 'boolean' && Number.isFinite(before.pt) ? { p: before.p, pt: before.pt } : {}
       if (!local[id] || local[id].t < a.t) {
         local[id] = { s: a.s, c: a.c, r: a.r, t: a.t }
         if (dirty[key]) dirty[key] = dirty[key].filter((d) => d !== id)
       }
-      local[id] = { ...local[id], ...first }
+      local[id] = { ...local[id], ...first, ...previous }
       // The account has a later first result, or none, so send it ours.
       if (first && first.ft < (theirs?.ft ?? Infinity)) dirty[key] = [...new Set([...(dirty[key] ?? []), id])]
     }

@@ -4,9 +4,11 @@ import { LevelMark } from '../components/LevelMark'
 import { Pager } from '../components/Pager'
 import { ResultBar } from '../components/ProgressChart'
 import { QuestionCard } from '../components/QuestionCard'
+import { ResetAnswers } from '../components/ResetAnswers'
 import { InlineText } from '../components/RichText'
 import { LEVELS, LEVEL_NAME, countOf, loadQuestions, topics, type Level, type Question, type Topic } from '../lib/data'
-import { answersIn, bookmarksIn, clearSet, rememberPlace, setAnswer, setSaved, useProgress } from '../lib/store'
+import { answersIn, bookmarksIn, rememberPlace, setAnswer, setSaved, useProgress } from '../lib/store'
+import { useStudyTimer } from '../lib/time'
 import { NotFound } from './NotFound'
 
 const PAGE_SIZE = 20
@@ -23,9 +25,9 @@ export function Practice() {
 function PracticeSet({ topic, level }: { topic: Topic; level: Level }) {
   const [questions, setQuestions] = useState<Question[] | null>(null)
   const [failed, setFailed] = useState(false)
-  const [confirmClear, setConfirmClear] = useState(false)
   const [params, setParams] = useSearchParams()
   const progress = useProgress()
+  useStudyTimer('practice', topic.id, !!questions?.length)
   const bookmarks = bookmarksIn(progress, topic.id, level)
   const answers = Object.fromEntries(Object.entries(answersIn(progress, topic.id, level)).filter(([, a]) => a.s >= 0)) // Leaves out cleared answers.
 
@@ -70,6 +72,11 @@ function PracticeSet({ topic, level }: { topic: Topic; level: Level }) {
   }
 
   const checked = numbered.filter(({ q }) => answers[q.id]?.c)
+  const known = new Map((questions ?? []).map((q) => [q.id, q]))
+  // Without a filter this also covers answers to questions that no longer exist.
+  const answered = Object.keys(answers)
+    .filter((id) => !detail || known.get(id)?.detail === detail)
+    .map((id) => ({ topic: topic.id, level, id, wrong: answers[id].c && answers[id].s !== known.get(id)?.answer }))
   const correct = checked.filter(({ q }) => answers[q.id].s === q.answer).length
 
   return (
@@ -129,20 +136,6 @@ function PracticeSet({ topic, level }: { topic: Topic; level: Level }) {
                 )
               })}
             </nav>
-
-            {Object.keys(answers).length > 0 && (
-              <div className="mt-3">
-                {confirmClear ? (
-                  <div className="text-sm">
-                    <p>Clear all your {LEVEL_NAME[level].toLowerCase()} answers for this topic?</p>
-                    <button type="button" onClick={() => { clearSet(topic.id, level); setConfirmClear(false) }} className="min-h-11 pr-4 font-semibold text-wrong hover:underline">Clear answers</button>
-                    <button type="button" autoFocus onClick={() => setConfirmClear(false)} className="min-h-11 font-semibold text-brand hover:underline">Keep them</button>
-                  </div>
-                ) : (
-                  <button type="button" onClick={() => setConfirmClear(true)} className="min-h-11 text-sm font-semibold text-brand hover:underline">Start this level again</button>
-                )}
-              </div>
-            )}
           </aside>
 
           <div className="mt-6 min-w-0 lg:mt-0">
@@ -159,6 +152,7 @@ function PracticeSet({ topic, level }: { topic: Topic; level: Level }) {
                   </select>
                 </label>
               )}
+              <ResetAnswers answered={answered} from={`${detail || topic.name}, ${LEVEL_NAME[level]}`} onReset={() => go({ page: 1 })} />
             </div>
             {questions.some((q) => q.sample) && (
               <p className="mb-4 rounded-md bg-brand-soft px-4 py-2 text-sm">These are sample questions for testing the site.</p>
