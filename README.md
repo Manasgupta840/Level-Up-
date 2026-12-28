@@ -71,5 +71,8 @@ Build command `npm run build`, output folder `dist`.
 
 - `src/lib/store.ts`: answers and saved questions in the browser. Works without an account.
 - `src/lib/study.ts`: notes and read marks in the browser.
+- `src/lib/time.ts`: study time and the daily goal in the browser.
+- `src/lib/insights.ts`: gathers the results that Analytics and Home use.
+- `src/lib/analytics.ts`: the formulas behind the Analytics page, explained in `docs/design.md`.
 - `src/lib/cloud.ts`: sign-in and syncing. Downloaded only when needed.
-- `firestore.rules`: lets each student reach only their own progress and notes, and change only their own leaderboard entry. Publish it in Firebase after every change.
+- `firestore.rules`: lets each student reach only their own progress, notes and study time, and change only their own leaderboard entry. Publish it in Firebase after every change.

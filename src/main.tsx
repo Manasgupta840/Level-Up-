@@ -7,6 +7,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 import { AccountProvider } from './lib/account'
 import { Layout } from './components/Layout'
 import { Account } from './pages/Account'
+import { Analytics } from './pages/Analytics'
 import { Home } from './pages/Home'
 import { Leaderboard } from './pages/Leaderboard'
 import { MockPaper } from './pages/MockPaper'
@@ -45,6 +46,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="mock-test/:mockId" element={<MockPaper />} />
           <Route path="saved" element={<Saved />} />
           <Route path="progress" element={<Progress />} />
+          <Route path="analytics" element={<Analytics />} />
           <Route path="leaderboard" element={<Leaderboard />} />
           <Route path="account" element={<Account />} />
           <Route path="privacy" element={<Privacy />} />

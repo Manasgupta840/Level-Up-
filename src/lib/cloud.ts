@@ -6,7 +6,7 @@ import {
   reauthenticateWithPopup, signInWithPopup, signOut as authSignOut, type User,
 } from 'firebase/auth'
 import {
-  FieldPath, Timestamp, collection, connectFirestoreEmulator, deleteField, doc, getDoc, getDocs, getFirestore, query,
+  FieldPath, Timestamp, collection, connectFirestoreEmulator, deleteDoc, deleteField, doc, getDoc, getDocs, getFirestore, increment, query,
   serverTimestamp, setDoc, updateDoc, where, writeBatch,
 } from 'firebase/firestore/lite'
 import { claimBoard, forgetBoard, getBoard, nameProblem, scoreOf, setMembership, signatureOf, tidyName, type Entries } from './board'
@@ -15,6 +15,7 @@ import { firebaseConfig, useEmulator } from './firebaseConfig'
 import { claimMocks, forgetMocks } from './mocks'
 import { claim, forgetProgress, getState, hasUnsaved, markSaved, merge, onAnswerChange, type SetAnswers, type SetBookmarks } from './store'
 import { claimStudy, forgetStudy, getStudy, hasUnsavedStudy, markStudySaved, mergeStudy, onStudyChange, type Entry } from './study'
+import { PARTS, claimTime, flushTimer, forgetTime, getTime, markTimeSent, mergeTime, onGoalChange, unsentSeconds } from './time'
 
 if (!firebaseConfig) throw new Error('Firebase is not set up')
 const app = initializeApp(firebaseConfig)
@@ -34,6 +35,7 @@ const OVERLAP = 60_000 // Re-reads the last minute, in case two devices saved to
 
 const progressOf = (uid: string) => collection(db, 'users', uid, 'progress')
 const notesOf = (uid: string) => collection(db, 'users', uid, 'notes')
+const timeOf = (uid: string) => doc(db, 'users', uid, 'time', 'total')
 const docId = (key: string) => key.replace('/', '__')
 const keyOf = (id: string) => id.replace('__', '/')
 
@@ -108,6 +110,30 @@ async function pushStudy(uid: string) {
   }
   await batch.commit()
   markStudySaved(uid, sent)
+}
+
+/* Study time and the daily goal: one document per student. */
+
+const TIME_GAP = 120 // Seconds of new study time worth a save while practising.
+const TIME_LEAVING = 30 // And when the student leaves the page.
+
+/** Fetches and sends study time. A problem here never affects saving answers. */
+async function syncTime(uid: string, withPull: boolean, least: number) {
+  // One tab at a time, because sending the same seconds twice would count them twice.
+  const alone = (run: () => Promise<void>) => (navigator.locks ? navigator.locks.request('levelup:time', run) : run())
+  try {
+    await alone(async () => {
+      if (auth.currentUser?.uid !== uid) return
+      if (withPull) mergeTime(uid, (await getDoc(timeOf(uid))).data() ?? {})
+      const { owner, pending, goal, goalAt, goalDirty } = getTime()
+      if (owner !== uid || !(goalDirty || (unsentSeconds() > 0 && unsentSeconds() >= least))) return
+      const added = PARTS.filter((part) => Object.keys(pending[part]).length).map((part) => [part, Object.fromEntries(Object.entries(pending[part]).map(([k, n]) => [k, increment(n)]))])
+      await setDoc(timeOf(uid), { ...Object.fromEntries(added), ...(goalDirty && { goal, goalAt }), updatedAt: serverTimestamp() }, { merge: true })
+      markTimeSent(uid, pending, goalAt)
+    })
+  } catch (e) {
+    console.warn('Study time was not saved to the account.', e)
+  }
 }
 
 /* The leaderboard: one shared document per exam, so opening it costs one read however many students joined. */
@@ -201,6 +227,7 @@ function sync(withPull: boolean, gap = BOARD_GAP): Promise<boolean> {
       report(anyUnsaved() ? 'saving' : 'saved')
       retryDelay = 3000
       await pushScore(uid, gap, withPull)
+      await syncTime(uid, withPull, gap === BOARD_GAP ? TIME_GAP : TIME_LEAVING)
       return true
     } catch (e) {
       console.warn('Progress could not be saved to the account. It will be retried.', e)
@@ -236,17 +263,20 @@ export function start(listener: Listener) {
         claimMocks(user.uid)
         claimStudy(user.uid)
         claimBoard(user.uid)
+        claimTime(user.uid)
       }
       listener.user(user)
       if (user) pullNow()
     }),
     onAnswerChange(saveSoon),
     onStudyChange(saveSoon),
+    onGoalChange(saveSoon),
   ]
   const visibility = () => {
     if (document.visibilityState === 'hidden') {
+      flushTimer()
       const { name, sent } = getBoard()
-      if (anyUnsaved() || (name && auth.currentUser && sent !== signatureOf(scoreOf(getState())))) void sync(false, LEAVING_GAP)
+      if (anyUnsaved() || (auth.currentUser && unsentSeconds() >= TIME_LEAVING) || (name && auth.currentUser && sent !== signatureOf(scoreOf(getState())))) void sync(false, LEAVING_GAP)
     } else if (Date.now() - lastPull > 5 * 60_000) pullNow()
   }
   document.addEventListener('visibilitychange', visibility)
@@ -270,13 +300,18 @@ export async function signOut(force = false) {
   if (!force && anyUnsaved() && (!(await sync(false)) || anyUnsaved())) return false
   const uid = auth.currentUser?.uid
   await queue
-  if (uid && !force) await pushScore(uid, 0)
+  if (uid && !force) {
+    await pushScore(uid, 0)
+    flushTimer()
+    await syncTime(uid, false, 1)
+  }
   clearTimeout(boardTimer)
   await authSignOut(auth)
   // The next person on this device must not inherit this progress.
   forgetProgress()
   forgetStudy()
   forgetBoard()
+  forgetTime()
   pulled = ''
   return true
 }
@@ -294,6 +329,12 @@ export async function deleteAccount() {
     // Refused only while the project has no leaderboard rules, and then there is no entry to remove.
     if (codeOf(e) !== 'permission-denied') throw e
   }
+  try {
+    await deleteDoc(timeOf(user.uid))
+  } catch (e) {
+    // The same, while the project has no rules for study time.
+    if (codeOf(e) !== 'permission-denied') throw e
+  }
   const snaps = await Promise.all([getDocs(progressOf(user.uid)), getDocs(notesOf(user.uid))])
   const batch = writeBatch(db)
   for (const snap of snaps) snap.forEach((d) => batch.delete(d.ref))
@@ -303,5 +344,6 @@ export async function deleteAccount() {
   forgetProgress()
   forgetStudy()
   forgetBoard()
+  forgetTime()
   pulled = ''
 }

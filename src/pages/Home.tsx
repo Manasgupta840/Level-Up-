@@ -3,10 +3,12 @@ import { Link } from 'react-router'
 import { LevelMark } from '../components/LevelMark'
 import { TopicLink } from '../components/TopicLink'
 import { LEVELS, LEVEL_NAME, countOf, exam, mock, paper, topicCount, topics, totalMarks, type Level } from '../lib/data'
+import { useInsights } from '../lib/insights'
 import { resultsIn, useProgress } from '../lib/store'
 
 export function Home() {
   const progress = useProgress()
+  const due = useInsights().report.due.length
   useEffect(() => {
     document.title = `Level Up: ${exam} IT practice`
   }, [])
@@ -35,6 +37,12 @@ export function Home() {
           </Link>
         )}
       </div>
+
+      {due > 0 && (
+        <p className="mt-6 rounded-md bg-brand-soft px-4 py-3">
+          {due === 1 ? '1 sub-topic needs' : `${due} sub-topics need`} revision. <Link to="/analytics#due" className="font-semibold text-brand underline">See what to revise</Link>
+        </p>
+      )}
 
       <section aria-labelledby="paper" className="mt-10">
         <h2 id="paper" className="font-semibold">{paper}</h2>

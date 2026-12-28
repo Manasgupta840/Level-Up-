@@ -3,11 +3,13 @@ import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-r
 import { LevelMark } from '../components/LevelMark'
 import { Pager } from '../components/Pager'
 import { QuestionCard } from '../components/QuestionCard'
+import { ResetAnswers } from '../components/ResetAnswers'
 import { InlineText, RichText } from '../components/RichText'
 import { useAccount } from '../lib/account'
 import { LEVELS, LEVEL_NAME, loadArticle, loadQuestions, minutesOf, questionIds, topics, type Detail, type Level, type Question, type Topic } from '../lib/data'
 import { answersIn, bookmarksIn, setAnswer, setSaved, useProgress } from '../lib/store'
 import { NOTE_LIMIT, setNote, setRead, studyKey, useKept, useStudy } from '../lib/study'
+import { useStudyTimer } from '../lib/time'
 import { NotFound } from './NotFound'
 
 const PAGE_SIZE = 20
@@ -96,6 +98,7 @@ function ArticlePart({ topic, detail, total }: { topic: Topic; detail: Detail; t
 
   // The notes sit below the article on phones, so their place is only known once it has loaded.
   const ready = text !== null
+  useStudyTimer('read', key, !!text)
   useEffect(() => {
     if (ready && hash === '#notes') document.getElementById('notes')?.scrollIntoView({ behavior: 'instant' })
   }, [ready, hash])
@@ -132,6 +135,7 @@ function PracticePart({ topic, detail }: { topic: Topic; detail: Detail }) {
   const [page, setPage] = useState(1)
   const top = useRef<HTMLParagraphElement>(null)
   const progress = useProgress()
+  useStudyTimer('practice', topic.id, !!questions?.length)
 
   useEffect(() => {
     let live = true
@@ -156,6 +160,10 @@ function PracticePart({ topic, detail }: { topic: Topic; detail: Detail }) {
   }
   const checked = questions.filter(({ q, level }) => answerOf(q.id, level)?.c)
   const correct = checked.filter(({ q, level }) => answerOf(q.id, level)?.s === q.answer).length
+  const answered = questions.flatMap(({ q, level }) => {
+    const a = answerOf(q.id, level)
+    return a ? [{ topic: topic.id, level, id: q.id, wrong: a.c && a.s !== q.answer }] : []
+  })
   const pages = Math.ceil(questions.length / PAGE_SIZE)
   const first = (page - 1) * PAGE_SIZE
   const go = (p: number) => {
@@ -166,9 +174,12 @@ function PracticePart({ topic, detail }: { topic: Topic; detail: Detail }) {
 
   return (
     <>
-      <p ref={top} tabIndex={-1} className="mb-4 scroll-mt-4 text-muted tabular-nums outline-none">
-        {checked.length} of {questions.length} checked, {correct} correct. Easy questions come first.
-      </p>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <p ref={top} tabIndex={-1} className="scroll-mt-4 text-muted tabular-nums outline-none">
+          {checked.length} of {questions.length} checked, {correct} correct. Easy questions come first.
+        </p>
+        <ResetAnswers answered={answered} from={detail.name} onReset={() => setPage(1)} />
+      </div>
       {topic.note && (
         <details className="mb-4 rounded-md border border-line bg-surface px-4">
           <summary className="min-h-11 cursor-pointer content-center font-semibold">{topic.noteTitle ?? 'About these questions'}</summary>
