@@ -16,12 +16,15 @@ export type Mock = {
   penalty: number
   cutoff: number
   items: Item[]
+  /** The only topic in the paper. Missing for full papers. */
+  topic?: string
   /** The account it belongs to. Missing for guests. */
   owner?: string
 }
 
 const KEY = 'levelup:mocks'
-const KEEP = 30
+/** Full papers and topic papers are kept separately, so short ones never push out full ones. */
+export const KEEP = 30
 const listeners = new Set<() => void>()
 let mocks = read()
 
@@ -80,12 +83,16 @@ const ready = topics.filter((t) => topicCount(t.id) >= pattern.minimumBank)
 const shares = shareOut(pattern.questions, ready.map((t) => ({ id: t.id, weightage: t.weightage, available: topicCount(t.id) })))
 export const included = ready.map((topic) => ({ topic, questions: shares[topic.id] }))
 export const waiting = topics.filter((t) => !ready.includes(t))
+/** Topics with enough questions for a paper of their own. */
+export const topicPapers = ready
 export const paperSize = included.reduce((n, t) => n + t.questions, 0)
 
-export async function createMock(): Promise<Mock> {
+/** A full paper, or a shorter one on a single topic. */
+export async function createMock(topic?: string): Promise<Mock> {
+  const plan = topic ? pattern.topic : pattern
   const keys = new Map<string, number>()
   const banks: Bank[] = await Promise.all(
-    ready.map(async (t) => {
+    ready.filter((t) => !topic || t.id === topic).map(async (t) => {
       const lists = await Promise.all(LEVELS.map((l) => (countOf(t.id, l) ? loadQuestions(t.id, l) : [])))
       lists.flat().forEach((q) => keys.set(q.id, q.answer))
       return { id: t.id, weightage: t.weightage, questions: Object.fromEntries(LEVELS.map((l, i) => [l, lists[i]])) as Record<Level, Question[]> }
@@ -99,16 +106,17 @@ export async function createMock(): Promise<Mock> {
   const mock: Mock = {
     id: started.toString(36),
     started,
-    ends: started + pattern.minutes * 60_000,
+    ends: started + plan.minutes * 60_000,
     marks: pattern.marks,
     penalty: pattern.penalty,
     cutoff: pattern.cutoff,
-    items: buildPaper(pattern.questions, pattern.mix, banks, used).map((q) => ({ ...q, key: keys.get(q.id)! })),
+    items: buildPaper(plan.questions, plan.mix, banks, used).map((q) => ({ ...q, key: keys.get(q.id)! })),
+    ...(topic && { topic }),
     ...(owner && { owner }),
   }
   // Only one paper runs at a time, so an unfinished one is submitted as it stands.
   const others = mocks.map((m) => (m.owner === owner && !isOver(m) ? { ...m, submitted: started } : m))
-  const mine = [mock, ...others.filter((m) => m.owner === owner)].slice(0, KEEP)
+  const mine = [mock, ...others.filter((m) => m.owner === owner && !m.topic === !topic).slice(0, KEEP - 1), ...others.filter((m) => m.owner === owner && !m.topic !== !topic)].sort((a, b) => b.started - a.started)
   update([...mine, ...others.filter((m) => m.owner !== owner)])
   return mock
 }

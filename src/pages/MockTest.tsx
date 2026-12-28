@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { LevelMark } from '../components/LevelMark'
-import { LEVELS, LEVEL_NAME, exam, mock as pattern, paper } from '../lib/data'
+import { LEVELS, LEVEL_NAME, exam, mock as pattern, paper, topics } from '../lib/data'
 import { duration, marksText } from '../lib/format'
-import { createMock, included, isOver, paperSize, scoreOf, timeUsed, useMocks, waiting } from '../lib/mocks'
+import { KEEP, createMock, included, isOver, paperSize, scoreOf, timeUsed, topicPapers, useMocks, waiting } from '../lib/mocks'
 
 const primary = 'flex min-h-11 items-center rounded-md bg-brand px-5 font-semibold text-on-brand hover:opacity-90 disabled:opacity-60'
 const listed = (names: string[]) => new Intl.ListFormat('en', { type: 'conjunction' }).format(names)
@@ -12,16 +12,18 @@ export function MockTest() {
   const mocks = useMocks()
   const navigate = useNavigate()
   const [status, setStatus] = useState<'idle' | 'making' | 'failed'>('idle')
+  const [topic, setTopic] = useState(topicPapers[0]?.id ?? '')
   useEffect(() => {
     document.title = 'Mock test | Level Up'
   }, [])
 
   const running = mocks.find((m) => !isOver(m))
   const past = mocks.filter(isOver)
-  const start = async () => {
+  const nameOf = (id?: string) => topics.find((t) => t.id === id)?.name
+  const start = async (topic?: string) => {
     setStatus('making')
     try {
-      const { id } = await createMock()
+      const { id } = await createMock(topic)
       navigate(`/mock-test/${id}`)
     } catch {
       setStatus('failed')
@@ -55,21 +57,34 @@ export function MockTest() {
           <li>You can move between questions, change answers and mark questions for review. Solutions appear after you submit.</li>
         </ul>
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          {running && <Link to={`/mock-test/${running.id}`} className={primary}>Continue your paper</Link>}
+          {running && <Link to={`/mock-test/${running.id}`} className={primary}>Continue your {running.topic ? 'topic paper' : 'paper'}</Link>}
           <button
             type="button"
             disabled={status === 'making'}
-            onClick={start}
+            onClick={() => start()}
             className={running ? 'min-h-11 rounded-md px-3 font-semibold text-brand hover:bg-brand-soft' : primary}
           >
-            {status === 'making' ? 'Making your paper…' : running ? 'Submit it and start a new paper' : 'Start a new paper'}
+            {status === 'making' ? 'Making your paper…' : running ? 'Submit it and start a new full paper' : 'Start a full paper'}
           </button>
         </div>
         {status === 'failed' && <p role="alert" className="mt-3 text-wrong">The paper could not be made. Check your internet connection and try again.</p>}
       </section>
 
+      <section aria-labelledby="one-topic" className="mt-4 rounded-lg border border-line bg-surface p-5 sm:p-6">
+        <h2 id="one-topic" className="text-xl font-bold">Test one topic</h2>
+        <p className="mt-1 text-muted">{pattern.topic.questions} questions in {pattern.topic.minutes} minutes, at the same speed and with the same marking as the full paper. The {pattern.cutoff * 100}% cut-off here is only a guide.</p>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <select aria-label="Topic" value={topic} onChange={(e) => setTopic(e.target.value)} className="min-h-11 max-w-full min-w-0 rounded-md border border-control bg-surface px-3">
+            {topicPapers.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+          </select>
+          <button type="button" disabled={status === 'making'} onClick={() => start(topic)} className="min-h-11 rounded-md border border-control px-5 font-semibold hover:border-brand hover:bg-brand-soft disabled:opacity-60">
+            {running ? 'Submit your open paper and start this' : 'Start topic paper'}
+          </button>
+        </div>
+      </section>
+
       <section aria-labelledby="inside" className="mt-8">
-        <h2 id="inside" className="text-xl font-bold">What is in each paper</h2>
+        <h2 id="inside" className="text-xl font-bold">What is in a full paper</h2>
         <div className="mt-3 grid gap-x-10 gap-y-5 sm:grid-cols-2">
           <ul className="divide-y divide-line border-y border-line">
             {included.map(({ topic, questions }) => (
@@ -100,7 +115,8 @@ export function MockTest() {
                   <li key={m.id}>
                     <Link to={`/mock-test/${m.id}`} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3 hover:bg-brand-soft sm:px-6">
                       <span>
-                        <span className="block font-semibold">{new Date(m.started).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</span>
+                        <span className="block font-semibold">{nameOf(m.topic) ?? 'Full paper'}</span>
+                        <span className="block text-sm text-muted">{new Date(m.started).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</span>
                         <span className="text-sm text-muted tabular-nums">{r.correct} correct, {r.wrong} wrong, {r.blank} blank, {duration(timeUsed(m))}</span>
                       </span>
                       <span className="text-right">
@@ -112,7 +128,7 @@ export function MockTest() {
                 )
               })}
             </ul>
-            <p className="mt-2 text-sm text-muted">Mock papers are saved only in this browser. The latest 30 are kept.</p>
+            <p className="mt-2 text-sm text-muted">Mock papers are saved only in this browser. The latest {KEEP} full papers and {KEEP} topic papers are kept.</p>
           </>
         ) : (
           <p className="mt-1 text-muted">Your scores and solutions will be listed here after your first paper.</p>
