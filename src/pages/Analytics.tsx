@@ -4,7 +4,7 @@ import { CONDITIONS, Card, Columns, ConditionMark, RangeBar, ticksFor } from '..
 import { useAccount } from '../lib/account'
 import { RULES, analyse, streakOf, weeksOf, type Condition, type DetailResult, type Evidence } from '../lib/analytics'
 import { dayOf } from '../lib/board'
-import { LEVELS, LEVEL_NAME, exam, minutesOf, mock as pattern, topics } from '../lib/data'
+import { LEVELS, LEVEL_NAME, exam, minutesOf, mock as pattern, options, topics } from '../lib/data'
 import { accountsEnabled } from '../lib/firebaseConfig'
 import { duration, marksText } from '../lib/format'
 import { names, useInsights } from '../lib/insights'
@@ -232,7 +232,7 @@ function Due({ items, today }: { items: DetailResult[]; today: number }) {
 function Strength({ report }: { report: Report }) {
   const rows = topics.map((topic, i) => ({ topic, r: report.topics[i] })).sort((a, b) => b.topic.weightage - a.topic.weightage)
   return (
-    <Card id="strength" title="Topic strength" note="Your estimated chance of getting a medium question right. The lighter band is the likely range, and it gets narrower as you answer more. Guessing alone gives 20%.">
+    <Card id="strength" title="Topic strength" note={`Your estimated chance of getting a medium question right. The lighter band is the likely range, and it gets narrower as you answer more. Guessing alone gives ${Math.round(100 / options)}%.`}>
       <ul className={`${box} space-y-4`}>
         {rows.map(({ topic, r }) => (
           <li key={topic.id} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1.5 sm:grid-cols-[15rem_1fr_9rem]">
@@ -395,6 +395,10 @@ function Time({ today, totals, practice, read }: { today: number; totals: Totals
   )
 }
 
+/** What a blind guess is worth on average, as a share of a question's marks. */
+const guessWorth = 1 / options - (1 - 1 / options) * pattern.penalty
+const guessingAdvice = `A blind guess between ${options} options ${Math.abs(guessWorth) < 1e-9 ? 'gains nothing' : guessWorth > 0 ? 'gains a little' : 'loses marks'} over time. If you can rule out even one option, guessing is ${guessWorth > 0 ? 'clearly ' : ''}worth it.`
+
 function Mocks({ mocks }: { mocks: Mock[] }) {
   if (!mocks.length)
     return (
@@ -425,7 +429,7 @@ function Mocks({ mocks }: { mocks: Mock[] }) {
         />
         <p className="mt-2 border-t border-line pt-4">
           Wrong answers cost you <strong>{marksText(Math.round(lost * 10) / 10)} marks</strong> a paper on average.
-          <span className="text-muted"> A blind guess between 5 options gains nothing over time. If you can rule out even one option, guessing is worth it.</span>
+          <span className="text-muted"> {guessingAdvice}</span>
         </p>
       </div>
     </Card>
@@ -439,7 +443,7 @@ function Method() {
       <div className="max-w-[70ch] space-y-3 pb-5">
         <p>These are estimates to guide your study, not promises about your result.</p>
         <p><strong>Which answers count.</strong> Your first attempt at each question, and later attempts at least a day apart. Trying again straight after reading the solution does not count. Answers in mock tests count too.</p>
-        <p><strong>Strength.</strong> A right answer on a hard question counts for more than one on an easy question, and the 1 in 5 chance of guessing is taken into account. With few answers, a sub-topic is judged partly by the rest of its topic. This method is called item response theory.</p>
+        <p><strong>Strength.</strong> A right answer on a hard question counts for more than one on an easy question, and the 1 in {options} chance of guessing is taken into account. With few answers, a sub-topic is judged partly by the rest of its topic. This method is called item response theory.</p>
         <p><strong>Exam score.</strong> Your chance in each topic, multiplied by its number of questions in the paper, with marks taken off for wrong answers. The range includes luck on the day.</p>
         <p><strong>Revision.</strong> Memory fades with time, and lasts longer after each separate day of successful practice. We use the forgetting curve from FSRS, a method made for flashcards. A sub-topic you know is due when you would remember less than {percent(RULES.recallBelow)}. A weak one comes back {RULES.retryAfter} days after you last practised it.</p>
         <p><strong>Marks to gain.</strong> How much your estimated score would rise if you became strong in that sub-topic.</p>

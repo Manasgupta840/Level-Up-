@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { useAccount } from '../lib/account'
+import { body, exam } from '../lib/data'
 import { accountsEnabled } from '../lib/firebaseConfig'
 
-function ThemeToggle() {
+export function ThemeToggle() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme ?? 'light')
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -84,13 +85,20 @@ export function Layout() {
             <AccountLink />
           </div>
         </div>
+        <div className="border-t border-line">
+          <p className="mx-auto flex max-w-6xl items-center gap-x-3 px-4 text-sm sm:px-6">
+            <span className="font-semibold">{exam}</span>
+            {/* A normal link, because each exam loads as its own site. */}
+            <a href="/" className="inline-flex min-h-11 items-center font-medium text-brand underline">Change exam</a>
+          </p>
+        </div>
       </header>
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 outline-none sm:px-6 sm:py-10">
         <Outlet />
       </main>
       <footer className="border-t border-line">
         <p className="mx-auto max-w-6xl px-4 py-5 text-sm text-muted sm:px-6">
-          {user ? 'Your answers, saved questions and notes are kept in your account.' : 'Your answers, saved questions and notes are kept only in this browser.'} <Link to="/privacy" className="underline">Privacy</Link>. Level Up is an independent practice site and is not affiliated with SEBI.
+          {user ? 'Your answers, saved questions and notes are kept in your account.' : 'Your answers, saved questions and notes are kept only in this browser.'} <Link to="/privacy" className="underline">Privacy</Link>. Level Up is an independent practice site and is not affiliated with {body}.
         </p>
       </footer>
     </div>

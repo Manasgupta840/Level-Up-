@@ -1,9 +1,11 @@
 /* Study time and the daily goal. Kept apart from answers and notes, so none can overwrite another. */
 import { useEffect, useSyncExternalStore } from 'react'
 import { dayOf } from './board'
+import { examId, isFirstExam, topics } from './data'
 
 export type Kind = 'read' | 'practice'
-/** Seconds. read: by "topic/sub-topic", practice: by topic, and both again by day (see dayOf). */
+/** Seconds. read: by "topic/sub-topic", practice: by topic, and both again by day (see dayOf).
+    Days belong to an exam: "20815" for the first one, "ib-acio/20815" for others. */
 export type Totals = Record<Kind | 'readDays' | 'practiceDays', Record<string, number>>
 type State = {
   /** What the account had when last fetched, plus what this device sent since. Empty for guests. */
@@ -79,7 +81,21 @@ export const useTime = () =>
     },
     () => state,
   )
-export const totalsOf = (s: State) => add(s.synced, s.pending)
+
+const DAY_PREFIX = isFirstExam ? '' : `${examId}/`
+/** Time spent on this exam, with plain days. */
+export function totalsOf(s: State): Totals {
+  const all = add(s.synced, s.pending)
+  const mine = noTime()
+  for (const part of ['read', 'practice'] as const)
+    for (const [k, n] of Object.entries(all[part])) if (topics.some((t) => t.id === k.split('/')[0])) mine[part][k] = n
+  for (const part of ['readDays', 'practiceDays'] as const)
+    for (const [k, n] of Object.entries(all[part])) {
+      const day = k.startsWith(DAY_PREFIX) ? k.slice(DAY_PREFIX.length) : ''
+      if (/^\d+$/.test(day)) mine[part][day] = n
+    }
+  return mine
+}
 
 export function setGoal(goal: number) {
   update((s) => ({ ...s, goal, goalAt: Date.now(), goalDirty: !!s.owner }))
@@ -107,7 +123,7 @@ export function useStudyTimer(kind: Kind, key: string, on = true) {
       const seconds = Math.floor(ms / 1000)
       if (!seconds) return
       ms -= seconds * 1000
-      const day = String(dayOf(Date.now()))
+      const day = DAY_PREFIX + dayOf(Date.now())
       const spent: Totals = { ...noTime(), [kind]: { [key]: seconds }, [`${kind}Days`]: { [day]: seconds } }
       update((s) => ({ ...s, pending: add(s.pending, spent) }))
     }

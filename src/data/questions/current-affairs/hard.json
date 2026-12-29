@@ -1,0 +1,422 @@
+[
+  {
+    "id": "current-affairs-hard-001",
+    "detail": "National events",
+    "question": "The Ganges Water Sharing Treaty expired in December 2026 without being renewed. For how many years had it been in force?",
+    "options": [
+      {
+        "text": "25 years"
+      },
+      {
+        "text": "30 years"
+      },
+      {
+        "text": "20 years"
+      },
+      {
+        "text": "50 years"
+      }
+    ],
+    "answer": 1,
+    "solution": "India and Bangladesh signed it in December 1996 for 30 years. It covers the sharing of water at the Farakka Barrage in the dry season."
+  },
+  {
+    "id": "current-affairs-hard-002",
+    "detail": "National events",
+    "question": "Which of these is new in the census that began in 2026, compared with every earlier census of independent India?",
+    "options": [
+      {
+        "text": "Counting religions"
+      },
+      {
+        "text": "Counting all castes"
+      },
+      {
+        "text": "Counting languages"
+      },
+      {
+        "text": "Counting literacy"
+      }
+    ],
+    "answer": 1,
+    "solution": "A full caste count was last done in 1931. Later censuses counted only Scheduled Castes and Scheduled Tribes. This census also allows people to fill in their details online."
+  },
+  {
+    "id": "current-affairs-hard-003",
+    "detail": "International events and summits",
+    "question": "In November 2026, the International Court of Justice gave its finding in a genocide case about the Rohingya. Which country had brought the case against Myanmar?",
+    "options": [
+      {
+        "text": "Malaysia"
+      },
+      {
+        "text": "Bangladesh"
+      },
+      {
+        "text": "Indonesia"
+      },
+      {
+        "text": "The Gambia"
+      }
+    ],
+    "answer": 3,
+    "solution": "The Gambia filed the case in 2019 under the Genocide Convention. The court found that Myanmar had committed genocide."
+  },
+  {
+    "id": "current-affairs-hard-004",
+    "detail": "International events and summits",
+    "question": "What new name did the island country of Nauru take in July 2026?",
+    "options": [
+      {
+        "text": "Tuvalu"
+      },
+      {
+        "text": "Naoero"
+      },
+      {
+        "text": "Kiribati"
+      },
+      {
+        "text": "Aotearoa"
+      }
+    ],
+    "answer": 1,
+    "solution": "Naoero is the country’s name in its own language. The change was made on 30 July 2026."
+  },
+  {
+    "id": "current-affairs-hard-005",
+    "detail": "Economy and business",
+    "question": "The Budget presented in February 2026 lowered the rate of Minimum Alternate Tax from",
+    "options": [
+      {
+        "text": "15% to 14%"
+      },
+      {
+        "text": "15% to 12%"
+      },
+      {
+        "text": "18.5% to 18%"
+      },
+      {
+        "text": "18% to 15%"
+      }
+    ],
+    "answer": 0,
+    "solution": "The same proposal ended the build-up of new MAT credit from 1 April 2026."
+  },
+  {
+    "id": "current-affairs-hard-006",
+    "detail": "Economy and business",
+    "question": "In the Budget of February 2026, foreign companies that provide global cloud services using data centres in India were given a tax holiday until",
+    "options": [
+      {
+        "text": "2030"
+      },
+      {
+        "text": "2040"
+      },
+      {
+        "text": "2035"
+      },
+      {
+        "text": "2047"
+      }
+    ],
+    "answer": 3,
+    "solution": "2047 is the hundredth year of independence, the target year of Viksit Bharat."
+  },
+  {
+    "id": "current-affairs-hard-007",
+    "detail": "Defence and internal security",
+    "question": "PRAGATI, the new multinational army exercise that India hosted in May 2026, took place in which state?",
+    "options": [
+      {
+        "text": "Rajasthan"
+      },
+      {
+        "text": "Assam"
+      },
+      {
+        "text": "Meghalaya"
+      },
+      {
+        "text": "Uttarakhand"
+      }
+    ],
+    "answer": 2,
+    "solution": "The first edition was held at Umroi from 20 to 30 May 2026, with twelve friendly countries."
+  },
+  {
+    "id": "current-affairs-hard-008",
+    "detail": "Defence and internal security",
+    "question": "The Lamitiye exercise of March 2026 was, for the first time, a tri-service exercise. India holds it with",
+    "options": [
+      {
+        "text": "Seychelles"
+      },
+      {
+        "text": "Mauritius"
+      },
+      {
+        "text": "Sri Lanka"
+      },
+      {
+        "text": "Maldives"
+      }
+    ],
+    "answer": 0,
+    "solution": "Lamitiye means “friendship” in Creole. The army, navy and air force all took part in 2026."
+  },
+  {
+    "id": "current-affairs-hard-009",
+    "detail": "Science, technology and space",
+    "question": "What is special about EOS-05, launched by GSLV-F17 in September 2026?",
+    "options": [
+      {
+        "text": "India’s first imaging satellite in geosynchronous orbit"
+      },
+      {
+        "text": "India’s first satellite to study the Sun"
+      },
+      {
+        "text": "India’s first satellite built by students"
+      },
+      {
+        "text": "India’s first satellite to orbit the Moon"
+      }
+    ],
+    "answer": 0,
+    "solution": "A satellite in geosynchronous orbit stays over the same region, so it can take pictures of it again and again."
+  },
+  {
+    "id": "current-affairs-hard-010",
+    "detail": "Science, technology and space",
+    "question": "Which rocket launched the navigation satellite NVS-03 on 30 October 2026?",
+    "options": [
+      {
+        "text": "GSLV-F17"
+      },
+      {
+        "text": "LVM3-M6"
+      },
+      {
+        "text": "GSLV-F18"
+      },
+      {
+        "text": "PSLV-C62"
+      }
+    ],
+    "answer": 2,
+    "solution": "NVS-03 became operational on 3 December 2026. GSLV-F17 had carried EOS-05 in September."
+  },
+  {
+    "id": "current-affairs-hard-011",
+    "detail": "Sports",
+    "question": "How many gold medals did India win at the Asian Games of 2026?",
+    "options": [
+      {
+        "text": "37"
+      },
+      {
+        "text": "28"
+      },
+      {
+        "text": "13"
+      },
+      {
+        "text": "21"
+      }
+    ],
+    "answer": 3,
+    "solution": "India won 85 medals: 21 gold, 27 silver and 37 bronze. 13 is its gold count from the 2026 Commonwealth Games."
+  },
+  {
+    "id": "current-affairs-hard-012",
+    "detail": "Sports",
+    "question": "In 2026, Ahmedabad was chosen to host the World Championships of 2029 in which sport?",
+    "options": [
+      {
+        "text": "Wrestling"
+      },
+      {
+        "text": "Boxing"
+      },
+      {
+        "text": "Weightlifting"
+      },
+      {
+        "text": "Badminton"
+      }
+    ],
+    "answer": 2,
+    "solution": "The International Weightlifting Federation decided this in October 2026. Bhubaneswar was chosen for the 2028 World Athletics Indoor Championships."
+  },
+  {
+    "id": "current-affairs-hard-013",
+    "detail": "Awards and honours",
+    "question": "How many Padma Vibhushan awards were announced in January 2026?",
+    "options": [
+      {
+        "text": "13"
+      },
+      {
+        "text": "19"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "113"
+      }
+    ],
+    "answer": 2,
+    "solution": "The 131 Padma Awards were made up of 5 Padma Vibhushan, 13 Padma Bhushan and 113 Padma Shri."
+  },
+  {
+    "id": "current-affairs-hard-014",
+    "detail": "Awards and honours",
+    "question": "The Nobel Prize in Medicine of 2026 was given for discoveries that led to",
+    "options": [
+      {
+        "text": "optogenetics"
+      },
+      {
+        "text": "immune tolerance"
+      },
+      {
+        "text": "mRNA vaccines"
+      },
+      {
+        "text": "gene editing"
+      }
+    ],
+    "answer": 0,
+    "solution": "Karl Deisseroth, Peter Hegemann and Georg Nagel shared it. Optogenetics uses light to switch cells on and off. The 2025 prize was for immune tolerance."
+  },
+  {
+    "id": "current-affairs-hard-015",
+    "detail": "Appointments and people",
+    "question": "In July 2026, Varsha Ashok Aglawe became the first woman to head the",
+    "options": [
+      {
+        "text": "Geological Survey of India"
+      },
+      {
+        "text": "Botanical Survey of India"
+      },
+      {
+        "text": "Archaeological Survey of India"
+      },
+      {
+        "text": "Survey of India"
+      }
+    ],
+    "answer": 0,
+    "solution": "She took charge as the 54th Director General. The Geological Survey of India is under the Ministry of Mines."
+  },
+  {
+    "id": "current-affairs-hard-016",
+    "detail": "Appointments and people",
+    "question": "Who took over as Chief of the Air Staff on 31 October 2026?",
+    "options": [
+      {
+        "text": "Air Marshal Tejinder Singh"
+      },
+      {
+        "text": "Air Marshal Nagesh Kapoor"
+      },
+      {
+        "text": "Air Chief Marshal A. P. Singh"
+      },
+      {
+        "text": "Air Chief Marshal Ashutosh Dixit"
+      }
+    ],
+    "answer": 3,
+    "solution": "He is the 29th Chief of the Air Staff and followed Air Chief Marshal A. P. Singh. He had been Vice Chief since July."
+  },
+  {
+    "id": "current-affairs-hard-017",
+    "detail": "Government schemes and laws",
+    "question": "The Constitution (131st Amendment) Bill failed in the Lok Sabha in April 2026. Why?",
+    "options": [
+      {
+        "text": "The Rajya Sabha had rejected it first"
+      },
+      {
+        "text": "It did not get a two-thirds majority of members present and voting"
+      },
+      {
+        "text": "The President refused assent"
+      },
+      {
+        "text": "Fewer than half the states approved it"
+      }
+    ],
+    "answer": 1,
+    "solution": "Article 368 asks for a majority of the total membership and two-thirds of those present and voting. The bill was 56 votes short."
+  },
+  {
+    "id": "current-affairs-hard-018",
+    "detail": "Government schemes and laws",
+    "question": "By how much does the constitutional amendment of December 2026 increase the number of seats in Parliament and state assemblies?",
+    "options": [
+      {
+        "text": "50 per cent"
+      },
+      {
+        "text": "33 per cent"
+      },
+      {
+        "text": "25 per cent"
+      },
+      {
+        "text": "100 per cent"
+      }
+    ],
+    "answer": 0,
+    "solution": "The share of each state stays the same until 2051. 33 per cent is close to the share of seats reserved for women."
+  },
+  {
+    "id": "current-affairs-hard-019",
+    "detail": "Environment, reports and indices",
+    "question": "In the Human Development Report of December 2026, India entered which category for the first time?",
+    "options": [
+      {
+        "text": "High human development"
+      },
+      {
+        "text": "Medium human development"
+      },
+      {
+        "text": "Very high human development"
+      },
+      {
+        "text": "Low human development"
+      }
+    ],
+    "answer": 0,
+    "solution": "India’s value was 0.700, and the high category begins at 0.700."
+  },
+  {
+    "id": "current-affairs-hard-020",
+    "detail": "Environment, reports and indices",
+    "question": "Sukhna became India’s newest Ramsar site in October 2026. For its city or state, what was special about this?",
+    "options": [
+      {
+        "text": "It was the largest Ramsar site in India"
+      },
+      {
+        "text": "It was the first Ramsar site of Chandigarh"
+      },
+      {
+        "text": "It was the second Ramsar site of Punjab"
+      },
+      {
+        "text": "It was the first Ramsar site of Haryana"
+      }
+    ],
+    "answer": 1,
+    "solution": "Sukhna is a lake made in 1958 at the foot of the Shivalik hills. The Sundarbans is India’s largest Ramsar site."
+  }
+]

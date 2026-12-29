@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "current-affairs-medium-001",
+    "detail": "National events",
+    "question": "The airport opened at Bhogapuram, Andhra Pradesh, in August 2026 is named after",
+    "options": [
+      {
+        "text": "N. T. Rama Rao"
+      },
+      {
+        "text": "Pingali Venkayya"
+      },
+      {
+        "text": "Alluri Sitarama Raju"
+      },
+      {
+        "text": "Potti Sreeramulu"
+      }
+    ],
+    "answer": 2,
+    "solution": "Alluri Sitarama Raju led the Rampa Rebellion of 1922 to 1924 against the British."
+  },
+  {
+    "id": "current-affairs-medium-002",
+    "detail": "National events",
+    "question": "In 2026, the house-listing phase of the Census of India began on",
+    "options": [
+      {
+        "text": "1 March"
+      },
+      {
+        "text": "1 April"
+      },
+      {
+        "text": "1 January"
+      },
+      {
+        "text": "15 August"
+      }
+    ],
+    "answer": 1,
+    "solution": "This is the 2027 Census. House-listing ran from April to September 2026. The main count of people is planned for February 2027."
+  },
+  {
+    "id": "current-affairs-medium-003",
+    "detail": "National events",
+    "question": "In May 2026, the Supreme Court upheld the constitutional validity of the Special Intensive Revision. What does this exercise revise?",
+    "options": [
+      {
+        "text": "Ration card lists"
+      },
+      {
+        "text": "Reservation lists"
+      },
+      {
+        "text": "Electoral rolls"
+      },
+      {
+        "text": "Land records"
+      }
+    ],
+    "answer": 2,
+    "solution": "The Special Intensive Revision is the Election Commission’s house-to-house revision of electoral rolls. The judgment came on 27 May 2026."
+  },
+  {
+    "id": "current-affairs-medium-004",
+    "detail": "National events",
+    "question": "The Supreme Court’s order of 11 March 2026 in the Harish Rana case was the first time an Indian court allowed",
+    "options": [
+      {
+        "text": "a patient’s organ to be sold"
+      },
+      {
+        "text": "passive euthanasia for a patient"
+      },
+      {
+        "text": "a trial held fully online"
+      },
+      {
+        "text": "active euthanasia for a patient"
+      }
+    ],
+    "answer": 1,
+    "solution": "The court allowed life support to be withdrawn. This is passive euthanasia. Active euthanasia remains illegal in India."
+  },
+  {
+    "id": "current-affairs-medium-005",
+    "detail": "National events",
+    "question": "Cyclone Arnab made landfall in which state in October 2026?",
+    "options": [
+      {
+        "text": "Gujarat"
+      },
+      {
+        "text": "Odisha"
+      },
+      {
+        "text": "Andhra Pradesh"
+      },
+      {
+        "text": "Tamil Nadu"
+      }
+    ],
+    "answer": 2,
+    "solution": "It crossed the coast on 28 October 2026."
+  },
+  {
+    "id": "current-affairs-medium-006",
+    "detail": "International events and summits",
+    "question": "The G20 leaders’ summit of December 2026 was hosted by",
+    "options": [
+      {
+        "text": "South Africa"
+      },
+      {
+        "text": "the United States"
+      },
+      {
+        "text": "the United Kingdom"
+      },
+      {
+        "text": "Brazil"
+      }
+    ],
+    "answer": 1,
+    "solution": "It was held in the Miami area on 14 and 15 December 2026. South Africa was the host in 2025."
+  },
+  {
+    "id": "current-affairs-medium-007",
+    "detail": "International events and summits",
+    "question": "The theme of India’s BRICS chairship in 2026 was “Building for Resilience, Innovation, Cooperation and”",
+    "options": [
+      {
+        "text": "Solidarity"
+      },
+      {
+        "text": "Security"
+      },
+      {
+        "text": "Sovereignty"
+      },
+      {
+        "text": "Sustainability"
+      }
+    ],
+    "answer": 3,
+    "solution": "The first letters of Building, Resilience, Innovation, Cooperation and Sustainability spell BRICS."
+  },
+  {
+    "id": "current-affairs-medium-008",
+    "detail": "International events and summits",
+    "question": "The nuclear arms treaty New START, which expired in February 2026, was between",
+    "options": [
+      {
+        "text": "the United States and China"
+      },
+      {
+        "text": "India and Pakistan"
+      },
+      {
+        "text": "the United States and Russia"
+      },
+      {
+        "text": "Russia and China"
+      }
+    ],
+    "answer": 2,
+    "solution": "New START limited the long-range nuclear weapons the two countries could deploy. It expired on 5 February 2026."
+  },
+  {
+    "id": "current-affairs-medium-009",
+    "detail": "International events and summits",
+    "question": "Which country left the oil producers’ group OPEC on 1 May 2026?",
+    "options": [
+      {
+        "text": "Kuwait"
+      },
+      {
+        "text": "Iraq"
+      },
+      {
+        "text": "Nigeria"
+      },
+      {
+        "text": "United Arab Emirates"
+      }
+    ],
+    "answer": 3,
+    "solution": "Qatar left in 2019 and Angola at the start of 2024."
+  },
+  {
+    "id": "current-affairs-medium-010",
+    "detail": "International events and summits",
+    "question": "The NATO summit of July 2026 was held in",
+    "options": [
+      {
+        "text": "The Hague"
+      },
+      {
+        "text": "Ankara"
+      },
+      {
+        "text": "Washington, D.C."
+      },
+      {
+        "text": "Vilnius"
+      }
+    ],
+    "answer": 1,
+    "solution": "Türkiye hosted it on 7 and 8 July 2026. The 2025 summit was in The Hague."
+  },
+  {
+    "id": "current-affairs-medium-011",
+    "detail": "Economy and business",
+    "question": "What fiscal deficit did the Union Budget presented in February 2026 set as the target for 2026-27?",
+    "options": [
+      {
+        "text": "3.0% of GDP"
+      },
+      {
+        "text": "4.9% of GDP"
+      },
+      {
+        "text": "5.6% of GDP"
+      },
+      {
+        "text": "4.3% of GDP"
+      }
+    ],
+    "answer": 3,
+    "solution": "This is a little lower than the revised estimate of 4.4% of GDP for 2025-26."
+  },
+  {
+    "id": "current-affairs-medium-012",
+    "detail": "Economy and business",
+    "question": "The Economic Survey tabled in January 2026 expected real GDP growth in 2026-27 of",
+    "options": [
+      {
+        "text": "6.8% to 7.2%"
+      },
+      {
+        "text": "7.5% to 8.0%"
+      },
+      {
+        "text": "5.8% to 6.2%"
+      },
+      {
+        "text": "6.3% to 6.8%"
+      }
+    ],
+    "answer": 0,
+    "solution": "6.3% to 6.8% was the range in the previous year’s Survey, for 2025-26."
+  },
+  {
+    "id": "current-affairs-medium-013",
+    "detail": "Economy and business",
+    "question": "India and the European Union concluded their free trade talks in January 2026. When did they sign the agreement?",
+    "options": [
+      {
+        "text": "March 2026"
+      },
+      {
+        "text": "June 2026"
+      },
+      {
+        "text": "December 2026"
+      },
+      {
+        "text": "September 2026"
+      }
+    ],
+    "answer": 2,
+    "solution": "Talks were concluded on 27 January and the agreement was signed on 16 December 2026."
+  },
+  {
+    "id": "current-affairs-medium-014",
+    "detail": "Economy and business",
+    "question": "The interim trade deal India signed on 14 December 2026, which aims at yearly trade of US$500 billion by 2030, was with",
+    "options": [
+      {
+        "text": "China"
+      },
+      {
+        "text": "the United States"
+      },
+      {
+        "text": "Japan"
+      },
+      {
+        "text": "the European Union"
+      }
+    ],
+    "answer": 1,
+    "solution": "It was signed on the sidelines of the G20 summit near Miami."
+  },
+  {
+    "id": "current-affairs-medium-015",
+    "detail": "Economy and business",
+    "question": "Which law replaced the Income-tax Act, 1961 from 1 April 2026?",
+    "options": [
+      {
+        "text": "Income-tax Act, 2025"
+      },
+      {
+        "text": "Direct Taxes Code, 2024"
+      },
+      {
+        "text": "Taxation Laws Act, 2025"
+      },
+      {
+        "text": "Finance Act, 2026"
+      }
+    ],
+    "answer": 0,
+    "solution": "The new Act was passed in 2025. It uses a single “tax year” instead of “previous year” and “assessment year”."
+  },
+  {
+    "id": "current-affairs-medium-016",
+    "detail": "Defence and internal security",
+    "question": "What was tested from Abdul Kalam Island on 15 June 2026?",
+    "options": [
+      {
+        "text": "Nag anti-tank missile"
+      },
+      {
+        "text": "Akash air defence missile"
+      },
+      {
+        "text": "Agni-V ballistic missile"
+      },
+      {
+        "text": "Long Range Land Attack Cruise Missile"
+      }
+    ],
+    "answer": 3,
+    "solution": "DRDO carried out the flight test off the coast of Odisha. A cruise missile flies low inside the atmosphere, unlike a ballistic missile."
+  },
+  {
+    "id": "current-affairs-medium-017",
+    "detail": "Defence and internal security",
+    "question": "The Dustlik exercise of April 2026 was held between India and",
+    "options": [
+      {
+        "text": "Uzbekistan"
+      },
+      {
+        "text": "Kazakhstan"
+      },
+      {
+        "text": "Mongolia"
+      },
+      {
+        "text": "the United Arab Emirates"
+      }
+    ],
+    "answer": 0,
+    "solution": "Dustlik means “friendship” in Uzbek. India’s exercise with Mongolia is Nomadic Elephant and with Kazakhstan is KAZIND."
+  },
+  {
+    "id": "current-affairs-medium-018",
+    "detail": "Defence and internal security",
+    "question": "The Vayu Shakti exercise of February 2026 was held at",
+    "options": [
+      {
+        "text": "Jamnagar, Gujarat"
+      },
+      {
+        "text": "Pokhran, Rajasthan"
+      },
+      {
+        "text": "Umroi, Meghalaya"
+      },
+      {
+        "text": "Auli, Uttarakhand"
+      }
+    ],
+    "answer": 1,
+    "solution": "The Indian Air Force showed its firepower at the Pokhran range in Jaisalmer district on 27 February 2026."
+  },
+  {
+    "id": "current-affairs-medium-019",
+    "detail": "Defence and internal security",
+    "question": "In July 2026, India signed an agreement on defence and uranium exports with",
+    "options": [
+      {
+        "text": "Namibia"
+      },
+      {
+        "text": "Australia"
+      },
+      {
+        "text": "Kazakhstan"
+      },
+      {
+        "text": "Canada"
+      }
+    ],
+    "answer": 1,
+    "solution": "It was signed on 9 July 2026. Australia has some of the largest uranium reserves in the world."
+  },
+  {
+    "id": "current-affairs-medium-020",
+    "detail": "Defence and internal security",
+    "question": "Where was the Malabar naval exercise of November 2026 held?",
+    "options": [
+      {
+        "text": "Near Visakhapatnam, India"
+      },
+      {
+        "text": "Near Perth, Australia"
+      },
+      {
+        "text": "Near Yokosuka, Japan"
+      },
+      {
+        "text": "Near Guam, United States"
+      }
+    ],
+    "answer": 2,
+    "solution": "India, the United States, Japan and Australia take part, and the host changes. Yokosuka is a naval base south of Tokyo."
+  },
+  {
+    "id": "current-affairs-medium-021",
+    "detail": "Science, technology and space",
+    "question": "NASA’s Nancy Grace Roman Space Telescope was launched in August 2026 mainly to study",
+    "options": [
+      {
+        "text": "the surface of Mars"
+      },
+      {
+        "text": "dark energy and exoplanets"
+      },
+      {
+        "text": "the Sun’s corona"
+      },
+      {
+        "text": "the Earth’s oceans"
+      }
+    ],
+    "answer": 1,
+    "solution": "It was launched on 30 August 2026. Its field of view is at least 100 times that of the Hubble telescope."
+  },
+  {
+    "id": "current-affairs-medium-022",
+    "detail": "Science, technology and space",
+    "question": "In April 2026, India’s 500 MWe Prototype Fast Breeder Reactor reached first criticality. Where is it?",
+    "options": [
+      {
+        "text": "Kudankulam"
+      },
+      {
+        "text": "Kaiga"
+      },
+      {
+        "text": "Tarapur"
+      },
+      {
+        "text": "Kalpakkam"
+      }
+    ],
+    "answer": 3,
+    "solution": "Criticality is the start of a controlled chain reaction. The reactor, in Tamil Nadu, is part of the second stage of India’s nuclear programme."
+  },
+  {
+    "id": "current-affairs-medium-023",
+    "detail": "Science, technology and space",
+    "question": "In November 2026, which spacecraft became the first human-made object one light-day away from Earth?",
+    "options": [
+      {
+        "text": "New Horizons"
+      },
+      {
+        "text": "Pioneer 10"
+      },
+      {
+        "text": "Voyager 2"
+      },
+      {
+        "text": "Voyager 1"
+      }
+    ],
+    "answer": 3,
+    "solution": "A light-day is the distance light travels in 24 hours, about 26 billion km. Voyager 1 was launched in 1977."
+  },
+  {
+    "id": "current-affairs-medium-024",
+    "detail": "Science, technology and space",
+    "question": "Which ISRO mission failed on 12 January 2026?",
+    "options": [
+      {
+        "text": "PSLV-C62"
+      },
+      {
+        "text": "LVM3-M6"
+      },
+      {
+        "text": "GSLV-F18"
+      },
+      {
+        "text": "GSLV-F17"
+      }
+    ],
+    "answer": 0,
+    "solution": "The vehicle lost control near the end of the third stage. Its main satellite was EOS-N1."
+  },
+  {
+    "id": "current-affairs-medium-025",
+    "detail": "Science, technology and space",
+    "question": "What decision about leap seconds did the General Conference on Weights and Measures take in October 2026?",
+    "options": [
+      {
+        "text": "To end their use"
+      },
+      {
+        "text": "To use them only for GPS"
+      },
+      {
+        "text": "To double their length"
+      },
+      {
+        "text": "To add one every year"
+      }
+    ],
+    "answer": 0,
+    "solution": "From May 2027, Coordinated Universal Time will run on without leap seconds."
+  },
+  {
+    "id": "current-affairs-medium-026",
+    "detail": "Sports",
+    "question": "The Asian Games of September and October 2026 were held in",
+    "options": [
+      {
+        "text": "Hangzhou, China"
+      },
+      {
+        "text": "Aichi and Nagoya, Japan"
+      },
+      {
+        "text": "Doha, Qatar"
+      },
+      {
+        "text": "Incheon, South Korea"
+      }
+    ],
+    "answer": 1,
+    "solution": "Hangzhou held the previous Games in 2023. China topped the medal table again in 2026."
+  },
+  {
+    "id": "current-affairs-medium-027",
+    "detail": "Sports",
+    "question": "Which team won the Ranji Trophy for the first time in 2026?",
+    "options": [
+      {
+        "text": "Jammu and Kashmir"
+      },
+      {
+        "text": "Karnataka"
+      },
+      {
+        "text": "Vidarbha"
+      },
+      {
+        "text": "Kerala"
+      }
+    ],
+    "answer": 0,
+    "solution": "Jammu and Kashmir beat Karnataka on the basis of the first-innings lead."
+  },
+  {
+    "id": "current-affairs-medium-028",
+    "detail": "Sports",
+    "question": "How many teams played in the FIFA World Cup of 2026?",
+    "options": [
+      {
+        "text": "40"
+      },
+      {
+        "text": "48"
+      },
+      {
+        "text": "32"
+      },
+      {
+        "text": "64"
+      }
+    ],
+    "answer": 1,
+    "solution": "The number went up from 32. It was also the first World Cup with three host countries: the United States, Canada and Mexico."
+  },
+  {
+    "id": "current-affairs-medium-029",
+    "detail": "Sports",
+    "question": "Which Indian won the Women’s Candidates chess tournament in 2026?",
+    "options": [
+      {
+        "text": "Koneru Humpy"
+      },
+      {
+        "text": "Divya Deshmukh"
+      },
+      {
+        "text": "Harika Dronavalli"
+      },
+      {
+        "text": "Vaishali Rameshbabu"
+      }
+    ],
+    "answer": 3,
+    "solution": "The win gave her the right to challenge Ju Wenjun for the world title."
+  },
+  {
+    "id": "current-affairs-medium-030",
+    "detail": "Sports",
+    "question": "Which team won the Women’s T20 World Cup in July 2026?",
+    "options": [
+      {
+        "text": "New Zealand"
+      },
+      {
+        "text": "Australia"
+      },
+      {
+        "text": "England"
+      },
+      {
+        "text": "India"
+      }
+    ],
+    "answer": 1,
+    "solution": "Australia beat England by 7 wickets in the final for its seventh title. New Zealand had won in 2024."
+  },
+  {
+    "id": "current-affairs-medium-031",
+    "detail": "Awards and honours",
+    "question": "The Jnanpith Award announced in March 2026 went to R. Vairamuthu, who writes in",
+    "options": [
+      {
+        "text": "Kannada"
+      },
+      {
+        "text": "Tamil"
+      },
+      {
+        "text": "Telugu"
+      },
+      {
+        "text": "Malayalam"
+      }
+    ],
+    "answer": 1,
+    "solution": "It was the 60th Jnanpith Award, for 2025. He is the third Tamil writer to get it, after Akilan and Jayakanthan."
+  },
+  {
+    "id": "current-affairs-medium-032",
+    "detail": "Awards and honours",
+    "question": "Who was given the Dadasaheb Phalke Award in September 2026?",
+    "options": [
+      {
+        "text": "Anant Nag"
+      },
+      {
+        "text": "Mohanlal"
+      },
+      {
+        "text": "Mammootty"
+      },
+      {
+        "text": "Mithun Chakraborty"
+      }
+    ],
+    "answer": 0,
+    "solution": "The award was for 2024. Anant Nag is known for his work in Kannada cinema."
+  },
+  {
+    "id": "current-affairs-medium-033",
+    "detail": "Awards and honours",
+    "question": "Who won the Nobel Prize in Literature in 2026?",
+    "options": [
+      {
+        "text": "László Krasznahorkai"
+      },
+      {
+        "text": "M. John Harrison"
+      },
+      {
+        "text": "Anne Carson"
+      },
+      {
+        "text": "Han Kang"
+      }
+    ],
+    "answer": 2,
+    "solution": "Anne Carson is a Canadian poet and classicist. Krasznahorkai won in 2025 and Han Kang in 2024."
+  },
+  {
+    "id": "current-affairs-medium-034",
+    "detail": "Awards and honours",
+    "question": "M. John Harrison won the Booker Prize in November 2026 for",
+    "options": [
+      {
+        "text": "The End of Everything"
+      },
+      {
+        "text": "Flesh"
+      },
+      {
+        "text": "Prophet Song"
+      },
+      {
+        "text": "Orbital"
+      }
+    ],
+    "answer": 0,
+    "solution": "At 81, he became the oldest winner. Flesh won in 2025, Orbital in 2024 and Prophet Song in 2023."
+  },
+  {
+    "id": "current-affairs-medium-035",
+    "detail": "Awards and honours",
+    "question": "Who presented the Lokmanya Tilak National Award to Ajit Doval in August 2026?",
+    "options": [
+      {
+        "text": "Amit Shah"
+      },
+      {
+        "text": "S. Jaishankar"
+      },
+      {
+        "text": "Rajnath Singh"
+      },
+      {
+        "text": "Droupadi Murmu"
+      }
+    ],
+    "answer": 0,
+    "solution": "The Home Minister presented it on 1 August, the death anniversary of Bal Gangadhar Tilak."
+  },
+  {
+    "id": "current-affairs-medium-036",
+    "detail": "Appointments and people",
+    "question": "Who became India’s third Chief of Defence Staff in May 2026?",
+    "options": [
+      {
+        "text": "General N. S. Raja Subramani"
+      },
+      {
+        "text": "Admiral Krishna Swaminathan"
+      },
+      {
+        "text": "General Upendra Dwivedi"
+      },
+      {
+        "text": "General Dhiraj Seth"
+      }
+    ],
+    "answer": 0,
+    "solution": "He took over from General Anil Chauhan on 31 May 2026. The first Chief of Defence Staff was General Bipin Rawat."
+  },
+  {
+    "id": "current-affairs-medium-037",
+    "detail": "Appointments and people",
+    "question": "Who was appointed Director of the Intelligence Bureau in June 2026?",
+    "options": [
+      {
+        "text": "Tapan Kumar Deka"
+      },
+      {
+        "text": "Parag Jain"
+      },
+      {
+        "text": "Mahesh Dixit"
+      },
+      {
+        "text": "Praveen Sood"
+      }
+    ],
+    "answer": 2,
+    "solution": "Mahesh Dixit followed Tapan Kumar Deka. In 2026, Parag Jain headed R&AW and Praveen Sood headed the CBI."
+  },
+  {
+    "id": "current-affairs-medium-038",
+    "detail": "Appointments and people",
+    "question": "Who took charge as Chief of the Naval Staff on 31 May 2026?",
+    "options": [
+      {
+        "text": "Vice Admiral Ajay Kochhar"
+      },
+      {
+        "text": "Vice Admiral Sanjay Vatsayan"
+      },
+      {
+        "text": "Admiral Dinesh Kumar Tripathi"
+      },
+      {
+        "text": "Admiral Krishna Swaminathan"
+      }
+    ],
+    "answer": 3,
+    "solution": "He is the 27th Chief of the Naval Staff. Before this, he headed the Western Naval Command."
+  },
+  {
+    "id": "current-affairs-medium-039",
+    "detail": "Appointments and people",
+    "question": "Who became Chief Minister of Kerala in May 2026?",
+    "options": [
+      {
+        "text": "K. C. Venugopal"
+      },
+      {
+        "text": "Ramesh Chennithala"
+      },
+      {
+        "text": "V. D. Satheesan"
+      },
+      {
+        "text": "Pinarayi Vijayan"
+      }
+    ],
+    "answer": 2,
+    "solution": "The United Democratic Front won the Assembly election in April 2026. Pinarayi Vijayan was Chief Minister before this."
+  },
+  {
+    "id": "current-affairs-medium-040",
+    "detail": "Appointments and people",
+    "question": "Who replaced Dharmendra Pradhan as Union Education Minister in July 2026?",
+    "options": [
+      {
+        "text": "Kiren Rijiju"
+      },
+      {
+        "text": "Bhupender Yadav"
+      },
+      {
+        "text": "Pralhad Joshi"
+      },
+      {
+        "text": "Jitendra Singh"
+      }
+    ],
+    "answer": 2,
+    "solution": "Dharmendra Pradhan resigned on 25 July 2026, after the cancellation of the NEET-UG examination."
+  },
+  {
+    "id": "current-affairs-medium-041",
+    "detail": "Government schemes and laws",
+    "question": "The National Dental Commission was set up in March 2026 in place of the",
+    "options": [
+      {
+        "text": "Medical Council of India"
+      },
+      {
+        "text": "Pharmacy Council of India"
+      },
+      {
+        "text": "Dental Council of India"
+      },
+      {
+        "text": "Indian Nursing Council"
+      }
+    ],
+    "answer": 2,
+    "solution": "The Dental Council had worked under the Dentists Act, 1948. The Medical Council was replaced earlier, in 2020."
+  },
+  {
+    "id": "current-affairs-medium-042",
+    "detail": "Government schemes and laws",
+    "question": "The constitutional amendment that received the President’s assent in December 2026 deals mainly with",
+    "options": [
+      {
+        "text": "delimitation and women’s reservation"
+      },
+      {
+        "text": "simultaneous elections"
+      },
+      {
+        "text": "the appointment of judges"
+      },
+      {
+        "text": "the Goods and Services Tax"
+      }
+    ],
+    "answer": 0,
+    "solution": "It raises the number of seats in the Lok Sabha and state assemblies so that women’s reservation can begin."
+  },
+  {
+    "id": "current-affairs-medium-043",
+    "detail": "Government schemes and laws",
+    "question": "Under the VB-G RAM G Act, in force from July 2026, how do the Centre and most states share the cost?",
+    "options": [
+      {
+        "text": "90:10"
+      },
+      {
+        "text": "75:25"
+      },
+      {
+        "text": "50:50"
+      },
+      {
+        "text": "60:40"
+      }
+    ],
+    "answer": 3,
+    "solution": "For north-eastern and Himalayan states the share is 90:10."
+  },
+  {
+    "id": "current-affairs-medium-044",
+    "detail": "Government schemes and laws",
+    "question": "In January 2026, the Supreme Court stayed the Equity Regulations, 2026. Which body had made them?",
+    "options": [
+      {
+        "text": "All India Council for Technical Education"
+      },
+      {
+        "text": "NITI Aayog"
+      },
+      {
+        "text": "University Grants Commission"
+      },
+      {
+        "text": "National Testing Agency"
+      }
+    ],
+    "answer": 2,
+    "solution": "The court stayed the regulations on 29 January 2026, after protests over how they could be used."
+  },
+  {
+    "id": "current-affairs-medium-045",
+    "detail": "Government schemes and laws",
+    "question": "In April 2026, which state made cancer a notifiable disease, with reports due within a month?",
+    "options": [
+      {
+        "text": "Telangana"
+      },
+      {
+        "text": "Sikkim"
+      },
+      {
+        "text": "Goa"
+      },
+      {
+        "text": "Bihar"
+      }
+    ],
+    "answer": 0,
+    "solution": "When a disease is notifiable, hospitals must report each case to the government."
+  },
+  {
+    "id": "current-affairs-medium-046",
+    "detail": "Environment, reports and indices",
+    "question": "How many Ramsar sites did India have by the end of October 2026?",
+    "options": [
+      {
+        "text": "85"
+      },
+      {
+        "text": "96"
+      },
+      {
+        "text": "91"
+      },
+      {
+        "text": "103"
+      }
+    ],
+    "answer": 3,
+    "solution": "Ramsar sites are wetlands of international importance. Sukhna in Chandigarh was among the last to be added, in October."
+  },
+  {
+    "id": "current-affairs-medium-047",
+    "detail": "Environment, reports and indices",
+    "question": "What was India’s rank in the Global Hunger Index of October 2026?",
+    "options": [
+      {
+        "text": "100th of 122 countries"
+      },
+      {
+        "text": "105th of 127 countries"
+      },
+      {
+        "text": "111th of 125 countries"
+      },
+      {
+        "text": "102nd of 123 countries"
+      }
+    ],
+    "answer": 0,
+    "solution": "India’s score was 24.1, in the “serious” group. 102nd of 123 was its rank in 2025."
+  },
+  {
+    "id": "current-affairs-medium-048",
+    "detail": "Environment, reports and indices",
+    "question": "What was India’s rank in the World Press Freedom Index of 2026?",
+    "options": [
+      {
+        "text": "157th"
+      },
+      {
+        "text": "151st"
+      },
+      {
+        "text": "116th"
+      },
+      {
+        "text": "127th"
+      }
+    ],
+    "answer": 0,
+    "solution": "The index covers 180 countries and is published by Reporters Without Borders. India was 151st in 2025."
+  },
+  {
+    "id": "current-affairs-medium-049",
+    "detail": "Environment, reports and indices",
+    "question": "What happened at the end of COP31 in November 2026?",
+    "options": [
+      {
+        "text": "A new climate court was set up"
+      },
+      {
+        "text": "All countries agreed to end coal use by 2030"
+      },
+      {
+        "text": "The Paris Agreement was cancelled"
+      },
+      {
+        "text": "Countries could not agree on a final climate pact"
+      }
+    ],
+    "answer": 3,
+    "solution": "The main dispute was whether the text should mention moving away from fossil fuels."
+  },
+  {
+    "id": "current-affairs-medium-050",
+    "detail": "Environment, reports and indices",
+    "question": "In December 2026, the World Meteorological Organization said that the current El Niño was the strongest since 1950. El Niño is an unusual warming of the",
+    "options": [
+      {
+        "text": "Pacific Ocean"
+      },
+      {
+        "text": "Indian Ocean"
+      },
+      {
+        "text": "Atlantic Ocean"
+      },
+      {
+        "text": "Arctic Ocean"
+      }
+    ],
+    "answer": 0,
+    "solution": "El Niño warms the central and eastern tropical Pacific. It often weakens India’s monsoon."
+  }
+]

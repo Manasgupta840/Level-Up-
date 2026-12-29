@@ -1,7 +1,7 @@
 /* The leaderboard: counting scores, ranking, and what this device knows about the student's own entry.
    Sending and fetching is in cloud.ts. */
 import { useSyncExternalStore } from 'react'
-import { LEVELS, topics } from './data'
+import { LEVELS, examId, exams, topics } from './data'
 import { answersIn, firstOf, type State } from './store'
 
 /** s: solved, c: correct, d: "day:solved:correct," for each of the last 30 days with answers. */
@@ -93,7 +93,9 @@ type Board = {
   sent?: string
   sentAt: number
 }
-const KEY = 'levelup:board'
+/** One per exam. The first exam keeps the name it had when it was the only one. */
+const keyFor = (exam: string) => (exam === exams[0].examId ? 'levelup:board' : `levelup:board:${exam}`)
+const KEY = keyFor(examId)
 const listeners = new Set<() => void>()
 let state = read()
 
@@ -142,9 +144,10 @@ export function setMembership(uid: string, name: string | null | undefined, sent
   update({ ...state, name, ...(sent && { sent: signatureOf(sent), sentAt: Date.now() }) })
 }
 
+/** Forgets every exam's board. */
 export function forgetBoard() {
   try {
-    localStorage.removeItem(KEY)
+    for (const e of exams) localStorage.removeItem(keyFor(e.examId))
   } catch {
     // Storage is blocked, so nothing was kept.
   }

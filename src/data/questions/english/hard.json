@@ -1,0 +1,422 @@
+[
+  {
+    "id": "english-hard-001",
+    "detail": "Spotting errors",
+    "question": "Which part of the sentence has an error?\n\n(a) Hardly had the speaker begun / (b) his address when the lights went out, / (c) leaving the audience in the dark. / (d) No error",
+    "options": [
+      {
+        "text": "Part (a)"
+      },
+      {
+        "text": "Part (b)"
+      },
+      {
+        "text": "Part (c)"
+      },
+      {
+        "text": "No error"
+      }
+    ],
+    "answer": 3,
+    "solution": "“Hardly had … when” is the correct pair, and the verb forms are right. The sentence has no error."
+  },
+  {
+    "id": "english-hard-002",
+    "detail": "Spotting errors",
+    "question": "Which part of the sentence has an error?\n\n(a) The number of accidents / (b) on this road have fallen / (c) since the signals were installed. / (d) No error",
+    "options": [
+      {
+        "text": "Part (a)"
+      },
+      {
+        "text": "Part (b)"
+      },
+      {
+        "text": "Part (c)"
+      },
+      {
+        "text": "No error"
+      }
+    ],
+    "answer": 1,
+    "solution": "“The number of” is singular, so it is “has fallen”. “A number of” would be plural."
+  },
+  {
+    "id": "english-hard-003",
+    "detail": "Sentence improvement",
+    "question": "Choose the best replacement for the part in bold.\n\n**Walking along the road, a snake bit him.**",
+    "options": [
+      {
+        "text": "A snake bit him walking along the road."
+      },
+      {
+        "text": "No improvement"
+      },
+      {
+        "text": "While he was walking along the road, a snake bit him."
+      },
+      {
+        "text": "Walking along the road, he was bit by a snake."
+      }
+    ],
+    "answer": 2,
+    "solution": "In the original, the snake seems to be walking. The first option says clearly who was walking. The second has the wrong form “bit” in place of “bitten”."
+  },
+  {
+    "id": "english-hard-004",
+    "detail": "Sentence improvement",
+    "question": "Choose the best replacement for the part in bold.\n\nIt is high time the government **takes action** on this matter.",
+    "options": [
+      {
+        "text": "will take action"
+      },
+      {
+        "text": "has taken action"
+      },
+      {
+        "text": "No improvement"
+      },
+      {
+        "text": "took action"
+      }
+    ],
+    "answer": 3,
+    "solution": "“It is high time” is followed by a past form, although the meaning is present."
+  },
+  {
+    "id": "english-hard-005",
+    "detail": "Fill in the blanks",
+    "question": "Fill in the blank.\n\nThe witness gave a ____ account, leaving out nothing that could matter to the ____.",
+    "options": [
+      {
+        "text": "detailed … investigation"
+      },
+      {
+        "text": "detailed … investment"
+      },
+      {
+        "text": "brief … inquiry"
+      },
+      {
+        "text": "vague … investigation"
+      }
+    ],
+    "answer": 0,
+    "solution": "“Leaving out nothing” points to a detailed account. What it matters to is an investigation."
+  },
+  {
+    "id": "english-hard-006",
+    "detail": "Fill in the blanks",
+    "question": "Fill in the blank.\n\nHis ____ praise of the plan hid real doubts, which became clear only when he voted ____ it.",
+    "options": [
+      {
+        "text": "grudging … for"
+      },
+      {
+        "text": "effusive … for"
+      },
+      {
+        "text": "effusive … against"
+      },
+      {
+        "text": "sincere … against"
+      }
+    ],
+    "answer": 2,
+    "solution": "The praise hid doubts, so it was strong on the surface. The doubts showed when he voted against the plan."
+  },
+  {
+    "id": "english-hard-007",
+    "detail": "Synonyms and antonyms",
+    "question": "Choose the word closest in meaning to **EPHEMERAL**.",
+    "options": [
+      {
+        "text": "Feminine"
+      },
+      {
+        "text": "Short-lived"
+      },
+      {
+        "text": "Heavenly"
+      },
+      {
+        "text": "Harmful"
+      }
+    ],
+    "answer": 1,
+    "solution": "Ephemeral means lasting for only a very short time."
+  },
+  {
+    "id": "english-hard-008",
+    "detail": "Synonyms and antonyms",
+    "question": "Choose the word opposite in meaning to **TACITURN**.",
+    "options": [
+      {
+        "text": "Straight"
+      },
+      {
+        "text": "Talkative"
+      },
+      {
+        "text": "Silent"
+      },
+      {
+        "text": "Rude"
+      }
+    ],
+    "answer": 1,
+    "solution": "A taciturn person says very little."
+  },
+  {
+    "id": "english-hard-009",
+    "detail": "Idioms and phrases",
+    "question": "What does the idiom **to cross the Rubicon** mean?",
+    "options": [
+      {
+        "text": "To take a step that cannot be undone"
+      },
+      {
+        "text": "To escape from danger"
+      },
+      {
+        "text": "To travel to a far country"
+      },
+      {
+        "text": "To make peace with an enemy"
+      }
+    ],
+    "answer": 0,
+    "solution": "Julius Caesar crossed the river Rubicon in 49 BC, which made war certain."
+  },
+  {
+    "id": "english-hard-010",
+    "detail": "Idioms and phrases",
+    "question": "What does the idiom **a Pyrrhic victory** mean?",
+    "options": [
+      {
+        "text": "A win gained by cheating"
+      },
+      {
+        "text": "A win without any effort"
+      },
+      {
+        "text": "A win that brings peace"
+      },
+      {
+        "text": "A win that costs too much"
+      }
+    ],
+    "answer": 3,
+    "solution": "King Pyrrhus beat the Romans but lost so many men that the win hardly helped him."
+  },
+  {
+    "id": "english-hard-011",
+    "detail": "One word substitution",
+    "question": "Choose one word for: **Fear of enclosed spaces**",
+    "options": [
+      {
+        "text": "Xenophobia"
+      },
+      {
+        "text": "Claustrophobia"
+      },
+      {
+        "text": "Acrophobia"
+      },
+      {
+        "text": "Agoraphobia"
+      }
+    ],
+    "answer": 1,
+    "solution": "Agoraphobia is fear of open or crowded places, acrophobia of heights and xenophobia of foreigners."
+  },
+  {
+    "id": "english-hard-012",
+    "detail": "One word substitution",
+    "question": "Choose one word for: **The killing of a king**",
+    "options": [
+      {
+        "text": "Regicide"
+      },
+      {
+        "text": "Homicide"
+      },
+      {
+        "text": "Patricide"
+      },
+      {
+        "text": "Genocide"
+      }
+    ],
+    "answer": 0,
+    "solution": "“Reg” comes from the Latin for king. Patricide is the killing of one’s father."
+  },
+  {
+    "id": "english-hard-013",
+    "detail": "Spelling",
+    "question": "Which word is spelt correctly: Surveillance, Surviellance, Surveilance or Survaillance?",
+    "options": [
+      {
+        "text": "Surveillance"
+      },
+      {
+        "text": "Surviellance"
+      },
+      {
+        "text": "Surveilance"
+      },
+      {
+        "text": "Survaillance"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is made of sur and veill, with a double l and -ance."
+  },
+  {
+    "id": "english-hard-014",
+    "detail": "Spelling",
+    "question": "Which word is spelt correctly: Questionaire, Questionnere, Questionnaire or Questionnair?",
+    "options": [
+      {
+        "text": "Questionaire"
+      },
+      {
+        "text": "Questionnair"
+      },
+      {
+        "text": "Questionnaire"
+      },
+      {
+        "text": "Questionnere"
+      }
+    ],
+    "answer": 2,
+    "solution": "Double n, ending in -aire."
+  },
+  {
+    "id": "english-hard-015",
+    "detail": "Active and passive voice, direct and indirect speech",
+    "question": "Change into indirect speech.\n\nHe said, “I bought this book yesterday.”",
+    "options": [
+      {
+        "text": "He said that I had bought that book the day before."
+      },
+      {
+        "text": "He said that he bought this book yesterday."
+      },
+      {
+        "text": "He said that he has bought that book the previous day."
+      },
+      {
+        "text": "He said that he had bought that book the day before."
+      }
+    ],
+    "answer": 3,
+    "solution": "“Bought” becomes “had bought”, “this” becomes “that”, and “yesterday” becomes “the day before”."
+  },
+  {
+    "id": "english-hard-016",
+    "detail": "Active and passive voice, direct and indirect speech",
+    "question": "Change into the passive voice.\n\nPeople say that the old fort is haunted.",
+    "options": [
+      {
+        "text": "It is being said that the old fort was haunted."
+      },
+      {
+        "text": "The old fort is said haunted by people."
+      },
+      {
+        "text": "It is said that the old fort is haunted."
+      },
+      {
+        "text": "It was said that the old fort is haunted."
+      }
+    ],
+    "answer": 2,
+    "solution": "When the doer is people in general, use “It is said that …” and keep the present tense."
+  },
+  {
+    "id": "english-hard-017",
+    "detail": "Sentence rearrangement",
+    "question": "Arrange the parts to make the best order.\n\nP. This made it useless to anyone who found it by chance.\n\nQ. Secret messages are almost as old as writing itself.\n\nR. Only a person with a rod of the same width could read it again.\n\nS. The Spartans, for example, wound a strip of leather around a rod and wrote across it.",
+    "options": [
+      {
+        "text": "QSRP"
+      },
+      {
+        "text": "QSPR"
+      },
+      {
+        "text": "QRSP"
+      },
+      {
+        "text": "SQRP"
+      }
+    ],
+    "answer": 0,
+    "solution": "After the topic comes the example. “Read it again” follows the writing, and “This made it useless” refers to the need for a matching rod."
+  },
+  {
+    "id": "english-hard-018",
+    "detail": "Sentence rearrangement",
+    "question": "Arrange the parts to make the best order.\n\nP. Yet most of this rain falls in just four months.\n\nQ. India receives more rain in a year than many countries.\n\nR. Storing it is therefore as important as receiving it.\n\nS. The rest of the year stays largely dry.",
+    "options": [
+      {
+        "text": "QPSR"
+      },
+      {
+        "text": "QSPR"
+      },
+      {
+        "text": "PSQR"
+      },
+      {
+        "text": "QPRS"
+      }
+    ],
+    "answer": 0,
+    "solution": "“Yet” contrasts with the first fact. “The rest of the year” follows “four months”, and “therefore” gives the conclusion."
+  },
+  {
+    "id": "english-hard-019",
+    "detail": "Reading comprehension",
+    "question": "Read the passage and answer the question.\n\nA weather forecast that gives a 30 per cent chance of rain is often called wrong when it rains. This misreads what the number says. If we collect all the days on which the forecaster said 30 per cent, it should rain on about three out of every ten of them. A forecaster who is right in this sense is called well calibrated. A single day can neither prove nor disprove such a forecast, but a long record can.\n\nWhich statement would the writer most likely agree with?",
+    "options": [
+      {
+        "text": "A forecaster who says 30 per cent should be blamed if it rains"
+      },
+      {
+        "text": "One rainy day after a 30 per cent forecast does not show that the forecast was bad"
+      },
+      {
+        "text": "Forecasts should not use numbers"
+      },
+      {
+        "text": "A long record tells us nothing about a forecaster"
+      }
+    ],
+    "answer": 1,
+    "solution": "The last sentence says that a single day proves nothing either way, but a long record can."
+  },
+  {
+    "id": "english-hard-020",
+    "detail": "Reading comprehension",
+    "question": "Read the passage and answer the question.\n\nWhen a city adds a lane to a crowded road, traffic often improves for only a short time. Drivers who had avoided the road return to it, and others who had taken the train begin to drive. Within a few years, the road can be as crowded as before. Planners call this induced demand. It does not mean that roads should never be widened. It means that a new lane should be judged by how many more people can travel, and not by whether jams disappear.\n\nWhich fact, if true, would most weaken the writer’s main point?",
+    "options": [
+      {
+        "text": "Some cities have no trains"
+      },
+      {
+        "text": "Most widened roads stay free of jams for decades"
+      },
+      {
+        "text": "Some drivers dislike crowded roads"
+      },
+      {
+        "text": "Widening a road costs a great deal"
+      }
+    ],
+    "answer": 1,
+    "solution": "The main point is that relief is short because new traffic arrives. Lasting relief on most roads would go against it."
+  }
+]

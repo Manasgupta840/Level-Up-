@@ -1,0 +1,632 @@
+[
+  {
+    "id": "general-studies-easy-001",
+    "detail": "Ancient and medieval history",
+    "question": "The Great Bath was found at which site of the Indus Valley Civilisation?",
+    "options": [
+      {
+        "text": "Harappa"
+      },
+      {
+        "text": "Kalibangan"
+      },
+      {
+        "text": "Mohenjo-daro"
+      },
+      {
+        "text": "Lothal"
+      }
+    ],
+    "answer": 2,
+    "solution": "The Great Bath is a brick-lined tank at Mohenjo-daro, in present-day Sindh, Pakistan."
+  },
+  {
+    "id": "general-studies-easy-002",
+    "detail": "Ancient and medieval history",
+    "question": "Who founded the Maurya Empire?",
+    "options": [
+      {
+        "text": "Chandragupta Maurya"
+      },
+      {
+        "text": "Bimbisara"
+      },
+      {
+        "text": "Bindusara"
+      },
+      {
+        "text": "Ashoka"
+      }
+    ],
+    "answer": 0,
+    "solution": "Chandragupta Maurya overthrew the Nandas around 321 BCE. Bindusara was his son and Ashoka his grandson."
+  },
+  {
+    "id": "general-studies-easy-003",
+    "detail": "Ancient and medieval history",
+    "question": "Who built the Taj Mahal?",
+    "options": [
+      {
+        "text": "Shah Jahan"
+      },
+      {
+        "text": "Jahangir"
+      },
+      {
+        "text": "Aurangzeb"
+      },
+      {
+        "text": "Akbar"
+      }
+    ],
+    "answer": 0,
+    "solution": "Shah Jahan built it in Agra in memory of his wife Mumtaz Mahal."
+  },
+  {
+    "id": "general-studies-easy-004",
+    "detail": "Modern history and the freedom struggle",
+    "question": "In which year did the Jallianwala Bagh massacre take place?",
+    "options": [
+      {
+        "text": "1919"
+      },
+      {
+        "text": "1915"
+      },
+      {
+        "text": "1922"
+      },
+      {
+        "text": "1920"
+      }
+    ],
+    "answer": 0,
+    "solution": "It took place in Amritsar on 13 April 1919."
+  },
+  {
+    "id": "general-studies-easy-005",
+    "detail": "Modern history and the freedom struggle",
+    "question": "Who gave the slogan “Swaraj is my birthright, and I shall have it”?",
+    "options": [
+      {
+        "text": "Bal Gangadhar Tilak"
+      },
+      {
+        "text": "Bipin Chandra Pal"
+      },
+      {
+        "text": "Lala Lajpat Rai"
+      },
+      {
+        "text": "Subhas Chandra Bose"
+      }
+    ],
+    "answer": 0,
+    "solution": "Tilak is linked with this slogan and the Home Rule movement."
+  },
+  {
+    "id": "general-studies-easy-006",
+    "detail": "Modern history and the freedom struggle",
+    "question": "Where did Mahatma Gandhi’s Salt March of 1930 end?",
+    "options": [
+      {
+        "text": "Kheda"
+      },
+      {
+        "text": "Bardoli"
+      },
+      {
+        "text": "Champaran"
+      },
+      {
+        "text": "Dandi"
+      }
+    ],
+    "answer": 3,
+    "solution": "He walked from Sabarmati Ashram to Dandi, on the coast of Gujarat."
+  },
+  {
+    "id": "general-studies-easy-007",
+    "detail": "Indian polity and Constitution",
+    "question": "Who was the chairman of the Drafting Committee of the Constitution?",
+    "options": [
+      {
+        "text": "B. R. Ambedkar"
+      },
+      {
+        "text": "Rajendra Prasad"
+      },
+      {
+        "text": "Jawaharlal Nehru"
+      },
+      {
+        "text": "B. N. Rau"
+      }
+    ],
+    "answer": 0,
+    "solution": "Rajendra Prasad was President of the Constituent Assembly, and B. N. Rau was its constitutional adviser."
+  },
+  {
+    "id": "general-studies-easy-008",
+    "detail": "Indian polity and Constitution",
+    "question": "What is the minimum age to become a member of the Lok Sabha?",
+    "options": [
+      {
+        "text": "25 years"
+      },
+      {
+        "text": "21 years"
+      },
+      {
+        "text": "30 years"
+      },
+      {
+        "text": "35 years"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is 25 for the Lok Sabha, 30 for the Rajya Sabha and 35 for the President."
+  },
+  {
+    "id": "general-studies-easy-009",
+    "detail": "Indian polity and Constitution",
+    "question": "The Fundamental Duties are given in which Article?",
+    "options": [
+      {
+        "text": "Article 32"
+      },
+      {
+        "text": "Article 40"
+      },
+      {
+        "text": "Article 51A"
+      },
+      {
+        "text": "Article 14"
+      }
+    ],
+    "answer": 2,
+    "solution": "They were added by the 42nd Amendment in 1976."
+  },
+  {
+    "id": "general-studies-easy-010",
+    "detail": "Geography",
+    "question": "Which is the longest river of peninsular India?",
+    "options": [
+      {
+        "text": "Kaveri"
+      },
+      {
+        "text": "Narmada"
+      },
+      {
+        "text": "Krishna"
+      },
+      {
+        "text": "Godavari"
+      }
+    ],
+    "answer": 3,
+    "solution": "The Godavari rises near Nashik and flows about 1,465 km to the Bay of Bengal. The Narmada flows west to the Arabian Sea."
+  },
+  {
+    "id": "general-studies-easy-011",
+    "detail": "Geography",
+    "question": "The Tropic of Cancer does NOT pass through which state?",
+    "options": [
+      {
+        "text": "Mizoram"
+      },
+      {
+        "text": "Jharkhand"
+      },
+      {
+        "text": "Odisha"
+      },
+      {
+        "text": "Gujarat"
+      }
+    ],
+    "answer": 2,
+    "solution": "It passes through eight states: Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram."
+  },
+  {
+    "id": "general-studies-easy-012",
+    "detail": "Geography",
+    "question": "Which layer of the atmosphere has most of the weather?",
+    "options": [
+      {
+        "text": "Mesosphere"
+      },
+      {
+        "text": "Troposphere"
+      },
+      {
+        "text": "Thermosphere"
+      },
+      {
+        "text": "Stratosphere"
+      }
+    ],
+    "answer": 1,
+    "solution": "The troposphere is the lowest layer and holds almost all the water vapour."
+  },
+  {
+    "id": "general-studies-easy-013",
+    "detail": "Indian economy",
+    "question": "Which bank is the central bank of India?",
+    "options": [
+      {
+        "text": "Central Bank of India"
+      },
+      {
+        "text": "NABARD"
+      },
+      {
+        "text": "Reserve Bank of India"
+      },
+      {
+        "text": "State Bank of India"
+      }
+    ],
+    "answer": 2,
+    "solution": "The RBI was set up in 1935. The bank called “Central Bank of India” is an ordinary commercial bank."
+  },
+  {
+    "id": "general-studies-easy-014",
+    "detail": "Indian economy",
+    "question": "Which of these is an indirect tax?",
+    "options": [
+      {
+        "text": "Corporation tax"
+      },
+      {
+        "text": "Capital gains tax"
+      },
+      {
+        "text": "Income tax"
+      },
+      {
+        "text": "Goods and Services Tax"
+      }
+    ],
+    "answer": 3,
+    "solution": "An indirect tax is collected from buyers through the price. The others are paid directly on income or profit."
+  },
+  {
+    "id": "general-studies-easy-015",
+    "detail": "Indian economy",
+    "question": "A general and lasting rise in prices is called",
+    "options": [
+      {
+        "text": "Recession"
+      },
+      {
+        "text": "Inflation"
+      },
+      {
+        "text": "Depreciation"
+      },
+      {
+        "text": "Deflation"
+      }
+    ],
+    "answer": 1,
+    "solution": "Deflation is a general fall in prices."
+  },
+  {
+    "id": "general-studies-easy-016",
+    "detail": "Physics",
+    "question": "What is the SI unit of force?",
+    "options": [
+      {
+        "text": "Pascal"
+      },
+      {
+        "text": "Watt"
+      },
+      {
+        "text": "Newton"
+      },
+      {
+        "text": "Joule"
+      }
+    ],
+    "answer": 2,
+    "solution": "The joule is for energy, the watt for power and the pascal for pressure."
+  },
+  {
+    "id": "general-studies-easy-017",
+    "detail": "Physics",
+    "question": "Which mirror is used by drivers to see traffic behind them?",
+    "options": [
+      {
+        "text": "Plane mirror"
+      },
+      {
+        "text": "Concave mirror"
+      },
+      {
+        "text": "Parabolic mirror"
+      },
+      {
+        "text": "Convex mirror"
+      }
+    ],
+    "answer": 3,
+    "solution": "A convex mirror gives a smaller, upright image with a wide view."
+  },
+  {
+    "id": "general-studies-easy-018",
+    "detail": "Physics",
+    "question": "Sound cannot travel through",
+    "options": [
+      {
+        "text": "water"
+      },
+      {
+        "text": "air"
+      },
+      {
+        "text": "steel"
+      },
+      {
+        "text": "a vacuum"
+      }
+    ],
+    "answer": 3,
+    "solution": "Sound needs a material to travel through."
+  },
+  {
+    "id": "general-studies-easy-019",
+    "detail": "Chemistry",
+    "question": "What is the chemical formula of common salt?",
+    "options": [
+      {
+        "text": "NaOH"
+      },
+      {
+        "text": "NaCl"
+      },
+      {
+        "text": "NaHCO_{3}"
+      },
+      {
+        "text": "KCl"
+      }
+    ],
+    "answer": 1,
+    "solution": "Common salt is sodium chloride. NaHCO_{3} is baking soda."
+  },
+  {
+    "id": "general-studies-easy-020",
+    "detail": "Chemistry",
+    "question": "Which gas do plants take in for photosynthesis?",
+    "options": [
+      {
+        "text": "Hydrogen"
+      },
+      {
+        "text": "Carbon dioxide"
+      },
+      {
+        "text": "Nitrogen"
+      },
+      {
+        "text": "Oxygen"
+      }
+    ],
+    "answer": 1,
+    "solution": "Plants use carbon dioxide, water and light to make food, and give out oxygen."
+  },
+  {
+    "id": "general-studies-easy-021",
+    "detail": "Chemistry",
+    "question": "What is the pH of pure water at 25 °C?",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "14"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "7"
+      }
+    ],
+    "answer": 3,
+    "solution": "7 is neutral. Lower values are acidic and higher values are basic."
+  },
+  {
+    "id": "general-studies-easy-022",
+    "detail": "Biology and health",
+    "question": "Which part of the cell is known as its powerhouse?",
+    "options": [
+      {
+        "text": "Mitochondria"
+      },
+      {
+        "text": "Vacuole"
+      },
+      {
+        "text": "Ribosome"
+      },
+      {
+        "text": "Nucleus"
+      }
+    ],
+    "answer": 0,
+    "solution": "Mitochondria release energy from food and store it as ATP."
+  },
+  {
+    "id": "general-studies-easy-023",
+    "detail": "Biology and health",
+    "question": "Lack of vitamin C causes",
+    "options": [
+      {
+        "text": "Rickets"
+      },
+      {
+        "text": "Scurvy"
+      },
+      {
+        "text": "Beriberi"
+      },
+      {
+        "text": "Night blindness"
+      }
+    ],
+    "answer": 1,
+    "solution": "Rickets comes from lack of vitamin D, night blindness of vitamin A and beriberi of vitamin B1."
+  },
+  {
+    "id": "general-studies-easy-024",
+    "detail": "Biology and health",
+    "question": "How many chambers does the human heart have?",
+    "options": [
+      {
+        "text": "5"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "2"
+      }
+    ],
+    "answer": 1,
+    "solution": "There are two upper chambers (atria) and two lower ones (ventricles)."
+  },
+  {
+    "id": "general-studies-easy-025",
+    "detail": "Computers and technology",
+    "question": "What does CPU stand for?",
+    "options": [
+      {
+        "text": "Central Program Unit"
+      },
+      {
+        "text": "Central Processing Unit"
+      },
+      {
+        "text": "Computer Processing Unit"
+      },
+      {
+        "text": "Control Processing Unit"
+      }
+    ],
+    "answer": 1,
+    "solution": "The CPU carries out the instructions of programs."
+  },
+  {
+    "id": "general-studies-easy-026",
+    "detail": "Computers and technology",
+    "question": "Which memory loses its data when the power is switched off?",
+    "options": [
+      {
+        "text": "ROM"
+      },
+      {
+        "text": "Flash drive"
+      },
+      {
+        "text": "Hard disk"
+      },
+      {
+        "text": "RAM"
+      }
+    ],
+    "answer": 3,
+    "solution": "RAM is volatile. The others keep their data."
+  },
+  {
+    "id": "general-studies-easy-027",
+    "detail": "Computers and technology",
+    "question": "Fraud emails that trick people into giving passwords are called",
+    "options": [
+      {
+        "text": "Phishing"
+      },
+      {
+        "text": "Caching"
+      },
+      {
+        "text": "Debugging"
+      },
+      {
+        "text": "Spooling"
+      }
+    ],
+    "answer": 0,
+    "solution": "Phishing messages pretend to come from a trusted sender."
+  },
+  {
+    "id": "general-studies-easy-028",
+    "detail": "Art, culture and general knowledge",
+    "question": "Kathakali is a classical dance of which state?",
+    "options": [
+      {
+        "text": "Odisha"
+      },
+      {
+        "text": "Kerala"
+      },
+      {
+        "text": "Tamil Nadu"
+      },
+      {
+        "text": "Assam"
+      }
+    ],
+    "answer": 1,
+    "solution": "Odissi is from Odisha, Bharatanatyam from Tamil Nadu and Sattriya from Assam."
+  },
+  {
+    "id": "general-studies-easy-029",
+    "detail": "Art, culture and general knowledge",
+    "question": "Who wrote India’s national anthem?",
+    "options": [
+      {
+        "text": "Sarojini Naidu"
+      },
+      {
+        "text": "Muhammad Iqbal"
+      },
+      {
+        "text": "Rabindranath Tagore"
+      },
+      {
+        "text": "Bankim Chandra Chattopadhyay"
+      }
+    ],
+    "answer": 2,
+    "solution": "Bankim Chandra Chattopadhyay wrote the national song, Vande Mataram."
+  },
+  {
+    "id": "general-studies-easy-030",
+    "detail": "Art, culture and general knowledge",
+    "question": "The headquarters of the United Nations is in",
+    "options": [
+      {
+        "text": "New York"
+      },
+      {
+        "text": "Vienna"
+      },
+      {
+        "text": "Paris"
+      },
+      {
+        "text": "Geneva"
+      }
+    ],
+    "answer": 0,
+    "solution": "Geneva has the WHO and Paris has UNESCO."
+  }
+]

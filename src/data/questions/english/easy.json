@@ -1,0 +1,632 @@
+[
+  {
+    "id": "english-easy-001",
+    "detail": "Spotting errors",
+    "question": "Which part of the sentence has an error?\n\n(a) Each of the students / (b) have submitted / (c) the project on time. / (d) No error",
+    "options": [
+      {
+        "text": "Part (a)"
+      },
+      {
+        "text": "Part (b)"
+      },
+      {
+        "text": "Part (c)"
+      },
+      {
+        "text": "No error"
+      }
+    ],
+    "answer": 1,
+    "solution": "“Each” is singular, so the verb is “has submitted”."
+  },
+  {
+    "id": "english-easy-002",
+    "detail": "Spotting errors",
+    "question": "Which part of the sentence has an error?\n\n(a) She is / (b) the most tallest girl / (c) in her class. / (d) No error",
+    "options": [
+      {
+        "text": "Part (a)"
+      },
+      {
+        "text": "Part (b)"
+      },
+      {
+        "text": "Part (c)"
+      },
+      {
+        "text": "No error"
+      }
+    ],
+    "answer": 1,
+    "solution": "“Tallest” is already the superlative. Remove “most”."
+  },
+  {
+    "id": "english-easy-003",
+    "detail": "Spotting errors",
+    "question": "Which part of the sentence has an error?\n\n(a) He has been / (b) living in Pune / (c) since ten years. / (d) No error",
+    "options": [
+      {
+        "text": "Part (a)"
+      },
+      {
+        "text": "Part (b)"
+      },
+      {
+        "text": "Part (c)"
+      },
+      {
+        "text": "No error"
+      }
+    ],
+    "answer": 2,
+    "solution": "Use “for” with a length of time: “for ten years”. “Since” needs a starting point."
+  },
+  {
+    "id": "english-easy-004",
+    "detail": "Sentence improvement",
+    "question": "Choose the best replacement for the part in bold.\n\nShe prefers **tea than coffee**.",
+    "options": [
+      {
+        "text": "tea over than coffee"
+      },
+      {
+        "text": "tea to coffee"
+      },
+      {
+        "text": "No improvement"
+      },
+      {
+        "text": "tea from coffee"
+      }
+    ],
+    "answer": 1,
+    "solution": "“Prefer” is followed by “to”."
+  },
+  {
+    "id": "english-easy-005",
+    "detail": "Sentence improvement",
+    "question": "Choose the best replacement for the part in bold.\n\nHe **did not knew** the answer.",
+    "options": [
+      {
+        "text": "had not knew"
+      },
+      {
+        "text": "did not know"
+      },
+      {
+        "text": "does not knew"
+      },
+      {
+        "text": "No improvement"
+      }
+    ],
+    "answer": 1,
+    "solution": "After “did”, use the base form of the verb."
+  },
+  {
+    "id": "english-easy-006",
+    "detail": "Sentence improvement",
+    "question": "Choose the best replacement for the part in bold.\n\nI look forward **to meet you**.",
+    "options": [
+      {
+        "text": "to meeting you"
+      },
+      {
+        "text": "No improvement"
+      },
+      {
+        "text": "for meeting you"
+      },
+      {
+        "text": "meeting you"
+      }
+    ],
+    "answer": 0,
+    "solution": "In “look forward to”, the word “to” is a preposition, so it takes the -ing form."
+  },
+  {
+    "id": "english-easy-007",
+    "detail": "Fill in the blanks",
+    "question": "Fill in the blank.\n\nHe has been absent ____ Monday.",
+    "options": [
+      {
+        "text": "for"
+      },
+      {
+        "text": "by"
+      },
+      {
+        "text": "from"
+      },
+      {
+        "text": "since"
+      }
+    ],
+    "answer": 3,
+    "solution": "“Since” is used with the point at which something began."
+  },
+  {
+    "id": "english-easy-008",
+    "detail": "Fill in the blanks",
+    "question": "Fill in the blank.\n\nShe is ____ honest officer.",
+    "options": [
+      {
+        "text": "a"
+      },
+      {
+        "text": "an"
+      },
+      {
+        "text": "the"
+      },
+      {
+        "text": "no article"
+      }
+    ],
+    "answer": 1,
+    "solution": "The h in “honest” is silent, so the word begins with a vowel sound."
+  },
+  {
+    "id": "english-easy-009",
+    "detail": "Fill in the blanks",
+    "question": "Fill in the blank.\n\nThe thief was charged ____ robbery.",
+    "options": [
+      {
+        "text": "of"
+      },
+      {
+        "text": "with"
+      },
+      {
+        "text": "for"
+      },
+      {
+        "text": "on"
+      }
+    ],
+    "answer": 1,
+    "solution": "A person is charged with a crime, and accused of a crime."
+  },
+  {
+    "id": "english-easy-010",
+    "detail": "Synonyms and antonyms",
+    "question": "Choose the word closest in meaning to **ABANDON**.",
+    "options": [
+      {
+        "text": "Collect"
+      },
+      {
+        "text": "Repair"
+      },
+      {
+        "text": "Leave"
+      },
+      {
+        "text": "Keep"
+      }
+    ],
+    "answer": 2,
+    "solution": "To abandon something is to leave it for good."
+  },
+  {
+    "id": "english-easy-011",
+    "detail": "Synonyms and antonyms",
+    "question": "Choose the word opposite in meaning to **ANCIENT**.",
+    "options": [
+      {
+        "text": "Famous"
+      },
+      {
+        "text": "Large"
+      },
+      {
+        "text": "Modern"
+      },
+      {
+        "text": "Old"
+      }
+    ],
+    "answer": 2,
+    "solution": "Ancient means very old, so the opposite is modern."
+  },
+  {
+    "id": "english-easy-012",
+    "detail": "Synonyms and antonyms",
+    "question": "Choose the word closest in meaning to **BRIEF**.",
+    "options": [
+      {
+        "text": "Bright"
+      },
+      {
+        "text": "Clear"
+      },
+      {
+        "text": "Heavy"
+      },
+      {
+        "text": "Short"
+      }
+    ],
+    "answer": 3,
+    "solution": "Brief means short in time or length."
+  },
+  {
+    "id": "english-easy-013",
+    "detail": "Idioms and phrases",
+    "question": "What does the idiom **a piece of cake** mean?",
+    "options": [
+      {
+        "text": "A small share"
+      },
+      {
+        "text": "Something sweet"
+      },
+      {
+        "text": "A reward for work"
+      },
+      {
+        "text": "Something very easy"
+      }
+    ],
+    "answer": 3,
+    "solution": "“The test was a piece of cake” means that it was very easy."
+  },
+  {
+    "id": "english-easy-014",
+    "detail": "Idioms and phrases",
+    "question": "What does the idiom **once in a blue moon** mean?",
+    "options": [
+      {
+        "text": "Very rarely"
+      },
+      {
+        "text": "At night"
+      },
+      {
+        "text": "Every month"
+      },
+      {
+        "text": "Very soon"
+      }
+    ],
+    "answer": 0,
+    "solution": "It describes something that hardly ever happens."
+  },
+  {
+    "id": "english-easy-015",
+    "detail": "Idioms and phrases",
+    "question": "What does the idiom **to break the ice** mean?",
+    "options": [
+      {
+        "text": "To feel very cold"
+      },
+      {
+        "text": "To destroy something"
+      },
+      {
+        "text": "To start a friendly conversation"
+      },
+      {
+        "text": "To begin a quarrel"
+      }
+    ],
+    "answer": 2,
+    "solution": "It means to make people relaxed when they first meet."
+  },
+  {
+    "id": "english-easy-016",
+    "detail": "One word substitution",
+    "question": "Choose one word for: **A person who does not eat meat or fish**",
+    "options": [
+      {
+        "text": "Cannibal"
+      },
+      {
+        "text": "Vegetarian"
+      },
+      {
+        "text": "Carnivore"
+      },
+      {
+        "text": "Omnivore"
+      }
+    ],
+    "answer": 1,
+    "solution": "A carnivore eats meat and an omnivore eats both plants and meat."
+  },
+  {
+    "id": "english-easy-017",
+    "detail": "One word substitution",
+    "question": "Choose one word for: **A book in which daily events are recorded**",
+    "options": [
+      {
+        "text": "Album"
+      },
+      {
+        "text": "Dictionary"
+      },
+      {
+        "text": "Diary"
+      },
+      {
+        "text": "Atlas"
+      }
+    ],
+    "answer": 2,
+    "solution": "A diary is a daily record."
+  },
+  {
+    "id": "english-easy-018",
+    "detail": "One word substitution",
+    "question": "Choose one word for: **A life story written by the person himself or herself**",
+    "options": [
+      {
+        "text": "Anthology"
+      },
+      {
+        "text": "Autobiography"
+      },
+      {
+        "text": "Bibliography"
+      },
+      {
+        "text": "Biography"
+      }
+    ],
+    "answer": 1,
+    "solution": "“Auto” means self. A biography is written by someone else."
+  },
+  {
+    "id": "english-easy-019",
+    "detail": "Spelling",
+    "question": "Which word is spelt correctly: Necessary, Necesary, Neccessary or Neccesary?",
+    "options": [
+      {
+        "text": "Neccesary"
+      },
+      {
+        "text": "Neccessary"
+      },
+      {
+        "text": "Necessary"
+      },
+      {
+        "text": "Necesary"
+      }
+    ],
+    "answer": 2,
+    "solution": "One c and two s’s: ne-cess-ary."
+  },
+  {
+    "id": "english-easy-020",
+    "detail": "Spelling",
+    "question": "Which word is spelt correctly: Separete, Separate, Seperete or Seperate?",
+    "options": [
+      {
+        "text": "Separete"
+      },
+      {
+        "text": "Seperete"
+      },
+      {
+        "text": "Seperate"
+      },
+      {
+        "text": "Separate"
+      }
+    ],
+    "answer": 3,
+    "solution": "There is “a rat” in sep-a-rat-e."
+  },
+  {
+    "id": "english-easy-021",
+    "detail": "Spelling",
+    "question": "Which word is spelt correctly: Beginnning, Beggining, Begining or Beginning?",
+    "options": [
+      {
+        "text": "Beginnning"
+      },
+      {
+        "text": "Beginning"
+      },
+      {
+        "text": "Begining"
+      },
+      {
+        "text": "Beggining"
+      }
+    ],
+    "answer": 1,
+    "solution": "The n of “begin” is doubled before -ing."
+  },
+  {
+    "id": "english-easy-022",
+    "detail": "Active and passive voice, direct and indirect speech",
+    "question": "Change into the passive voice.\n\nThe police caught the thief.",
+    "options": [
+      {
+        "text": "The thief is caught by the police."
+      },
+      {
+        "text": "The thief was caught by the police."
+      },
+      {
+        "text": "The thief has caught the police."
+      },
+      {
+        "text": "The thief had been caught by the police."
+      }
+    ],
+    "answer": 1,
+    "solution": "The simple past “caught” becomes “was caught”."
+  },
+  {
+    "id": "english-easy-023",
+    "detail": "Active and passive voice, direct and indirect speech",
+    "question": "Change into the passive voice.\n\nShe writes a letter.",
+    "options": [
+      {
+        "text": "A letter is written by her."
+      },
+      {
+        "text": "A letter is being written by her."
+      },
+      {
+        "text": "A letter was written by her."
+      },
+      {
+        "text": "A letter has been written by her."
+      }
+    ],
+    "answer": 0,
+    "solution": "The simple present “writes” becomes “is written”."
+  },
+  {
+    "id": "english-easy-024",
+    "detail": "Active and passive voice, direct and indirect speech",
+    "question": "Change into indirect speech.\n\nHe said, “I am tired.”",
+    "options": [
+      {
+        "text": "He said that he was tired."
+      },
+      {
+        "text": "He said that he is being tired."
+      },
+      {
+        "text": "He says that he was tired."
+      },
+      {
+        "text": "He said that I was tired."
+      }
+    ],
+    "answer": 0,
+    "solution": "“I” becomes “he”, and “am” becomes “was” after the past verb “said”."
+  },
+  {
+    "id": "english-easy-025",
+    "detail": "Sentence rearrangement",
+    "question": "Arrange the parts to make the best order.\n\nP. to the market\n\nQ. she went\n\nR. to buy vegetables\n\nS. in the morning",
+    "options": [
+      {
+        "text": "RQPS"
+      },
+      {
+        "text": "PQRS"
+      },
+      {
+        "text": "QPRS"
+      },
+      {
+        "text": "SRQP"
+      }
+    ],
+    "answer": 2,
+    "solution": "She went to the market to buy vegetables in the morning."
+  },
+  {
+    "id": "english-easy-026",
+    "detail": "Sentence rearrangement",
+    "question": "Arrange the parts to make the best order.\n\nP. the train\n\nQ. had already left\n\nR. reached the station\n\nS. by the time we",
+    "options": [
+      {
+        "text": "SPRQ"
+      },
+      {
+        "text": "RSPQ"
+      },
+      {
+        "text": "PQRS"
+      },
+      {
+        "text": "SRPQ"
+      }
+    ],
+    "answer": 3,
+    "solution": "By the time we reached the station, the train had already left."
+  },
+  {
+    "id": "english-easy-027",
+    "detail": "Sentence rearrangement",
+    "question": "Arrange the parts to make the best order.\n\nP. is the key\n\nQ. hard work\n\nR. to success\n\nS. in any field",
+    "options": [
+      {
+        "text": "QPRS"
+      },
+      {
+        "text": "RPQS"
+      },
+      {
+        "text": "PQRS"
+      },
+      {
+        "text": "SPRQ"
+      }
+    ],
+    "answer": 0,
+    "solution": "Hard work is the key to success in any field."
+  },
+  {
+    "id": "english-easy-028",
+    "detail": "Reading comprehension",
+    "question": "Read the passage and answer the question.\n\nHoney bees tell each other where food is by dancing. When a bee finds flowers close to the hive, it moves in small circles. When the flowers are further away, it walks in a straight line while shaking its body, and then circles back. The direction of the straight line shows the direction of the flowers compared with the sun. The longer the bee shakes, the further away the food is.\n\nHow does a bee show that food is close to the hive?",
+    "options": [
+      {
+        "text": "By walking in a straight line"
+      },
+      {
+        "text": "By flying towards the sun"
+      },
+      {
+        "text": "By shaking its body for a long time"
+      },
+      {
+        "text": "By moving in small circles"
+      }
+    ],
+    "answer": 3,
+    "solution": "The second sentence says that it moves in small circles."
+  },
+  {
+    "id": "english-easy-029",
+    "detail": "Reading comprehension",
+    "question": "Read the passage and answer the question.\n\nHoney bees tell each other where food is by dancing. When a bee finds flowers close to the hive, it moves in small circles. When the flowers are further away, it walks in a straight line while shaking its body, and then circles back. The direction of the straight line shows the direction of the flowers compared with the sun. The longer the bee shakes, the further away the food is.\n\nWhat does the length of the shaking show?",
+    "options": [
+      {
+        "text": "The time of day"
+      },
+      {
+        "text": "The amount of food"
+      },
+      {
+        "text": "The distance of the food"
+      },
+      {
+        "text": "The kind of flower"
+      }
+    ],
+    "answer": 2,
+    "solution": "The last sentence says that a longer shake means that the food is further away."
+  },
+  {
+    "id": "english-easy-030",
+    "detail": "Reading comprehension",
+    "question": "Read the passage and answer the question.\n\nHoney bees tell each other where food is by dancing. When a bee finds flowers close to the hive, it moves in small circles. When the flowers are further away, it walks in a straight line while shaking its body, and then circles back. The direction of the straight line shows the direction of the flowers compared with the sun. The longer the bee shakes, the further away the food is.\n\nWhat is the best title for the passage?",
+    "options": [
+      {
+        "text": "How bees make honey"
+      },
+      {
+        "text": "How bees share directions"
+      },
+      {
+        "text": "Why flowers need bees"
+      },
+      {
+        "text": "The life of a queen bee"
+      }
+    ],
+    "answer": 1,
+    "solution": "The whole passage is about how bees tell each other where food is."
+  }
+]
