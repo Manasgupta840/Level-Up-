@@ -81,7 +81,7 @@
       }
     ],
     "answer": 1,
-    "solution": "Naoero is the country’s name in its own language. The change was made on 30 July 2026."
+    "solution": "Naoero is the country’s name in its own language. Its parliament passed the change in May 2026, and the new name was reported as official on 30 July."
   },
   {
     "id": "current-affairs-hard-005",
@@ -354,12 +354,12 @@
       }
     ],
     "answer": 1,
-    "solution": "Article 368 asks for a majority of the total membership and two-thirds of those present and voting. The bill was 56 votes short."
+    "solution": "Article 368 asks for a majority of the total membership and two-thirds of those present and voting. The vote was 298 for and 230 against. Two-thirds of 528 is 352, so the bill was 54 votes short."
   },
   {
     "id": "current-affairs-hard-018",
     "detail": "Government schemes and laws",
-    "question": "By how much does the constitutional amendment of December 2026 increase the number of seats in Parliament and state assemblies?",
+    "question": "By how much does the constitutional amendment of December 2026 increase the number of seats in the Lok Sabha and state assemblies?",
     "options": [
       {
         "text": "50 per cent"
