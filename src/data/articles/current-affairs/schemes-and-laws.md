@@ -14,7 +14,7 @@ It replaced **MGNREGA** on 1 July 2026. The full name is Viksit Bharat – Guara
 ### Seats and women's reservation
 
 - In April, the Constitution (131st Amendment) Bill **failed** in the Lok Sabha.
-- In December, Parliament passed a new bill, and the President gave assent on 12 December.
+- In December, Parliament passed a new bill. At least half the states ratified it, and the President gave assent on 12 December.
 - It increases seats by **50 per cent**, keeps each state's share the same until 2051 and allows women's reservation to begin.
 
 ### Other laws and rules
@@ -37,7 +37,7 @@ This is the rule that stopped the 131st Amendment Bill.
 
 ## Common exam traps
 
-- **Bill number and amendment number** can differ. The number of a bill is not always the number of the Act.
+- **Bill number and amendment number** can differ. The Constitution (132nd Amendment) Bill became the Constitution (107th Amendment) Act, 2026.
 - **100 or 125 days:** 125 is the new law and 100 was MGNREGA.
 - **Year in the name:** the VB-G RAM G Act is of 2025, but it began on 1 July 2026.
 - **Stayed is not cancelled:** a stay only stops a rule for the time being.

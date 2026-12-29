@@ -23,9 +23,9 @@ Foreign companies that give global cloud services from data centres in India got
 ### Trade agreements
 
 | Partner | What happened in 2026 |
-| New Zealand | Signed on 28 April, in force from 20 October |
+| New Zealand | Signed on 27 April, in force from 20 October |
 | European Union | Talks concluded on 27 January, signed on 16 December |
-| United States | Interim deal signed on 14 December |
+| United States | Talks on an interim deal substantially concluded in mid-December, not yet signed |
 
 ### Tax law
 
@@ -41,7 +41,7 @@ The **Income-tax Act, 2025** replaced the 1961 Act from 1 April 2026.
 
 ## Common exam traps
 
-- **Concluded, signed, in force:** these are three different dates. For the European Union, talks ended in January and signing was in December.
+- **Concluded, signed, in force:** these are three different dates. For the European Union, talks ended in January and signing was in December. The interim deal with the United States was only concluded, not signed.
 - **Fiscal and revenue deficit:** 4.3% is the fiscal deficit and 1.5% is the revenue deficit.
 - **Income-tax Act:** the Act is of 2025, but it began on 1 April 2026.
 - **Survey and Budget:** the Survey comes first and gives the growth estimate.

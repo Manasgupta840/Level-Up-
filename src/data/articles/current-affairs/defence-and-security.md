@@ -19,7 +19,7 @@ The **International Fleet Review** was also held at Visakhapatnam in February. I
 ### Missiles and agreements
 
 - DRDO tested the **Long Range Land Attack Cruise Missile** on 15 June from Abdul Kalam Island.
-- India and **Australia** signed an agreement on defence and uranium exports on 9 July.
+- On 9 July, India and **Australia** issued a joint declaration on defence and finalised an arrangement for Australian uranium exports to India.
 
 ### Internal security
 
