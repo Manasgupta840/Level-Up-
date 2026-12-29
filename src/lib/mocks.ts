@@ -1,6 +1,6 @@
 /* Mock papers. They stay in this browser and are kept apart from topic practice. */
 import { useSyncExternalStore } from 'react'
-import { LEVELS, countOf, loadQuestions, mock as pattern, topicCount, topics, type Level, type Question } from './data'
+import { LEVELS, countOf, examId, exams, loadQuestions, mock as pattern, topicCount, topics, type Level, type Question } from './data'
 import { buildPaper, shareOut, type Bank } from './paper'
 import { getState, useProgress } from './store'
 
@@ -20,7 +20,10 @@ export type Mock = {
   topic?: string
   /** The account it belongs to. Missing for guests. */
   owner?: string
+  /** Missing in papers from before there were several exams. */
+  exam?: string
 }
+const isThisExam = (m: Mock) => (m.exam ?? exams[0].examId) === examId
 
 const KEY = 'levelup:mocks'
 /** Full papers and topic papers are kept separately, so short ones never push out full ones. */
@@ -54,7 +57,7 @@ window.addEventListener('storage', (e) => {
   listeners.forEach((l) => l())
 })
 
-/** This student's papers, newest first. */
+/** This student's papers for this exam, newest first. */
 export function useMocks() {
   const { owner } = useProgress()
   const all = useSyncExternalStore(
@@ -64,7 +67,7 @@ export function useMocks() {
     },
     () => mocks,
   )
-  return all.filter((m) => m.owner === owner)
+  return all.filter((m) => m.owner === owner && isThisExam(m))
 }
 
 /** A paper ends when it is submitted or its time runs out, even if the site was closed. */
@@ -87,6 +90,8 @@ export const waiting = topics.filter((t) => !ready.includes(t))
 export const topicPapers = ready
 export const paperSize = included.reduce((n, t) => n + t.questions, 0)
 
+const place = (topic: string) => topics.findIndex((t) => t.id === topic)
+
 /** A full paper, or a shorter one on a single topic. */
 export async function createMock(topic?: string): Promise<Mock> {
   const plan = topic ? pattern.topic : pattern
@@ -102,6 +107,8 @@ export async function createMock(topic?: string): Promise<Mock> {
   const used = new Map<string, number>()
   for (const m of mocks) if (m.owner === owner) for (const i of m.items) used.set(i.id, (used.get(i.id) ?? 0) + 1)
 
+  const picked = buildPaper(plan.questions, plan.mix, banks, used)
+  if (pattern.sections) picked.sort((a, b) => place(a.topic) - place(b.topic))
   const started = Date.now()
   const mock: Mock = {
     id: started.toString(36),
@@ -110,14 +117,16 @@ export async function createMock(topic?: string): Promise<Mock> {
     marks: pattern.marks,
     penalty: pattern.penalty,
     cutoff: pattern.cutoff,
-    items: buildPaper(plan.questions, plan.mix, banks, used).map((q) => ({ ...q, key: keys.get(q.id)! })),
+    items: picked.map((q) => ({ ...q, key: keys.get(q.id)! })),
     ...(topic && { topic }),
     ...(owner && { owner }),
+    exam: examId,
   }
-  // Only one paper runs at a time, so an unfinished one is submitted as it stands.
-  const others = mocks.map((m) => (m.owner === owner && !isOver(m) ? { ...m, submitted: started } : m))
-  const mine = [mock, ...others.filter((m) => m.owner === owner && !m.topic === !topic).slice(0, KEEP - 1), ...others.filter((m) => m.owner === owner && !m.topic !== !topic)].sort((a, b) => b.started - a.started)
-  update([...mine, ...others.filter((m) => m.owner !== owner)])
+  const isMine = (m: Mock) => m.owner === owner && isThisExam(m)
+  // Only one paper runs at a time in each exam, so an unfinished one is submitted as it stands.
+  const others = mocks.map((m) => (isMine(m) && !isOver(m) ? { ...m, submitted: started } : m))
+  const mine = [mock, ...others.filter((m) => isMine(m) && !m.topic === !topic).slice(0, KEEP - 1), ...others.filter((m) => isMine(m) && !m.topic !== !topic)].sort((a, b) => b.started - a.started)
+  update([...mine, ...others.filter((m) => !isMine(m))])
   return mock
 }
 

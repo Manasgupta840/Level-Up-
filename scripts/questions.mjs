@@ -7,16 +7,27 @@ import { fileURLToPath } from 'node:url'
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 export const QUESTIONS_DIR = path.join(ROOT, 'src/data/questions')
 export const ARTICLES_DIR = path.join(ROOT, 'src/data/articles')
+export const EXAMS_DIR = path.join(ROOT, 'src/data/exams')
 export const LEVELS = ['easy', 'medium', 'hard']
 const FIELDS = ['id', 'detail', 'question', 'image', 'imageAlt', 'options', 'answer', 'solution', 'solutionImage', 'solutionImageAlt', 'tables', 'sample']
 /** Every article has these parts, in this order. */
 const PARTS = ['Explanation', 'Worked example', 'Common exam traps', 'Quick revision points']
+/** Addresses the site uses itself, so no topic or exam may have them. */
+const PAGES = ['sign-in', 'study', 'mock-test', 'saved', 'progress', 'analytics', 'leaderboard', 'account', 'privacy']
 const WORDS_PER_MINUTE = 160
 
 export function loadQuestions() {
-  const { topics } = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/syllabus.json'), 'utf8'))
   const errors = []
   const files = []
+  const exams = fs.readdirSync(EXAMS_DIR).filter((f) => f.endsWith('.json')).map((f) => {
+    const exam = JSON.parse(fs.readFileSync(path.join(EXAMS_DIR, f), 'utf8'))
+    if (`${exam.examId}.json` !== f) errors.push(`${f}: the file name must be the examId`)
+    return exam
+  })
+  // Answers and notes are stored by topic id only, so two exams must never share one.
+  const topics = exams.flatMap((e) => e.topics.map((t) => ({ ...t, exam: e.examId, options: e.options })))
+  const names = [...PAGES, ...exams.map((e) => e.examId), ...topics.map((t) => t.id)]
+  for (const name of new Set(names.filter((n, i) => names.indexOf(n) !== i))) errors.push(`exams: "${name}" is used more than once as a topic id, exam id or page address`)
   const ids = new Set()
   const counts = {}
   /** For each sub-topic: its question ids by level, and the reading time once it has an article. */
@@ -25,8 +36,8 @@ export function loadQuestions() {
     counts[t.id] = { easy: 0, medium: 0, hard: 0 }
     study[t.id] = {}
     for (const d of t.details) {
-      if (!/^[a-z0-9-]{1,60}$/.test(d.id ?? '')) errors.push(`syllabus.json: "${d.name}" needs an id made of small letters, digits and hyphens`)
-      if (study[t.id][d.id]) errors.push(`syllabus.json: sub-topic id "${d.id}" is used twice in ${t.id}`)
+      if (!/^[a-z0-9-]{1,60}$/.test(d.id ?? '')) errors.push(`${t.exam}.json: "${d.name}" needs an id made of small letters, digits and hyphens`)
+      if (study[t.id][d.id]) errors.push(`${t.exam}.json: sub-topic id "${d.id}" is used twice in ${t.id}`)
       study[t.id][d.id] = { ids: { easy: [], medium: [], hard: [] } }
     }
   }
@@ -35,7 +46,7 @@ export function loadQuestions() {
     if (!dir.isDirectory()) continue
     const topic = topics.find((t) => t.id === dir.name)
     if (!topic) {
-      errors.push(`${dir.name}/: no topic with this id in syllabus.json`)
+      errors.push(`${dir.name}/: no topic with this id in src/data/exams`)
       continue
     }
     for (const file of fs.readdirSync(path.join(QUESTIONS_DIR, dir.name))) {
@@ -71,12 +82,13 @@ export function loadQuestions() {
         const detail = topic.details.find((d) => d.name === q.detail)
         if (detail) study[topic.id][detail.id].ids[level].push(q.id)
         else if (q.detail) bad(`detail "${q.detail}" is not in the syllabus for this topic`)
-        if (q.tables && !topic.tables) bad('uses "tables", but the topic has none in syllabus.json')
+        if (q.tables && !topic.tables) bad('uses "tables", but the topic has none in src/data/exams')
         if (!Array.isArray(q.options) || q.options.length < 2) bad('needs at least 2 options')
         else {
           q.options.forEach((o, n) => {
             if (!o?.text?.trim() && !o?.image) bad(`option ${n + 1} is empty`)
           })
+          if (!q.sample && q.options.length !== topic.options) bad(`needs ${topic.options} options in this exam`)
           if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) bad('answer must be the position of an option, starting at 0')
         }
         for (const img of [q.image, q.solutionImage, ...(q.options ?? []).map((o) => o?.image)]) {
@@ -99,7 +111,7 @@ function readArticles(study, errors, files) {
       const bad = (m) => errors.push(`articles/${dir.name}/${file}: ${m}`)
       const entry = study[dir.name]?.[file.replace(/\.md$/, '')]
       if (!file.endsWith('.md') || !entry) {
-        bad('no sub-topic with this id in syllabus.json')
+        bad('no sub-topic with this id in src/data/exams')
         continue
       }
       const full = path.join(ARTICLES_DIR, dir.name, file)

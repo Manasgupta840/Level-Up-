@@ -1,0 +1,632 @@
+[
+  {
+    "id": "reasoning-easy-001",
+    "detail": "Analogy and odd one out",
+    "question": "Doctor : Hospital :: Teacher : ?",
+    "options": [
+      {
+        "text": "Book"
+      },
+      {
+        "text": "Student"
+      },
+      {
+        "text": "Lesson"
+      },
+      {
+        "text": "School"
+      }
+    ],
+    "answer": 3,
+    "solution": "A doctor works in a hospital, and a teacher works in a school."
+  },
+  {
+    "id": "reasoning-easy-002",
+    "detail": "Analogy and odd one out",
+    "question": "7 : 48 :: 9 : ?",
+    "options": [
+      {
+        "text": "90"
+      },
+      {
+        "text": "80"
+      },
+      {
+        "text": "72"
+      },
+      {
+        "text": "81"
+      }
+    ],
+    "answer": 1,
+    "solution": "7^{2} − 1 = 48, so 9^{2} − 1 = 80."
+  },
+  {
+    "id": "reasoning-easy-003",
+    "detail": "Analogy and odd one out",
+    "question": "Find the odd one out.",
+    "options": [
+      {
+        "text": "Mercury"
+      },
+      {
+        "text": "Moon"
+      },
+      {
+        "text": "Mars"
+      },
+      {
+        "text": "Venus"
+      }
+    ],
+    "answer": 1,
+    "solution": "The Moon is a satellite. The other three are planets."
+  },
+  {
+    "id": "reasoning-easy-004",
+    "detail": "Number and letter series",
+    "question": "What comes next? 3, 7, 11, 15, ?",
+    "options": [
+      {
+        "text": "20"
+      },
+      {
+        "text": "17"
+      },
+      {
+        "text": "18"
+      },
+      {
+        "text": "19"
+      }
+    ],
+    "answer": 3,
+    "solution": "Add 4 each time. 15 + 4 = 19."
+  },
+  {
+    "id": "reasoning-easy-005",
+    "detail": "Number and letter series",
+    "question": "What comes next? A, C, F, J, ?",
+    "options": [
+      {
+        "text": "M"
+      },
+      {
+        "text": "O"
+      },
+      {
+        "text": "N"
+      },
+      {
+        "text": "P"
+      }
+    ],
+    "answer": 1,
+    "solution": "The gaps are 2, 3 and 4 letters, so the next gap is 5. J is the 10th letter, and the 15th is O."
+  },
+  {
+    "id": "reasoning-easy-006",
+    "detail": "Number and letter series",
+    "question": "What comes next? 2, 6, 18, 54, ?",
+    "options": [
+      {
+        "text": "162"
+      },
+      {
+        "text": "108"
+      },
+      {
+        "text": "216"
+      },
+      {
+        "text": "148"
+      }
+    ],
+    "answer": 0,
+    "solution": "Multiply by 3 each time. 54 × 3 = 162."
+  },
+  {
+    "id": "reasoning-easy-007",
+    "detail": "Coding and decoding",
+    "question": "In a code, CAT is written as FDW. How is DOG written?",
+    "options": [
+      {
+        "text": "GRI"
+      },
+      {
+        "text": "FRJ"
+      },
+      {
+        "text": "GQJ"
+      },
+      {
+        "text": "GRJ"
+      }
+    ],
+    "answer": 3,
+    "solution": "Each letter moves 3 places forward: D → G, O → R and G → J."
+  },
+  {
+    "id": "reasoning-easy-008",
+    "detail": "Coding and decoding",
+    "question": "If BAD = 7 and each letter has its place in the alphabet, what is FACE?",
+    "options": [
+      {
+        "text": "16"
+      },
+      {
+        "text": "18"
+      },
+      {
+        "text": "15"
+      },
+      {
+        "text": "14"
+      }
+    ],
+    "answer": 2,
+    "solution": "6 + 1 + 3 + 5 = 15."
+  },
+  {
+    "id": "reasoning-easy-009",
+    "detail": "Coding and decoding",
+    "question": "If A is written as Z, B as Y, C as X and so on, how is GOLD written?",
+    "options": [
+      {
+        "text": "TKOW"
+      },
+      {
+        "text": "TLOX"
+      },
+      {
+        "text": "TLOW"
+      },
+      {
+        "text": "SLOW"
+      }
+    ],
+    "answer": 2,
+    "solution": "Each letter is replaced by the one at the same place from the end: G → T, O → L, L → O, D → W."
+  },
+  {
+    "id": "reasoning-easy-010",
+    "detail": "Blood relations",
+    "question": "Your mother’s brother’s only sister is your",
+    "options": [
+      {
+        "text": "cousin"
+      },
+      {
+        "text": "mother"
+      },
+      {
+        "text": "grandmother"
+      },
+      {
+        "text": "aunt"
+      }
+    ],
+    "answer": 1,
+    "solution": "Your mother is a sister of her brother. As he has only one sister, she is your mother."
+  },
+  {
+    "id": "reasoning-easy-011",
+    "detail": "Blood relations",
+    "question": "A is B’s sister. B is C’s son. How is A related to C?",
+    "options": [
+      {
+        "text": "Niece"
+      },
+      {
+        "text": "Sister"
+      },
+      {
+        "text": "Mother"
+      },
+      {
+        "text": "Daughter"
+      }
+    ],
+    "answer": 3,
+    "solution": "B is a child of C, and A is B’s sister, so A is C’s daughter."
+  },
+  {
+    "id": "reasoning-easy-012",
+    "detail": "Blood relations",
+    "question": "Ravi is the father of Meena. Meena is the mother of Arjun. How is Ravi related to Arjun?",
+    "options": [
+      {
+        "text": "Grandfather"
+      },
+      {
+        "text": "Father"
+      },
+      {
+        "text": "Uncle"
+      },
+      {
+        "text": "Brother"
+      }
+    ],
+    "answer": 0,
+    "solution": "Ravi is the father of Arjun’s mother, so he is Arjun’s grandfather."
+  },
+  {
+    "id": "reasoning-easy-013",
+    "detail": "Direction sense",
+    "question": "Ravi walks 3 km north and then 4 km east. How far is he from the start?",
+    "options": [
+      {
+        "text": "6 km"
+      },
+      {
+        "text": "7 km"
+      },
+      {
+        "text": "1 km"
+      },
+      {
+        "text": "5 km"
+      }
+    ],
+    "answer": 3,
+    "solution": "The two parts form a right angle. √(9 + 16) = 5 km."
+  },
+  {
+    "id": "reasoning-easy-014",
+    "detail": "Direction sense",
+    "question": "You face east and turn 90° clockwise. Which direction do you face now?",
+    "options": [
+      {
+        "text": "South-east"
+      },
+      {
+        "text": "South"
+      },
+      {
+        "text": "North"
+      },
+      {
+        "text": "West"
+      }
+    ],
+    "answer": 1,
+    "solution": "Clockwise from east is south."
+  },
+  {
+    "id": "reasoning-easy-015",
+    "detail": "Direction sense",
+    "question": "In the morning, just after sunrise, a pole’s shadow falls towards the",
+    "options": [
+      {
+        "text": "west"
+      },
+      {
+        "text": "south"
+      },
+      {
+        "text": "north"
+      },
+      {
+        "text": "east"
+      }
+    ],
+    "answer": 0,
+    "solution": "The sun is in the east, so shadows fall to the west."
+  },
+  {
+    "id": "reasoning-easy-016",
+    "detail": "Ranking and seating arrangement",
+    "question": "Ria is 7th from the top and 28th from the bottom in a class. How many students are there?",
+    "options": [
+      {
+        "text": "36"
+      },
+      {
+        "text": "34"
+      },
+      {
+        "text": "35"
+      },
+      {
+        "text": "33"
+      }
+    ],
+    "answer": 1,
+    "solution": "7 + 28 − 1 = 34. Ria is counted twice, so subtract 1."
+  },
+  {
+    "id": "reasoning-easy-017",
+    "detail": "Ranking and seating arrangement",
+    "question": "A is taller than B. C is taller than A. D is shorter than B. Who is the tallest?",
+    "options": [
+      {
+        "text": "D"
+      },
+      {
+        "text": "B"
+      },
+      {
+        "text": "A"
+      },
+      {
+        "text": "C"
+      }
+    ],
+    "answer": 3,
+    "solution": "The order is C, A, B, D."
+  },
+  {
+    "id": "reasoning-easy-018",
+    "detail": "Ranking and seating arrangement",
+    "question": "In a row of 40 people, Om is 12th from the left. What is his place from the right?",
+    "options": [
+      {
+        "text": "27th"
+      },
+      {
+        "text": "30th"
+      },
+      {
+        "text": "28th"
+      },
+      {
+        "text": "29th"
+      }
+    ],
+    "answer": 3,
+    "solution": "40 − 12 + 1 = 29."
+  },
+  {
+    "id": "reasoning-easy-019",
+    "detail": "Syllogism",
+    "question": "**Statements:** All pens are books. All books are bags.\n\n**Conclusions:**\n\nI. All pens are bags.\n\nII. All bags are pens.",
+    "options": [
+      {
+        "text": "Only I follows"
+      },
+      {
+        "text": "Only II follows"
+      },
+      {
+        "text": "Both I and II follow"
+      },
+      {
+        "text": "Neither I nor II follows"
+      }
+    ],
+    "answer": 0,
+    "solution": "Pens are inside books, and books are inside bags, so all pens are bags. Some bags may not be pens, so II does not follow."
+  },
+  {
+    "id": "reasoning-easy-020",
+    "detail": "Syllogism",
+    "question": "**Statements:** All roses are flowers. No flowers are stones.\n\n**Conclusions:**\n\nI. No roses are stones.\n\nII. Some flowers are roses.",
+    "options": [
+      {
+        "text": "Only I follows"
+      },
+      {
+        "text": "Only II follows"
+      },
+      {
+        "text": "Both I and II follow"
+      },
+      {
+        "text": "Neither I nor II follows"
+      }
+    ],
+    "answer": 2,
+    "solution": "Roses are flowers, and no flower is a stone, so I follows. All roses are flowers, so some flowers are roses, and II follows."
+  },
+  {
+    "id": "reasoning-easy-021",
+    "detail": "Syllogism",
+    "question": "**Statements:** Some tables are chairs. All chairs are desks.\n\n**Conclusions:**\n\nI. All tables are desks.\n\nII. Some tables are desks.",
+    "options": [
+      {
+        "text": "Only I follows"
+      },
+      {
+        "text": "Only II follows"
+      },
+      {
+        "text": "Both I and II follow"
+      },
+      {
+        "text": "Neither I nor II follows"
+      }
+    ],
+    "answer": 1,
+    "solution": "The tables that are chairs are also desks, so II follows. Nothing is said about the other tables, so I does not."
+  },
+  {
+    "id": "reasoning-easy-022",
+    "detail": "Statements, assumptions and conclusions",
+    "question": "**Statement:** “Use our umbrella and stay dry in the rain”, says an advertisement.\n\n**Assumptions:**\n\nI. People want to stay dry in the rain.\n\nII. Nobody owns an umbrella at present.",
+    "options": [
+      {
+        "text": "Only I is implicit"
+      },
+      {
+        "text": "Only II is implicit"
+      },
+      {
+        "text": "Both I and II are implicit"
+      },
+      {
+        "text": "Neither I nor II is implicit"
+      }
+    ],
+    "answer": 0,
+    "solution": "The advertisement works only if people want to stay dry, so I is assumed. It does not need II, because people may replace an old umbrella."
+  },
+  {
+    "id": "reasoning-easy-023",
+    "detail": "Statements, assumptions and conclusions",
+    "question": "**Statement:** All students of this school wear a uniform. Neha is a student of this school.\n\n**Conclusions:**\n\nI. Neha wears a uniform.\n\nII. Only students of this school wear a uniform.",
+    "options": [
+      {
+        "text": "Only I follows"
+      },
+      {
+        "text": "Only II follows"
+      },
+      {
+        "text": "Both I and II follow"
+      },
+      {
+        "text": "Neither I nor II follows"
+      }
+    ],
+    "answer": 0,
+    "solution": "I follows directly. II does not, because other people may also wear uniforms."
+  },
+  {
+    "id": "reasoning-easy-024",
+    "detail": "Statements, assumptions and conclusions",
+    "question": "**Event A:** Heavy rain fell in the city all night.\n\n**Event B:** Many low-lying roads were under water in the morning.\n\nWhich is correct?",
+    "options": [
+      {
+        "text": "A is the cause and B is its effect"
+      },
+      {
+        "text": "B is the cause and A is its effect"
+      },
+      {
+        "text": "Both are effects of a common cause"
+      },
+      {
+        "text": "The two events are unrelated"
+      }
+    ],
+    "answer": 0,
+    "solution": "Heavy rain floods low-lying roads, so A caused B."
+  },
+  {
+    "id": "reasoning-easy-025",
+    "detail": "Clocks and calendars",
+    "question": "What is the angle between the hands of a clock at 4:00?",
+    "options": [
+      {
+        "text": "100°"
+      },
+      {
+        "text": "120°"
+      },
+      {
+        "text": "90°"
+      },
+      {
+        "text": "150°"
+      }
+    ],
+    "answer": 1,
+    "solution": "The hour marks are 30° apart. 4 × 30 = 120°."
+  },
+  {
+    "id": "reasoning-easy-026",
+    "detail": "Clocks and calendars",
+    "question": "Which of these is a leap year?",
+    "options": [
+      {
+        "text": "2100"
+      },
+      {
+        "text": "1900"
+      },
+      {
+        "text": "2022"
+      },
+      {
+        "text": "2000"
+      }
+    ],
+    "answer": 3,
+    "solution": "A century year is a leap year only if 400 divides it. 2000 ÷ 400 is exact."
+  },
+  {
+    "id": "reasoning-easy-027",
+    "detail": "Clocks and calendars",
+    "question": "If today is Wednesday, what day will it be after 45 days?",
+    "options": [
+      {
+        "text": "Thursday"
+      },
+      {
+        "text": "Friday"
+      },
+      {
+        "text": "Saturday"
+      },
+      {
+        "text": "Sunday"
+      }
+    ],
+    "answer": 2,
+    "solution": "45 = 6 × 7 + 3. Three days after Wednesday is Saturday."
+  },
+  {
+    "id": "reasoning-easy-028",
+    "detail": "Venn diagrams and data sufficiency",
+    "question": "In a class of 50, 30 students play cricket, 25 play football and 10 play both. How many play neither?",
+    "options": [
+      {
+        "text": "15"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "0"
+      },
+      {
+        "text": "5"
+      }
+    ],
+    "answer": 3,
+    "solution": "30 + 25 − 10 = 45 play at least one game. 50 − 45 = 5."
+  },
+  {
+    "id": "reasoning-easy-029",
+    "detail": "Venn diagrams and data sufficiency",
+    "question": "Which picture best shows Women, Mothers and Doctors?",
+    "options": [
+      {
+        "text": "Three separate circles"
+      },
+      {
+        "text": "Two separate circles inside a third"
+      },
+      {
+        "text": "Three circles, each inside the next"
+      },
+      {
+        "text": "One circle inside another, and a third that cuts both"
+      }
+    ],
+    "answer": 3,
+    "solution": "All mothers are women. Doctors can be women, mothers or neither, so that circle cuts both."
+  },
+  {
+    "id": "reasoning-easy-030",
+    "detail": "Venn diagrams and data sufficiency",
+    "question": "Which picture best shows India, Kerala and Kochi?",
+    "options": [
+      {
+        "text": "Three circles, each inside the next"
+      },
+      {
+        "text": "Two separate circles inside a third"
+      },
+      {
+        "text": "Two circles that cut each other inside a third"
+      },
+      {
+        "text": "Three separate circles"
+      }
+    ],
+    "answer": 0,
+    "solution": "Kochi is in Kerala, and Kerala is in India."
+  }
+]

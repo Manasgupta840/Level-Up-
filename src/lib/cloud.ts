@@ -10,7 +10,7 @@ import {
   serverTimestamp, setDoc, updateDoc, where, writeBatch,
 } from 'firebase/firestore/lite'
 import { claimBoard, forgetBoard, getBoard, nameProblem, scoreOf, setMembership, signatureOf, tidyName, type Entries } from './board'
-import { examId } from './data'
+import { examId, exams } from './data'
 import { firebaseConfig, useEmulator } from './firebaseConfig'
 import { claimMocks, forgetMocks } from './mocks'
 import { claim, forgetProgress, getState, hasUnsaved, markSaved, merge, onAnswerChange, type SetAnswers, type SetBookmarks } from './store'
@@ -140,7 +140,8 @@ async function syncTime(uid: string, withPull: boolean, least: number) {
 
 const BOARD_GAP = 2 * 60_000 // A score is sent at most this often while practising.
 const LEAVING_GAP = 60_000 // And this often when the student leaves the page.
-const board = doc(db, 'leaderboards', examId)
+const boardOf = (exam: string) => doc(db, 'leaderboards', exam)
+const board = boardOf(examId)
 let boardTimer: ReturnType<typeof setTimeout> | undefined
 const codeOf = (e: unknown) => (e as { code?: string })?.code
 
@@ -193,6 +194,16 @@ export async function joinBoard(input: string): Promise<string> {
   await setDoc(board, { entries: { [uid]: { n: name, ...score } } }, { merge: true })
   setMembership(uid, name, score)
   return ''
+}
+
+/** Used when an account is deleted, for every exam. */
+async function removeEntry(exam: string, uid: string) {
+  try {
+    await updateDoc(boardOf(exam), new FieldPath('entries', uid), deleteField())
+  } catch (e) {
+    // Refused only while the board or its rules do not exist, and then there is no entry to remove.
+    if (codeOf(e) !== 'permission-denied' && codeOf(e) !== 'not-found') throw e
+  }
 }
 
 export async function leaveBoard() {
@@ -323,12 +334,8 @@ export async function deleteAccount() {
   await reauthenticateWithPopup(user, google)
   clearTimeout(timer)
   await queue
-  try {
-    await leaveBoard()
-  } catch (e) {
-    // Refused only while the project has no leaderboard rules, and then there is no entry to remove.
-    if (codeOf(e) !== 'permission-denied') throw e
-  }
+  clearTimeout(boardTimer)
+  for (const e of exams) await removeEntry(e.examId, user.uid)
   try {
     await deleteDoc(timeOf(user.uid))
   } catch (e) {

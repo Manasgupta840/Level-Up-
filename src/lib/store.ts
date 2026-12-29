@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { LEVELS, topics, type Level } from './data'
+import { LEVELS, allTopics, examId, type Level } from './data'
 
 /** s: selected option (-1 when cleared), c: checked, r: was right, t: time of the last change.
     f: was right the first time, ft: when that was. These stay when the question is tried again or cleared.
@@ -10,12 +10,16 @@ export type SetAnswers = Record<string, Answer>
 /** b: saved for later (false once removed), bt: time of that change. Kept apart from answers, so neither can overwrite the other. */
 export type Bookmark = { b: boolean; bt: number }
 export type SetBookmarks = Record<string, Bookmark>
+export type Place = { topic: string; level: Level; page: number }
 export type State = {
   /** Keyed by "topic/level", then by question id. */
   answers: Record<string, SetAnswers>
   /** Questions saved for later, keyed the same way. */
   saved: Record<string, SetBookmarks>
-  last?: { topic: string; level: Level; page: number }
+  /** Where the student was, from before there were several exams. */
+  last?: Place
+  /** The same, by exam id. */
+  places?: Record<string, Place>
   /** The signed-in account this progress belongs to. Missing for guests. */
   owner?: string
   /** Question ids that still have to be saved to the account. */
@@ -141,9 +145,10 @@ export function setSaved(topic: string, level: Level, id: string, b: boolean) {
   if (state.owner) changeListeners.forEach((l) => l())
 }
 
+export const placeIn = (s: State) => s.places?.[examId] ?? s.last
 export function rememberPlace(topic: string, level: Level, page: number) {
-  const l = state.last
-  if (l?.topic !== topic || l.level !== level || l.page !== page) update({ ...state, last: { topic, level, page } })
+  const l = state.places?.[examId]
+  if (l?.topic !== topic || l.level !== level || l.page !== page) update({ ...state, places: { ...state.places, [examId]: { topic, level, page } } })
 }
 
 /* Used by account syncing (cloud.ts) */
@@ -169,7 +174,8 @@ export function claim(uid: string) {
   update({ ...state, owner: uid, dirty, dirtySaved, syncedTo: 0 })
 }
 
-const knownKeys = new Set(topics.flatMap((t) => LEVELS.map((l) => setKey(t.id, l))))
+// All exams, because syncing brings everything at once and never fetches it again.
+const knownKeys = new Set(allTopics.flatMap((t) => LEVELS.map((l) => setKey(t.id, l))))
 const isAnswer = (a: unknown): a is Answer => {
   const x = a as Answer | null
   return !!x && Number.isInteger(x.s) && typeof x.c === 'boolean' && typeof x.r === 'boolean' && Number.isFinite(x.t)

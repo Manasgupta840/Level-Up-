@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { analyse, evidenceFrom, type Result } from './analytics'
 import { dayOf } from './board'
-import { LEVELS, minutesOf, mock as pattern, questionIds, topics, type Detail, type Level, type Topic } from './data'
+import { LEVELS, minutesOf, mock as pattern, options, questionIds, topics, type Detail, type Level, type Topic } from './data'
 import { included, isOver, useMocks, type Mock } from './mocks'
 import { answersIn, firstOf, useProgress, type State } from './store'
 import { studyKey, useStudy } from './study'
@@ -67,6 +67,7 @@ export function useInsights() {
       mix: pattern.mix,
       marks: pattern.marks,
       penalty: pattern.penalty,
+      options,
       needed: pattern.questions * pattern.marks * pattern.cutoff,
       now,
       dayOf,

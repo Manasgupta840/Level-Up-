@@ -78,7 +78,7 @@ service cloud.firestore {
           && (!(uid in after.entries) || isEntry(after.entries[uid]));
       }
       allow get: if request.auth != null;
-      allow create: if request.auth != null && exam in ['sebi-grade-a'] && changesOwnEntry({});
+      allow create: if request.auth != null && exam in ['sebi-grade-a', 'ib-acio'] && changesOwnEntry({});
       allow update: if request.auth != null && changesOwnEntry(resource.data.entries);
     }
   }

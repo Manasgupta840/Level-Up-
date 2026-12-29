@@ -52,8 +52,9 @@ export function MockTest() {
           ))}
         </dl>
         <ul className="mt-5 max-w-[70ch] list-disc space-y-1 pl-5">
-          <li>A right answer earns {pattern.marks} marks. A wrong answer loses {pattern.marks * pattern.penalty}. A question left blank costs nothing.</li>
+          <li>A right answer earns {pattern.marks} {pattern.marks === 1 ? 'mark' : 'marks'}. A wrong answer loses {pattern.marks * pattern.penalty}. A question left blank costs nothing.</li>
           <li>The clock keeps running if you close the page. When it reaches zero, your paper is submitted for you.</li>
+          {pattern.sections && <li>Questions come section by section, as in the real paper. You can answer the sections in any order.</li>}
           <li>You can move between questions, change answers and mark questions for review. Solutions appear after you submit.</li>
         </ul>
         <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -99,7 +100,7 @@ export function MockTest() {
         </div>
         <div className="mt-3 max-w-[70ch] space-y-2 text-sm text-muted">
           {waiting.length > 0 && <p>{listed(waiting.map((t) => t.name))} will join when they have enough questions. Until then, the topics above share their marks.</p>}
-          <p>Questions, marks, time, penalty and cut-off follow SEBI’s own handouts. SEBI does not publish how many questions are easy, medium or hard, so that split is our estimate.</p>
+          <p>{pattern.source}</p>
         </div>
       </section>
 

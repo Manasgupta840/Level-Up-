@@ -1,0 +1,632 @@
+[
+  {
+    "id": "numerical-aptitude-easy-001",
+    "detail": "Number system, HCF and LCM",
+    "question": "What is the LCM of 12, 18 and 30?",
+    "options": [
+      {
+        "text": "90"
+      },
+      {
+        "text": "60"
+      },
+      {
+        "text": "360"
+      },
+      {
+        "text": "180"
+      }
+    ],
+    "answer": 3,
+    "solution": "12 = 2^{2} × 3, 18 = 2 × 3^{2} and 30 = 2 × 3 × 5. Take the highest powers: 2^{2} × 3^{2} × 5 = 180."
+  },
+  {
+    "id": "numerical-aptitude-easy-002",
+    "detail": "Number system, HCF and LCM",
+    "question": "What is the HCF of 84 and 126?",
+    "options": [
+      {
+        "text": "14"
+      },
+      {
+        "text": "42"
+      },
+      {
+        "text": "21"
+      },
+      {
+        "text": "63"
+      }
+    ],
+    "answer": 1,
+    "solution": "126 − 84 = 42, and 42 divides both 84 and 126. So the HCF is 42."
+  },
+  {
+    "id": "numerical-aptitude-easy-003",
+    "detail": "Number system, HCF and LCM",
+    "question": "Which digit should replace * so that 5432* is divisible by 9?",
+    "options": [
+      {
+        "text": "6"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "5"
+      }
+    ],
+    "answer": 1,
+    "solution": "The digits 5 + 4 + 3 + 2 add up to 14. The next multiple of 9 is 18, so * = 4."
+  },
+  {
+    "id": "numerical-aptitude-easy-004",
+    "detail": "Simplification and basic algebra",
+    "question": "What is the value of 48 ÷ 6 × 2 + 5 − 3 × 4?",
+    "options": [
+      {
+        "text": "-3"
+      },
+      {
+        "text": "17"
+      },
+      {
+        "text": "24"
+      },
+      {
+        "text": "9"
+      }
+    ],
+    "answer": 3,
+    "solution": "Do division and multiplication from left to right: 8 × 2 = 16 and 3 × 4 = 12. Then 16 + 5 − 12 = 9."
+  },
+  {
+    "id": "numerical-aptitude-easy-005",
+    "detail": "Simplification and basic algebra",
+    "question": "What is the square root of 1764?",
+    "options": [
+      {
+        "text": "48"
+      },
+      {
+        "text": "44"
+      },
+      {
+        "text": "38"
+      },
+      {
+        "text": "42"
+      }
+    ],
+    "answer": 3,
+    "solution": "40^{2} = 1600 and 42^{2} = 1764."
+  },
+  {
+    "id": "numerical-aptitude-easy-006",
+    "detail": "Simplification and basic algebra",
+    "question": "What is 3/4 + 5/6 − 1/3?",
+    "options": [
+      {
+        "text": "13/12"
+      },
+      {
+        "text": "7/6"
+      },
+      {
+        "text": "4/3"
+      },
+      {
+        "text": "5/4"
+      }
+    ],
+    "answer": 3,
+    "solution": "With 12 as the common denominator: 9/12 + 10/12 − 4/12 = 15/12 = 5/4."
+  },
+  {
+    "id": "numerical-aptitude-easy-007",
+    "detail": "Percentage",
+    "question": "What is 15% of 640?",
+    "options": [
+      {
+        "text": "94"
+      },
+      {
+        "text": "102"
+      },
+      {
+        "text": "96"
+      },
+      {
+        "text": "86"
+      }
+    ],
+    "answer": 2,
+    "solution": "10% is 64 and 5% is 32. Together they make 96."
+  },
+  {
+    "id": "numerical-aptitude-easy-008",
+    "detail": "Percentage",
+    "question": "36 is what percent of 240?",
+    "options": [
+      {
+        "text": "16%"
+      },
+      {
+        "text": "18%"
+      },
+      {
+        "text": "15%"
+      },
+      {
+        "text": "12%"
+      }
+    ],
+    "answer": 2,
+    "solution": "36 ÷ 240 × 100 = 15."
+  },
+  {
+    "id": "numerical-aptitude-easy-009",
+    "detail": "Percentage",
+    "question": "If 30% of a number is 45, what is the number?",
+    "options": [
+      {
+        "text": "150"
+      },
+      {
+        "text": "135"
+      },
+      {
+        "text": "160"
+      },
+      {
+        "text": "145"
+      }
+    ],
+    "answer": 0,
+    "solution": "The number is 45 × 100 ÷ 30 = 150."
+  },
+  {
+    "id": "numerical-aptitude-easy-010",
+    "detail": "Profit, loss and discount",
+    "question": "An article bought for ₹800 is sold for ₹920. What is the profit percent?",
+    "options": [
+      {
+        "text": "18%"
+      },
+      {
+        "text": "15%"
+      },
+      {
+        "text": "13%"
+      },
+      {
+        "text": "12%"
+      }
+    ],
+    "answer": 1,
+    "solution": "The profit is ₹120. 120 ÷ 800 × 100 = 15%."
+  },
+  {
+    "id": "numerical-aptitude-easy-011",
+    "detail": "Profit, loss and discount",
+    "question": "A bag marked at ₹1,500 is sold at a discount of 12%. What is the selling price?",
+    "options": [
+      {
+        "text": "₹1,350"
+      },
+      {
+        "text": "₹1,300"
+      },
+      {
+        "text": "₹1,320"
+      },
+      {
+        "text": "₹1,380"
+      }
+    ],
+    "answer": 2,
+    "solution": "The discount is 12% of 1,500 = ₹180. The price is 1,500 − 180 = ₹1,320."
+  },
+  {
+    "id": "numerical-aptitude-easy-012",
+    "detail": "Profit, loss and discount",
+    "question": "A chair is sold for ₹540 at a loss of 10%. What was its cost price?",
+    "options": [
+      {
+        "text": "₹600"
+      },
+      {
+        "text": "₹594"
+      },
+      {
+        "text": "₹630"
+      },
+      {
+        "text": "₹580"
+      }
+    ],
+    "answer": 0,
+    "solution": "₹540 is 90% of the cost. The cost is 540 ÷ 0.9 = ₹600."
+  },
+  {
+    "id": "numerical-aptitude-easy-013",
+    "detail": "Ratio, average, ages and mixtures",
+    "question": "₹720 is divided between A and B in the ratio 5 : 4. How much does A get?",
+    "options": [
+      {
+        "text": "₹450"
+      },
+      {
+        "text": "₹400"
+      },
+      {
+        "text": "₹320"
+      },
+      {
+        "text": "₹360"
+      }
+    ],
+    "answer": 1,
+    "solution": "There are 9 parts of ₹80 each. A gets 5 × 80 = ₹400."
+  },
+  {
+    "id": "numerical-aptitude-easy-014",
+    "detail": "Ratio, average, ages and mixtures",
+    "question": "What is the average of 12, 18, 25, 30 and 15?",
+    "options": [
+      {
+        "text": "22"
+      },
+      {
+        "text": "19"
+      },
+      {
+        "text": "20"
+      },
+      {
+        "text": "21"
+      }
+    ],
+    "answer": 2,
+    "solution": "The sum is 100, and 100 ÷ 5 = 20."
+  },
+  {
+    "id": "numerical-aptitude-easy-015",
+    "detail": "Ratio, average, ages and mixtures",
+    "question": "If a : b = 2 : 3 and b : c = 6 : 7, what is a : c?",
+    "options": [
+      {
+        "text": "6 : 7"
+      },
+      {
+        "text": "4 : 7"
+      },
+      {
+        "text": "3 : 7"
+      },
+      {
+        "text": "2 : 7"
+      }
+    ],
+    "answer": 1,
+    "solution": "Make b the same: a : b = 4 : 6 and b : c = 6 : 7. So a : c = 4 : 7."
+  },
+  {
+    "id": "numerical-aptitude-easy-016",
+    "detail": "Simple and compound interest",
+    "question": "What is the simple interest on ₹5,000 at 8% a year for 3 years?",
+    "options": [
+      {
+        "text": "₹1,400"
+      },
+      {
+        "text": "₹1,200"
+      },
+      {
+        "text": "₹1,250"
+      },
+      {
+        "text": "₹1,000"
+      }
+    ],
+    "answer": 1,
+    "solution": "Interest = 5,000 × 8 × 3 ÷ 100 = ₹1,200."
+  },
+  {
+    "id": "numerical-aptitude-easy-017",
+    "detail": "Simple and compound interest",
+    "question": "What is the compound interest on ₹10,000 at 10% a year for 2 years, compounded yearly?",
+    "options": [
+      {
+        "text": "₹2,200"
+      },
+      {
+        "text": "₹2,010"
+      },
+      {
+        "text": "₹2,100"
+      },
+      {
+        "text": "₹2,000"
+      }
+    ],
+    "answer": 2,
+    "solution": "The amount is 10,000 × 1.1 × 1.1 = ₹12,100. The interest is ₹2,100."
+  },
+  {
+    "id": "numerical-aptitude-easy-018",
+    "detail": "Simple and compound interest",
+    "question": "In how many years will a sum double at 12.5% a year simple interest?",
+    "options": [
+      {
+        "text": "12.5 years"
+      },
+      {
+        "text": "8 years"
+      },
+      {
+        "text": "6 years"
+      },
+      {
+        "text": "10 years"
+      }
+    ],
+    "answer": 1,
+    "solution": "The interest must equal the sum. Time = 100 ÷ 12.5 = 8 years."
+  },
+  {
+    "id": "numerical-aptitude-easy-019",
+    "detail": "Time and work, pipes and cisterns",
+    "question": "A can finish a job in 12 days and B in 6 days. How long will they take together?",
+    "options": [
+      {
+        "text": "3 days"
+      },
+      {
+        "text": "9 days"
+      },
+      {
+        "text": "5 days"
+      },
+      {
+        "text": "4 days"
+      }
+    ],
+    "answer": 3,
+    "solution": "Together they do 1/12 + 1/6 = 1/4 of the job each day, so they take 4 days."
+  },
+  {
+    "id": "numerical-aptitude-easy-020",
+    "detail": "Time and work, pipes and cisterns",
+    "question": "15 workers can build a wall in 8 days. How many days will 10 workers take?",
+    "options": [
+      {
+        "text": "16 days"
+      },
+      {
+        "text": "14 days"
+      },
+      {
+        "text": "12 days"
+      },
+      {
+        "text": "10 days"
+      }
+    ],
+    "answer": 2,
+    "solution": "The work is 15 × 8 = 120 worker-days. 120 ÷ 10 = 12 days."
+  },
+  {
+    "id": "numerical-aptitude-easy-021",
+    "detail": "Time and work, pipes and cisterns",
+    "question": "A and B together finish a job in 8 days. A alone takes 12 days. How long does B alone take?",
+    "options": [
+      {
+        "text": "16 days"
+      },
+      {
+        "text": "24 days"
+      },
+      {
+        "text": "4 days"
+      },
+      {
+        "text": "20 days"
+      }
+    ],
+    "answer": 1,
+    "solution": "B does 1/8 − 1/12 = 1/24 of the job each day, so B takes 24 days."
+  },
+  {
+    "id": "numerical-aptitude-easy-022",
+    "detail": "Time, speed and distance",
+    "question": "What is 72 km/h in metres per second?",
+    "options": [
+      {
+        "text": "24 m/s"
+      },
+      {
+        "text": "25 m/s"
+      },
+      {
+        "text": "20 m/s"
+      },
+      {
+        "text": "18 m/s"
+      }
+    ],
+    "answer": 2,
+    "solution": "Multiply by 5/18: 72 × 5 ÷ 18 = 20 m/s."
+  },
+  {
+    "id": "numerical-aptitude-easy-023",
+    "detail": "Time, speed and distance",
+    "question": "A train 150 m long runs at 54 km/h. How long does it take to pass a pole?",
+    "options": [
+      {
+        "text": "15 seconds"
+      },
+      {
+        "text": "12 seconds"
+      },
+      {
+        "text": "8 seconds"
+      },
+      {
+        "text": "10 seconds"
+      }
+    ],
+    "answer": 3,
+    "solution": "54 km/h = 15 m/s. Time = 150 ÷ 15 = 10 seconds."
+  },
+  {
+    "id": "numerical-aptitude-easy-024",
+    "detail": "Time, speed and distance",
+    "question": "A car covers 240 km in 4 hours. How long will it take to cover 330 km at the same speed?",
+    "options": [
+      {
+        "text": "5.5 hours"
+      },
+      {
+        "text": "5.25 hours"
+      },
+      {
+        "text": "5 hours"
+      },
+      {
+        "text": "6 hours"
+      }
+    ],
+    "answer": 0,
+    "solution": "The speed is 60 km/h. 330 ÷ 60 = 5.5 hours."
+  },
+  {
+    "id": "numerical-aptitude-easy-025",
+    "detail": "Geometry and mensuration",
+    "question": "What is the area of a circle of radius 7 cm?",
+    "options": [
+      {
+        "text": "144 cm^{2}"
+      },
+      {
+        "text": "154 cm^{2}"
+      },
+      {
+        "text": "44 cm^{2}"
+      },
+      {
+        "text": "308 cm^{2}"
+      }
+    ],
+    "answer": 1,
+    "solution": "Area = πr^{2} = 22/7 × 49 = 154 cm^{2}."
+  },
+  {
+    "id": "numerical-aptitude-easy-026",
+    "detail": "Geometry and mensuration",
+    "question": "Two angles of a triangle are 65° and 48°. What is the third angle?",
+    "options": [
+      {
+        "text": "63°"
+      },
+      {
+        "text": "57°"
+      },
+      {
+        "text": "67°"
+      },
+      {
+        "text": "77°"
+      }
+    ],
+    "answer": 2,
+    "solution": "The angles add up to 180°. 180 − 65 − 48 = 67°."
+  },
+  {
+    "id": "numerical-aptitude-easy-027",
+    "detail": "Geometry and mensuration",
+    "question": "The sides of a rectangle are 12 cm and 5 cm. How long is its diagonal?",
+    "options": [
+      {
+        "text": "13 cm"
+      },
+      {
+        "text": "17 cm"
+      },
+      {
+        "text": "12.5 cm"
+      },
+      {
+        "text": "15 cm"
+      }
+    ],
+    "answer": 0,
+    "solution": "By Pythagoras, the diagonal is √(144 + 25) = √169 = 13 cm."
+  },
+  {
+    "id": "numerical-aptitude-easy-028",
+    "detail": "Data interpretation and statistics",
+    "question": "The table shows cars sold by a dealer.\n\n| Year | Petrol | Diesel | Electric |\n| 2021 | 240 | 180 | 30 |\n| 2022 | 260 | 160 | 60 |\n| 2023 | 250 | 150 | 100 |\n| 2024 | 270 | 120 | 150 |\n\nHow many cars were sold in 2022?",
+    "options": [
+      {
+        "text": "500"
+      },
+      {
+        "text": "480"
+      },
+      {
+        "text": "460"
+      },
+      {
+        "text": "450"
+      }
+    ],
+    "answer": 1,
+    "solution": "260 + 160 + 60 = 480."
+  },
+  {
+    "id": "numerical-aptitude-easy-029",
+    "detail": "Data interpretation and statistics",
+    "question": "What is the median of 7, 3, 9, 5 and 11?",
+    "options": [
+      {
+        "text": "5"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "7"
+      },
+      {
+        "text": "9"
+      }
+    ],
+    "answer": 2,
+    "solution": "In order, the numbers are 3, 5, 7, 9, 11. The middle one is 7."
+  },
+  {
+    "id": "numerical-aptitude-easy-030",
+    "detail": "Data interpretation and statistics",
+    "question": "What is the mode of 4, 6, 4, 7, 6, 4 and 9?",
+    "options": [
+      {
+        "text": "9"
+      },
+      {
+        "text": "7"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "6"
+      }
+    ],
+    "answer": 2,
+    "solution": "The mode is the value seen most often. 4 appears three times."
+  }
+]
