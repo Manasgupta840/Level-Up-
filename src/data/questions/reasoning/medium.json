@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "reasoning-medium-001",
+    "detail": "Analogy and odd one out",
+    "question": "BDF : DFH :: KMO : ?",
+    "options": [
+      {
+        "text": "NPR"
+      },
+      {
+        "text": "MOQ"
+      },
+      {
+        "text": "MPQ"
+      },
+      {
+        "text": "LNP"
+      }
+    ],
+    "answer": 1,
+    "solution": "Each letter moves 2 places forward: K → M, M → O and O → Q."
+  },
+  {
+    "id": "reasoning-medium-002",
+    "detail": "Analogy and odd one out",
+    "question": "Find the odd one out.",
+    "options": [
+      {
+        "text": "68"
+      },
+      {
+        "text": "130"
+      },
+      {
+        "text": "222"
+      },
+      {
+        "text": "343"
+      }
+    ],
+    "answer": 3,
+    "solution": "68 = 4^{3} + 4, 130 = 5^{3} + 5 and 222 = 6^{3} + 6. But 343 is exactly 7^{3}, with nothing added."
+  },
+  {
+    "id": "reasoning-medium-003",
+    "detail": "Analogy and odd one out",
+    "question": "Barometer : Pressure :: Hygrometer : ?",
+    "options": [
+      {
+        "text": "Wind speed"
+      },
+      {
+        "text": "Temperature"
+      },
+      {
+        "text": "Rainfall"
+      },
+      {
+        "text": "Humidity"
+      }
+    ],
+    "answer": 3,
+    "solution": "A barometer measures air pressure and a hygrometer measures humidity."
+  },
+  {
+    "id": "reasoning-medium-004",
+    "detail": "Analogy and odd one out",
+    "question": "Find the odd one out.",
+    "options": [
+      {
+        "text": "ACE"
+      },
+      {
+        "text": "GIK"
+      },
+      {
+        "text": "MOQ"
+      },
+      {
+        "text": "SVX"
+      }
+    ],
+    "answer": 3,
+    "solution": "In the others, each letter is 2 places after the one before. S to V is 3 places."
+  },
+  {
+    "id": "reasoning-medium-005",
+    "detail": "Analogy and odd one out",
+    "question": "(6, 42), (9, 90), (11, ?)",
+    "options": [
+      {
+        "text": "110"
+      },
+      {
+        "text": "121"
+      },
+      {
+        "text": "132"
+      },
+      {
+        "text": "143"
+      }
+    ],
+    "answer": 2,
+    "solution": "Each number is multiplied by the next one: 6 × 7 = 42, 9 × 10 = 90 and 11 × 12 = 132."
+  },
+  {
+    "id": "reasoning-medium-006",
+    "detail": "Number and letter series",
+    "question": "What comes next? 2, 5, 10, 17, 26, ?",
+    "options": [
+      {
+        "text": "38"
+      },
+      {
+        "text": "36"
+      },
+      {
+        "text": "35"
+      },
+      {
+        "text": "37"
+      }
+    ],
+    "answer": 3,
+    "solution": "The gaps are 3, 5, 7 and 9, so the next gap is 11. These are also squares plus 1: 6^{2} + 1 = 37."
+  },
+  {
+    "id": "reasoning-medium-007",
+    "detail": "Number and letter series",
+    "question": "Find the missing number: 4, 9, 19, ?, 79",
+    "options": [
+      {
+        "text": "41"
+      },
+      {
+        "text": "38"
+      },
+      {
+        "text": "39"
+      },
+      {
+        "text": "37"
+      }
+    ],
+    "answer": 2,
+    "solution": "Double and add 1 each time: 19 × 2 + 1 = 39, and 39 × 2 + 1 = 79."
+  },
+  {
+    "id": "reasoning-medium-008",
+    "detail": "Number and letter series",
+    "question": "One number is wrong. Which one? 1, 8, 27, 64, 124, 216",
+    "options": [
+      {
+        "text": "124"
+      },
+      {
+        "text": "27"
+      },
+      {
+        "text": "216"
+      },
+      {
+        "text": "64"
+      }
+    ],
+    "answer": 0,
+    "solution": "These are cubes. 5^{3} = 125, so 124 is wrong."
+  },
+  {
+    "id": "reasoning-medium-009",
+    "detail": "Number and letter series",
+    "question": "What comes next? AZ, BY, CX, DW, ?",
+    "options": [
+      {
+        "text": "EW"
+      },
+      {
+        "text": "FV"
+      },
+      {
+        "text": "EU"
+      },
+      {
+        "text": "EV"
+      }
+    ],
+    "answer": 3,
+    "solution": "The first letter moves forward and the second moves back. After D and W come E and V."
+  },
+  {
+    "id": "reasoning-medium-010",
+    "detail": "Number and letter series",
+    "question": "What comes next? 5, 11, 7, 13, 9, 15, ?",
+    "options": [
+      {
+        "text": "17"
+      },
+      {
+        "text": "12"
+      },
+      {
+        "text": "13"
+      },
+      {
+        "text": "11"
+      }
+    ],
+    "answer": 3,
+    "solution": "Two series are mixed: 5, 7, 9, … and 11, 13, 15, …. The next number belongs to the first, so it is 11."
+  },
+  {
+    "id": "reasoning-medium-011",
+    "detail": "Coding and decoding",
+    "question": "In a code, PLANET is written as QKBMFS. How is ROCKET written?",
+    "options": [
+      {
+        "text": "SNDJFS"
+      },
+      {
+        "text": "QPBLDU"
+      },
+      {
+        "text": "SNDLFS"
+      },
+      {
+        "text": "SPDJFS"
+      }
+    ],
+    "answer": 0,
+    "solution": "The letters move +1, −1, +1, −1 and so on: R → S, O → N, C → D, K → J, E → F, T → S."
+  },
+  {
+    "id": "reasoning-medium-012",
+    "detail": "Coding and decoding",
+    "question": "In a code, MONDAY is written as ZBEOPN. How is FRIDAY written?",
+    "options": [
+      {
+        "text": "GSJEBZ"
+      },
+      {
+        "text": "ZBEIRF"
+      },
+      {
+        "text": "ZBFJSG"
+      },
+      {
+        "text": "ZBEJSG"
+      }
+    ],
+    "answer": 3,
+    "solution": "Reverse the word and move each letter 1 place forward: YADIRF → ZBEJSG."
+  },
+  {
+    "id": "reasoning-medium-013",
+    "detail": "Coding and decoding",
+    "question": "In a code, “sun is hot” is “pa ti ro”, “tea is good” is “ti ka mu” and “sun and tea” is “ro ka ne”. What is the code for “hot”?",
+    "options": [
+      {
+        "text": "ro"
+      },
+      {
+        "text": "pa"
+      },
+      {
+        "text": "ka"
+      },
+      {
+        "text": "ti"
+      }
+    ],
+    "answer": 1,
+    "solution": "“is” is in the first two, so it is “ti”. “sun” is in the first and third, so it is “ro”. That leaves “pa” for “hot”."
+  },
+  {
+    "id": "reasoning-medium-014",
+    "detail": "Coding and decoding",
+    "question": "If INDIA = 74 in a code, what is NEPAL?",
+    "options": [
+      {
+        "text": "98"
+      },
+      {
+        "text": "96"
+      },
+      {
+        "text": "48"
+      },
+      {
+        "text": "94"
+      }
+    ],
+    "answer": 1,
+    "solution": "The letters of INDIA add up to 9 + 14 + 4 + 9 + 1 = 37, and 37 × 2 = 74. NEPAL adds up to 14 + 5 + 16 + 1 + 12 = 48, and 48 × 2 = 96."
+  },
+  {
+    "id": "reasoning-medium-015",
+    "detail": "Coding and decoding",
+    "question": "If water is called air, air is called soil, soil is called sky and sky is called fire, where do fish live?",
+    "options": [
+      {
+        "text": "Air"
+      },
+      {
+        "text": "Soil"
+      },
+      {
+        "text": "Water"
+      },
+      {
+        "text": "Sky"
+      }
+    ],
+    "answer": 0,
+    "solution": "Fish live in water, and water is called air."
+  },
+  {
+    "id": "reasoning-medium-016",
+    "detail": "Blood relations",
+    "question": "Pointing to a man, Sita says, “He is the only son of my father’s father.” How is the man related to Sita?",
+    "options": [
+      {
+        "text": "Brother"
+      },
+      {
+        "text": "Grandfather"
+      },
+      {
+        "text": "Father"
+      },
+      {
+        "text": "Uncle"
+      }
+    ],
+    "answer": 2,
+    "solution": "Her father’s father has only one son, and that is her father."
+  },
+  {
+    "id": "reasoning-medium-017",
+    "detail": "Blood relations",
+    "question": "P + Q means P is the father of Q. P − Q means P is the wife of Q. P × Q means P is the brother of Q. What does A × B − C mean for A and C?",
+    "options": [
+      {
+        "text": "A is C’s uncle"
+      },
+      {
+        "text": "A is C’s father"
+      },
+      {
+        "text": "A is C’s brother-in-law"
+      },
+      {
+        "text": "A is C’s brother"
+      }
+    ],
+    "answer": 2,
+    "solution": "A is the brother of B, and B is the wife of C. So A is C’s brother-in-law."
+  },
+  {
+    "id": "reasoning-medium-018",
+    "detail": "Blood relations",
+    "question": "M is the son of N. N’s mother is O, and O’s husband is P. Q is the daughter of P and the only sister of N. How is Q related to M?",
+    "options": [
+      {
+        "text": "Cousin"
+      },
+      {
+        "text": "Mother"
+      },
+      {
+        "text": "Aunt"
+      },
+      {
+        "text": "Sister"
+      }
+    ],
+    "answer": 2,
+    "solution": "P and O are N’s parents. Q is N’s sister, so she is the aunt of N’s son M."
+  },
+  {
+    "id": "reasoning-medium-019",
+    "detail": "Blood relations",
+    "question": "Introducing a woman, Karan says, “Her husband is the only son of my mother.” How is the woman related to Karan?",
+    "options": [
+      {
+        "text": "Sister"
+      },
+      {
+        "text": "Wife"
+      },
+      {
+        "text": "Mother"
+      },
+      {
+        "text": "Sister-in-law"
+      }
+    ],
+    "answer": 1,
+    "solution": "The only son of Karan’s mother is Karan himself. So the woman is his wife."
+  },
+  {
+    "id": "reasoning-medium-020",
+    "detail": "Blood relations",
+    "question": "A family has a grandfather, a grandmother, two fathers, two mothers, two sons, one daughter, two grandchildren, a husband and wife in each of two generations. What is the smallest possible number of people?",
+    "options": [
+      {
+        "text": "6"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "7"
+      }
+    ],
+    "answer": 0,
+    "solution": "Grandfather, grandmother, their son, his wife, and their son and daughter. The grandfather and his son are the two fathers. The grandmother and the son’s wife are the two mothers. The two sons are in different generations."
+  },
+  {
+    "id": "reasoning-medium-021",
+    "detail": "Direction sense",
+    "question": "Asha walks 10 m south, turns left and walks 6 m, then turns left and walks 18 m. How far is she from the start, and in which direction?",
+    "options": [
+      {
+        "text": "14 m, east"
+      },
+      {
+        "text": "10 m, north-east"
+      },
+      {
+        "text": "8 m, north"
+      },
+      {
+        "text": "10 m, north-west"
+      }
+    ],
+    "answer": 1,
+    "solution": "She goes 10 m south, 6 m east, then 18 m north. She is 6 m east and 8 m north of the start: √(36 + 64) = 10 m to the north-east."
+  },
+  {
+    "id": "reasoning-medium-022",
+    "detail": "Direction sense",
+    "question": "A man faces north-west. He turns 90° clockwise and then 135° anticlockwise. Which direction does he face now?",
+    "options": [
+      {
+        "text": "South"
+      },
+      {
+        "text": "South-west"
+      },
+      {
+        "text": "North"
+      },
+      {
+        "text": "West"
+      }
+    ],
+    "answer": 3,
+    "solution": "The total turn is 45° anticlockwise. From north-west, that is west."
+  },
+  {
+    "id": "reasoning-medium-023",
+    "detail": "Direction sense",
+    "question": "One morning, Uma and Vani stand facing each other. Vani’s shadow falls exactly to Uma’s left. Which direction does Uma face?",
+    "options": [
+      {
+        "text": "East"
+      },
+      {
+        "text": "South"
+      },
+      {
+        "text": "North"
+      },
+      {
+        "text": "West"
+      }
+    ],
+    "answer": 2,
+    "solution": "Morning shadows fall to the west. West is on the left of a person facing north."
+  },
+  {
+    "id": "reasoning-medium-024",
+    "detail": "Direction sense",
+    "question": "B is 5 km east of A. C is 5 km south of B. D is 5 km west of C. In which direction is D from A?",
+    "options": [
+      {
+        "text": "South"
+      },
+      {
+        "text": "North"
+      },
+      {
+        "text": "West"
+      },
+      {
+        "text": "South-west"
+      }
+    ],
+    "answer": 0,
+    "solution": "D is 5 km west of C, so it is directly below A. D is south of A."
+  },
+  {
+    "id": "reasoning-medium-025",
+    "detail": "Direction sense",
+    "question": "If south-east becomes north, north-east becomes west and so on, what does west become?",
+    "options": [
+      {
+        "text": "South-east"
+      },
+      {
+        "text": "North-west"
+      },
+      {
+        "text": "South"
+      },
+      {
+        "text": "North-east"
+      }
+    ],
+    "answer": 0,
+    "solution": "South-east (135°) to north (0°) is a turn of 135° anticlockwise. West (270°) turns to 135°, which is south-east."
+  },
+  {
+    "id": "reasoning-medium-026",
+    "detail": "Ranking and seating arrangement",
+    "question": "In a row, P is 10th from the left and Q is 15th from the right. After they change places, P is 18th from the left. How many people are in the row?",
+    "options": [
+      {
+        "text": "31"
+      },
+      {
+        "text": "33"
+      },
+      {
+        "text": "32"
+      },
+      {
+        "text": "30"
+      }
+    ],
+    "answer": 2,
+    "solution": "P now stands where Q was, which is 18th from the left and 15th from the right. Total = 18 + 15 − 1 = 32."
+  },
+  {
+    "id": "reasoning-medium-027",
+    "detail": "Ranking and seating arrangement",
+    "question": "Five people sit in a row facing north. C is in the middle, D is at the left end, and A sits immediately to the left of B. Who sits second from the left?",
+    "options": [
+      {
+        "text": "B"
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "E"
+      },
+      {
+        "text": "A"
+      }
+    ],
+    "answer": 2,
+    "solution": "C is third and D is first. A and B need two seats together, which must be the fourth and fifth. E gets the second seat."
+  },
+  {
+    "id": "reasoning-medium-028",
+    "detail": "Ranking and seating arrangement",
+    "question": "Six friends A to F sit around a round table facing the centre. A is opposite B. C is immediately to the right of A, and E is immediately to the left of A. D is opposite C. Who is opposite E?",
+    "options": [
+      {
+        "text": "D"
+      },
+      {
+        "text": "B"
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "F"
+      }
+    ],
+    "answer": 3,
+    "solution": "C and E sit on either side of A. The seats opposite them are on either side of B. D is opposite C, so the last seat, opposite E, is for F."
+  },
+  {
+    "id": "reasoning-medium-029",
+    "detail": "Ranking and seating arrangement",
+    "question": "In a test, Dev scored more than Esha but less than Farah. Gita scored less than Esha. Hari scored more than Farah. Who is in the middle?",
+    "options": [
+      {
+        "text": "Dev"
+      },
+      {
+        "text": "Farah"
+      },
+      {
+        "text": "Esha"
+      },
+      {
+        "text": "Gita"
+      }
+    ],
+    "answer": 0,
+    "solution": "The order is Hari, Farah, Dev, Esha, Gita. Dev is third of five."
+  },
+  {
+    "id": "reasoning-medium-030",
+    "detail": "Ranking and seating arrangement",
+    "question": "Rohan ranks 15th from the top among those who passed an exam. He is 32nd from the bottom in the whole class, and 6 students failed. How many students are in the class?",
+    "options": [
+      {
+        "text": "40"
+      },
+      {
+        "text": "46"
+      },
+      {
+        "text": "47"
+      },
+      {
+        "text": "52"
+      }
+    ],
+    "answer": 1,
+    "solution": "Everyone who failed ranks below him, so he is also 15th from the top of the class. Total = 15 + 32 − 1 = 46. The 6 failures are already counted."
+  },
+  {
+    "id": "reasoning-medium-031",
+    "detail": "Syllogism",
+    "question": "**Statements:** Some actors are singers. All singers are dancers.\n\n**Conclusions:**\n\nI. Some actors are dancers.\n\nII. Some dancers are singers.",
+    "options": [
+      {
+        "text": "Only I follows"
+      },
+      {
+        "text": "Only II follows"
+      },
+      {
+        "text": "Both I and II follow"
+      },
+      {
+        "text": "Neither I nor II follows"
+      }
+    ],
+    "answer": 2,
+    "solution": "The actors who are singers are also dancers, so I follows. All singers are dancers, so some dancers are singers, and II follows."
+  },
+  {
+    "id": "reasoning-medium-032",
+    "detail": "Syllogism",
+    "question": "**Statements:** No cups are plates. All plates are bowls.\n\n**Conclusions:**\n\nI. No cups are bowls.\n\nII. Some bowls are not cups.",
+    "options": [
+      {
+        "text": "Only I follows"
+      },
+      {
+        "text": "Only II follows"
+      },
+      {
+        "text": "Both I and II follow"
+      },
+      {
+        "text": "Neither I nor II follows"
+      }
+    ],
+    "answer": 1,
+    "solution": "The bowls that are plates cannot be cups, so II follows. Other bowls may be cups, so I does not."
+  },
+  {
+    "id": "reasoning-medium-033",
+    "detail": "Syllogism",
+    "question": "**Statements:** All judges are lawyers. Some lawyers are writers.\n\n**Conclusions:**\n\nI. Some judges are writers.\n\nII. All lawyers are judges.",
+    "options": [
+      {
+        "text": "Only I follows"
+      },
+      {
+        "text": "Only II follows"
+      },
+      {
+        "text": "Both I and II follow"
+      },
+      {
+        "text": "Neither I nor II follows"
+      }
+    ],
+    "answer": 3,
+    "solution": "The lawyers who are writers may not be judges, so I does not follow. Some lawyers may not be judges, so II does not follow."
+  },
+  {
+    "id": "reasoning-medium-034",
+    "detail": "Syllogism",
+    "question": "**Statements:** Some fruits are not sweets. All mangoes are fruits.\n\n**Conclusions:**\n\nI. Some mangoes are not sweets.\n\nII. Some fruits are mangoes.",
+    "options": [
+      {
+        "text": "Only I follows"
+      },
+      {
+        "text": "Only II follows"
+      },
+      {
+        "text": "Both I and II follow"
+      },
+      {
+        "text": "Neither I nor II follows"
+      }
+    ],
+    "answer": 1,
+    "solution": "The fruits that are not sweets may not be mangoes, so I does not follow. All mangoes are fruits, so some fruits are mangoes."
+  },
+  {
+    "id": "reasoning-medium-035",
+    "detail": "Syllogism",
+    "question": "**Statements:** All rivers are lakes. All lakes are seas. No seas are ponds.\n\n**Conclusions:**\n\nI. No rivers are ponds.\n\nII. Some seas are rivers.",
+    "options": [
+      {
+        "text": "Only I follows"
+      },
+      {
+        "text": "Only II follows"
+      },
+      {
+        "text": "Both I and II follow"
+      },
+      {
+        "text": "Neither I nor II follows"
+      }
+    ],
+    "answer": 2,
+    "solution": "Rivers are lakes and lakes are seas, so rivers are seas and cannot be ponds. As all rivers are seas, some seas are rivers."
+  },
+  {
+    "id": "reasoning-medium-036",
+    "detail": "Statements, assumptions and conclusions",
+    "question": "**Statement:** The bus company has added ten buses on the airport route because of complaints about crowding.\n\n**Assumptions:**\n\nI. More buses will reduce crowding.\n\nII. The company pays attention to complaints.",
+    "options": [
+      {
+        "text": "Only I is implicit"
+      },
+      {
+        "text": "Only II is implicit"
+      },
+      {
+        "text": "Both I and II are implicit"
+      },
+      {
+        "text": "Neither I nor II is implicit"
+      }
+    ],
+    "answer": 2,
+    "solution": "The step makes sense only if more buses help, so I is assumed. The company acted because of complaints, so II is also taken for granted."
+  },
+  {
+    "id": "reasoning-medium-037",
+    "detail": "Statements, assumptions and conclusions",
+    "question": "**Statement:** Many people in a town fell ill after drinking tap water.\n\n**Courses of action:**\n\nI. The water should be tested and people told to boil it until it is safe.\n\nII. The water supply should be closed permanently.",
+    "options": [
+      {
+        "text": "Only I should be taken"
+      },
+      {
+        "text": "Only II should be taken"
+      },
+      {
+        "text": "Both I and II should be taken"
+      },
+      {
+        "text": "Neither I nor II should be taken"
+      }
+    ],
+    "answer": 0,
+    "solution": "I deals with the danger and finds the cause. II is extreme and would create a bigger problem."
+  },
+  {
+    "id": "reasoning-medium-038",
+    "detail": "Statements, assumptions and conclusions",
+    "question": "**Statement:** Should voting be made compulsory in India?\n\n**Arguments:**\n\nI. No. The freedom to vote includes the freedom not to vote.\n\nII. Yes. Some other countries do it.",
+    "options": [
+      {
+        "text": "Only I is strong"
+      },
+      {
+        "text": "Only II is strong"
+      },
+      {
+        "text": "Both I and II are strong"
+      },
+      {
+        "text": "Neither I nor II is strong"
+      }
+    ],
+    "answer": 0,
+    "solution": "I raises a basic question about rights, so it is strong. Copying other countries, without a reason, is a weak argument."
+  },
+  {
+    "id": "reasoning-medium-039",
+    "detail": "Statements, assumptions and conclusions",
+    "question": "**Statement:** Sales of electric scooters in a state doubled in the year after a subsidy began.\n\n**Conclusions:**\n\nI. The subsidy was the only reason for the rise.\n\nII. More electric scooters were sold in that year than in the year before.",
+    "options": [
+      {
+        "text": "Only I follows"
+      },
+      {
+        "text": "Only II follows"
+      },
+      {
+        "text": "Both I and II follow"
+      },
+      {
+        "text": "Neither I nor II follows"
+      }
+    ],
+    "answer": 1,
+    "solution": "II restates the fact. The rise came after the subsidy, but other reasons are possible, so I is not certain."
+  },
+  {
+    "id": "reasoning-medium-040",
+    "detail": "Statements, assumptions and conclusions",
+    "question": "**Assertion (A):** Leaves of most plants look green.\n\n**Reason (R):** Chlorophyll absorbs mostly red and blue light and reflects more green light.",
+    "options": [
+      {
+        "text": "Both A and R are true, and R explains A"
+      },
+      {
+        "text": "Both A and R are true, but R does not explain A"
+      },
+      {
+        "text": "A is true, but R is false"
+      },
+      {
+        "text": "A is false, but R is true"
+      }
+    ],
+    "answer": 0,
+    "solution": "Both are true. We see the green light that is reflected, so R explains A."
+  },
+  {
+    "id": "reasoning-medium-041",
+    "detail": "Clocks and calendars",
+    "question": "What is the angle between the hands of a clock at 3:40?",
+    "options": [
+      {
+        "text": "140°"
+      },
+      {
+        "text": "125°"
+      },
+      {
+        "text": "120°"
+      },
+      {
+        "text": "130°"
+      }
+    ],
+    "answer": 3,
+    "solution": "Angle = |30H − 5.5M| = |90 − 220| = 130°."
+  },
+  {
+    "id": "reasoning-medium-042",
+    "detail": "Clocks and calendars",
+    "question": "How many times do the hands of a clock coincide in 24 hours?",
+    "options": [
+      {
+        "text": "22"
+      },
+      {
+        "text": "20"
+      },
+      {
+        "text": "24"
+      },
+      {
+        "text": "23"
+      }
+    ],
+    "answer": 0,
+    "solution": "They meet 11 times in every 12 hours, so 22 times in a day."
+  },
+  {
+    "id": "reasoning-medium-043",
+    "detail": "Clocks and calendars",
+    "question": "What day of the week was 15 August 1947?",
+    "options": [
+      {
+        "text": "Saturday"
+      },
+      {
+        "text": "Thursday"
+      },
+      {
+        "text": "Sunday"
+      },
+      {
+        "text": "Friday"
+      }
+    ],
+    "answer": 3,
+    "solution": "Up to the end of 1900 there is 1 odd day. 1901 to 1946 has 46 years with 11 leap years, giving 57 = 1 odd day. 1 January to 15 August 1947 has 227 days, giving 3 odd days. The total is 5, which is Friday."
+  },
+  {
+    "id": "reasoning-medium-044",
+    "detail": "Clocks and calendars",
+    "question": "26 January 2026 was a Monday. What day is 26 January 2027?",
+    "options": [
+      {
+        "text": "Wednesday"
+      },
+      {
+        "text": "Monday"
+      },
+      {
+        "text": "Sunday"
+      },
+      {
+        "text": "Tuesday"
+      }
+    ],
+    "answer": 3,
+    "solution": "There are 365 days between them, because February 2026 has 28 days. 365 = 52 weeks and 1 day."
+  },
+  {
+    "id": "reasoning-medium-045",
+    "detail": "Clocks and calendars",
+    "question": "A clock shows 8:20 in a mirror. What is the actual time?",
+    "options": [
+      {
+        "text": "4:40"
+      },
+      {
+        "text": "3:40"
+      },
+      {
+        "text": "4:20"
+      },
+      {
+        "text": "3:20"
+      }
+    ],
+    "answer": 1,
+    "solution": "Subtract from 11:60. 11:60 − 8:20 = 3:40."
+  },
+  {
+    "id": "reasoning-medium-046",
+    "detail": "Venn diagrams and data sufficiency",
+    "question": "Of 100 people, 45 read paper A, 40 read B and 35 read C. 15 read A and B, 12 read B and C, 10 read A and C, and 5 read all three. How many read none?",
+    "options": [
+      {
+        "text": "12"
+      },
+      {
+        "text": "7"
+      },
+      {
+        "text": "17"
+      },
+      {
+        "text": "22"
+      }
+    ],
+    "answer": 0,
+    "solution": "45 + 40 + 35 − 15 − 12 − 10 + 5 = 88 read at least one. 100 − 88 = 12."
+  },
+  {
+    "id": "reasoning-medium-047",
+    "detail": "Venn diagrams and data sufficiency",
+    "question": "Of 100 people, 45 read paper A, 40 read B and 35 read C. 15 read A and B, 12 read B and C, 10 read A and C, and 5 read all three. How many read only A?",
+    "options": [
+      {
+        "text": "25"
+      },
+      {
+        "text": "35"
+      },
+      {
+        "text": "20"
+      },
+      {
+        "text": "30"
+      }
+    ],
+    "answer": 0,
+    "solution": "Only A = 45 − 15 − 10 + 5 = 25. The 5 who read all three were subtracted twice, so add them back once."
+  },
+  {
+    "id": "reasoning-medium-048",
+    "detail": "Venn diagrams and data sufficiency",
+    "question": "**Question:** What is the value of x?\n\nI. x^{2} = 49\n\nII. x is less than 0",
+    "options": [
+      {
+        "text": "I alone is enough, but II alone is not"
+      },
+      {
+        "text": "II alone is enough, but I alone is not"
+      },
+      {
+        "text": "Both together are enough, but neither alone is"
+      },
+      {
+        "text": "Both together are not enough"
+      }
+    ],
+    "answer": 2,
+    "solution": "I gives 7 or −7. II gives only the sign. Together, x = −7."
+  },
+  {
+    "id": "reasoning-medium-049",
+    "detail": "Venn diagrams and data sufficiency",
+    "question": "**Question:** Is the whole number n even?\n\nI. n + 3 is odd.\n\nII. n is greater than 10.",
+    "options": [
+      {
+        "text": "I alone is enough, but II alone is not"
+      },
+      {
+        "text": "II alone is enough, but I alone is not"
+      },
+      {
+        "text": "Both together are enough, but neither alone is"
+      },
+      {
+        "text": "Both together are not enough"
+      }
+    ],
+    "answer": 0,
+    "solution": "If n + 3 is odd, n is even, so I is enough. II says nothing about even or odd."
+  },
+  {
+    "id": "reasoning-medium-050",
+    "detail": "Venn diagrams and data sufficiency",
+    "question": "**Question:** Who is the tallest of P, Q and R?\n\nI. P is taller than Q.\n\nII. R is taller than Q.",
+    "options": [
+      {
+        "text": "I alone is enough, but II alone is not"
+      },
+      {
+        "text": "II alone is enough, but I alone is not"
+      },
+      {
+        "text": "Both together are enough, but neither alone is"
+      },
+      {
+        "text": "Both together are not enough"
+      }
+    ],
+    "answer": 3,
+    "solution": "Q is not the tallest, but P and R cannot be compared."
+  }
+]

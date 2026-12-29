@@ -1,0 +1,422 @@
+[
+  {
+    "id": "general-studies-hard-001",
+    "detail": "Ancient and medieval history",
+    "question": "In Mughal administration, what did the “zat” rank of a mansabdar show?",
+    "options": [
+      {
+        "text": "The land he owned"
+      },
+      {
+        "text": "The number of horsemen he had to keep"
+      },
+      {
+        "text": "His personal rank and salary"
+      },
+      {
+        "text": "The number of elephants he had to keep"
+      }
+    ],
+    "answer": 2,
+    "solution": "“Zat” set personal status and pay. “Sawar” set the number of horsemen to be kept."
+  },
+  {
+    "id": "general-studies-hard-002",
+    "detail": "Ancient and medieval history",
+    "question": "Which Chola ruler sent a naval expedition against the kingdom of Srivijaya in South-east Asia?",
+    "options": [
+      {
+        "text": "Rajendra I"
+      },
+      {
+        "text": "Kulottunga I"
+      },
+      {
+        "text": "Rajaraja I"
+      },
+      {
+        "text": "Karikala"
+      }
+    ],
+    "answer": 0,
+    "solution": "Rajendra I sent it around 1025. He also built the new capital Gangaikonda Cholapuram."
+  },
+  {
+    "id": "general-studies-hard-003",
+    "detail": "Modern history and the freedom struggle",
+    "question": "Which act introduced dyarchy in the provinces?",
+    "options": [
+      {
+        "text": "Indian Councils Act, 1892"
+      },
+      {
+        "text": "Indian Councils Act, 1909"
+      },
+      {
+        "text": "Government of India Act, 1935"
+      },
+      {
+        "text": "Government of India Act, 1919"
+      }
+    ],
+    "answer": 3,
+    "solution": "The 1919 act divided provincial subjects into “reserved” and “transferred”. The 1935 act ended dyarchy in the provinces and planned it at the centre."
+  },
+  {
+    "id": "general-studies-hard-004",
+    "detail": "Modern history and the freedom struggle",
+    "question": "Arrange in order of time: (1) Lucknow Pact, (2) Rowlatt Act, (3) Simon Commission’s arrival in India, (4) Poona Pact",
+    "options": [
+      {
+        "text": "1, 2, 3, 4"
+      },
+      {
+        "text": "2, 1, 3, 4"
+      },
+      {
+        "text": "1, 3, 2, 4"
+      },
+      {
+        "text": "2, 1, 4, 3"
+      }
+    ],
+    "answer": 0,
+    "solution": "Lucknow Pact 1916, Rowlatt Act 1919, Simon Commission 1928 and Poona Pact 1932."
+  },
+  {
+    "id": "general-studies-hard-005",
+    "detail": "Indian polity and Constitution",
+    "question": "In which case did the Supreme Court lay down the basic structure doctrine?",
+    "options": [
+      {
+        "text": "Kesavananda Bharati (1973)"
+      },
+      {
+        "text": "Maneka Gandhi (1978)"
+      },
+      {
+        "text": "Minerva Mills (1980)"
+      },
+      {
+        "text": "Golaknath (1967)"
+      }
+    ],
+    "answer": 0,
+    "solution": "The court held that Parliament can amend the Constitution, but not destroy its basic structure. Minerva Mills later applied this."
+  },
+  {
+    "id": "general-studies-hard-006",
+    "detail": "Indian polity and Constitution",
+    "question": "A proclamation of National Emergency under Article 352 must be approved by both Houses within",
+    "options": [
+      {
+        "text": "two months"
+      },
+      {
+        "text": "fourteen days"
+      },
+      {
+        "text": "six months"
+      },
+      {
+        "text": "one month"
+      }
+    ],
+    "answer": 3,
+    "solution": "The 44th Amendment cut the time from two months to one. President’s Rule under Article 356 must be approved within two months."
+  },
+  {
+    "id": "general-studies-hard-007",
+    "detail": "Geography",
+    "question": "Which of these rivers flows through a rift valley?",
+    "options": [
+      {
+        "text": "Narmada"
+      },
+      {
+        "text": "Mahanadi"
+      },
+      {
+        "text": "Godavari"
+      },
+      {
+        "text": "Krishna"
+      }
+    ],
+    "answer": 0,
+    "solution": "The Narmada flows west between the Vindhya and Satpura ranges in a rift valley. The Tapi does the same."
+  },
+  {
+    "id": "general-studies-hard-008",
+    "detail": "Geography",
+    "question": "If it is 12 noon at Greenwich, what is the local time at 90° E?",
+    "options": [
+      {
+        "text": "9 p.m."
+      },
+      {
+        "text": "6 a.m."
+      },
+      {
+        "text": "4 p.m."
+      },
+      {
+        "text": "6 p.m."
+      }
+    ],
+    "answer": 3,
+    "solution": "The earth turns 15° an hour. 90 ÷ 15 = 6 hours, and places to the east are ahead."
+  },
+  {
+    "id": "general-studies-hard-009",
+    "detail": "Indian economy",
+    "question": "If the RBI wants to reduce the money in the banking system, it may",
+    "options": [
+      {
+        "text": "sell government securities"
+      },
+      {
+        "text": "buy government securities"
+      },
+      {
+        "text": "cut the cash reserve ratio"
+      },
+      {
+        "text": "cut the repo rate"
+      }
+    ],
+    "answer": 0,
+    "solution": "When the RBI sells securities, banks pay for them and have less money to lend. The other steps increase money."
+  },
+  {
+    "id": "general-studies-hard-010",
+    "detail": "Indian economy",
+    "question": "A good whose demand rises when its price rises, because people see it as a sign of status, is called a",
+    "options": [
+      {
+        "text": "Public good"
+      },
+      {
+        "text": "Veblen good"
+      },
+      {
+        "text": "Inferior good"
+      },
+      {
+        "text": "Giffen good"
+      }
+    ],
+    "answer": 1,
+    "solution": "Demand for a Giffen good also rises with price, but because poor buyers can no longer afford better food."
+  },
+  {
+    "id": "general-studies-hard-011",
+    "detail": "Physics",
+    "question": "A car’s speed doubles. How does its kinetic energy change?",
+    "options": [
+      {
+        "text": "It becomes 4 times"
+      },
+      {
+        "text": "It becomes 8 times"
+      },
+      {
+        "text": "It stays the same"
+      },
+      {
+        "text": "It doubles"
+      }
+    ],
+    "answer": 0,
+    "solution": "Kinetic energy = ½mv^{2}, so it depends on the square of speed."
+  },
+  {
+    "id": "general-studies-hard-012",
+    "detail": "Physics",
+    "question": "Which effect explains the change in pitch of a siren as an ambulance passes you?",
+    "options": [
+      {
+        "text": "Doppler effect"
+      },
+      {
+        "text": "Photoelectric effect"
+      },
+      {
+        "text": "Tyndall effect"
+      },
+      {
+        "text": "Raman effect"
+      }
+    ],
+    "answer": 0,
+    "solution": "Waves are squeezed as the source comes closer and stretched as it moves away."
+  },
+  {
+    "id": "general-studies-hard-013",
+    "detail": "Chemistry",
+    "question": "The process of coating iron with zinc is called",
+    "options": [
+      {
+        "text": "Galvanisation"
+      },
+      {
+        "text": "Calcination"
+      },
+      {
+        "text": "Vulcanisation"
+      },
+      {
+        "text": "Annealing"
+      }
+    ],
+    "answer": 0,
+    "solution": "Vulcanisation is heating rubber with sulphur. Annealing is slow cooling to make metal less brittle."
+  },
+  {
+    "id": "general-studies-hard-014",
+    "detail": "Chemistry",
+    "question": "Which acid is found in the sting of an ant?",
+    "options": [
+      {
+        "text": "Formic acid"
+      },
+      {
+        "text": "Oxalic acid"
+      },
+      {
+        "text": "Citric acid"
+      },
+      {
+        "text": "Lactic acid"
+      }
+    ],
+    "answer": 0,
+    "solution": "Formic acid is also called methanoic acid. Citric acid is in lemons and lactic acid in curd."
+  },
+  {
+    "id": "general-studies-hard-015",
+    "detail": "Biology and health",
+    "question": "In which organelle does photosynthesis take place, and what gives leaves their green colour?",
+    "options": [
+      {
+        "text": "Chloroplast, carotene"
+      },
+      {
+        "text": "Mitochondria, chlorophyll"
+      },
+      {
+        "text": "Chloroplast, chlorophyll"
+      },
+      {
+        "text": "Ribosome, xanthophyll"
+      }
+    ],
+    "answer": 2,
+    "solution": "Chloroplasts hold chlorophyll. Carotene is orange and xanthophyll is yellow."
+  },
+  {
+    "id": "general-studies-hard-016",
+    "detail": "Biology and health",
+    "question": "mRNA vaccines work by giving cells instructions to",
+    "options": [
+      {
+        "text": "make a harmless piece of the germ’s protein"
+      },
+      {
+        "text": "kill the germ directly"
+      },
+      {
+        "text": "produce more red blood cells"
+      },
+      {
+        "text": "change the DNA in the nucleus"
+      }
+    ],
+    "answer": 0,
+    "solution": "The immune system learns to recognise the protein. The mRNA does not enter the nucleus and is soon broken down."
+  },
+  {
+    "id": "general-studies-hard-017",
+    "detail": "Computers and technology",
+    "question": "In public-key encryption, a message meant for Asha is encrypted with",
+    "options": [
+      {
+        "text": "Asha’s public key"
+      },
+      {
+        "text": "the sender’s private key"
+      },
+      {
+        "text": "the sender’s public key"
+      },
+      {
+        "text": "Asha’s private key"
+      }
+    ],
+    "answer": 0,
+    "solution": "Only Asha’s private key can open it. A sender’s private key is used to sign a message."
+  },
+  {
+    "id": "general-studies-hard-018",
+    "detail": "Computers and technology",
+    "question": "A satellite in geostationary orbit stays above one place because",
+    "options": [
+      {
+        "text": "it does not move at all"
+      },
+      {
+        "text": "its engines run all the time"
+      },
+      {
+        "text": "it is outside the earth’s gravity"
+      },
+      {
+        "text": "it goes round the earth in the same time as the earth turns"
+      }
+    ],
+    "answer": 3,
+    "solution": "It is about 35,786 km above the equator and moves from west to east once a day."
+  },
+  {
+    "id": "general-studies-hard-019",
+    "detail": "Art, culture and general knowledge",
+    "question": "The Tripitaka is written in which language in its oldest complete form?",
+    "options": [
+      {
+        "text": "Sanskrit"
+      },
+      {
+        "text": "Tamil"
+      },
+      {
+        "text": "Prakrit of the Jain texts"
+      },
+      {
+        "text": "Pali"
+      }
+    ],
+    "answer": 3,
+    "solution": "The three parts are the Vinaya, Sutta and Abhidhamma. The Pali version was kept in Sri Lanka."
+  },
+  {
+    "id": "general-studies-hard-020",
+    "detail": "Art, culture and general knowledge",
+    "question": "Which countries are the five permanent members of the UN Security Council?",
+    "options": [
+      {
+        "text": "China, Germany, Russia, UK, USA"
+      },
+      {
+        "text": "China, France, Japan, Russia, USA"
+      },
+      {
+        "text": "China, France, Russia, UK, USA"
+      },
+      {
+        "text": "France, India, Russia, UK, USA"
+      }
+    ],
+    "answer": 2,
+    "solution": "Each of the five can veto a decision. The other ten members are elected for two years."
+  }
+]

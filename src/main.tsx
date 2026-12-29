@@ -6,8 +6,10 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 import { AccountProvider } from './lib/account'
 import { Layout } from './components/Layout'
+import { examInAddress, exams } from './lib/data'
 import { Account } from './pages/Account'
 import { Analytics } from './pages/Analytics'
+import { Exams, ExamsLayout } from './pages/Exams'
 import { Home } from './pages/Home'
 import { Leaderboard } from './pages/Leaderboard'
 import { MockPaper } from './pages/MockPaper'
@@ -30,10 +32,11 @@ function ScrollToTop() {
   return null
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
+/** Everything inside one exam. Links leave out the exam's own part of the address, because the router adds it. */
+function ExamSite({ base }: { base: string }) {
+  return (
     <AccountProvider>
-    <BrowserRouter>
+    <BrowserRouter basename={base}>
       <ScrollToTop />
       <Routes>
         <Route element={<Layout />}>
@@ -57,5 +60,28 @@ createRoot(document.getElementById('root')!).render(
       </Routes>
     </BrowserRouter>
     </AccountProvider>
-  </StrictMode>,
-)
+  )
+}
+
+/** The pages outside any exam. */
+function Start() {
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <Routes>
+        <Route element={<ExamsLayout />}>
+          <Route index element={<Exams />} />
+          <Route path="privacy" element={<Privacy />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  )
+}
+
+const { pathname, search, hash } = location
+if (!examInAddress && !/^\/(privacy\/?)?$/.test(pathname)) {
+  // Links from before there were several exams, such as /algorithms/easy.
+  location.replace(`/${exams[0].examId}${pathname}${search}${hash}`)
+} else {
+  createRoot(document.getElementById('root')!).render(<StrictMode>{examInAddress ? <ExamSite base={`/${examInAddress.examId}`} /> : <Start />}</StrictMode>)
+}

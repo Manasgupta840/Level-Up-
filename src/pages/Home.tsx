@@ -2,15 +2,17 @@ import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { LevelMark } from '../components/LevelMark'
 import { TopicLink } from '../components/TopicLink'
-import { LEVELS, LEVEL_NAME, countOf, exam, mock, paper, topicCount, topics, totalMarks, type Level } from '../lib/data'
+import { LEVELS, LEVEL_NAME, countOf, exam, mock, paper, stages, subject, topicCount, topics, totalMarks, type Level } from '../lib/data'
 import { useInsights } from '../lib/insights'
-import { resultsIn, useProgress } from '../lib/store'
+import { placeIn, resultsIn, useProgress } from '../lib/store'
+
+const title = [exam, subject].filter(Boolean).join(' ')
 
 export function Home() {
   const progress = useProgress()
   const due = useInsights().report.due.length
   useEffect(() => {
-    document.title = `Level Up: ${exam} IT practice`
+    document.title = `Level Up: ${title} practice`
   }, [])
 
   const done = (topic: string, level: Level) => Math.min(resultsIn(progress, topic, level).checked, countOf(topic, level))
@@ -18,14 +20,14 @@ export function Home() {
     const total = topicCount(topic)
     return total ? LEVELS.reduce((sum, l) => sum + done(topic, l), 0) / total : 0
   }
-  const last = progress.last
+  const last = placeIn(progress)
   const lastTopic = last && countOf(last.topic, last.level) > 0 ? topics.find((t) => t.id === last.topic) : undefined
 
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
         <div className="max-w-3xl">
-          <h1 className="text-3xl font-bold sm:text-4xl">Practise {exam} IT, one topic at a time</h1>
+          <h1 className="text-3xl font-bold sm:text-4xl">Practise {title}, one topic at a time</h1>
           <p className="mt-3 text-lg text-muted">Pick a level, answer at your own pace, and check each answer with a full solution.</p>
         </div>
         {last && lastTopic && (
@@ -117,6 +119,20 @@ export function Home() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section aria-labelledby="about" className="mt-10">
+        <h2 id="about" className="text-xl font-bold">About this exam</h2>
+        <ul className="mt-3 grid gap-4 md:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]">
+          {stages.map((s) => (
+            <li key={s.name} className="rounded-lg border border-line bg-surface p-4 sm:p-5">
+              <h3 className="font-semibold">{s.name}</h3>
+              {stages.length > 1 && <p className={`text-sm font-semibold ${s.covered ? 'text-brand' : 'text-muted'}`}>{s.covered ? 'Practise it here' : 'For information only'}</p>}
+              <ul className="mt-2 list-disc space-y-1 pl-5">{s.facts.map((f) => <li key={f}>{f}</li>)}</ul>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 max-w-[70ch] text-sm text-muted">{mock.source}</p>
       </section>
     </>
   )

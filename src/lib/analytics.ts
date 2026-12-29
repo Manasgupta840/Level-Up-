@@ -25,11 +25,10 @@ export function evidenceFrom(results: Result[]): Evidence[] {
     })
 }
 
-/* Skill: item response theory. Each level has a fixed difficulty, and one in five guesses is right. */
+/* Skill: item response theory. Each level has a fixed difficulty. `guess` is the chance of a right guess. */
 
-const GUESS = 0.2
 const DIFFICULTY: Record<Level, number> = { easy: -1, medium: 0, hard: 1 }
-const chance = (skill: number, level: Level) => GUESS + (1 - GUESS) / (1 + Math.exp(DIFFICULTY[level] - skill))
+const chanceOf = (guess: number, skill: number, level: Level) => guess + (1 - guess) / (1 + Math.exp(DIFFICULTY[level] - skill))
 const GRID = Array.from({ length: 101 }, (_, i) => -5 + i / 10)
 /** How much students differ, how much a student's topics differ, and how much sub-topics differ within a topic. */
 const SPREAD = { student: 1.2, topic: 0.7, detail: 0.7 }
@@ -44,7 +43,8 @@ function tally(evidence: Evidence[]): Tally {
 }
 
 /** The average skill that fits the answers, starting from what is expected (mean and sd) before seeing them. */
-function skillFrom(answers: Tally, mean: number, sd: number): Skill {
+function skillFrom(guess: number, answers: Tally, mean: number, sd: number): Skill {
+  const chance = (skill: number, l: Level) => chanceOf(guess, skill, l)
   const logs = GRID.map((s) => {
     let sum = -((s - mean) ** 2) / (2 * sd * sd)
     for (const l of LEVELS) {
@@ -122,6 +122,8 @@ export type Input = {
   mix: Record<Level, number>
   marks: number
   penalty: number
+  /** Options in each question. */
+  options: number
   /** Marks needed. */
   needed: number
   now: number
@@ -138,7 +140,9 @@ export function normalBelow(z: number) {
   return z > 0 ? 1 - tail : tail
 }
 
-export function analyse({ evidence, topics, mix, marks, penalty, needed, now, dayOf }: Input) {
+export function analyse({ evidence, topics, mix, marks, penalty, options, needed, now, dayOf }: Input) {
+  const guess = 1 / options
+  const chance = (skill: number, l: Level) => chanceOf(guess, skill, l)
   const mixTotal = LEVELS.reduce((n, l) => n + mix[l], 0)
   const overMix = (f: (l: Level) => number) => LEVELS.reduce((sum, l) => sum + (mix[l] / mixTotal) * f(l), 0)
   const swing = marks * (1 + penalty) // Between a right and a wrong answer.
@@ -151,7 +155,7 @@ export function analyse({ evidence, topics, mix, marks, penalty, needed, now, da
 
   // Answers from a few topics say less about the others, so the estimate for the student stays wider.
   const tried = (id: string) => evidence.some((e) => e.topic === id)
-  const student = widen(skillFrom(tally(evidence), 0, SPREAD.student), Math.hypot(SPREAD.topic / Math.sqrt(topics.filter((t) => tried(t.id)).length), SPREAD.detail / Math.sqrt(byDetail.size)))
+  const student = widen(skillFrom(guess, tally(evidence), 0, SPREAD.student), Math.hypot(SPREAD.topic / Math.sqrt(topics.filter((t) => tried(t.id)).length), SPREAD.detail / Math.sqrt(byDetail.size)))
   let mean = 0
   let variance = 0
   let shared = 0 // Error in the student estimate moves all topics together, so it adds up instead of averaging out.
@@ -159,8 +163,8 @@ export function analyse({ evidence, topics, mix, marks, penalty, needed, now, da
     const mine = t.details.map((d) => byDetail.get(`${t.id}/${d.id}`) ?? [])
     const all = mine.flat()
     const before = Math.hypot(SPREAD.topic, student.sd)
-    const topic = widen(skillFrom(tally(all), student.mean, before), SPREAD.detail / Math.sqrt(mine.filter((e) => e.length).length), before)
-    const skills = mine.map((e) => skillFrom(tally(e), topic.mean, SPREAD.detail))
+    const topic = widen(skillFrom(guess, tally(all), student.mean, before), SPREAD.detail / Math.sqrt(mine.filter((e) => e.length).length), before)
+    const skills = mine.map((e) => skillFrom(guess, tally(e), topic.mean, SPREAD.detail))
     const share = t.questions / t.details.length
 
     const details = t.details.map((d, i): DetailResult => {

@@ -1,13 +1,20 @@
 {
   "examId": "sebi-grade-a",
   "exam": "SEBI Grade A",
+  "subject": "IT",
+  "body": "SEBI",
+  "options": 5,
   "paper": "Phase I, Paper 2: Information Technology",
   "mock": {
     "questions": 50, "marks": 2, "minutes": 40, "penalty": 0.25, "cutoff": 0.4,
     "mix": { "easy": 15, "medium": 25, "hard": 10 },
     "topic": { "questions": 25, "minutes": 20, "mix": { "easy": 7, "medium": 13, "hard": 5 } },
-    "minimumBank": 10
+    "minimumBank": 10,
+    "source": "Questions, marks, time, penalty and cut-off follow SEBI’s own handouts. SEBI does not publish how many questions are easy, medium or hard, so that split is our estimate."
   },
+  "stages": [
+    { "name": "Phase I, Paper 2: Information Technology", "covered": true, "facts": ["50 questions for 100 marks in 40 minutes", "A wrong answer loses a quarter of its marks", "Cut-off: 40% of the marks"] }
+  ],
   "topics": [
     { "id": "database-concepts", "name": "Database Concepts", "weightage": 10,
       "details": [

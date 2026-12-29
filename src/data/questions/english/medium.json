@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "english-medium-001",
+    "detail": "Spotting errors",
+    "question": "Which part of the sentence has an error?\n\n(a) Neither the manager / (b) nor the clerks / (c) was present at the meeting. / (d) No error",
+    "options": [
+      {
+        "text": "Part (a)"
+      },
+      {
+        "text": "Part (b)"
+      },
+      {
+        "text": "Part (c)"
+      },
+      {
+        "text": "No error"
+      }
+    ],
+    "answer": 2,
+    "solution": "With “neither … nor”, the verb agrees with the nearer subject. “Clerks” is plural, so it is “were present”."
+  },
+  {
+    "id": "english-medium-002",
+    "detail": "Spotting errors",
+    "question": "Which part of the sentence has an error?\n\n(a) No sooner did the bell ring / (b) when the children / (c) ran out of the room. / (d) No error",
+    "options": [
+      {
+        "text": "Part (a)"
+      },
+      {
+        "text": "Part (b)"
+      },
+      {
+        "text": "Part (c)"
+      },
+      {
+        "text": "No error"
+      }
+    ],
+    "answer": 1,
+    "solution": "“No sooner” is followed by “than”, not “when”."
+  },
+  {
+    "id": "english-medium-003",
+    "detail": "Spotting errors",
+    "question": "Which part of the sentence has an error?\n\n(a) The committee discussed / (b) about the new rules / (c) for two hours. / (d) No error",
+    "options": [
+      {
+        "text": "Part (a)"
+      },
+      {
+        "text": "Part (b)"
+      },
+      {
+        "text": "Part (c)"
+      },
+      {
+        "text": "No error"
+      }
+    ],
+    "answer": 1,
+    "solution": "“Discuss” takes a direct object: “discussed the new rules”."
+  },
+  {
+    "id": "english-medium-004",
+    "detail": "Spotting errors",
+    "question": "Which part of the sentence has an error?\n\n(a) One of the reasons / (b) for the delay / (c) was the heavy rain. / (d) No error",
+    "options": [
+      {
+        "text": "Part (a)"
+      },
+      {
+        "text": "Part (b)"
+      },
+      {
+        "text": "Part (c)"
+      },
+      {
+        "text": "No error"
+      }
+    ],
+    "answer": 3,
+    "solution": "“One” is the subject, so the singular “was” is right. The sentence has no error."
+  },
+  {
+    "id": "english-medium-005",
+    "detail": "Spotting errors",
+    "question": "Which part of the sentence has an error?\n\n(a) If I was the captain, / (b) I would have chosen / (c) a younger team for today’s match. / (d) No error",
+    "options": [
+      {
+        "text": "Part (a)"
+      },
+      {
+        "text": "Part (b)"
+      },
+      {
+        "text": "Part (c)"
+      },
+      {
+        "text": "No error"
+      }
+    ],
+    "answer": 0,
+    "solution": "For something unreal, use “were”: “If I were the captain”."
+  },
+  {
+    "id": "english-medium-006",
+    "detail": "Sentence improvement",
+    "question": "Choose the best replacement for the part in bold.\n\nIf he had worked hard, he **would pass** the exam last year.",
+    "options": [
+      {
+        "text": "had passed"
+      },
+      {
+        "text": "No improvement"
+      },
+      {
+        "text": "would have passed"
+      },
+      {
+        "text": "will have passed"
+      }
+    ],
+    "answer": 2,
+    "solution": "For an unreal past condition, use “had worked … would have passed”."
+  },
+  {
+    "id": "english-medium-007",
+    "detail": "Sentence improvement",
+    "question": "Choose the best replacement for the part in bold.\n\n**Not only he sings** but he also dances.",
+    "options": [
+      {
+        "text": "Not only does he sing"
+      },
+      {
+        "text": "Not only he does sing"
+      },
+      {
+        "text": "No improvement"
+      },
+      {
+        "text": "He not only does sings"
+      }
+    ],
+    "answer": 0,
+    "solution": "When “not only” begins a sentence, the helping verb comes before the subject."
+  },
+  {
+    "id": "english-medium-008",
+    "detail": "Sentence improvement",
+    "question": "Choose the best replacement for the part in bold.\n\nThe teacher made the boys **to clean** the board.",
+    "options": [
+      {
+        "text": "cleaning"
+      },
+      {
+        "text": "cleaned"
+      },
+      {
+        "text": "No improvement"
+      },
+      {
+        "text": "clean"
+      }
+    ],
+    "answer": 3,
+    "solution": "After “make” and an object, use the verb without “to”."
+  },
+  {
+    "id": "english-medium-009",
+    "detail": "Sentence improvement",
+    "question": "Choose the best replacement for the part in bold.\n\nBy next March, she **will have completed** ten years in the service.",
+    "options": [
+      {
+        "text": "will complete"
+      },
+      {
+        "text": "would complete"
+      },
+      {
+        "text": "has completed"
+      },
+      {
+        "text": "No improvement"
+      }
+    ],
+    "answer": 3,
+    "solution": "The action will be finished before a point in the future, so the future perfect is right."
+  },
+  {
+    "id": "english-medium-010",
+    "detail": "Sentence improvement",
+    "question": "Choose the best replacement for the part in bold.\n\nHe is **senior than me** by two years.",
+    "options": [
+      {
+        "text": "No improvement"
+      },
+      {
+        "text": "senior from me"
+      },
+      {
+        "text": "more senior than me"
+      },
+      {
+        "text": "senior to me"
+      }
+    ],
+    "answer": 3,
+    "solution": "Senior, junior, superior and inferior take “to”."
+  },
+  {
+    "id": "english-medium-011",
+    "detail": "Fill in the blanks",
+    "question": "Fill in the blank.\n\nThe bridge ____ before the rains arrived last year.",
+    "options": [
+      {
+        "text": "is repaired"
+      },
+      {
+        "text": "has been repaired"
+      },
+      {
+        "text": "will be repaired"
+      },
+      {
+        "text": "had been repaired"
+      }
+    ],
+    "answer": 3,
+    "solution": "The repair was complete before another past event, so the past perfect passive is needed."
+  },
+  {
+    "id": "english-medium-012",
+    "detail": "Fill in the blanks",
+    "question": "Fill in the blank.\n\nThe officer remained calm ____ the pressure on her.",
+    "options": [
+      {
+        "text": "despite"
+      },
+      {
+        "text": "because"
+      },
+      {
+        "text": "although"
+      },
+      {
+        "text": "in spite"
+      }
+    ],
+    "answer": 0,
+    "solution": "“Despite” is followed by a noun. “In spite” needs “of”, and “although” needs a clause."
+  },
+  {
+    "id": "english-medium-013",
+    "detail": "Fill in the blanks",
+    "question": "Fill in the blank.\n\nThe report was so ____ that even experts found it hard to follow.",
+    "options": [
+      {
+        "text": "abstruse"
+      },
+      {
+        "text": "candid"
+      },
+      {
+        "text": "concise"
+      },
+      {
+        "text": "lucid"
+      }
+    ],
+    "answer": 0,
+    "solution": "“Abstruse” means hard to understand. “Lucid” means clear."
+  },
+  {
+    "id": "english-medium-014",
+    "detail": "Fill in the blanks",
+    "question": "Fill in the blank.\n\nYou had better ____ the doctor at once.",
+    "options": [
+      {
+        "text": "to see"
+      },
+      {
+        "text": "see"
+      },
+      {
+        "text": "seeing"
+      },
+      {
+        "text": "saw"
+      }
+    ],
+    "answer": 1,
+    "solution": "“Had better” is followed by the base form without “to”."
+  },
+  {
+    "id": "english-medium-015",
+    "detail": "Fill in the blanks",
+    "question": "Fill in the blank.\n\nThe minister’s visit has been put ____ until next week.",
+    "options": [
+      {
+        "text": "off"
+      },
+      {
+        "text": "out"
+      },
+      {
+        "text": "down"
+      },
+      {
+        "text": "up"
+      }
+    ],
+    "answer": 0,
+    "solution": "“Put off” means to delay."
+  },
+  {
+    "id": "english-medium-016",
+    "detail": "Synonyms and antonyms",
+    "question": "Choose the word closest in meaning to **CANDID**.",
+    "options": [
+      {
+        "text": "Secretive"
+      },
+      {
+        "text": "Careless"
+      },
+      {
+        "text": "Sweet"
+      },
+      {
+        "text": "Frank"
+      }
+    ],
+    "answer": 3,
+    "solution": "A candid person speaks openly and honestly."
+  },
+  {
+    "id": "english-medium-017",
+    "detail": "Synonyms and antonyms",
+    "question": "Choose the word opposite in meaning to **SCARCE**.",
+    "options": [
+      {
+        "text": "Costly"
+      },
+      {
+        "text": "Rare"
+      },
+      {
+        "text": "Plentiful"
+      },
+      {
+        "text": "Frightened"
+      }
+    ],
+    "answer": 2,
+    "solution": "Scarce means hard to find because there is little of it."
+  },
+  {
+    "id": "english-medium-018",
+    "detail": "Synonyms and antonyms",
+    "question": "Choose the word closest in meaning to **DILIGENT**.",
+    "options": [
+      {
+        "text": "Hard-working"
+      },
+      {
+        "text": "Clever"
+      },
+      {
+        "text": "Doubtful"
+      },
+      {
+        "text": "Polite"
+      }
+    ],
+    "answer": 0,
+    "solution": "A diligent person works with steady care."
+  },
+  {
+    "id": "english-medium-019",
+    "detail": "Synonyms and antonyms",
+    "question": "Choose the word opposite in meaning to **HOSTILE**.",
+    "options": [
+      {
+        "text": "Friendly"
+      },
+      {
+        "text": "Angry"
+      },
+      {
+        "text": "Foreign"
+      },
+      {
+        "text": "Weak"
+      }
+    ],
+    "answer": 0,
+    "solution": "Hostile means unfriendly or like an enemy."
+  },
+  {
+    "id": "english-medium-020",
+    "detail": "Synonyms and antonyms",
+    "question": "Choose the word closest in meaning to **MITIGATE**.",
+    "options": [
+      {
+        "text": "Lessen"
+      },
+      {
+        "text": "Travel"
+      },
+      {
+        "text": "Increase"
+      },
+      {
+        "text": "Punish"
+      }
+    ],
+    "answer": 0,
+    "solution": "To mitigate harm is to make it less severe."
+  },
+  {
+    "id": "english-medium-021",
+    "detail": "Idioms and phrases",
+    "question": "What does the idiom **to let the cat out of the bag** mean?",
+    "options": [
+      {
+        "text": "To waste money"
+      },
+      {
+        "text": "To cause trouble"
+      },
+      {
+        "text": "To reveal a secret"
+      },
+      {
+        "text": "To set an animal free"
+      }
+    ],
+    "answer": 2,
+    "solution": "It is used when someone tells a secret, often by mistake."
+  },
+  {
+    "id": "english-medium-022",
+    "detail": "Idioms and phrases",
+    "question": "What does the idiom **to burn the midnight oil** mean?",
+    "options": [
+      {
+        "text": "To wake up early"
+      },
+      {
+        "text": "To destroy evidence"
+      },
+      {
+        "text": "To waste resources"
+      },
+      {
+        "text": "To work late into the night"
+      }
+    ],
+    "answer": 3,
+    "solution": "It comes from the days when people worked by oil lamps."
+  },
+  {
+    "id": "english-medium-023",
+    "detail": "Idioms and phrases",
+    "question": "What does the idiom **a white elephant** mean?",
+    "options": [
+      {
+        "text": "An honest leader"
+      },
+      {
+        "text": "A rare animal"
+      },
+      {
+        "text": "A large profit"
+      },
+      {
+        "text": "A costly thing of little use"
+      }
+    ],
+    "answer": 3,
+    "solution": "It means a possession that costs more than it is worth."
+  },
+  {
+    "id": "english-medium-024",
+    "detail": "Idioms and phrases",
+    "question": "What does the idiom **to turn a deaf ear** mean?",
+    "options": [
+      {
+        "text": "To speak loudly"
+      },
+      {
+        "text": "To listen carefully"
+      },
+      {
+        "text": "To ignore what is said"
+      },
+      {
+        "text": "To lose one’s hearing"
+      }
+    ],
+    "answer": 2,
+    "solution": "It means to refuse to listen."
+  },
+  {
+    "id": "english-medium-025",
+    "detail": "Idioms and phrases",
+    "question": "What does the idiom **to beat about the bush** mean?",
+    "options": [
+      {
+        "text": "To win easily"
+      },
+      {
+        "text": "To avoid the main point"
+      },
+      {
+        "text": "To search a forest"
+      },
+      {
+        "text": "To punish someone"
+      }
+    ],
+    "answer": 1,
+    "solution": "It means to talk around a subject without coming to the point."
+  },
+  {
+    "id": "english-medium-026",
+    "detail": "One word substitution",
+    "question": "Choose one word for: **One who speaks many languages**",
+    "options": [
+      {
+        "text": "Polyglot"
+      },
+      {
+        "text": "Bilingual"
+      },
+      {
+        "text": "Orator"
+      },
+      {
+        "text": "Linguaphile"
+      }
+    ],
+    "answer": 0,
+    "solution": "“Poly” means many. A bilingual person speaks two languages."
+  },
+  {
+    "id": "english-medium-027",
+    "detail": "One word substitution",
+    "question": "Choose one word for: **Government by a small group of powerful people**",
+    "options": [
+      {
+        "text": "Monarchy"
+      },
+      {
+        "text": "Oligarchy"
+      },
+      {
+        "text": "Anarchy"
+      },
+      {
+        "text": "Democracy"
+      }
+    ],
+    "answer": 1,
+    "solution": "“Oligo” means few. Anarchy is the absence of government."
+  },
+  {
+    "id": "english-medium-028",
+    "detail": "One word substitution",
+    "question": "Choose one word for: **That which cannot be corrected**",
+    "options": [
+      {
+        "text": "Illegible"
+      },
+      {
+        "text": "Invincible"
+      },
+      {
+        "text": "Incorrigible"
+      },
+      {
+        "text": "Inevitable"
+      }
+    ],
+    "answer": 2,
+    "solution": "Inevitable means cannot be avoided, invincible cannot be beaten, and illegible cannot be read."
+  },
+  {
+    "id": "english-medium-029",
+    "detail": "One word substitution",
+    "question": "Choose one word for: **A person who does not believe in God**",
+    "options": [
+      {
+        "text": "Agnostic"
+      },
+      {
+        "text": "Theist"
+      },
+      {
+        "text": "Atheist"
+      },
+      {
+        "text": "Heretic"
+      }
+    ],
+    "answer": 2,
+    "solution": "An agnostic thinks that we cannot know if God exists."
+  },
+  {
+    "id": "english-medium-030",
+    "detail": "One word substitution",
+    "question": "Choose one word for: **A place where birds are kept**",
+    "options": [
+      {
+        "text": "Apiary"
+      },
+      {
+        "text": "Aviary"
+      },
+      {
+        "text": "Aquarium"
+      },
+      {
+        "text": "Kennel"
+      }
+    ],
+    "answer": 1,
+    "solution": "An apiary is for bees and a kennel is for dogs."
+  },
+  {
+    "id": "english-medium-031",
+    "detail": "Spelling",
+    "question": "Which word is spelt correctly: Accommodasion, Acommodation, Accommodation or Accomodation?",
+    "options": [
+      {
+        "text": "Accommodation"
+      },
+      {
+        "text": "Acommodation"
+      },
+      {
+        "text": "Accommodasion"
+      },
+      {
+        "text": "Accomodation"
+      }
+    ],
+    "answer": 0,
+    "solution": "Double c and double m."
+  },
+  {
+    "id": "english-medium-032",
+    "detail": "Spelling",
+    "question": "Which word is spelt correctly: Embarras, Embarrass, Emberrass or Embarass?",
+    "options": [
+      {
+        "text": "Embarras"
+      },
+      {
+        "text": "Emberrass"
+      },
+      {
+        "text": "Embarass"
+      },
+      {
+        "text": "Embarrass"
+      }
+    ],
+    "answer": 3,
+    "solution": "Double r and double s."
+  },
+  {
+    "id": "english-medium-033",
+    "detail": "Spelling",
+    "question": "Which word is spelt correctly: Occurence, Occurrance, Ocurrence or Occurrence?",
+    "options": [
+      {
+        "text": "Occurrence"
+      },
+      {
+        "text": "Occurence"
+      },
+      {
+        "text": "Ocurrence"
+      },
+      {
+        "text": "Occurrance"
+      }
+    ],
+    "answer": 0,
+    "solution": "Double c, double r, and -ence."
+  },
+  {
+    "id": "english-medium-034",
+    "detail": "Spelling",
+    "question": "Which word is spelt correctly: Lieutanent, Leftenant, Lieutenant or Leiutenant?",
+    "options": [
+      {
+        "text": "Leftenant"
+      },
+      {
+        "text": "Lieutanent"
+      },
+      {
+        "text": "Lieutenant"
+      },
+      {
+        "text": "Leiutenant"
+      }
+    ],
+    "answer": 2,
+    "solution": "It is said “leftenant” in British English, but spelt lieu-tenant."
+  },
+  {
+    "id": "english-medium-035",
+    "detail": "Spelling",
+    "question": "Which word is spelt correctly: Priviledge, Privilege, Privilage or Privelege?",
+    "options": [
+      {
+        "text": "Privilege"
+      },
+      {
+        "text": "Privelege"
+      },
+      {
+        "text": "Priviledge"
+      },
+      {
+        "text": "Privilage"
+      }
+    ],
+    "answer": 0,
+    "solution": "There is no d. The word ends in -ilege."
+  },
+  {
+    "id": "english-medium-036",
+    "detail": "Active and passive voice, direct and indirect speech",
+    "question": "Change into the passive voice.\n\nThey are building a new bridge.",
+    "options": [
+      {
+        "text": "A new bridge is being built by them."
+      },
+      {
+        "text": "A new bridge was being built by them."
+      },
+      {
+        "text": "A new bridge is built by them."
+      },
+      {
+        "text": "A new bridge has been built by them."
+      }
+    ],
+    "answer": 0,
+    "solution": "The present continuous “are building” becomes “is being built”."
+  },
+  {
+    "id": "english-medium-037",
+    "detail": "Active and passive voice, direct and indirect speech",
+    "question": "Change into the active voice.\n\nThe report had been checked by the officer.",
+    "options": [
+      {
+        "text": "The officer had checked the report."
+      },
+      {
+        "text": "The officer checked the report."
+      },
+      {
+        "text": "The officer has checked the report."
+      },
+      {
+        "text": "The officer was checking the report."
+      }
+    ],
+    "answer": 0,
+    "solution": "The past perfect stays the same: “had been checked” becomes “had checked”."
+  },
+  {
+    "id": "english-medium-038",
+    "detail": "Active and passive voice, direct and indirect speech",
+    "question": "Change into indirect speech.\n\nShe said to me, “Where do you live?”",
+    "options": [
+      {
+        "text": "She told me where I lived."
+      },
+      {
+        "text": "She asked me where did I live."
+      },
+      {
+        "text": "She asked me where do I live."
+      },
+      {
+        "text": "She asked me where I lived."
+      }
+    ],
+    "answer": 3,
+    "solution": "A reported question uses the order of a statement: “where I lived”."
+  },
+  {
+    "id": "english-medium-039",
+    "detail": "Active and passive voice, direct and indirect speech",
+    "question": "Change into indirect speech.\n\nThe teacher said to the boys, “Do not make a noise.”",
+    "options": [
+      {
+        "text": "The teacher asked the boys if they made a noise."
+      },
+      {
+        "text": "The teacher told the boys not to make a noise."
+      },
+      {
+        "text": "The teacher said the boys do not make a noise."
+      },
+      {
+        "text": "The teacher told the boys to not making a noise."
+      }
+    ],
+    "answer": 1,
+    "solution": "A negative command becomes “told … not to”."
+  },
+  {
+    "id": "english-medium-040",
+    "detail": "Active and passive voice, direct and indirect speech",
+    "question": "Change into the passive voice.\n\nWho broke the window?",
+    "options": [
+      {
+        "text": "By whom is the window broken?"
+      },
+      {
+        "text": "By who had the window broken?"
+      },
+      {
+        "text": "By whom was the window broken?"
+      },
+      {
+        "text": "Who was the window broken?"
+      }
+    ],
+    "answer": 2,
+    "solution": "“Who” becomes “by whom”, and the past “broke” becomes “was … broken”."
+  },
+  {
+    "id": "english-medium-041",
+    "detail": "Sentence rearrangement",
+    "question": "Arrange the parts to make the best order.\n\nP. He filled a bucket and threw water on the flames.\n\nQ. Mohan saw smoke coming from the kitchen.\n\nR. Within minutes, the fire was out.\n\nS. He ran in and found that a cloth had caught fire.",
+    "options": [
+      {
+        "text": "QSPR"
+      },
+      {
+        "text": "SQPR"
+      },
+      {
+        "text": "QPSR"
+      },
+      {
+        "text": "PQSR"
+      }
+    ],
+    "answer": 0,
+    "solution": "He sees smoke, finds the fire, throws water, and the fire goes out."
+  },
+  {
+    "id": "english-medium-042",
+    "detail": "Sentence rearrangement",
+    "question": "Arrange the parts to make the best order.\n\nP. These letters were then carried by runners from one post to the next.\n\nQ. Long before the telephone, kings needed fast news from distant places.\n\nR. In this way, a message could cover great distances in a day.\n\nS. So they set up posts along the main roads, where letters were handed over.",
+    "options": [
+      {
+        "text": "QSPR"
+      },
+      {
+        "text": "PRQS"
+      },
+      {
+        "text": "QPSR"
+      },
+      {
+        "text": "SQPR"
+      }
+    ],
+    "answer": 0,
+    "solution": "The need comes first, then the posts, then “these letters” carried by runners, and “in this way” sums up."
+  },
+  {
+    "id": "english-medium-043",
+    "detail": "Sentence rearrangement",
+    "question": "Arrange the parts to make the best order.\n\nP. However, too much of it can cause sleeplessness.\n\nQ. Tea is one of the most popular drinks in the world.\n\nR. It contains caffeine, which makes people feel alert.\n\nS. For this reason, doctors advise against drinking it late at night.",
+    "options": [
+      {
+        "text": "QRSP"
+      },
+      {
+        "text": "QPRS"
+      },
+      {
+        "text": "QRPS"
+      },
+      {
+        "text": "RQPS"
+      }
+    ],
+    "answer": 2,
+    "solution": "The topic comes first, then caffeine, then “however” with the problem, and then the advice."
+  },
+  {
+    "id": "english-medium-044",
+    "detail": "Sentence rearrangement",
+    "question": "Arrange the parts to make the best order.\n\nP. The seeds then travel in its stomach.\n\nQ. Many plants depend on birds to spread their seeds.\n\nR. A bird eats the fruit along with the seeds.\n\nS. They are finally dropped far from the parent plant.",
+    "options": [
+      {
+        "text": "QPRS"
+      },
+      {
+        "text": "QRSP"
+      },
+      {
+        "text": "RQPS"
+      },
+      {
+        "text": "QRPS"
+      }
+    ],
+    "answer": 3,
+    "solution": "The main idea comes first. Then the bird eats, the seeds travel, and they are dropped."
+  },
+  {
+    "id": "english-medium-045",
+    "detail": "Sentence rearrangement",
+    "question": "Arrange the parts to make the best order.\n\nP. who had saved\n\nQ. the villagers thanked the soldiers\n\nR. from the flood\n\nS. hundreds of families",
+    "options": [
+      {
+        "text": "QPRS"
+      },
+      {
+        "text": "PSRQ"
+      },
+      {
+        "text": "QPSR"
+      },
+      {
+        "text": "SRQP"
+      }
+    ],
+    "answer": 2,
+    "solution": "The villagers thanked the soldiers who had saved hundreds of families from the flood."
+  },
+  {
+    "id": "english-medium-046",
+    "detail": "Reading comprehension",
+    "question": "Read the passage and answer the question.\n\nWhen a city adds a lane to a crowded road, traffic often improves for only a short time. Drivers who had avoided the road return to it, and others who had taken the train begin to drive. Within a few years, the road can be as crowded as before. Planners call this induced demand. It does not mean that roads should never be widened. It means that a new lane should be judged by how many more people can travel, and not by whether jams disappear.\n\nWhat is “induced demand”, according to the passage?",
+    "options": [
+      {
+        "text": "New road space attracting more traffic"
+      },
+      {
+        "text": "People asking for wider roads"
+      },
+      {
+        "text": "The need for more trains"
+      },
+      {
+        "text": "A rise in the price of cars"
+      }
+    ],
+    "answer": 0,
+    "solution": "The passage uses the term for drivers coming to a road because it has been widened."
+  },
+  {
+    "id": "english-medium-047",
+    "detail": "Reading comprehension",
+    "question": "Read the passage and answer the question.\n\nWhen a city adds a lane to a crowded road, traffic often improves for only a short time. Drivers who had avoided the road return to it, and others who had taken the train begin to drive. Within a few years, the road can be as crowded as before. Planners call this induced demand. It does not mean that roads should never be widened. It means that a new lane should be judged by how many more people can travel, and not by whether jams disappear.\n\nWhich group is said to begin using the wider road?",
+    "options": [
+      {
+        "text": "People who have just learnt to drive"
+      },
+      {
+        "text": "People who used to take the train"
+      },
+      {
+        "text": "People who have moved to the city"
+      },
+      {
+        "text": "Drivers of heavy lorries"
+      }
+    ],
+    "answer": 1,
+    "solution": "The second sentence names drivers who had avoided the road and people who had taken the train."
+  },
+  {
+    "id": "english-medium-048",
+    "detail": "Reading comprehension",
+    "question": "Read the passage and answer the question.\n\nWhen a city adds a lane to a crowded road, traffic often improves for only a short time. Drivers who had avoided the road return to it, and others who had taken the train begin to drive. Within a few years, the road can be as crowded as before. Planners call this induced demand. It does not mean that roads should never be widened. It means that a new lane should be judged by how many more people can travel, and not by whether jams disappear.\n\nWhat does the writer think about widening roads?",
+    "options": [
+      {
+        "text": "It always removes traffic jams"
+      },
+      {
+        "text": "It is cheaper than building railways"
+      },
+      {
+        "text": "It can be useful, if judged by the right measure"
+      },
+      {
+        "text": "It should never be done"
+      }
+    ],
+    "answer": 2,
+    "solution": "The writer says roads may still be widened, but should be judged by how many more people can travel."
+  },
+  {
+    "id": "english-medium-049",
+    "detail": "Reading comprehension",
+    "question": "Read the passage and answer the question.\n\nA weather forecast that gives a 30 per cent chance of rain is often called wrong when it rains. This misreads what the number says. If we collect all the days on which the forecaster said 30 per cent, it should rain on about three out of every ten of them. A forecaster who is right in this sense is called well calibrated. A single day can neither prove nor disprove such a forecast, but a long record can.\n\nWhat does a 30 per cent chance of rain mean, according to the passage?",
+    "options": [
+      {
+        "text": "The forecaster expects a dry day"
+      },
+      {
+        "text": "It will rain for 30 per cent of the day"
+      },
+      {
+        "text": "It rains on about 3 of every 10 such days"
+      },
+      {
+        "text": "It will rain in 30 per cent of the area"
+      }
+    ],
+    "answer": 2,
+    "solution": "The passage explains it by collecting all the days with this forecast."
+  },
+  {
+    "id": "english-medium-050",
+    "detail": "Reading comprehension",
+    "question": "Read the passage and answer the question.\n\nA weather forecast that gives a 30 per cent chance of rain is often called wrong when it rains. This misreads what the number says. If we collect all the days on which the forecaster said 30 per cent, it should rain on about three out of every ten of them. A forecaster who is right in this sense is called well calibrated. A single day can neither prove nor disprove such a forecast, but a long record can.\n\nIn the passage, “well calibrated” describes a forecaster whose",
+    "options": [
+      {
+        "text": "forecasts are always certain"
+      },
+      {
+        "text": "instruments are new and exact"
+      },
+      {
+        "text": "stated chances match what happens over time"
+      },
+      {
+        "text": "forecast for each single day comes true"
+      }
+    ],
+    "answer": 2,
+    "solution": "The term is used for a forecaster whose 30 per cent days bring rain about 30 per cent of the time."
+  }
+]

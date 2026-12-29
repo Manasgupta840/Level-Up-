@@ -1,0 +1,632 @@
+[
+  {
+    "id": "current-affairs-easy-001",
+    "detail": "National events",
+    "question": "In which city was the AI Impact Summit held in February 2026?",
+    "options": [
+      {
+        "text": "Hyderabad"
+      },
+      {
+        "text": "New Delhi"
+      },
+      {
+        "text": "Bengaluru"
+      },
+      {
+        "text": "Mumbai"
+      }
+    ],
+    "answer": 1,
+    "solution": "It was held at Bharat Mandapam, New Delhi. Earlier summits in the series were at Bletchley Park, Seoul and Paris."
+  },
+  {
+    "id": "current-affairs-easy-002",
+    "detail": "National events",
+    "question": "Which airport in Uttar Pradesh did the Prime Minister inaugurate on 28 March 2026?",
+    "options": [
+      {
+        "text": "Noida International Airport"
+      },
+      {
+        "text": "Chaudhary Charan Singh International Airport"
+      },
+      {
+        "text": "Maharishi Valmiki International Airport"
+      },
+      {
+        "text": "Kushinagar International Airport"
+      }
+    ],
+    "answer": 0,
+    "solution": "Noida International Airport serves the Delhi region along with Indira Gandhi International Airport."
+  },
+  {
+    "id": "current-affairs-easy-003",
+    "detail": "National events",
+    "question": "In July 2026, which ancient Buddhist site in Uttar Pradesh became a UNESCO World Heritage Site?",
+    "options": [
+      {
+        "text": "Kushinagar"
+      },
+      {
+        "text": "Kaushambi"
+      },
+      {
+        "text": "Sarnath"
+      },
+      {
+        "text": "Shravasti"
+      }
+    ],
+    "answer": 2,
+    "solution": "Sarnath, near Varanasi, is where the Buddha gave his first sermon. It was added to the list on 25 July 2026."
+  },
+  {
+    "id": "current-affairs-easy-004",
+    "detail": "International events and summits",
+    "question": "Which country joined the euro area on 1 January 2026?",
+    "options": [
+      {
+        "text": "Bulgaria"
+      },
+      {
+        "text": "Poland"
+      },
+      {
+        "text": "Romania"
+      },
+      {
+        "text": "Hungary"
+      }
+    ],
+    "answer": 0,
+    "solution": "Bulgaria became the 21st member of the euro area. Its earlier currency was the lev."
+  },
+  {
+    "id": "current-affairs-easy-005",
+    "detail": "International events and summits",
+    "question": "Which city hosted the 18th BRICS Summit in September 2026?",
+    "options": [
+      {
+        "text": "Johannesburg"
+      },
+      {
+        "text": "Kazan"
+      },
+      {
+        "text": "Rio de Janeiro"
+      },
+      {
+        "text": "New Delhi"
+      }
+    ],
+    "answer": 3,
+    "solution": "India held the BRICS chair in 2026. The summit was at Bharat Mandapam on 12 and 13 September."
+  },
+  {
+    "id": "current-affairs-easy-006",
+    "detail": "International events and summits",
+    "question": "Which country hosted the G7 summit in June 2026?",
+    "options": [
+      {
+        "text": "Japan"
+      },
+      {
+        "text": "Italy"
+      },
+      {
+        "text": "Canada"
+      },
+      {
+        "text": "France"
+      }
+    ],
+    "answer": 3,
+    "solution": "The 52nd G7 summit was held at Évian-les-Bains in France, from 15 to 17 June 2026."
+  },
+  {
+    "id": "current-affairs-easy-007",
+    "detail": "Economy and business",
+    "question": "Who presented the Union Budget on 1 February 2026?",
+    "options": [
+      {
+        "text": "Piyush Goyal"
+      },
+      {
+        "text": "Pralhad Joshi"
+      },
+      {
+        "text": "Nirmala Sitharaman"
+      },
+      {
+        "text": "Ashwini Vaishnaw"
+      }
+    ],
+    "answer": 2,
+    "solution": "Nirmala Sitharaman presented the Budget for 2026-27 as Finance Minister."
+  },
+  {
+    "id": "current-affairs-easy-008",
+    "detail": "Economy and business",
+    "question": "After the monetary policy meeting of December 2026, the RBI’s repo rate was",
+    "options": [
+      {
+        "text": "5.50%"
+      },
+      {
+        "text": "5.25%"
+      },
+      {
+        "text": "6.00%"
+      },
+      {
+        "text": "6.50%"
+      }
+    ],
+    "answer": 2,
+    "solution": "The committee raised it by 50 basis points, from 5.50% to 6.00%. 100 basis points make 1 percentage point."
+  },
+  {
+    "id": "current-affairs-easy-009",
+    "detail": "Economy and business",
+    "question": "India signed a free trade agreement on 28 April 2026 with",
+    "options": [
+      {
+        "text": "Canada"
+      },
+      {
+        "text": "New Zealand"
+      },
+      {
+        "text": "South Africa"
+      },
+      {
+        "text": "Israel"
+      }
+    ],
+    "answer": 1,
+    "solution": "It was signed in New Delhi and came into force on 20 October 2026."
+  },
+  {
+    "id": "current-affairs-easy-010",
+    "detail": "Defence and internal security",
+    "question": "Where did the Indian Navy hold the International Fleet Review in February 2026?",
+    "options": [
+      {
+        "text": "Mumbai"
+      },
+      {
+        "text": "Visakhapatnam"
+      },
+      {
+        "text": "Karwar"
+      },
+      {
+        "text": "Kochi"
+      }
+    ],
+    "answer": 1,
+    "solution": "Visakhapatnam is the headquarters of the Eastern Naval Command. The city also hosted the review of 2016. The 2001 review was in Mumbai."
+  },
+  {
+    "id": "current-affairs-easy-011",
+    "detail": "Defence and internal security",
+    "question": "In September 2026, the Yudh Abhyas exercise was held by India with",
+    "options": [
+      {
+        "text": "France"
+      },
+      {
+        "text": "Russia"
+      },
+      {
+        "text": "the United States"
+      },
+      {
+        "text": "Japan"
+      }
+    ],
+    "answer": 2,
+    "solution": "Yudh Abhyas is an army exercise of India and the United States. The 2026 edition was the 22nd."
+  },
+  {
+    "id": "current-affairs-easy-012",
+    "detail": "Defence and internal security",
+    "question": "Which multilateral naval exercise did India host at Visakhapatnam in February 2026, together with the International Fleet Review?",
+    "options": [
+      {
+        "text": "Malabar"
+      },
+      {
+        "text": "SIMBEX"
+      },
+      {
+        "text": "Varuna"
+      },
+      {
+        "text": "MILAN"
+      }
+    ],
+    "answer": 3,
+    "solution": "MILAN brings many navies together. Malabar is held by the four Quad countries, Varuna with France and SIMBEX with Singapore."
+  },
+  {
+    "id": "current-affairs-easy-013",
+    "detail": "Science, technology and space",
+    "question": "Which NASA mission carried astronauts around the Moon in April 2026?",
+    "options": [
+      {
+        "text": "Artemis II"
+      },
+      {
+        "text": "Crew-12"
+      },
+      {
+        "text": "Apollo 18"
+      },
+      {
+        "text": "Artemis I"
+      }
+    ],
+    "answer": 0,
+    "solution": "Artemis I, in 2022, had no crew. Artemis II flew around the Moon but did not land."
+  },
+  {
+    "id": "current-affairs-easy-014",
+    "detail": "Science, technology and space",
+    "question": "Vikram-1, launched in July 2026, was the first orbital rocket built by an Indian private company. Which company built it?",
+    "options": [
+      {
+        "text": "Agnikul Cosmos"
+      },
+      {
+        "text": "Bellatrix Aerospace"
+      },
+      {
+        "text": "Skyroot Aerospace"
+      },
+      {
+        "text": "Pixxel"
+      }
+    ],
+    "answer": 2,
+    "solution": "Skyroot is based in Hyderabad. The rocket is named after Vikram Sarabhai and flew on 18 July 2026."
+  },
+  {
+    "id": "current-affairs-easy-015",
+    "detail": "Science, technology and space",
+    "question": "The satellite NVS-03, launched by ISRO in October 2026, is used for",
+    "options": [
+      {
+        "text": "studying the Sun"
+      },
+      {
+        "text": "television broadcasting"
+      },
+      {
+        "text": "navigation"
+      },
+      {
+        "text": "weather forecasting"
+      }
+    ],
+    "answer": 2,
+    "solution": "NVS satellites are part of NavIC, India’s own navigation system."
+  },
+  {
+    "id": "current-affairs-easy-016",
+    "detail": "Sports",
+    "question": "Which country won the FIFA World Cup in July 2026?",
+    "options": [
+      {
+        "text": "England"
+      },
+      {
+        "text": "Spain"
+      },
+      {
+        "text": "France"
+      },
+      {
+        "text": "Argentina"
+      }
+    ],
+    "answer": 1,
+    "solution": "Spain beat Argentina 1–0 after extra time. It was Spain’s second title, after 2010."
+  },
+  {
+    "id": "current-affairs-easy-017",
+    "detail": "Sports",
+    "question": "Which team did India beat in the final of the Men’s T20 World Cup in March 2026?",
+    "options": [
+      {
+        "text": "New Zealand"
+      },
+      {
+        "text": "England"
+      },
+      {
+        "text": "Australia"
+      },
+      {
+        "text": "South Africa"
+      }
+    ],
+    "answer": 0,
+    "solution": "India won by 96 runs. It became the first team to win the title three times and the first to win twice in a row."
+  },
+  {
+    "id": "current-affairs-easy-018",
+    "detail": "Sports",
+    "question": "Which city hosted the Commonwealth Games in July and August 2026?",
+    "options": [
+      {
+        "text": "Gold Coast"
+      },
+      {
+        "text": "Glasgow"
+      },
+      {
+        "text": "Birmingham"
+      },
+      {
+        "text": "Edinburgh"
+      }
+    ],
+    "answer": 1,
+    "solution": "Glasgow took over after the Australian state of Victoria withdrew. The city had also hosted in 2014."
+  },
+  {
+    "id": "current-affairs-easy-019",
+    "detail": "Awards and honours",
+    "question": "Who won the Nobel Peace Prize in 2026?",
+    "options": [
+      {
+        "text": "María Corina Machado"
+      },
+      {
+        "text": "Navi Pillay"
+      },
+      {
+        "text": "António Guterres"
+      },
+      {
+        "text": "Anne Carson"
+      }
+    ],
+    "answer": 1,
+    "solution": "Navi Pillay of South Africa is a former UN High Commissioner for Human Rights. María Corina Machado won in 2025."
+  },
+  {
+    "id": "current-affairs-easy-020",
+    "detail": "Awards and honours",
+    "question": "Which film won the Oscar for Best Picture in March 2026?",
+    "options": [
+      {
+        "text": "Sinners"
+      },
+      {
+        "text": "One Battle After Another"
+      },
+      {
+        "text": "Anora"
+      },
+      {
+        "text": "Hamnet"
+      }
+    ],
+    "answer": 1,
+    "solution": "It won six awards. Sinners had a record sixteen nominations. Anora was the winner in 2025."
+  },
+  {
+    "id": "current-affairs-easy-021",
+    "detail": "Awards and honours",
+    "question": "Who received the Ashoka Chakra announced in January 2026?",
+    "options": [
+      {
+        "text": "Prasanth Nair"
+      },
+      {
+        "text": "Angad Pratap"
+      },
+      {
+        "text": "Ajit Krishnan"
+      },
+      {
+        "text": "Shubhanshu Shukla"
+      }
+    ],
+    "answer": 3,
+    "solution": "Group Captain Shubhanshu Shukla flew to the International Space Station on the Axiom-4 mission. The Ashoka Chakra is India’s highest peacetime gallantry award."
+  },
+  {
+    "id": "current-affairs-easy-022",
+    "detail": "Appointments and people",
+    "question": "Who took charge as Chief of the Army Staff on 30 June 2026?",
+    "options": [
+      {
+        "text": "General Dhiraj Seth"
+      },
+      {
+        "text": "General Upendra Dwivedi"
+      },
+      {
+        "text": "General Anil Chauhan"
+      },
+      {
+        "text": "General Manoj Pande"
+      }
+    ],
+    "answer": 0,
+    "solution": "General Seth became the 31st Army chief. He took over from General Upendra Dwivedi."
+  },
+  {
+    "id": "current-affairs-easy-023",
+    "detail": "Appointments and people",
+    "question": "Who was elected National President of the Bharatiya Janata Party in January 2026?",
+    "options": [
+      {
+        "text": "J. P. Nadda"
+      },
+      {
+        "text": "Nitin Nabin"
+      },
+      {
+        "text": "Shivraj Singh Chouhan"
+      },
+      {
+        "text": "Dharmendra Pradhan"
+      }
+    ],
+    "answer": 1,
+    "solution": "Nitin Nabin, from Bihar, followed J. P. Nadda."
+  },
+  {
+    "id": "current-affairs-easy-024",
+    "detail": "Appointments and people",
+    "question": "Which film actor became Chief Minister of Tamil Nadu in May 2026?",
+    "options": [
+      {
+        "text": "Ajith Kumar"
+      },
+      {
+        "text": "Vijay"
+      },
+      {
+        "text": "Rajinikanth"
+      },
+      {
+        "text": "Kamal Haasan"
+      }
+    ],
+    "answer": 1,
+    "solution": "Vijay founded the party Tamilaga Vettri Kazhagam (TVK). He took the oath on 10 May 2026."
+  },
+  {
+    "id": "current-affairs-easy-025",
+    "detail": "Government schemes and laws",
+    "question": "Which programme did the VB-G RAM G Act replace on 1 July 2026?",
+    "options": [
+      {
+        "text": "PM Awas Yojana (Gramin)"
+      },
+      {
+        "text": "MGNREGA"
+      },
+      {
+        "text": "PM-KISAN"
+      },
+      {
+        "text": "Deen Dayal Upadhyaya Grameen Kaushalya Yojana"
+      }
+    ],
+    "answer": 1,
+    "solution": "MGNREGA, passed in 2005, had guaranteed work for rural households. The new Act took its place."
+  },
+  {
+    "id": "current-affairs-easy-026",
+    "detail": "Government schemes and laws",
+    "question": "Under the VB-G RAM G Act, in force from July 2026, how many days of work are guaranteed to a rural household in a year?",
+    "options": [
+      {
+        "text": "125"
+      },
+      {
+        "text": "200"
+      },
+      {
+        "text": "100"
+      },
+      {
+        "text": "150"
+      }
+    ],
+    "answer": 0,
+    "solution": "MGNREGA had guaranteed 100 days."
+  },
+  {
+    "id": "current-affairs-easy-027",
+    "detail": "Government schemes and laws",
+    "question": "The bill that Parliament passed on 30 July 2026, after the cancellation of NEET-UG, was about",
+    "options": [
+      {
+        "text": "school fees"
+      },
+      {
+        "text": "leaks of exam papers"
+      },
+      {
+        "text": "reservation in colleges"
+      },
+      {
+        "text": "private coaching centres"
+      }
+    ],
+    "answer": 1,
+    "solution": "NEET-UG 2026 had been cancelled in May because its questions leaked. The bill covers fast-track courts and strict punishment."
+  },
+  {
+    "id": "current-affairs-easy-028",
+    "detail": "Environment, reports and indices",
+    "question": "Which city hosted the UN climate conference COP31 in November 2026?",
+    "options": [
+      {
+        "text": "Adelaide"
+      },
+      {
+        "text": "Belém"
+      },
+      {
+        "text": "Baku"
+      },
+      {
+        "text": "Antalya"
+      }
+    ],
+    "answer": 3,
+    "solution": "Antalya is in Türkiye. Belém in Brazil hosted COP30 in 2025 and Baku hosted COP29 in 2024."
+  },
+  {
+    "id": "current-affairs-easy-029",
+    "detail": "Environment, reports and indices",
+    "question": "Which country hosted World Environment Day on 5 June 2026?",
+    "options": [
+      {
+        "text": "Sweden"
+      },
+      {
+        "text": "Saudi Arabia"
+      },
+      {
+        "text": "Azerbaijan"
+      },
+      {
+        "text": "South Korea"
+      }
+    ],
+    "answer": 2,
+    "solution": "The main events were in Baku and the theme was climate action. South Korea was the host in 2025."
+  },
+  {
+    "id": "current-affairs-easy-030",
+    "detail": "Environment, reports and indices",
+    "question": "The Human Development Report, which ranked India 127th in December 2026, is published by",
+    "options": [
+      {
+        "text": "UNDP"
+      },
+      {
+        "text": "UNICEF"
+      },
+      {
+        "text": "World Bank"
+      },
+      {
+        "text": "World Economic Forum"
+      }
+    ],
+    "answer": 0,
+    "solution": "UNDP is the United Nations Development Programme. The index uses health, education and income."
+  }
+]

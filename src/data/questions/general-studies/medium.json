@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "general-studies-medium-001",
+    "detail": "Ancient and medieval history",
+    "question": "After which war did Ashoka turn to the path of Dhamma?",
+    "options": [
+      {
+        "text": "The war with the Nandas"
+      },
+      {
+        "text": "The war with Seleucus"
+      },
+      {
+        "text": "The battle of Hydaspes"
+      },
+      {
+        "text": "The Kalinga War"
+      }
+    ],
+    "answer": 3,
+    "solution": "His Rock Edict XIII describes his regret at the suffering in Kalinga, around 261 BCE."
+  },
+  {
+    "id": "general-studies-medium-002",
+    "detail": "Ancient and medieval history",
+    "question": "Who wrote the Allahabad Pillar Inscription in praise of Samudragupta?",
+    "options": [
+      {
+        "text": "Ravikirti"
+      },
+      {
+        "text": "Harishena"
+      },
+      {
+        "text": "Banabhatta"
+      },
+      {
+        "text": "Kalidasa"
+      }
+    ],
+    "answer": 1,
+    "solution": "Harishena was Samudragupta’s court poet. Ravikirti wrote the Aihole inscription of Pulakeshin II."
+  },
+  {
+    "id": "general-studies-medium-003",
+    "detail": "Ancient and medieval history",
+    "question": "The first Battle of Panipat (1526) was fought between Babur and",
+    "options": [
+      {
+        "text": "Ibrahim Lodi"
+      },
+      {
+        "text": "Rana Sanga"
+      },
+      {
+        "text": "Sher Shah Suri"
+      },
+      {
+        "text": "Hemu"
+      }
+    ],
+    "answer": 0,
+    "solution": "Babur’s victory began Mughal rule in India. Hemu fought in the second battle, in 1556."
+  },
+  {
+    "id": "general-studies-medium-004",
+    "detail": "Ancient and medieval history",
+    "question": "Which Delhi Sultan introduced price controls in the markets of Delhi?",
+    "options": [
+      {
+        "text": "Alauddin Khalji"
+      },
+      {
+        "text": "Firoz Shah Tughlaq"
+      },
+      {
+        "text": "Iltutmish"
+      },
+      {
+        "text": "Balban"
+      }
+    ],
+    "answer": 0,
+    "solution": "Alauddin Khalji fixed the prices of goods, partly to maintain a large army at low cost."
+  },
+  {
+    "id": "general-studies-medium-005",
+    "detail": "Ancient and medieval history",
+    "question": "The Vijayanagara Empire was founded in 1336 by",
+    "options": [
+      {
+        "text": "Rajaraja and Rajendra"
+      },
+      {
+        "text": "Pulakeshin and Vikramaditya"
+      },
+      {
+        "text": "Krishnadevaraya and Achyuta"
+      },
+      {
+        "text": "Harihara and Bukka"
+      }
+    ],
+    "answer": 3,
+    "solution": "The brothers Harihara and Bukka founded it. Krishnadevaraya was its most famous later ruler."
+  },
+  {
+    "id": "general-studies-medium-006",
+    "detail": "Modern history and the freedom struggle",
+    "question": "Who was the first President of the Indian National Congress?",
+    "options": [
+      {
+        "text": "W. C. Bonnerjee"
+      },
+      {
+        "text": "Dadabhai Naoroji"
+      },
+      {
+        "text": "Badruddin Tyabji"
+      },
+      {
+        "text": "A. O. Hume"
+      }
+    ],
+    "answer": 0,
+    "solution": "Bonnerjee presided over the first session, held in Bombay in 1885."
+  },
+  {
+    "id": "general-studies-medium-007",
+    "detail": "Modern history and the freedom struggle",
+    "question": "The partition of Bengal in 1905 was carried out by which Viceroy?",
+    "options": [
+      {
+        "text": "Lord Hardinge"
+      },
+      {
+        "text": "Lord Ripon"
+      },
+      {
+        "text": "Lord Minto"
+      },
+      {
+        "text": "Lord Curzon"
+      }
+    ],
+    "answer": 3,
+    "solution": "Curzon announced it. It was cancelled in 1911, when Hardinge was Viceroy."
+  },
+  {
+    "id": "general-studies-medium-008",
+    "detail": "Modern history and the freedom struggle",
+    "question": "Why did Mahatma Gandhi call off the Non-Cooperation Movement in 1922?",
+    "options": [
+      {
+        "text": "The outbreak of war"
+      },
+      {
+        "text": "The arrival of the Simon Commission"
+      },
+      {
+        "text": "The violence at Chauri Chaura"
+      },
+      {
+        "text": "The Gandhi-Irwin Pact"
+      }
+    ],
+    "answer": 2,
+    "solution": "A crowd burnt a police station at Chauri Chaura in February 1922, killing policemen."
+  },
+  {
+    "id": "general-studies-medium-009",
+    "detail": "Modern history and the freedom struggle",
+    "question": "Which Governor-General is linked with the Doctrine of Lapse?",
+    "options": [
+      {
+        "text": "William Bentinck"
+      },
+      {
+        "text": "Lord Dalhousie"
+      },
+      {
+        "text": "Lord Wellesley"
+      },
+      {
+        "text": "Lord Cornwallis"
+      }
+    ],
+    "answer": 1,
+    "solution": "Under it, Dalhousie took over states such as Satara and Jhansi when a ruler had no natural heir. Wellesley is linked with the Subsidiary Alliance."
+  },
+  {
+    "id": "general-studies-medium-010",
+    "detail": "Modern history and the freedom struggle",
+    "question": "The Quit India resolution was passed in August 1942 at",
+    "options": [
+      {
+        "text": "Bombay"
+      },
+      {
+        "text": "Lahore"
+      },
+      {
+        "text": "Calcutta"
+      },
+      {
+        "text": "Wardha"
+      }
+    ],
+    "answer": 0,
+    "solution": "It was passed at Gowalia Tank Maidan in Bombay on 8 August 1942, with the call “Do or Die”."
+  },
+  {
+    "id": "general-studies-medium-011",
+    "detail": "Indian polity and Constitution",
+    "question": "Which Article lets a person go straight to the Supreme Court to enforce Fundamental Rights?",
+    "options": [
+      {
+        "text": "Article 21"
+      },
+      {
+        "text": "Article 136"
+      },
+      {
+        "text": "Article 226"
+      },
+      {
+        "text": "Article 32"
+      }
+    ],
+    "answer": 3,
+    "solution": "Ambedkar called Article 32 the heart and soul of the Constitution. Article 226 gives a similar power to High Courts."
+  },
+  {
+    "id": "general-studies-medium-012",
+    "detail": "Indian polity and Constitution",
+    "question": "Which writ orders that a detained person be brought before the court?",
+    "options": [
+      {
+        "text": "Mandamus"
+      },
+      {
+        "text": "Habeas corpus"
+      },
+      {
+        "text": "Quo warranto"
+      },
+      {
+        "text": "Certiorari"
+      }
+    ],
+    "answer": 1,
+    "solution": "Habeas corpus means “you may have the body”. It protects against unlawful detention."
+  },
+  {
+    "id": "general-studies-medium-013",
+    "detail": "Indian polity and Constitution",
+    "question": "Who decides whether a bill is a Money Bill?",
+    "options": [
+      {
+        "text": "The Finance Minister"
+      },
+      {
+        "text": "The President"
+      },
+      {
+        "text": "The Speaker of the Lok Sabha"
+      },
+      {
+        "text": "The Chairman of the Rajya Sabha"
+      }
+    ],
+    "answer": 2,
+    "solution": "Under Article 110, the Speaker’s decision is final."
+  },
+  {
+    "id": "general-studies-medium-014",
+    "detail": "Indian polity and Constitution",
+    "question": "The 73rd Amendment to the Constitution deals with",
+    "options": [
+      {
+        "text": "Anti-defection"
+      },
+      {
+        "text": "Panchayats"
+      },
+      {
+        "text": "The Goods and Services Tax"
+      },
+      {
+        "text": "Municipalities"
+      }
+    ],
+    "answer": 1,
+    "solution": "The 74th deals with municipalities, the 52nd with defection and the 101st with GST."
+  },
+  {
+    "id": "general-studies-medium-015",
+    "detail": "Indian polity and Constitution",
+    "question": "Who appoints the Governor of a state?",
+    "options": [
+      {
+        "text": "The Chief Justice of India"
+      },
+      {
+        "text": "The Chief Minister"
+      },
+      {
+        "text": "The state legislature"
+      },
+      {
+        "text": "The President"
+      }
+    ],
+    "answer": 3,
+    "solution": "Article 155 says that the Governor is appointed by the President."
+  },
+  {
+    "id": "general-studies-medium-016",
+    "detail": "Geography",
+    "question": "Black soil is best known for growing",
+    "options": [
+      {
+        "text": "Tea"
+      },
+      {
+        "text": "Coffee"
+      },
+      {
+        "text": "Rice"
+      },
+      {
+        "text": "Cotton"
+      }
+    ],
+    "answer": 3,
+    "solution": "Black soil, or regur, holds water well. It is common on the Deccan Plateau."
+  },
+  {
+    "id": "general-studies-medium-017",
+    "detail": "Geography",
+    "question": "The Palk Strait lies between India and",
+    "options": [
+      {
+        "text": "Maldives"
+      },
+      {
+        "text": "Bangladesh"
+      },
+      {
+        "text": "Myanmar"
+      },
+      {
+        "text": "Sri Lanka"
+      }
+    ],
+    "answer": 3,
+    "solution": "It separates Tamil Nadu from northern Sri Lanka."
+  },
+  {
+    "id": "general-studies-medium-018",
+    "detail": "Geography",
+    "question": "Which pass links Srinagar with Leh?",
+    "options": [
+      {
+        "text": "Zoji La"
+      },
+      {
+        "text": "Nathu La"
+      },
+      {
+        "text": "Rohtang"
+      },
+      {
+        "text": "Shipki La"
+      }
+    ],
+    "answer": 0,
+    "solution": "Zoji La lies on the Srinagar to Leh road. Nathu La is in Sikkim, and Shipki La and Rohtang are in Himachal Pradesh."
+  },
+  {
+    "id": "general-studies-medium-019",
+    "detail": "Geography",
+    "question": "What causes most of the winter rain in Tamil Nadu?",
+    "options": [
+      {
+        "text": "The north-east monsoon"
+      },
+      {
+        "text": "The south-west monsoon"
+      },
+      {
+        "text": "Western disturbances"
+      },
+      {
+        "text": "Local afternoon storms"
+      }
+    ],
+    "answer": 0,
+    "solution": "From October to December, winds from the north-east pick up moisture over the Bay of Bengal."
+  },
+  {
+    "id": "general-studies-medium-020",
+    "detail": "Geography",
+    "question": "Which line separates India and China in the eastern sector?",
+    "options": [
+      {
+        "text": "Radcliffe Line"
+      },
+      {
+        "text": "McMahon Line"
+      },
+      {
+        "text": "17th Parallel"
+      },
+      {
+        "text": "Durand Line"
+      }
+    ],
+    "answer": 1,
+    "solution": "The Radcliffe Line divided India and Pakistan. The Durand Line is between Pakistan and Afghanistan."
+  },
+  {
+    "id": "general-studies-medium-021",
+    "detail": "Indian economy",
+    "question": "The rate at which the RBI lends to banks for a short time against government securities is the",
+    "options": [
+      {
+        "text": "Bank deposit rate"
+      },
+      {
+        "text": "Repo rate"
+      },
+      {
+        "text": "Cash reserve ratio"
+      },
+      {
+        "text": "Reverse repo rate"
+      }
+    ],
+    "answer": 1,
+    "solution": "The reverse repo rate is what the RBI pays when banks place money with it."
+  },
+  {
+    "id": "general-studies-medium-022",
+    "detail": "Indian economy",
+    "question": "GDP counts goods and services produced",
+    "options": [
+      {
+        "text": "by the country’s citizens anywhere"
+      },
+      {
+        "text": "for export only"
+      },
+      {
+        "text": "by the government only"
+      },
+      {
+        "text": "within the country’s borders"
+      }
+    ],
+    "answer": 3,
+    "solution": "Gross national product adds net income from abroad to GDP."
+  },
+  {
+    "id": "general-studies-medium-023",
+    "detail": "Indian economy",
+    "question": "Fiscal deficit is equal to",
+    "options": [
+      {
+        "text": "Imports minus exports"
+      },
+      {
+        "text": "Total expenditure minus total receipts other than borrowings"
+      },
+      {
+        "text": "Revenue expenditure minus revenue receipts"
+      },
+      {
+        "text": "Total expenditure minus interest payments"
+      }
+    ],
+    "answer": 1,
+    "solution": "It shows how much the government must borrow. The second option is the revenue deficit."
+  },
+  {
+    "id": "general-studies-medium-024",
+    "detail": "Indian economy",
+    "question": "Which body monitors the inflation target by setting the repo rate in India?",
+    "options": [
+      {
+        "text": "Monetary Policy Committee"
+      },
+      {
+        "text": "Finance Commission"
+      },
+      {
+        "text": "NITI Aayog"
+      },
+      {
+        "text": "SEBI"
+      }
+    ],
+    "answer": 0,
+    "solution": "The committee has six members and is headed by the RBI Governor."
+  },
+  {
+    "id": "general-studies-medium-025",
+    "detail": "Indian economy",
+    "question": "What does the Finance Commission mainly recommend?",
+    "options": [
+      {
+        "text": "The minimum support prices of crops"
+      },
+      {
+        "text": "The interest rates of banks"
+      },
+      {
+        "text": "The value of the rupee"
+      },
+      {
+        "text": "How taxes are shared between the Centre and states"
+      }
+    ],
+    "answer": 3,
+    "solution": "It is set up by the President under Article 280, normally every five years."
+  },
+  {
+    "id": "general-studies-medium-026",
+    "detail": "Physics",
+    "question": "The sky looks blue because of",
+    "options": [
+      {
+        "text": "absorption of blue light"
+      },
+      {
+        "text": "refraction by clouds"
+      },
+      {
+        "text": "scattering of light"
+      },
+      {
+        "text": "reflection from the sea"
+      }
+    ],
+    "answer": 2,
+    "solution": "Air scatters short waves, such as blue, more than long ones."
+  },
+  {
+    "id": "general-studies-medium-027",
+    "detail": "Physics",
+    "question": "A stone is dropped from rest. How far does it fall in 2 seconds? (g = 10 m/s^{2})",
+    "options": [
+      {
+        "text": "5 m"
+      },
+      {
+        "text": "40 m"
+      },
+      {
+        "text": "20 m"
+      },
+      {
+        "text": "10 m"
+      }
+    ],
+    "answer": 2,
+    "solution": "Distance = ½ × g × t^{2} = ½ × 10 × 4 = 20 m."
+  },
+  {
+    "id": "general-studies-medium-028",
+    "detail": "Physics",
+    "question": "A ship made of steel floats because",
+    "options": [
+      {
+        "text": "it pushes away water equal to its own weight"
+      },
+      {
+        "text": "its engine lifts it"
+      },
+      {
+        "text": "sea water has no pressure"
+      },
+      {
+        "text": "steel is lighter than water"
+      }
+    ],
+    "answer": 0,
+    "solution": "This is Archimedes’ principle. The hollow shape makes the ship’s average density less than that of water."
+  },
+  {
+    "id": "general-studies-medium-029",
+    "detail": "Physics",
+    "question": "What is the total resistance of 6 Ω and 3 Ω connected in parallel?",
+    "options": [
+      {
+        "text": "18 Ω"
+      },
+      {
+        "text": "4.5 Ω"
+      },
+      {
+        "text": "9 Ω"
+      },
+      {
+        "text": "2 Ω"
+      }
+    ],
+    "answer": 3,
+    "solution": "1/R = 1/6 + 1/3 = 1/2, so R = 2 Ω. In series it would be 9 Ω."
+  },
+  {
+    "id": "general-studies-medium-030",
+    "detail": "Physics",
+    "question": "Short-sightedness (myopia) is corrected with a",
+    "options": [
+      {
+        "text": "cylindrical lens"
+      },
+      {
+        "text": "plane glass"
+      },
+      {
+        "text": "convex lens"
+      },
+      {
+        "text": "concave lens"
+      }
+    ],
+    "answer": 3,
+    "solution": "A myopic eye forms the image in front of the retina. A concave lens spreads the light a little first."
+  },
+  {
+    "id": "general-studies-medium-031",
+    "detail": "Chemistry",
+    "question": "Rusting of iron needs",
+    "options": [
+      {
+        "text": "nitrogen and water"
+      },
+      {
+        "text": "only water"
+      },
+      {
+        "text": "only oxygen"
+      },
+      {
+        "text": "both oxygen and water"
+      }
+    ],
+    "answer": 3,
+    "solution": "Rust is hydrated iron oxide. Paint and zinc coating keep air and water away."
+  },
+  {
+    "id": "general-studies-medium-032",
+    "detail": "Chemistry",
+    "question": "Brass is an alloy of",
+    "options": [
+      {
+        "text": "copper and zinc"
+      },
+      {
+        "text": "copper and tin"
+      },
+      {
+        "text": "lead and tin"
+      },
+      {
+        "text": "iron and carbon"
+      }
+    ],
+    "answer": 0,
+    "solution": "Copper and tin make bronze. Iron and carbon make steel."
+  },
+  {
+    "id": "general-studies-medium-033",
+    "detail": "Chemistry",
+    "question": "Which gas is the main part of biogas?",
+    "options": [
+      {
+        "text": "Methane"
+      },
+      {
+        "text": "Carbon monoxide"
+      },
+      {
+        "text": "Ethane"
+      },
+      {
+        "text": "Hydrogen"
+      }
+    ],
+    "answer": 0,
+    "solution": "Biogas is mostly methane, with carbon dioxide next."
+  },
+  {
+    "id": "general-studies-medium-034",
+    "detail": "Chemistry",
+    "question": "Atoms of the same element with different numbers of neutrons are called",
+    "options": [
+      {
+        "text": "isomers"
+      },
+      {
+        "text": "isobars"
+      },
+      {
+        "text": "isotopes"
+      },
+      {
+        "text": "ions"
+      }
+    ],
+    "answer": 2,
+    "solution": "Carbon-12 and carbon-14 are isotopes. Isobars have the same mass number but belong to different elements."
+  },
+  {
+    "id": "general-studies-medium-035",
+    "detail": "Chemistry",
+    "question": "Which metal is liquid at room temperature?",
+    "options": [
+      {
+        "text": "Sodium"
+      },
+      {
+        "text": "Aluminium"
+      },
+      {
+        "text": "Lead"
+      },
+      {
+        "text": "Mercury"
+      }
+    ],
+    "answer": 3,
+    "solution": "Mercury melts at about −39 °C."
+  },
+  {
+    "id": "general-studies-medium-036",
+    "detail": "Biology and health",
+    "question": "Which blood group is called the universal donor for red cells?",
+    "options": [
+      {
+        "text": "B negative"
+      },
+      {
+        "text": "AB positive"
+      },
+      {
+        "text": "A positive"
+      },
+      {
+        "text": "O negative"
+      }
+    ],
+    "answer": 3,
+    "solution": "O negative red cells carry no A, B or Rh antigens. AB positive is the universal receiver."
+  },
+  {
+    "id": "general-studies-medium-037",
+    "detail": "Biology and health",
+    "question": "Insulin is made in the",
+    "options": [
+      {
+        "text": "liver"
+      },
+      {
+        "text": "thyroid"
+      },
+      {
+        "text": "pancreas"
+      },
+      {
+        "text": "kidney"
+      }
+    ],
+    "answer": 2,
+    "solution": "Insulin lowers blood sugar. Its lack leads to diabetes."
+  },
+  {
+    "id": "general-studies-medium-038",
+    "detail": "Biology and health",
+    "question": "Which of these diseases is caused by a virus?",
+    "options": [
+      {
+        "text": "Malaria"
+      },
+      {
+        "text": "Tuberculosis"
+      },
+      {
+        "text": "Typhoid"
+      },
+      {
+        "text": "Dengue"
+      }
+    ],
+    "answer": 3,
+    "solution": "Typhoid and tuberculosis are caused by bacteria, and malaria by a protozoan."
+  },
+  {
+    "id": "general-studies-medium-039",
+    "detail": "Biology and health",
+    "question": "What carries oxygen in human blood?",
+    "options": [
+      {
+        "text": "Platelets"
+      },
+      {
+        "text": "Plasma"
+      },
+      {
+        "text": "Haemoglobin"
+      },
+      {
+        "text": "White blood cells"
+      }
+    ],
+    "answer": 2,
+    "solution": "Haemoglobin is a protein with iron, found in red blood cells."
+  },
+  {
+    "id": "general-studies-medium-040",
+    "detail": "Biology and health",
+    "question": "Which is the largest gland in the human body?",
+    "options": [
+      {
+        "text": "Liver"
+      },
+      {
+        "text": "Thyroid"
+      },
+      {
+        "text": "Pituitary"
+      },
+      {
+        "text": "Pancreas"
+      }
+    ],
+    "answer": 0,
+    "solution": "The liver makes bile and stores glycogen. The pituitary is sometimes called the master gland, but it is tiny."
+  },
+  {
+    "id": "general-studies-medium-041",
+    "detail": "Computers and technology",
+    "question": "What is the decimal value of the binary number 1011?",
+    "options": [
+      {
+        "text": "11"
+      },
+      {
+        "text": "13"
+      },
+      {
+        "text": "9"
+      },
+      {
+        "text": "12"
+      }
+    ],
+    "answer": 0,
+    "solution": "8 + 0 + 2 + 1 = 11."
+  },
+  {
+    "id": "general-studies-medium-042",
+    "detail": "Computers and technology",
+    "question": "Malware that locks files and demands money is called",
+    "options": [
+      {
+        "text": "Ransomware"
+      },
+      {
+        "text": "Firmware"
+      },
+      {
+        "text": "Adware"
+      },
+      {
+        "text": "Spyware"
+      }
+    ],
+    "answer": 0,
+    "solution": "Regular backups kept offline are the best protection."
+  },
+  {
+    "id": "general-studies-medium-043",
+    "detail": "Computers and technology",
+    "question": "What does a firewall do?",
+    "options": [
+      {
+        "text": "Speeds up the internet"
+      },
+      {
+        "text": "Cools the processor"
+      },
+      {
+        "text": "Repairs damaged files"
+      },
+      {
+        "text": "Controls network traffic by set rules"
+      }
+    ],
+    "answer": 3,
+    "solution": "It allows or blocks connections between networks."
+  },
+  {
+    "id": "general-studies-medium-044",
+    "detail": "Computers and technology",
+    "question": "Which system turns a website’s name into an IP address?",
+    "options": [
+      {
+        "text": "FTP"
+      },
+      {
+        "text": "DNS"
+      },
+      {
+        "text": "HTTP"
+      },
+      {
+        "text": "SMTP"
+      }
+    ],
+    "answer": 1,
+    "solution": "DNS stands for Domain Name System. SMTP sends email and FTP moves files."
+  },
+  {
+    "id": "general-studies-medium-045",
+    "detail": "Computers and technology",
+    "question": "How many bits are there in one byte?",
+    "options": [
+      {
+        "text": "10"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "16"
+      }
+    ],
+    "answer": 1,
+    "solution": "One byte is 8 bits. 1,024 bytes are often called a kilobyte."
+  },
+  {
+    "id": "general-studies-medium-046",
+    "detail": "Art, culture and general knowledge",
+    "question": "The Ajanta caves are best known for paintings of which religion?",
+    "options": [
+      {
+        "text": "Jainism"
+      },
+      {
+        "text": "Zoroastrianism"
+      },
+      {
+        "text": "Buddhism"
+      },
+      {
+        "text": "Hinduism"
+      }
+    ],
+    "answer": 2,
+    "solution": "They show the life of the Buddha and the Jataka stories. Nearby Ellora has Buddhist, Hindu and Jain caves."
+  },
+  {
+    "id": "general-studies-medium-047",
+    "detail": "Art, culture and general knowledge",
+    "question": "Madhubani painting comes from which state?",
+    "options": [
+      {
+        "text": "Maharashtra"
+      },
+      {
+        "text": "Bihar"
+      },
+      {
+        "text": "Rajasthan"
+      },
+      {
+        "text": "Gujarat"
+      }
+    ],
+    "answer": 1,
+    "solution": "It comes from the Mithila region. Warli painting is from Maharashtra."
+  },
+  {
+    "id": "general-studies-medium-048",
+    "detail": "Art, culture and general knowledge",
+    "question": "The Intelligence Bureau works under which ministry?",
+    "options": [
+      {
+        "text": "Ministry of Defence"
+      },
+      {
+        "text": "Ministry of External Affairs"
+      },
+      {
+        "text": "Ministry of Law and Justice"
+      },
+      {
+        "text": "Ministry of Home Affairs"
+      }
+    ],
+    "answer": 3,
+    "solution": "The Intelligence Bureau handles internal intelligence. R&AW, the external agency, is under the Cabinet Secretariat."
+  },
+  {
+    "id": "general-studies-medium-049",
+    "detail": "Art, culture and general knowledge",
+    "question": "The Sun Temple at Konark was built by which dynasty?",
+    "options": [
+      {
+        "text": "Chola"
+      },
+      {
+        "text": "Pallava"
+      },
+      {
+        "text": "Eastern Ganga"
+      },
+      {
+        "text": "Chandela"
+      }
+    ],
+    "answer": 2,
+    "solution": "King Narasimhadeva I built it in the 13th century. The Chandelas built the temples of Khajuraho."
+  },
+  {
+    "id": "general-studies-medium-050",
+    "detail": "Art, culture and general knowledge",
+    "question": "Where is the International Court of Justice?",
+    "options": [
+      {
+        "text": "New York"
+      },
+      {
+        "text": "Brussels"
+      },
+      {
+        "text": "The Hague"
+      },
+      {
+        "text": "Geneva"
+      }
+    ],
+    "answer": 2,
+    "solution": "It is the main court of the United Nations and sits in the Netherlands."
+  }
+]

@@ -1,17 +1,35 @@
 # Level Up design: Study, Leaderboard, AI, Analytics
 
-Updated 28 December 2026.
+Updated 29 December 2026.
 
 | Part | Status |
 |---|---|
-| 1. Study: articles, practice and notes per sub-topic | Built, with all 94 articles and a progress bar. The articles still need a review by a person |
+| 1. Study: articles, practice and notes per sub-topic | Built, with 94 SEBI articles, 50 IB articles and a progress bar. The articles and the IB questions still need a review by a person |
 | 2. Leaderboard | Built. It works once `firestore.rules` is published in Firebase |
 | 3. AI | To be discussed next |
 | 4. Analytics | Built. Study time syncs once `firestore.rules` is published in Firebase |
+| Two exams: SEBI Grade A and IB ACIO | Built. The IB leaderboard works once the new `firestore.rules` is published |
 
 Everything must fit the free plans: Cloudflare Pages for the site and Firebase Spark for accounts and data. Spark has no server code of ours, so all work happens in the student's browser, guarded by `firestore.rules`.
 
 Firestore's free limits: 50,000 reads, 20,000 writes and 20,000 deletes a day, 1 GiB stored, 10 GiB downloaded a month, and 1 MiB per document.
+
+## Several exams
+
+The home address `/` asks which exam to open. Each exam then has its own part of the address, `/sebi-grade-a/...` or `/ib-acio/...`, and no page inside it shows anything from the other exam.
+
+**How it works:** one exam per page load. `src/lib/data.ts` reads the exam from the address and gives every page only that exam's topics and pattern. Changing exam loads the site again. Addresses from before there were several exams go to SEBI Grade A.
+
+| Data | How exams are kept apart |
+|---|---|
+| Answers, saved questions, notes, reading time | By topic id, which is unique across exams. Syncing brings every exam at once |
+| "Continue" link | One place per exam |
+| Study minutes per day | IB days are stored as `ib-acio/<day>`. SEBI days have no prefix, as before |
+| Mock papers | An `exam` field. Papers without one belong to SEBI. Each exam has its own list, limits and running paper |
+| Leaderboard | One document and one membership per exam. Signing out clears both, and deleting the account removes both entries |
+| Account, theme and daily goal | Shared |
+
+README explains how to add an exam.
 
 ## 1. Study
 
@@ -47,7 +65,7 @@ Articles are original writing, never copied from books or websites. Each one is 
 
 ### Rules it follows
 
-- Each of the 94 sub-topics has a permanent `id` in `syllabus.json`. Names can change without losing notes.
+- Each sub-topic has a permanent `id` in its exam file. Names can change without losing notes.
 - `scripts/questions.mjs` also checks articles, so a broken one stops the build.
 - A note can have 10,000 characters and is sent a few seconds after typing stops. If two devices edit the same note, the latest edit wins.
 - A guest's note is joined to the account's note at sign-in, so neither is lost.
@@ -63,7 +81,7 @@ Articles are original writing, never copied from books or websites. Each one is 
 
 ### What the student sees
 
-**Leaderboard page** (`/leaderboard`), one board per exam. SEBI Grade A is the first.
+**Leaderboard page** (`/leaderboard`), one board per exam. A student joins each board separately.
 
 | Rank | Name | Solved | Correct | Incorrect | Accuracy |
 |---|---|---|---|---|---|
@@ -96,7 +114,7 @@ Today the privacy page promises that other students cannot see your progress. So
 
 ### How it works for free
 
-One Firestore document per exam, `leaderboards/sebi-grade-a`, holds a small entry per student: display name, all-time counts, and counts for each of the last 30 days. The browser works out the periods, sorting and ranks.
+One Firestore document per exam, such as `leaderboards/sebi-grade-a`, holds a small entry per student: display name, all-time counts, and counts for each of the last 30 days. The browser works out the periods, sorting and ranks.
 
 | Option | Reads each time the board opens, with 200 students | Result |
 |---|---|---|
@@ -124,9 +142,9 @@ Scores are counted in the browser, and the answers are in the site's public file
 | Page | `src/pages/Leaderboard.tsx` |
 | Who can change what | `firestore.rules` |
 
-To add another exam, give it its own `examId` in `syllabus.json` and add that id to the leaderboard rule.
+To add another exam, add its `examId` to the leaderboard rule.
 
-Names are not checked for bad language. To remove one, delete that student's entry in `leaderboards/sebi-grade-a` in the Firebase console.
+Names are not checked for bad language. To remove one, delete that student's entry in `leaderboards/<exam id>` in the Firebase console.
 
 ## 3. AI (later)
 
@@ -151,12 +169,12 @@ The first result of each question, and later ones at least a day apart. A quick 
 
 | Result | How |
 |---|---|
-| Chance of a right answer | `0.2 + 0.8 / (1 + e^-(skill - difficulty))`. 0.2 is a guess between 5 options. Difficulty is -1, 0 or 1 for easy, medium or hard |
+| Chance of a right answer | `g + (1 - g) / (1 + e^-(skill - difficulty))`. `g` is the chance of a lucky guess: 0.2 with SEBI's 5 options and 0.25 with IB's 4. Difficulty is -1, 0 or 1 for easy, medium or hard |
 | Skill | The average that fits the answers (item response theory, EAP). A sub-topic starts from its topic, and a topic from the student, so a few lucky answers do not look strong |
-| Exam score | For each topic: questions in the paper x (2.5 x chance - 0.5) marks. The range holds about 80% of papers, including luck. Needs 30 answers in 3 topics |
+| Exam score | For each topic: questions in the paper x the marks expected from one question: 2.5 x chance - 0.5 for SEBI, and 1.25 x chance - 0.25 for IB. The range holds about 80% of papers, including luck. Needs 30 answers in 3 topics |
 | Score by week | The same estimate for each of the last 8 weeks, from only the results up to the end of that week. Weeks without enough answers stay empty |
 | Recall | `(1 + 19/81 x days / memory)^-0.5`, the FSRS curve. Memory starts at 3 days, grows 2.5 times after each separate day with 60% or more right, and starts again after a bad day |
-| Marks to gain | The sub-topic's share of the paper x 2.5 x (chance when strong - chance now) |
+| Marks to gain | The sub-topic's share of the paper x (2.5 for SEBI, 1.25 for IB) x (chance when strong - chance now) |
 
 Under 50% on a medium question is weak, 75% or more is strong, and a known sub-topic is due for revision when recall is under 90%. A weak one comes back 2 days after the last practice, at the top of the same list. The 2 days is our own choice. A sub-topic is never both there and in "What to study next". The Home page shows how many are due.
 

@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "numerical-aptitude-medium-001",
+    "detail": "Number system, HCF and LCM",
+    "question": "What is the smallest number greater than 4 that leaves a remainder of 4 when divided by 6, 9 and 15?",
+    "options": [
+      {
+        "text": "94"
+      },
+      {
+        "text": "86"
+      },
+      {
+        "text": "90"
+      },
+      {
+        "text": "184"
+      }
+    ],
+    "answer": 0,
+    "solution": "The LCM of 6, 9 and 15 is 90. Add the common remainder: 90 + 4 = 94."
+  },
+  {
+    "id": "numerical-aptitude-medium-002",
+    "detail": "Number system, HCF and LCM",
+    "question": "What is the unit digit of 7^{95}?",
+    "options": [
+      {
+        "text": "7"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "9"
+      }
+    ],
+    "answer": 1,
+    "solution": "Unit digits of powers of 7 repeat as 7, 9, 3, 1. 95 = 4 × 23 + 3, so the unit digit is the third one, 3."
+  },
+  {
+    "id": "numerical-aptitude-medium-003",
+    "detail": "Number system, HCF and LCM",
+    "question": "The HCF of two numbers is 12 and their LCM is 168. If one number is 24, what is the other?",
+    "options": [
+      {
+        "text": "96"
+      },
+      {
+        "text": "84"
+      },
+      {
+        "text": "56"
+      },
+      {
+        "text": "72"
+      }
+    ],
+    "answer": 1,
+    "solution": "HCF × LCM = product of the numbers. The other number = (12 × 168) ÷ 24 = 84."
+  },
+  {
+    "id": "numerical-aptitude-medium-004",
+    "detail": "Number system, HCF and LCM",
+    "question": "What is the greatest number that divides 1657 and 2037 leaving remainders 6 and 5 respectively?",
+    "options": [
+      {
+        "text": "127"
+      },
+      {
+        "text": "137"
+      },
+      {
+        "text": "117"
+      },
+      {
+        "text": "123"
+      }
+    ],
+    "answer": 0,
+    "solution": "Subtract the remainders: 1651 and 2032. 1651 = 13 × 127 and 2032 = 16 × 127, so the HCF is 127."
+  },
+  {
+    "id": "numerical-aptitude-medium-005",
+    "detail": "Number system, HCF and LCM",
+    "question": "Three bells ring every 24, 36 and 54 seconds. If they ring together at 10:00:00, when will they next ring together?",
+    "options": [
+      {
+        "text": "10:04:12"
+      },
+      {
+        "text": "10:02:48"
+      },
+      {
+        "text": "10:07:12"
+      },
+      {
+        "text": "10:03:36"
+      }
+    ],
+    "answer": 3,
+    "solution": "The LCM of 24, 36 and 54 is 216 seconds, which is 3 minutes 36 seconds."
+  },
+  {
+    "id": "numerical-aptitude-medium-006",
+    "detail": "Simplification and basic algebra",
+    "question": "If x + 1/x = 5, what is the value of x^{2} + 1/x^{2}?",
+    "options": [
+      {
+        "text": "27"
+      },
+      {
+        "text": "21"
+      },
+      {
+        "text": "23"
+      },
+      {
+        "text": "25"
+      }
+    ],
+    "answer": 2,
+    "solution": "Square both sides: x^{2} + 2 + 1/x^{2} = 25. So the value is 25 − 2 = 23."
+  },
+  {
+    "id": "numerical-aptitude-medium-007",
+    "detail": "Simplification and basic algebra",
+    "question": "If 3x + 2y = 29 and x − y = 3, what is the value of x?",
+    "options": [
+      {
+        "text": "6"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "7"
+      }
+    ],
+    "answer": 3,
+    "solution": "y = x − 3. Then 3x + 2x − 6 = 29, so 5x = 35 and x = 7."
+  },
+  {
+    "id": "numerical-aptitude-medium-008",
+    "detail": "Simplification and basic algebra",
+    "question": "What is the value of (0.87 × 0.87 − 0.13 × 0.13) ÷ (0.87 − 0.13)?",
+    "options": [
+      {
+        "text": "0.74"
+      },
+      {
+        "text": "1.13"
+      },
+      {
+        "text": "0.87"
+      },
+      {
+        "text": "1"
+      }
+    ],
+    "answer": 3,
+    "solution": "a^{2} − b^{2} = (a + b)(a − b), so the value is a + b = 0.87 + 0.13 = 1."
+  },
+  {
+    "id": "numerical-aptitude-medium-009",
+    "detail": "Simplification and basic algebra",
+    "question": "What is the value of √(20 + √(20 + √(20 + …))), continued without end?",
+    "options": [
+      {
+        "text": "20"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "5"
+      }
+    ],
+    "answer": 3,
+    "solution": "Let the value be x. Then x^{2} = 20 + x, so (x − 5)(x + 4) = 0. The value is positive, so x = 5."
+  },
+  {
+    "id": "numerical-aptitude-medium-010",
+    "detail": "Simplification and basic algebra",
+    "question": "The sum of two numbers is 25 and their product is 156. What is the difference between them?",
+    "options": [
+      {
+        "text": "3"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "7"
+      },
+      {
+        "text": "1"
+      }
+    ],
+    "answer": 3,
+    "solution": "(a − b)^{2} = (a + b)^{2} − 4ab = 625 − 624 = 1. The numbers are 13 and 12."
+  },
+  {
+    "id": "numerical-aptitude-medium-011",
+    "detail": "Percentage",
+    "question": "A salary is raised by 20% and later cut by 20%. What is the overall change?",
+    "options": [
+      {
+        "text": "Increase of 4%"
+      },
+      {
+        "text": "No change"
+      },
+      {
+        "text": "Decrease of 4%"
+      },
+      {
+        "text": "Decrease of 2%"
+      }
+    ],
+    "answer": 2,
+    "solution": "1.20 × 0.80 = 0.96, so the final salary is 96% of the original, a decrease of 4%."
+  },
+  {
+    "id": "numerical-aptitude-medium-012",
+    "detail": "Percentage",
+    "question": "The price of sugar rises by 25%. By what percent must a family cut its use so that spending stays the same?",
+    "options": [
+      {
+        "text": "15%"
+      },
+      {
+        "text": "22%"
+      },
+      {
+        "text": "20%"
+      },
+      {
+        "text": "25%"
+      }
+    ],
+    "answer": 2,
+    "solution": "If the price becomes 5/4, use must become 4/5. The cut is 1/5 = 20%."
+  },
+  {
+    "id": "numerical-aptitude-medium-013",
+    "detail": "Percentage",
+    "question": "A student needs 40% to pass. The student scores 180 marks and fails by 20 marks. What are the maximum marks?",
+    "options": [
+      {
+        "text": "450"
+      },
+      {
+        "text": "520"
+      },
+      {
+        "text": "480"
+      },
+      {
+        "text": "500"
+      }
+    ],
+    "answer": 3,
+    "solution": "The pass mark is 180 + 20 = 200, which is 40% of the maximum. The maximum is 200 ÷ 0.4 = 500."
+  },
+  {
+    "id": "numerical-aptitude-medium-014",
+    "detail": "Percentage",
+    "question": "A town has 8,000 people. The population grows by 5% in the first year and 10% in the second. What is it after two years?",
+    "options": [
+      {
+        "text": "9,260"
+      },
+      {
+        "text": "9,000"
+      },
+      {
+        "text": "9,240"
+      },
+      {
+        "text": "9,200"
+      }
+    ],
+    "answer": 2,
+    "solution": "8,000 × 1.05 = 8,400, and 8,400 × 1.10 = 9,240."
+  },
+  {
+    "id": "numerical-aptitude-medium-015",
+    "detail": "Percentage",
+    "question": "In an election with two candidates, the winner gets 58% of 7,500 valid votes. By how many votes does the winner win?",
+    "options": [
+      {
+        "text": "1,350"
+      },
+      {
+        "text": "1,200"
+      },
+      {
+        "text": "1,500"
+      },
+      {
+        "text": "1,050"
+      }
+    ],
+    "answer": 1,
+    "solution": "The loser gets 42%. The margin is 58% − 42% = 16% of 7,500 = 1,200."
+  },
+  {
+    "id": "numerical-aptitude-medium-016",
+    "detail": "Profit, loss and discount",
+    "question": "A trader marks goods 40% above cost and gives a discount of 25%. What is the profit percent?",
+    "options": [
+      {
+        "text": "15%"
+      },
+      {
+        "text": "8%"
+      },
+      {
+        "text": "5%"
+      },
+      {
+        "text": "10%"
+      }
+    ],
+    "answer": 2,
+    "solution": "For a cost of 100, the marked price is 140. After 25% off, it sells at 105, a profit of 5%."
+  },
+  {
+    "id": "numerical-aptitude-medium-017",
+    "detail": "Profit, loss and discount",
+    "question": "What single discount is equal to successive discounts of 20% and 10%?",
+    "options": [
+      {
+        "text": "27%"
+      },
+      {
+        "text": "28%"
+      },
+      {
+        "text": "30%"
+      },
+      {
+        "text": "25%"
+      }
+    ],
+    "answer": 1,
+    "solution": "0.80 × 0.90 = 0.72, so the buyer pays 72%. The single discount is 28%."
+  },
+  {
+    "id": "numerical-aptitude-medium-018",
+    "detail": "Profit, loss and discount",
+    "question": "The cost price of 15 pens equals the selling price of 12 pens. What is the profit percent?",
+    "options": [
+      {
+        "text": "25%"
+      },
+      {
+        "text": "20%"
+      },
+      {
+        "text": "30%"
+      },
+      {
+        "text": "15%"
+      }
+    ],
+    "answer": 0,
+    "solution": "For the cost of 15 pens, the seller gives only 12. Profit = (15 − 12) ÷ 12 × 100 = 25%."
+  },
+  {
+    "id": "numerical-aptitude-medium-019",
+    "detail": "Profit, loss and discount",
+    "question": "An article is sold at a loss of 5%. If it had been sold for ₹60 more, there would have been a profit of 10%. What is the cost price?",
+    "options": [
+      {
+        "text": "₹360"
+      },
+      {
+        "text": "₹400"
+      },
+      {
+        "text": "₹450"
+      },
+      {
+        "text": "₹500"
+      }
+    ],
+    "answer": 1,
+    "solution": "₹60 is the difference between a 5% loss and a 10% profit, which is 15% of the cost. The cost is 60 ÷ 0.15 = ₹400."
+  },
+  {
+    "id": "numerical-aptitude-medium-020",
+    "detail": "Profit, loss and discount",
+    "question": "A dishonest shopkeeper sells at cost price but gives 900 g for every kilogram. What is the profit percent?",
+    "options": [
+      {
+        "text": "9 1/11%"
+      },
+      {
+        "text": "11 1/9%"
+      },
+      {
+        "text": "12 1/2%"
+      },
+      {
+        "text": "10%"
+      }
+    ],
+    "answer": 1,
+    "solution": "The shopkeeper pays for 900 g and is paid for 1,000 g. Profit = 100 ÷ 900 × 100 = 11 1/9%."
+  },
+  {
+    "id": "numerical-aptitude-medium-021",
+    "detail": "Ratio, average, ages and mixtures",
+    "question": "The average weight of 10 students is 35 kg. When the teacher is included, the average becomes 36 kg. What is the teacher’s weight?",
+    "options": [
+      {
+        "text": "46 kg"
+      },
+      {
+        "text": "56 kg"
+      },
+      {
+        "text": "45 kg"
+      },
+      {
+        "text": "36 kg"
+      }
+    ],
+    "answer": 0,
+    "solution": "The new total is 36 × 11 = 396 kg. The old total is 350 kg. The teacher weighs 46 kg."
+  },
+  {
+    "id": "numerical-aptitude-medium-022",
+    "detail": "Ratio, average, ages and mixtures",
+    "question": "The present ages of A and B are in the ratio 4 : 3. After 8 years, the ratio will be 5 : 4. What is A’s present age?",
+    "options": [
+      {
+        "text": "40 years"
+      },
+      {
+        "text": "28 years"
+      },
+      {
+        "text": "32 years"
+      },
+      {
+        "text": "24 years"
+      }
+    ],
+    "answer": 2,
+    "solution": "(4x + 8) ÷ (3x + 8) = 5 ÷ 4. So 16x + 32 = 15x + 40, and x = 8. A is 32 years old."
+  },
+  {
+    "id": "numerical-aptitude-medium-023",
+    "detail": "Ratio, average, ages and mixtures",
+    "question": "In what ratio must tea at ₹28 per 100 g be mixed with tea at ₹40 per 100 g to get a mixture worth ₹32 per 100 g?",
+    "options": [
+      {
+        "text": "1 : 2"
+      },
+      {
+        "text": "2 : 3"
+      },
+      {
+        "text": "2 : 1"
+      },
+      {
+        "text": "3 : 2"
+      }
+    ],
+    "answer": 2,
+    "solution": "By alligation, cheaper : dearer = (40 − 32) : (32 − 28) = 8 : 4 = 2 : 1."
+  },
+  {
+    "id": "numerical-aptitude-medium-024",
+    "detail": "Ratio, average, ages and mixtures",
+    "question": "40 litres of a milk and water mixture contains 10% water. How much water must be added to make it 20% water?",
+    "options": [
+      {
+        "text": "4 litres"
+      },
+      {
+        "text": "8 litres"
+      },
+      {
+        "text": "5 litres"
+      },
+      {
+        "text": "6 litres"
+      }
+    ],
+    "answer": 2,
+    "solution": "Milk stays at 36 litres, which must be 80% of the new mixture. The new total is 36 ÷ 0.8 = 45 litres, so 5 litres are added."
+  },
+  {
+    "id": "numerical-aptitude-medium-025",
+    "detail": "Ratio, average, ages and mixtures",
+    "question": "The average of 50 numbers is 38. Later, one number was found to be 38 but had been read as 83. What is the correct average?",
+    "options": [
+      {
+        "text": "37.1"
+      },
+      {
+        "text": "36.9"
+      },
+      {
+        "text": "38.9"
+      },
+      {
+        "text": "37.5"
+      }
+    ],
+    "answer": 0,
+    "solution": "The total was too high by 83 − 38 = 45. The average falls by 45 ÷ 50 = 0.9, to 37.1."
+  },
+  {
+    "id": "numerical-aptitude-medium-026",
+    "detail": "Simple and compound interest",
+    "question": "What is the difference between the compound and simple interest on ₹8,000 for 2 years at 5% a year?",
+    "options": [
+      {
+        "text": "₹20"
+      },
+      {
+        "text": "₹40"
+      },
+      {
+        "text": "₹16"
+      },
+      {
+        "text": "₹25"
+      }
+    ],
+    "answer": 0,
+    "solution": "For 2 years the difference is P × (r/100)^{2} = 8,000 × 0.0025 = ₹20."
+  },
+  {
+    "id": "numerical-aptitude-medium-027",
+    "detail": "Simple and compound interest",
+    "question": "At simple interest, a sum amounts to ₹8,600 in 2 years and ₹9,200 in 3 years. What is the sum?",
+    "options": [
+      {
+        "text": "₹7,200"
+      },
+      {
+        "text": "₹8,000"
+      },
+      {
+        "text": "₹7,000"
+      },
+      {
+        "text": "₹7,400"
+      }
+    ],
+    "answer": 3,
+    "solution": "One year’s interest is 9,200 − 8,600 = ₹600. The sum is 8,600 − 2 × 600 = ₹7,400."
+  },
+  {
+    "id": "numerical-aptitude-medium-028",
+    "detail": "Simple and compound interest",
+    "question": "A sum at compound interest amounts to ₹8,800 in 2 years and ₹9,680 in 3 years. What is the yearly rate?",
+    "options": [
+      {
+        "text": "10%"
+      },
+      {
+        "text": "12%"
+      },
+      {
+        "text": "11%"
+      },
+      {
+        "text": "8%"
+      }
+    ],
+    "answer": 0,
+    "solution": "The third year’s interest is ₹880 on ₹8,800. The rate is 880 ÷ 8,800 × 100 = 10%."
+  },
+  {
+    "id": "numerical-aptitude-medium-029",
+    "detail": "Simple and compound interest",
+    "question": "What is the compound interest on ₹16,000 for 1 year at 10% a year, compounded half-yearly?",
+    "options": [
+      {
+        "text": "₹1,600"
+      },
+      {
+        "text": "₹1,640"
+      },
+      {
+        "text": "₹1,610"
+      },
+      {
+        "text": "₹1,680"
+      }
+    ],
+    "answer": 1,
+    "solution": "There are two half-years at 5% each. 16,000 × 1.05 × 1.05 = ₹17,640, so the interest is ₹1,640."
+  },
+  {
+    "id": "numerical-aptitude-medium-030",
+    "detail": "Simple and compound interest",
+    "question": "A sum becomes 4 times itself in 15 years at simple interest. What is the yearly rate?",
+    "options": [
+      {
+        "text": "25%"
+      },
+      {
+        "text": "15%"
+      },
+      {
+        "text": "20%"
+      },
+      {
+        "text": "26 2/3%"
+      }
+    ],
+    "answer": 2,
+    "solution": "The interest is 3 times the sum. Rate = 300 ÷ 15 = 20%."
+  },
+  {
+    "id": "numerical-aptitude-medium-031",
+    "detail": "Time and work, pipes and cisterns",
+    "question": "A can do a job in 10 days and B in 15 days. They work together for 4 days, then A leaves. How many more days does B need?",
+    "options": [
+      {
+        "text": "4 days"
+      },
+      {
+        "text": "6 days"
+      },
+      {
+        "text": "7 days"
+      },
+      {
+        "text": "5 days"
+      }
+    ],
+    "answer": 3,
+    "solution": "In 4 days they do 4 × (1/10 + 1/15) = 2/3. B does the remaining 1/3 in 15 ÷ 3 = 5 days."
+  },
+  {
+    "id": "numerical-aptitude-medium-032",
+    "detail": "Time and work, pipes and cisterns",
+    "question": "Pipes A and B fill a tank in 20 and 30 minutes. Pipe C empties it in 60 minutes. If all three are open, how long will the empty tank take to fill?",
+    "options": [
+      {
+        "text": "12 minutes"
+      },
+      {
+        "text": "10 minutes"
+      },
+      {
+        "text": "18 minutes"
+      },
+      {
+        "text": "15 minutes"
+      }
+    ],
+    "answer": 3,
+    "solution": "Each minute, 1/20 + 1/30 − 1/60 = 4/60 = 1/15 of the tank fills. It takes 15 minutes."
+  },
+  {
+    "id": "numerical-aptitude-medium-033",
+    "detail": "Time and work, pipes and cisterns",
+    "question": "A and B can do a job in 10 days, B and C in 12 days, and A and C in 15 days. How long will all three take together?",
+    "options": [
+      {
+        "text": "7.5 days"
+      },
+      {
+        "text": "6 days"
+      },
+      {
+        "text": "8 days"
+      },
+      {
+        "text": "9 days"
+      }
+    ],
+    "answer": 2,
+    "solution": "Adding gives 2(A + B + C) = 1/10 + 1/12 + 1/15 = 1/4. So all three do 1/8 a day and take 8 days."
+  },
+  {
+    "id": "numerical-aptitude-medium-034",
+    "detail": "Time and work, pipes and cisterns",
+    "question": "A works twice as fast as B. Together they finish a job in 18 days. How long would A alone take?",
+    "options": [
+      {
+        "text": "54 days"
+      },
+      {
+        "text": "27 days"
+      },
+      {
+        "text": "24 days"
+      },
+      {
+        "text": "36 days"
+      }
+    ],
+    "answer": 1,
+    "solution": "If B does 1 part a day, A does 2, so the job is 3 × 18 = 54 parts. A alone takes 54 ÷ 2 = 27 days."
+  },
+  {
+    "id": "numerical-aptitude-medium-035",
+    "detail": "Time and work, pipes and cisterns",
+    "question": "A can do a job in 6 days and B in 8 days. They take C’s help and finish it in 3 days for ₹3,200. What is C’s share?",
+    "options": [
+      {
+        "text": "₹800"
+      },
+      {
+        "text": "₹480"
+      },
+      {
+        "text": "₹600"
+      },
+      {
+        "text": "₹400"
+      }
+    ],
+    "answer": 3,
+    "solution": "In 3 days, A does 3/6 and B does 3/8, a total of 7/8. C does 1/8 of the work and gets 3,200 ÷ 8 = ₹400."
+  },
+  {
+    "id": "numerical-aptitude-medium-036",
+    "detail": "Time, speed and distance",
+    "question": "A person drives to a city at 40 km/h and returns by the same road at 60 km/h. What is the average speed?",
+    "options": [
+      {
+        "text": "45 km/h"
+      },
+      {
+        "text": "48 km/h"
+      },
+      {
+        "text": "52 km/h"
+      },
+      {
+        "text": "50 km/h"
+      }
+    ],
+    "answer": 1,
+    "solution": "For equal distances, average speed = 2ab ÷ (a + b) = 4,800 ÷ 100 = 48 km/h."
+  },
+  {
+    "id": "numerical-aptitude-medium-037",
+    "detail": "Time, speed and distance",
+    "question": "Two trains, 180 m and 120 m long, run towards each other on parallel tracks at 72 km/h and 36 km/h. How long do they take to cross each other?",
+    "options": [
+      {
+        "text": "10 seconds"
+      },
+      {
+        "text": "30 seconds"
+      },
+      {
+        "text": "12 seconds"
+      },
+      {
+        "text": "15 seconds"
+      }
+    ],
+    "answer": 0,
+    "solution": "The relative speed is 108 km/h = 30 m/s. The distance is 180 + 120 = 300 m. Time = 10 seconds."
+  },
+  {
+    "id": "numerical-aptitude-medium-038",
+    "detail": "Time, speed and distance",
+    "question": "A boat goes 28 km downstream in 2 hours and 20 km upstream in 2 hours. What is the speed of the stream?",
+    "options": [
+      {
+        "text": "4 km/h"
+      },
+      {
+        "text": "12 km/h"
+      },
+      {
+        "text": "2 km/h"
+      },
+      {
+        "text": "3 km/h"
+      }
+    ],
+    "answer": 2,
+    "solution": "Downstream speed is 14 km/h and upstream speed is 10 km/h. Stream = (14 − 10) ÷ 2 = 2 km/h."
+  },
+  {
+    "id": "numerical-aptitude-medium-039",
+    "detail": "Time, speed and distance",
+    "question": "Walking at 4 km/h, a student reaches school 5 minutes late. At 5 km/h, the student is 10 minutes early. How far is the school?",
+    "options": [
+      {
+        "text": "5 km"
+      },
+      {
+        "text": "6 km"
+      },
+      {
+        "text": "4.5 km"
+      },
+      {
+        "text": "4 km"
+      }
+    ],
+    "answer": 0,
+    "solution": "The times differ by 15 minutes = 1/4 hour. D/4 − D/5 = 1/4, so D/20 = 1/4 and D = 5 km."
+  },
+  {
+    "id": "numerical-aptitude-medium-040",
+    "detail": "Time, speed and distance",
+    "question": "A train 200 m long crosses a 300 m platform at 45 km/h. How long does it take?",
+    "options": [
+      {
+        "text": "24 seconds"
+      },
+      {
+        "text": "36 seconds"
+      },
+      {
+        "text": "40 seconds"
+      },
+      {
+        "text": "16 seconds"
+      }
+    ],
+    "answer": 2,
+    "solution": "The train covers 200 + 300 = 500 m at 12.5 m/s. Time = 500 ÷ 12.5 = 40 seconds."
+  },
+  {
+    "id": "numerical-aptitude-medium-041",
+    "detail": "Geometry and mensuration",
+    "question": "The length of a rectangle rises by 20% and its width by 10%. By what percent does its area rise?",
+    "options": [
+      {
+        "text": "35%"
+      },
+      {
+        "text": "30%"
+      },
+      {
+        "text": "22%"
+      },
+      {
+        "text": "32%"
+      }
+    ],
+    "answer": 3,
+    "solution": "1.2 × 1.1 = 1.32, so the area rises by 32%."
+  },
+  {
+    "id": "numerical-aptitude-medium-042",
+    "detail": "Geometry and mensuration",
+    "question": "The sides of a triangle are 13 cm, 14 cm and 15 cm. What is its area?",
+    "options": [
+      {
+        "text": "84 cm^{2}"
+      },
+      {
+        "text": "91 cm^{2}"
+      },
+      {
+        "text": "105 cm^{2}"
+      },
+      {
+        "text": "78 cm^{2}"
+      }
+    ],
+    "answer": 0,
+    "solution": "By Heron’s formula, s = 21 and the area is √(21 × 8 × 7 × 6) = √7,056 = 84 cm^{2}."
+  },
+  {
+    "id": "numerical-aptitude-medium-043",
+    "detail": "Geometry and mensuration",
+    "question": "What is the volume of a cylinder of radius 7 cm and height 10 cm?",
+    "options": [
+      {
+        "text": "1,440 cm^{3}"
+      },
+      {
+        "text": "440 cm^{3}"
+      },
+      {
+        "text": "1,540 cm^{3}"
+      },
+      {
+        "text": "770 cm^{3}"
+      }
+    ],
+    "answer": 2,
+    "solution": "Volume = πr^{2}h = 22/7 × 49 × 10 = 1,540 cm^{3}."
+  },
+  {
+    "id": "numerical-aptitude-medium-044",
+    "detail": "Geometry and mensuration",
+    "question": "A garden is 30 m by 20 m. A path 2 m wide runs around the outside. What is the area of the path?",
+    "options": [
+      {
+        "text": "208 m^{2}"
+      },
+      {
+        "text": "216 m^{2}"
+      },
+      {
+        "text": "200 m^{2}"
+      },
+      {
+        "text": "184 m^{2}"
+      }
+    ],
+    "answer": 1,
+    "solution": "The outer size is 34 m by 24 m = 816 m^{2}. Take away 600 m^{2} to get 216 m^{2}."
+  },
+  {
+    "id": "numerical-aptitude-medium-045",
+    "detail": "Geometry and mensuration",
+    "question": "What is each interior angle of a regular polygon with 10 sides?",
+    "options": [
+      {
+        "text": "140°"
+      },
+      {
+        "text": "144°"
+      },
+      {
+        "text": "135°"
+      },
+      {
+        "text": "150°"
+      }
+    ],
+    "answer": 1,
+    "solution": "Each exterior angle is 360 ÷ 10 = 36°. The interior angle is 180 − 36 = 144°."
+  },
+  {
+    "id": "numerical-aptitude-medium-046",
+    "detail": "Data interpretation and statistics",
+    "question": "The table shows cars sold by a dealer.\n\n| Year | Petrol | Diesel | Electric |\n| 2021 | 240 | 180 | 30 |\n| 2022 | 260 | 160 | 60 |\n| 2023 | 250 | 150 | 100 |\n| 2024 | 270 | 120 | 150 |\n\nWhat percent of the cars sold in 2023 were electric?",
+    "options": [
+      {
+        "text": "20%"
+      },
+      {
+        "text": "15%"
+      },
+      {
+        "text": "18%"
+      },
+      {
+        "text": "25%"
+      }
+    ],
+    "answer": 0,
+    "solution": "The total in 2023 is 250 + 150 + 100 = 500. 100 ÷ 500 × 100 = 20%."
+  },
+  {
+    "id": "numerical-aptitude-medium-047",
+    "detail": "Data interpretation and statistics",
+    "question": "The table shows cars sold by a dealer.\n\n| Year | Petrol | Diesel | Electric |\n| 2021 | 240 | 180 | 30 |\n| 2022 | 260 | 160 | 60 |\n| 2023 | 250 | 150 | 100 |\n| 2024 | 270 | 120 | 150 |\n\nBy what percent did diesel sales fall from 2021 to 2024?",
+    "options": [
+      {
+        "text": "30%"
+      },
+      {
+        "text": "33 1/3%"
+      },
+      {
+        "text": "50%"
+      },
+      {
+        "text": "40%"
+      }
+    ],
+    "answer": 1,
+    "solution": "The fall is 180 − 120 = 60. 60 ÷ 180 × 100 = 33 1/3%."
+  },
+  {
+    "id": "numerical-aptitude-medium-048",
+    "detail": "Data interpretation and statistics",
+    "question": "The table shows cars sold by a dealer.\n\n| Year | Petrol | Diesel | Electric |\n| 2021 | 240 | 180 | 30 |\n| 2022 | 260 | 160 | 60 |\n| 2023 | 250 | 150 | 100 |\n| 2024 | 270 | 120 | 150 |\n\nWhat was the average number of petrol cars sold each year?",
+    "options": [
+      {
+        "text": "265"
+      },
+      {
+        "text": "260"
+      },
+      {
+        "text": "255"
+      },
+      {
+        "text": "250"
+      }
+    ],
+    "answer": 2,
+    "solution": "240 + 260 + 250 + 270 = 1,020. 1,020 ÷ 4 = 255."
+  },
+  {
+    "id": "numerical-aptitude-medium-049",
+    "detail": "Data interpretation and statistics",
+    "question": "In a pie chart of a family’s monthly spending of ₹60,000, rent has an angle of 72°. How much is spent on rent?",
+    "options": [
+      {
+        "text": "₹14,400"
+      },
+      {
+        "text": "₹10,000"
+      },
+      {
+        "text": "₹12,000"
+      },
+      {
+        "text": "₹15,000"
+      }
+    ],
+    "answer": 2,
+    "solution": "72 ÷ 360 = 1/5. One-fifth of ₹60,000 is ₹12,000."
+  },
+  {
+    "id": "numerical-aptitude-medium-050",
+    "detail": "Data interpretation and statistics",
+    "question": "40 students in section A average 60 marks and 60 students in section B average 70 marks. What is the average of all the students?",
+    "options": [
+      {
+        "text": "65"
+      },
+      {
+        "text": "66"
+      },
+      {
+        "text": "64"
+      },
+      {
+        "text": "67"
+      }
+    ],
+    "answer": 1,
+    "solution": "The total is 2,400 + 4,200 = 6,600 marks for 100 students, an average of 66. It is not 65, because section B is larger."
+  }
+]

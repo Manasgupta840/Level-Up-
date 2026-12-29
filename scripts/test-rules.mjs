@@ -57,6 +57,8 @@ await yes('study time: add seconds', () => setDoc(own(asha, 'time', 'total'), { 
 await no('study time: goal not offered', () => setDoc(own(asha, 'time', 'total'), { goal: 7, goalAt: 2, ...at() }, merge))
 await no('study time: not a list of times', () => setDoc(own(asha, 'time', 'total'), { read: 5, ...at() }, merge))
 for (const [name, path] of parts) await yes(`${name}: delete own`, () => deleteDoc(own(asha, ...path)))
+await yes('study time: another exam', () => setDoc(own(asha, 'time', 'total'), { readDays: { 'ib-acio/20815': 30 }, ...at() }, merge))
+await yes('study time: delete it', () => deleteDoc(own(asha, 'time', 'total')))
 await no('any other data', () => setDoc(doc(asha, 'other', 'thing'), { a: 1 }))
 
 const board = (db) => doc(db, 'leaderboards', 'sebi-grade-a')
@@ -67,6 +69,7 @@ await yes('leaderboard: signed-in student reads', () => getDoc(board(ravi)))
 await no('leaderboard: guest reads', () => getDoc(board(guest)))
 await no('leaderboard: change another entry', () => updateDoc(board(ravi), new FieldPath('entries', 'asha', 's'), 11))
 await no('leaderboard: more correct than solved', () => updateDoc(board(asha), new FieldPath('entries', 'asha', 'c'), 11))
+await yes('leaderboard: join another exam', () => setDoc(doc(asha, 'leaderboards', 'ib-acio'), { entries: { asha: entry('Asha') } }, merge))
 await no('leaderboard: unknown exam', () => setDoc(doc(asha, 'leaderboards', 'other'), { entries: { asha: entry('Asha') } }))
 await yes('leaderboard: leave', () => updateDoc(board(asha), new FieldPath('entries', 'asha'), deleteField()))
 
