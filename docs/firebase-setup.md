@@ -21,8 +21,24 @@ Stay on the free **Spark** plan. It has no end date and needs no payment card. S
 
 8. **After the site is online:** in **Authentication**, open **Settings**, then **Authorized domains**, and add your site address, for example `level-up.pages.dev`.
 
-The web settings are meant to be public. Never share or add a **service account key** (a JSON file containing `private_key`).
+The web settings are meant to be public. Never add a **service account key** (a JSON file containing `private_key`) to this project, and never send it to anyone. Its only place is the GitHub secret below.
+
+## Publishing the rules automatically (one time)
+
+When a changed `firestore.rules` reaches `main`, GitHub tests it on a temporary database and then publishes it to Firebase. If a test fails, nothing is published. The steps are in `.github/workflows/firestore-rules.yml`. It needs a key that can change only the rules:
+
+1. **Create the account for GitHub:** open https://console.cloud.google.com/iam-admin/serviceaccounts and select the Firebase project at the top. Choose **Create service account** and name it `github-rules`. Give it one role, **Firebase Rules Admin**, and finish.
+2. **Make a place for the key:** in the GitHub repository, open **Settings**, then **Environments**, and create one named `firebase`. Under **Deployment branches and tags**, choose **Selected branches and tags** and add `main`. Now no other branch can use the key.
+3. **Create the key:** back in Google Cloud, open the `github-rules` account, then **Keys**, **Add key**, **Create new key**, **JSON**. A file downloads.
+4. **Save the key:** in the `firebase` environment on GitHub, choose **Add environment secret**. Name it `FIREBASE_SERVICE_ACCOUNT`, paste the whole file as the value and save.
+5. **Delete the downloaded file** and empty the Trash.
+
+To publish by hand, open **Actions** on GitHub, choose **Firestore rules**, then **Run workflow** on `main`. The results of every run are there too.
+
+Rules edited directly in the Firebase console are overwritten by the next publish, so always change `firestore.rules` instead. If the key may have leaked, delete it under **Keys** in Google Cloud and repeat steps 3 to 5.
 
 ## Testing without the real project
 
 With the Firebase command line tools and Java installed, run `firebase emulators:start --only auth,firestore --project demo-level-up` in one terminal and `npm run dev:emulator` in another. Then open http://localhost:5179.
+
+To test only the rules, run `firebase emulators:exec --only firestore --project demo-level-up "npm run test:rules"`. When a rule changes, add a check for it in `scripts/test-rules.mjs`.
