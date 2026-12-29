@@ -39,6 +39,6 @@ Rules edited directly in the Firebase console are overwritten by the next publis
 
 ## Testing without the real project
 
-With the Firebase command line tools and Java installed, run `firebase emulators:start --only auth,firestore --project demo-level-up` in one terminal and `npm run dev:emulator` in another. Then open http://localhost:5179.
+With the Firebase command line tools and Java 25 or newer installed, run `firebase emulators:start --only auth,firestore --project demo-level-up` in one terminal and `npm run dev:emulator` in another. Then open http://localhost:5179.
 
 To test only the rules, run `firebase emulators:exec --only firestore --project demo-level-up "npm run test:rules"`. When a rule changes, add a check for it in `scripts/test-rules.mjs`.
