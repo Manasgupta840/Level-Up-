@@ -41,7 +41,7 @@ README explains how to add an exam.
 
 - **Read:** the article, with a "Mark as read" button.
 - **Practice:** this sub-topic's questions from all three levels together. Answers are the same ones used on the existing practice pages.
-- **Notes:** one private note per sub-topic, saved automatically.
+- **Notes:** one private note per sub-topic. A floating icon opens it in a popup, and a dot on the icon shows unsaved changes. The icon can be dragged, or moved with the arrow keys, and its place is remembered on that device.
 
 There are two levels only: topic, then sub-topic. Anything deeper is a heading inside the article. Questions link to their article with "Read this topic", but never during a mock test.
 
@@ -67,7 +67,7 @@ Articles are original writing, never copied from books or websites. Each one is 
 
 - Each sub-topic has a permanent `id` in its exam file. Names can change without losing notes.
 - `scripts/questions.mjs` also checks articles, so a broken one stops the build.
-- A note can have 10,000 characters and is sent a few seconds after typing stops. If two devices edit the same note, the latest edit wins.
+- A note can have 10,000 characters and is kept only when the student presses Save, which sends it once. Unsaved text stays while they move around the site, and the browser warns before they leave it. If two devices edit the same note, the latest edit wins.
 - A guest's note is joined to the account's note at sign-in, so neither is lost.
 - Notes are sent after answers, so a problem with a note never holds answers back.
 - Only the owner can read or write a note. Deleting an account deletes its notes.
@@ -151,10 +151,13 @@ Names are not checked for bad language. To remove one, delete that student's ent
 ### What the student sees
 
 - **AI page** (`/ai`): a chat with suggested questions chosen from the student's results, such as "Which areas need improvement?" and "Explain <weakest sub-topic>". Under an answer are links to the article, its practice, and Google and YouTube searches.
-- **Explain** in articles: beside each heading, and for selected text. The answer opens in a panel over the article, and the student can ask more.
-- Guests see neither the AI tab nor the Explain buttons. Opening `/ai` directly asks them to sign in.
+- **Ask AI** beside an article, so the student can read and ask at the same time. On large screens it fills the side of the window from the header down, and can be closed. The choice is remembered on that device. On phones and tablets a button opens it over the lower part of the screen. The chat is about that article, and is gone when the student opens another one.
+- **Selected text** in an article shows an Ask AI button over it. It puts the text beside the question box, and the student asks their own question or taps a suggestion.
+- **Practice questions** have the same side chat and Ask AI button: in the Practice tab, on topic pages, in Saved and in mock test results. The AI gets the right answer and solution only once the student has checked their answer. Before that it is told to help them think.
+- **Explain** beside each heading asks about that part at once.
+- Guests see neither the AI tab nor the AI in articles. Opening `/ai` directly asks them to sign in.
 - Students confirm once per device that they are 18 or older and not in the EEA, Switzerland or the UK.
-- It is not offered on mock test pages.
+- It is not offered during a mock test, only with the results.
 
 ### How it works
 
@@ -164,8 +167,10 @@ Gemini through Firebase AI Logic, called from the browser. App Check shows Googl
 |---|---|
 | Instructions, paper pattern and syllabus of the open exam | |
 | Summary of results, from the Analytics formulas | |
-| Articles of sub-topics named in the question, or the chosen part of an article. Selected text goes with its whole article | 2 articles |
-| Earlier questions and answers | 4 |
+| Articles of sub-topics named in the question. Beside an article, always that article | 2 articles |
+| The selected text with the heading it is under, or the part under a heading | 3,000 characters of selected text |
+| The practice question the text is from, and the student's checked answer | |
+| Earlier questions and answers, with the text they were about | 4 |
 | The question | 1,000 characters |
 
 The model is Gemini 3.5 Flash-Lite. On 1 January 2027 the stronger Gemini 3.8 Flash failed 3 of 3 free requests because Google was overloaded, while Flash-Lite answered 3 of 3 in about 3 seconds. It is set to think little (`LOW`), which Google advises for speed. If it is silent for 30 seconds, the request is stopped and the student can try again.
@@ -181,7 +186,8 @@ The AI explains our numbers and is told never to calculate its own. Search links
 | What is sent, suggestions, links, and tidying answers | `src/lib/aiContext.ts` |
 | Model, App Check and error messages | `src/lib/ai.ts` |
 | The conversation and the 18+ choice | `src/lib/chat.ts` |
-| Chat and panel | `src/components/AiChat.tsx`, `src/components/ExplainPanel.tsx` |
+| Chat | `src/components/AiChat.tsx` |
+| The side panel, and the button over selected text | `src/components/BesideAi.tsx`, `src/components/AskAiButton.tsx` |
 | Turning it on | `docs/firebase-setup.md` |
 
 ### Limits and risks

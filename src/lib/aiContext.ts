@@ -2,13 +2,13 @@
    Never add the student's name, email or notes: what is sent may be read by people at Google. */
 import { RULES, type analyse, type DetailResult } from './analytics'
 import type { Turn } from './chat'
-import { body, exam, loadArticle, mock, paper, subject, topics } from './data'
+import { body, exam, loadArticle, mock, paper, subject, topics, type Question, type Topic } from './data'
 import { names } from './insights'
 import { studyKey } from './study'
 
 type Report = ReturnType<typeof analyse>
 /** The part of an article the student asked about. */
-export type Passage = { /** Shown to the student. */ title: string; text: string; /** The article it is from, as "topic/sub-topic". */ about: string; /** The whole article, when `text` is only a selection. */ article?: string }
+export type Passage = { /** Shown to the student. */ title: string; text: string; /** The heading it is under, when `text` is a selection. */ section?: string; /** The sub-topic, as "topic/sub-topic", when the page does not have just one. */ about?: string; /** The whole practice question, when `text` is from one. */ question?: string; /** Whether the student has checked their answer to it. */ checked?: boolean }
 export type Request = { system: string; history: { question: string; answer: string }[]; prompt: string }
 
 export const QUESTION_LIMIT = 1000
@@ -55,7 +55,12 @@ export function suggestionsFrom(report: Report, answers: number): Suggestion[] {
   if (due) list.push({ text: `Help me revise ${nameOf(due)}`, about: studyKey(due.topic, due.detail) })
   return list
 }
-export const PASSAGE_SUGGESTIONS: Suggestion[] = [{ text: 'Explain it more simply' }, { text: 'Give me another example' }, { text: 'Ask me 3 questions about this' }]
+/** Beside an article: about the whole article, about the text the student picked, and after an answer. */
+export const ARTICLE_SUGGESTIONS: Suggestion[] = [{ text: 'Summarise this article' }, { text: 'What should I remember from it?' }, { text: 'Ask me 3 questions about it' }]
+export const PASSAGE_SUGGESTIONS: Suggestion[] = [{ text: 'Explain this' }, { text: 'Give me an example' }, { text: 'Ask me 3 questions about this' }]
+export const OPEN_QUESTION_SUGGESTIONS: Suggestion[] = [{ text: 'Explain this' }, { text: 'Give me a hint' }]
+export const CHECKED_QUESTION_SUGGESTIONS: Suggestion[] = [{ text: 'Explain this' }, { text: 'Why is this the answer?' }, { text: 'Ask me a similar question' }]
+export const NEXT_SUGGESTIONS: Suggestion[] = [{ text: 'Explain it more simply' }, { text: 'Give me another example' }, { text: 'Ask me 3 questions about this' }]
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 /** Longest names first, so "Functions in OOP" is not taken for "Functions". */
@@ -125,22 +130,37 @@ ${summary}`
 
 const reference = (title: string, text: string) => `<reference title="${title}">\n${text}\n</reference>`
 
+/** A practice question in words. `chosen` is the student's answer once it is checked, or -1 if they left it blank. Before that the right answer is left out. */
+export function questionText(q: Question, topic?: Topic, chosen?: number) {
+  const letter = (i: number) => 'ABCDEFGH'[i]
+  const picture = (alt?: string) => `[Picture: ${alt ?? 'you cannot see it, so say so if it matters'}]`
+  const parts = [q.question]
+  if (q.image) parts.push(picture(q.imageAlt))
+  if (q.tables && topic?.tables) parts.push(topic.tables)
+  parts.push(q.options.map((o, i) => `${letter(i)}. ${[o.text, o.image && picture()].filter(Boolean).join(' ')}`).join('\n'))
+  if (chosen === undefined) parts.push('The student has not checked an answer yet. Help them think, and do not tell them which option is right unless they ask for the answer.')
+  else parts.push(`Right answer: ${letter(q.answer)}. The student ${chosen < 0 ? 'left it blank' : `chose ${letter(chosen)}`}.`, `Solution: ${q.solution}`)
+  return parts.join('\n\n')
+}
+
+const passageParts = (p: Passage) => [
+  ...(p.question ? [reference('The practice question the student is looking at', p.question)] : []),
+  reference(`The part of the ${p.question ? 'question' : 'article'} the student is asking about${p.section ? `, under the heading ${p.section}` : ''}`, p.text),
+]
+
 /** Everything that is sent for one question. */
 export async function requestFor({ question, about, earlier, passage, summary }: { question: string; about: string[]; earlier: Turn[]; passage?: Passage; summary: string }): Promise<Request> {
   const parts: string[] = []
-  if (passage) {
-    if (passage.article) parts.push(reference('The article it is from', passage.article))
-    parts.push(reference(`The part the student is asking about: ${passage.title}`, passage.text))
-  } else
-    for (const key of about.slice(0, ARTICLES)) {
-      const { topic, detail } = names.get(key)!
-      // Without the article the AI can still answer.
-      const text = await loadArticle(topic.id, detail.id).catch(() => '')
-      if (text) parts.push(reference(`${detail.name} (${topic.name})`, text))
-    }
+  for (const key of about.slice(0, ARTICLES)) {
+    const { topic, detail } = names.get(key)!
+    // Without the article the AI can still answer.
+    const text = await loadArticle(topic.id, detail.id).catch(() => '')
+    if (text) parts.push(reference(`${detail.name} (${topic.name})`, text))
+  }
+  if (passage) parts.push(...passageParts(passage))
   return {
     system: instructions(summary),
-    history: earlier.filter((t) => t.answer).slice(-HISTORY).map(({ question, answer }) => ({ question, answer })),
+    history: earlier.filter((t) => t.answer).slice(-HISTORY).map(({ question, answer, passage }) => ({ question: [...(passage ? passageParts(passage) : []), question].join('\n\n'), answer })),
     prompt: [...parts, question].join('\n\n'),
   }
 }

@@ -25,6 +25,22 @@
   --easy: #6fd0da; --medium: #f0b95a; --hard: #e3a0ea;
 }
 
+/* Height of the part of the header that stays on screen: one row, plus the row of tabs on phones and tablets. */
+:root { --header: calc(3.5rem + 1px); }
+@media (width < 64rem) { :root:has([data-tabs]) { --header: calc(6.25rem + 1px); } }
+/* On a phone held sideways, or zoomed in a lot, the header would hide too much of the page. */
+@media (height < 30rem) { :root, :root:has([data-tabs]) { --header: 0px; } }
+
+/* The AI window beside a page. It reaches from the page's column to the edge of the screen. */
+@media (width >= 64rem) {
+  :root { --ai-column: 23.5rem; --ai-width: calc(max(0px, 50vw - 36rem) + var(--ai-column)); }
+  :root:has([data-ai-side]) [data-makes-room] { padding-right: calc(var(--ai-column) + 2rem); }
+}
+@media (width >= 80rem) { :root { --ai-column: 25.5rem; } }
+/* Large screens, with that window open or closed. */
+@custom-variant ai-open { @media (width >= 64rem) { :root:has([data-ai-side]) & { @slot; } } }
+@custom-variant ai-closed { @media (width >= 64rem) { :root:not(:has([data-ai-side])) & { @slot; } } }
+
 @theme inline {
   --color-page: var(--page); --color-surface: var(--surface); --color-sunken: var(--sunken);
   --color-line: var(--line); --color-control: var(--control); --color-ink: var(--ink); --color-muted: var(--muted);
@@ -39,6 +55,7 @@
 }
 
 @layer base {
+  html { scroll-padding-top: var(--header); }
   body { background: var(--page); color: var(--ink); font-family: var(--font-sans); line-height: 1.6; }
   h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
   button:not(:disabled), select { cursor: pointer; }
@@ -46,4 +63,9 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .thinking-bar { transform-box: fill-box; transform-origin: bottom; animation: thinking 1.4s ease-in-out infinite backwards; }
+}
+@keyframes thinking {
+  0%, 100% { transform: scaleY(0.25); }
+  40%, 70% { transform: scaleY(1); }
 }

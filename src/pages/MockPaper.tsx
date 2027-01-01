@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ResultBar } from '../components/ProgressChart'
+import { BesideAi } from '../components/BesideAi'
 import { LevelMark } from '../components/LevelMark'
 import { QuestionCard } from '../components/QuestionCard'
 import { InlineText } from '../components/RichText'
@@ -119,7 +120,7 @@ function Running({ mock, questions, onTimeUp }: { mock: Mock; questions: Questio
   return (
     <>
       <h1 className="sr-only">Mock test{only && `: ${only.name}`}</h1>
-      <div className="sticky top-0 z-10 -mx-4 -mt-8 flex items-center justify-between gap-3 border-b border-line bg-page px-4 py-2 sm:-mx-6 sm:-mt-10 sm:px-6">
+      <div className="sticky top-(--header) z-10 -mx-4 -mt-8 flex items-center justify-between gap-3 border-b border-line bg-page px-4 py-2 sm:-mx-6 sm:-mt-10 sm:px-6">
         <Clock ends={mock.ends} onTimeUp={onTimeUp} />
         {only && <p className="hidden min-w-0 truncate font-semibold sm:block">{only.name}</p>}
         <button type="button" onClick={() => dialog.current?.showModal()} className={primary}>Submit paper</button>
@@ -146,7 +147,7 @@ function Running({ mock, questions, onTimeUp }: { mock: Mock; questions: Questio
           )}
         </div>
 
-        <aside aria-label="All questions" className="mt-6 rounded-lg border border-line bg-surface p-4 lg:sticky lg:top-20 lg:mt-0">
+        <aside aria-label="All questions" className="mt-6 rounded-lg border border-line bg-surface p-4 lg:sticky lg:top-[calc(var(--header)+5rem)] lg:mt-0">
           <p className="font-semibold tabular-nums">{answered} of {items.length} answered</p>
           <div className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(2.5rem,1fr))] gap-1.5">
             {items.map((i, n) => (
@@ -237,26 +238,28 @@ function Result({ mock, questions }: { mock: Mock; questions: Questions }) {
             </button>
           ))}
         </div>
-        <div className="max-w-4xl space-y-5">
-          {shown.map(({ item, number }) => {
-            const q = questions.get(item.id)
-            return q ? (
-              <QuestionCard
-                key={item.id}
-                mode="review"
-                q={q}
-                topic={topics.find((t) => t.id === item.topic)}
-                number={number}
-                answer={{ s: item.s ?? -1, c: true }}
-                saved={bookmarksIn(progress, item.topic, item.level)[item.id]?.b}
-                onSave={(b) => setSaved(item.topic, item.level, item.id, b)}
-              />
-            ) : (
-              <p key={item.id} className="rounded-lg border border-line bg-surface p-6">Question {number} is no longer available.</p>
-            )
-          })}
-          {!shown.length && <p className="text-muted">No questions here.</p>}
-        </div>
+        <BesideAi>
+          <div className="max-w-4xl space-y-5">
+            {shown.map(({ item, number }) => {
+              const q = questions.get(item.id)
+              return q ? (
+                <QuestionCard
+                  key={item.id}
+                  mode="review"
+                  q={q}
+                  topic={topics.find((t) => t.id === item.topic)}
+                  number={number}
+                  answer={{ s: item.s ?? -1, c: true }}
+                  saved={bookmarksIn(progress, item.topic, item.level)[item.id]?.b}
+                  onSave={(b) => setSaved(item.topic, item.level, item.id, b)}
+                />
+              ) : (
+                <p key={item.id} className="rounded-lg border border-line bg-surface p-6">Question {number} is no longer available.</p>
+              )
+            })}
+            {!shown.length && <p className="text-muted">No questions here.</p>}
+          </div>
+        </BesideAi>
       </section>
     </>
   )

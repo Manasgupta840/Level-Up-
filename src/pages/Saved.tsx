@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import { BesideAi } from '../components/BesideAi'
 import { LevelMark } from '../components/LevelMark'
 import { Pager } from '../components/Pager'
 import { QuestionCard } from '../components/QuestionCard'
@@ -108,52 +109,54 @@ export function Saved() {
           <Link to="/" className="mt-4 inline-flex min-h-11 items-center rounded-md bg-brand px-5 font-semibold text-on-brand">Choose a topic</Link>
         </div>
       ) : (
-        <div className="max-w-4xl">
-          <p className="mt-2 text-muted tabular-nums">{savedCount} saved for revision.</p>
-          <div className="mt-5 mb-4 flex flex-wrap items-center gap-3">
-            <select aria-label="Topic" value={topic?.id ?? ''} onChange={(e) => go({ topic: e.target.value })} className={select}>
-              <option value="">All topics</option>
-              {inUse.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
-            </select>
-            <select aria-label="Level" value={level ?? ''} onChange={(e) => go({ level: e.target.value })} className={select}>
-              <option value="">All levels</option>
-              {LEVELS.map((l) => <option key={l} value={l}>{LEVEL_NAME[l]}</option>)}
-            </select>
-            {shown.length > 0 && <p className="text-muted tabular-nums">Showing {first + 1}–{first + current.length} of {shown.length}</p>}
-            <ResetAnswers answered={answered} from="these saved questions" onReset={() => go({ page: 1 })} />
+        <BesideAi>
+          <div className="max-w-4xl">
+            <p className="mt-2 text-muted tabular-nums">{savedCount} saved for revision.</p>
+            <div className="mt-5 mb-4 flex flex-wrap items-center gap-3">
+              <select aria-label="Topic" value={topic?.id ?? ''} onChange={(e) => go({ topic: e.target.value })} className={select}>
+                <option value="">All topics</option>
+                {inUse.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+              </select>
+              <select aria-label="Level" value={level ?? ''} onChange={(e) => go({ level: e.target.value })} className={select}>
+                <option value="">All levels</option>
+                {LEVELS.map((l) => <option key={l} value={l}>{LEVEL_NAME[l]}</option>)}
+              </select>
+              {shown.length > 0 && <p className="text-muted tabular-nums">Showing {first + 1}–{first + current.length} of {shown.length}</p>}
+              <ResetAnswers answered={answered} from="these saved questions" onReset={() => go({ page: 1 })} />
+            </div>
+            {notes.map((t) => (
+              <details key={t.id} className="mb-4 rounded-md border border-line bg-surface px-4">
+                <summary className="min-h-11 cursor-pointer content-center font-semibold">{t.name}: {(t.noteTitle ?? 'About these questions').toLowerCase()}</summary>
+                <p className="max-w-[70ch] pb-3"><InlineText text={t.note!} /></p>
+              </details>
+            ))}
+            {!shown.length && <p className="text-muted">No saved questions match these filters.</p>}
+            <div className="space-y-5">
+              {current.map((m, i) => {
+                const answer = answersIn(progress, m.topic.id, m.level)[m.id]
+                return (
+                  <QuestionCard
+                    key={m.id}
+                    q={m.q}
+                    number={first + i + 1}
+                    topic={m.topic}
+                    label={
+                      <span className="flex items-center gap-1.5 text-sm text-muted">
+                        <LevelMark level={m.level} />
+                        <span><span className="sr-only">Level: </span>{LEVEL_NAME[m.level]}, {m.topic.name}</span>
+                      </span>
+                    }
+                    answer={answer && answer.s >= 0 ? answer : undefined}
+                    onChange={(a) => setAnswer(m.topic.id, m.level, m.id, a)}
+                    saved={m.saved}
+                    onSave={(b) => save(m, b)}
+                  />
+                )
+              })}
+            </div>
+            {pages > 1 && <Pager page={page} pages={pages} onGo={(p) => go({ page: p })} />}
           </div>
-          {notes.map((t) => (
-            <details key={t.id} className="mb-4 rounded-md border border-line bg-surface px-4">
-              <summary className="min-h-11 cursor-pointer content-center font-semibold">{t.name}: {(t.noteTitle ?? 'About these questions').toLowerCase()}</summary>
-              <p className="max-w-[70ch] pb-3"><InlineText text={t.note!} /></p>
-            </details>
-          ))}
-          {!shown.length && <p className="text-muted">No saved questions match these filters.</p>}
-          <div className="space-y-5">
-            {current.map((m, i) => {
-              const answer = answersIn(progress, m.topic.id, m.level)[m.id]
-              return (
-                <QuestionCard
-                  key={m.id}
-                  q={m.q}
-                  number={first + i + 1}
-                  topic={m.topic}
-                  label={
-                    <span className="flex items-center gap-1.5 text-sm text-muted">
-                      <LevelMark level={m.level} />
-                      <span><span className="sr-only">Level: </span>{LEVEL_NAME[m.level]}, {m.topic.name}</span>
-                    </span>
-                  }
-                  answer={answer && answer.s >= 0 ? answer : undefined}
-                  onChange={(a) => setAnswer(m.topic.id, m.level, m.id, a)}
-                  saved={m.saved}
-                  onSave={(b) => save(m, b)}
-                />
-              )
-            })}
-          </div>
-          {pages > 1 && <Pager page={page} pages={pages} onGo={(p) => go({ page: p })} />}
-        </div>
+        </BesideAi>
       )}
     </>
   )
