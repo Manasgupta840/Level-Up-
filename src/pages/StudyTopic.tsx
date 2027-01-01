@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router'
+import { AskAiButton } from '../components/AskAiButton'
+import { BesideAi, useAskAi } from '../components/BesideAi'
 import { LevelMark } from '../components/LevelMark'
+import { Notes } from '../components/Notes'
 import { Pager } from '../components/Pager'
 import { QuestionCard } from '../components/QuestionCard'
 import { ResetAnswers } from '../components/ResetAnswers'
 import { InlineText, RichText } from '../components/RichText'
-import { useAccount } from '../lib/account'
+import { sectionOf } from '../lib/aiContext'
 import { LEVELS, LEVEL_NAME, loadArticle, loadQuestions, minutesOf, questionIds, topics, type Detail, type Level, type Question, type Topic } from '../lib/data'
 import { answersIn, bookmarksIn, setAnswer, setSaved, useProgress } from '../lib/store'
-import { NOTE_LIMIT, setNote, setRead, studyKey, useKept, useStudy } from '../lib/study'
+import { setRead, studyKey, useStudy } from '../lib/study'
 import { useStudyTimer } from '../lib/time'
 import { NotFound } from './NotFound'
 
@@ -33,6 +36,8 @@ function Page({ topic, detail }: { topic: Topic; detail: Detail }) {
   const at = topic.details.indexOf(detail)
   const previous = topic.details[at - 1]
   const next = topic.details[at + 1]
+  const key = studyKey(topic.id, detail.id)
+
   useEffect(() => {
     document.title = `${detail.name} | Level Up`
   }, [detail])
@@ -40,7 +45,7 @@ function Page({ topic, detail }: { topic: Topic; detail: Detail }) {
   const tab = (on: boolean) => `flex min-h-11 items-center justify-center gap-2 rounded-md px-4 font-semibold ${on ? 'bg-surface shadow-sm' : 'text-muted hover:text-ink'}`
   const step = 'inline-flex min-h-11 items-center font-medium text-brand hover:underline'
   return (
-    <>
+    <div className="mx-auto max-w-4xl">
       <Link to={`/study#${topic.id}`} className="inline-flex min-h-11 items-center font-medium text-brand hover:underline">Study: {topic.name}</Link>
       <h1 className="text-2xl font-bold sm:text-3xl">{detail.name}</h1>
 
@@ -51,20 +56,19 @@ function Page({ topic, detail }: { topic: Topic; detail: Detail }) {
         <Link to="?tab=practice" replace aria-current={practice ? 'page' : undefined} className={`flex-1 ${tab(practice)}`}>
           Practice <span className="text-sm font-normal text-muted tabular-nums">{total}</span>
         </Link>
-        <a href="#notes" className={`flex-1 lg:hidden ${tab(false)}`}>Notes</a>
       </nav>
 
-      <div className="mt-6 items-start gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="min-w-0">
+      <Notes id={key} />
+      <div className="mt-6">
+        <BesideAi article={key}>
           {practice ? <PracticePart topic={topic} detail={detail} /> : <ArticlePart topic={topic} detail={detail} total={total} />}
           <nav aria-label="Other sub-topics" className="mt-8 flex flex-wrap justify-between gap-x-6 border-t border-line pt-4">
             {previous ? <Link to={`/study/${topic.id}/${previous.id}`} className={step}>Previous: {previous.name}</Link> : <span />}
             {next && <Link to={`/study/${topic.id}/${next.id}`} className={step}>Next: {next.name}</Link>}
           </nav>
-        </div>
-        <Notes id={studyKey(topic.id, detail.id)} />
+        </BesideAi>
       </div>
-    </>
+    </div>
   )
 }
 
@@ -79,11 +83,12 @@ function LoadFailed({ what }: { what: string }) {
 }
 
 function ArticlePart({ topic, detail, total }: { topic: Topic; detail: Detail; total: number }) {
+  const askAi = useAskAi()
   const [text, setText] = useState<string | null>(null)
   const [failed, setFailed] = useState(false)
   const key = studyKey(topic.id, detail.id)
   const read = useStudy()[key]?.r ?? false
-  const { hash } = useLocation()
+  const body = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     let live = true
@@ -96,12 +101,7 @@ function ArticlePart({ topic, detail, total }: { topic: Topic; detail: Detail; t
     }
   }, [topic, detail])
 
-  // The notes sit below the article on phones, so their place is only known once it has loaded.
-  const ready = text !== null
   useStudyTimer('read', key, !!text)
-  useEffect(() => {
-    if (ready && hash === '#notes') document.getElementById('notes')?.scrollIntoView({ behavior: 'instant' })
-  }, [ready, hash])
 
   if (failed) return <LoadFailed what="article" />
   if (text === null) return <p role="status" className="min-h-dvh text-muted">Loading the article…</p>
@@ -116,9 +116,18 @@ function ArticlePart({ topic, detail, total }: { topic: Topic; detail: Detail; t
         {practise}
       </div>
     )
+  const explain = (line: string) => {
+    const title = line === '## Explanation' ? detail.name : line.replace(/^#+ /, '').replace(/[`*]/g, '')
+    return (
+      <button type="button" aria-label={`Explain ${title} with AI`} onClick={() => askAi?.({ passage: { title, text: sectionOf(text, line) }, explain: true })} className="-my-2 min-h-11 shrink-0 rounded-md px-3 text-base font-medium text-brand select-none hover:bg-brand-soft">
+        Explain
+      </button>
+    )
+  }
   return (
     <article className="rounded-lg border border-line bg-surface p-4 sm:p-6">
-      <div className="max-w-[70ch] text-lg"><RichText text={text} article /></div>
+      <div ref={body} className="max-w-[70ch] text-lg"><RichText text={text} article headingAction={askAi ? explain : undefined} /></div>
+      {askAi && <AskAiButton within={body} onAsk={(passage) => askAi({ passage, explain: false })} />}
       <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-line pt-5">
         {practise}
         <button type="button" aria-pressed={read} onClick={() => setRead(key, !read)} className={`min-h-11 rounded-md border px-5 font-semibold ${read ? 'border-brand bg-brand-soft text-brand' : 'border-control hover:bg-sunken'}`}>
@@ -204,34 +213,5 @@ function PracticePart({ topic, detail }: { topic: Topic; detail: Detail }) {
       </div>
       {pages > 1 && <Pager page={page} pages={pages} onGo={go} />}
     </>
-  )
-}
-
-function Notes({ id }: { id: string }) {
-  const note = useStudy()[id]?.n ?? ''
-  const kept = useKept()
-  const { user, sync } = useAccount()
-  const status = !kept
-    ? 'This browser could not save your note. Copy it somewhere safe before you leave.'
-    : !user
-      ? 'Saved in this browser only. Sign in to keep notes in your account.'
-      : { saving: 'Saving…', saved: 'Saved to your account.', failed: 'Not in your account yet. Your note is safe in this browser.' }[sync]
-  return (
-    <section aria-labelledby="notes-title" id="notes" className="mt-8 scroll-mt-4 rounded-lg border border-line bg-surface p-4 lg:sticky lg:top-4 lg:mt-0">
-      <h2 id="notes-title" className="font-semibold">Your notes</h2>
-      <textarea
-        aria-labelledby="notes-title"
-        aria-describedby="notes-status"
-        value={note}
-        maxLength={NOTE_LIMIT}
-        onChange={(e) => setNote(id, e.target.value)}
-        placeholder="Write what you want to remember."
-        className="mt-2 block h-72 w-full resize-y rounded-md border border-control bg-page px-3 py-2 placeholder:text-muted lg:h-96"
-      />
-      <p id="notes-status" className={`mt-2 text-sm ${!kept || (user && sync === 'failed') ? 'font-medium text-wrong' : 'text-muted'}`}>
-        {note || !kept ? status : 'Notes are private and save as you type.'}
-      </p>
-      {note.length >= NOTE_LIMIT * 0.9 && <p className="text-sm text-muted tabular-nums">{note.length.toLocaleString('en-IN')} of {NOTE_LIMIT.toLocaleString('en-IN')} characters used</p>}
-    </section>
   )
 }

@@ -418,5 +418,215 @@
     ],
     "answer": 1,
     "solution": "Sukhna is a lake made in 1958 at the foot of the Shivalik hills. The Sundarbans is India’s largest Ramsar site."
+  },
+  {
+    "id": "current-affairs-hard-021",
+    "detail": "National events",
+    "question": "The mascots of Census 2027, shown to the public in 2026, are named Vikas and",
+    "options": [
+      {
+        "text": "Pragati"
+      },
+      {
+        "text": "Shakti"
+      },
+      {
+        "text": "Asha"
+      },
+      {
+        "text": "Bharati"
+      }
+    ],
+    "answer": 0,
+    "solution": "Pragati is the female mascot and Vikas is the male one. They stand for the equal part of women and men."
+  },
+  {
+    "id": "current-affairs-hard-022",
+    "detail": "International events and summits",
+    "question": "Before the appointment made in December 2026, when had the United Nations last chosen an interim leader in place of a Secretary-General?",
+    "options": [
+      {
+        "text": "1953"
+      },
+      {
+        "text": "1981"
+      },
+      {
+        "text": "1961"
+      },
+      {
+        "text": "1996"
+      }
+    ],
+    "answer": 2,
+    "solution": "U Thant was chosen in 1961, after Dag Hammarskjöld died in an air crash."
+  },
+  {
+    "id": "current-affairs-hard-023",
+    "detail": "Economy and business",
+    "question": "BHAVYA, approved by the Union Cabinet in March 2026, will develop how many industrial parks?",
+    "options": [
+      {
+        "text": "25"
+      },
+      {
+        "text": "100"
+      },
+      {
+        "text": "50"
+      },
+      {
+        "text": "500"
+      }
+    ],
+    "answer": 1,
+    "solution": "BHAVYA stands for Bharat Audyogik Vikas Yojna. Its outlay is ₹33,660 crore, and the parks will be ready for factories to move in."
+  },
+  {
+    "id": "current-affairs-hard-024",
+    "detail": "Defence and internal security",
+    "question": "The 17th DOSTI exercise, held at Malé in January 2026, brought together India, Maldives and",
+    "options": [
+      {
+        "text": "Bangladesh"
+      },
+      {
+        "text": "Mauritius"
+      },
+      {
+        "text": "Seychelles"
+      },
+      {
+        "text": "Sri Lanka"
+      }
+    ],
+    "answer": 3,
+    "solution": "DOSTI is an exercise of the coast guards of the three countries."
+  },
+  {
+    "id": "current-affairs-hard-025",
+    "detail": "Science, technology and space",
+    "question": "The 1,000 km network demonstrated by QNu Labs under the National Quantum Mission, reported in 2026, is used for",
+    "options": [
+      {
+        "text": "moving electric power"
+      },
+      {
+        "text": "tracking earthquakes"
+      },
+      {
+        "text": "sharing secret keys safely"
+      },
+      {
+        "text": "guiding aircraft"
+      }
+    ],
+    "answer": 2,
+    "solution": "This is quantum key distribution. If someone tries to read the key on the way, the attempt can be noticed."
+  },
+  {
+    "id": "current-affairs-hard-026",
+    "detail": "Sports",
+    "question": "Which state was named the permanent host of the Khelo India Tribal Games, first held in March 2026?",
+    "options": [
+      {
+        "text": "Jharkhand"
+      },
+      {
+        "text": "Chhattisgarh"
+      },
+      {
+        "text": "Odisha"
+      },
+      {
+        "text": "Madhya Pradesh"
+      }
+    ],
+    "answer": 1,
+    "solution": "The first games began on 25 March 2026 in three cities of the state."
+  },
+  {
+    "id": "current-affairs-hard-027",
+    "detail": "Awards and honours",
+    "question": "Navtej Sarna was named in March 2026 for the Sahitya Akademi Award for 2025 in English. Which is his book?",
+    "options": [
+      {
+        "text": "The Hungry Tide"
+      },
+      {
+        "text": "The White Tiger"
+      },
+      {
+        "text": "Em and the Big Hoom"
+      },
+      {
+        "text": "Crimson Spring"
+      }
+    ],
+    "answer": 3,
+    "solution": "Crimson Spring is a novel about the Jallianwala Bagh massacre. Sarna is also a former diplomat."
+  },
+  {
+    "id": "current-affairs-hard-028",
+    "detail": "Appointments and people",
+    "question": "In January 2026, Praveen Kumar moved from the Indo-Tibetan Border Police to become Director General of the",
+    "options": [
+      {
+        "text": "Border Security Force"
+      },
+      {
+        "text": "Central Industrial Security Force"
+      },
+      {
+        "text": "Sashastra Seema Bal"
+      },
+      {
+        "text": "Assam Rifles"
+      }
+    ],
+    "answer": 0,
+    "solution": "The Border Security Force guards the borders with Pakistan and Bangladesh."
+  },
+  {
+    "id": "current-affairs-hard-029",
+    "detail": "Government schemes and laws",
+    "question": "The Tribunals Reforms Bill, passed by Parliament in August 2026, sets up a new body to select members of tribunals. What is it called?",
+    "options": [
+      {
+        "text": "National Tribunals Commission"
+      },
+      {
+        "text": "National Judicial Council"
+      },
+      {
+        "text": "Central Administrative Board"
+      },
+      {
+        "text": "Tribunals Review Authority"
+      }
+    ],
+    "answer": 0,
+    "solution": "It will also review how tribunals perform and look into complaints about their members."
+  },
+  {
+    "id": "current-affairs-hard-030",
+    "detail": "Environment, reports and indices",
+    "question": "Under the climate target approved in March 2026, India will cut the emissions intensity of its GDP by how much by 2035, compared with 2005?",
+    "options": [
+      {
+        "text": "33 per cent"
+      },
+      {
+        "text": "45 per cent"
+      },
+      {
+        "text": "47 per cent"
+      },
+      {
+        "text": "60 per cent"
+      }
+    ],
+    "answer": 2,
+    "solution": "Emissions intensity is the emissions for each unit of GDP. The earlier target was 45 per cent by 2030."
   }
 ]

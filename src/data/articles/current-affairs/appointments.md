@@ -27,6 +27,25 @@ This note covers appointments from January to December 2026.
 - **President of the BJP:** Nitin Nabin, in January.
 - **Director General, Geological Survey of India:** Varsha Ashok Aglawe, the first woman in the post.
 
+### Governors and Lieutenant Governors
+
+The President's order of 5 March made these changes.
+
+| Place | New holder |
+| Bihar | Lt Gen Syed Ata Hasnain (retired) |
+| Maharashtra | Jishnu Dev Varma |
+| West Bengal | R. N. Ravi |
+| Telangana | Shiv Pratap Shukla |
+| Nagaland | Nand Kishore Yadav |
+| Delhi, Lieutenant Governor | Taranjit Singh Sandhu |
+| Ladakh, Lieutenant Governor | Vinai Kumar Saxena |
+
+### Security agencies and the RBI
+
+- **National Investigation Agency:** Rakesh Aggarwal, in January.
+- **Border Security Force:** Praveen Kumar, in January.
+- **Deputy Governor, RBI:** Rohit Jain, in May.
+
 ## Worked example
 
 **Arrange these in the order they took charge in 2026: the new Army, Navy and Air Force chiefs.**
@@ -42,6 +61,7 @@ This note covers appointments from January to December 2026.
 - **Named and took charge:** the name is often announced weeks earlier. Use the date the question asks for.
 - **Vice Chief to Chief:** Ashutosh Dixit was Vice Chief from July and Chief from the end of October.
 - **Karnataka:** D. K. Shivakumar was chosen in May and sworn in during June.
+- **Governor and Lieutenant Governor:** states have Governors. Delhi and Ladakh are Union Territories and have Lieutenant Governors.
 
 ## Quick revision points
 
@@ -49,3 +69,5 @@ This note covers appointments from January to December 2026.
 - Intelligence Bureau: Mahesh Dixit followed Tapan Kumar Deka.
 - Six states got a new Chief Minister.
 - Check for later changes before your exam.
+- National Investigation Agency: Rakesh Aggarwal. Border Security Force: Praveen Kumar.
+- Delhi: Taranjit Singh Sandhu.

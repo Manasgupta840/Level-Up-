@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
-import { useAccount } from '../lib/account'
+import { useAccount, useAiVisible } from '../lib/account'
 import { body, exam } from '../lib/data'
 import { accountsEnabled } from '../lib/firebaseConfig'
 
@@ -31,7 +31,7 @@ export function ThemeToggle() {
           <path d="M10 6.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM10 1.5v1.5M10 17v1.5M1.5 10H3M17 10h1.5M4 4l1 1M15 15l1 1M4 16l1-1M15 5l1-1" />
         )}
       </svg>
-      <span className="hidden sm:inline">{next === 'dark' ? 'Dark theme' : 'Light theme'}</span>
+      <span className="hidden sm:inline lg:hidden">{next === 'dark' ? 'Dark theme' : 'Light theme'}</span>
     </button>
   )
 }
@@ -61,10 +61,12 @@ const tab = ({ isActive }: { isActive: boolean }) =>
 
 export function Layout() {
   const { user } = useAccount()
+  const aiVisible = useAiVisible()
   return (
     <div className="flex min-h-dvh flex-col">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-surface focus:p-3">Skip to content</a>
-      <header className="border-b border-line bg-surface">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-0 focus:z-30 focus:bg-surface focus:p-3">Skip to content</a>
+      {/* Its height is --header in index.css. */}
+      <header data-tabs className="sticky top-0 z-20 border-b border-line bg-surface [@media(height<30rem)]:static">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-4 py-1.5 sm:px-6">
           <Link to="/" className="flex min-h-11 items-center gap-2.5 text-lg font-bold">
             <img src="/favicon.svg" alt="" className="size-7" />
@@ -74,6 +76,7 @@ export function Layout() {
           <nav aria-label="Main" className="order-last flex w-full items-center justify-between overflow-x-auto sm:justify-start sm:gap-1 lg:order-none lg:mr-1 lg:ml-auto lg:w-auto">
             <NavLink to="/" end className={(s) => `hidden sm:flex ${tab(s)}`}>Home</NavLink>
             <NavLink to="/study" className={(s) => `flex ${tab(s)}`}>Study</NavLink>
+            {aiVisible && <NavLink to="/ai" className={(s) => `flex ${tab(s)}`}>AI</NavLink>}
             <NavLink to="/mock-test" aria-label="Mock test" className={(s) => `flex ${tab(s)}`}>Mock<span className="hidden sm:inline">&nbsp;test</span></NavLink>
             <NavLink to="/saved" className={(s) => `flex ${tab(s)}`}>Saved</NavLink>
             <NavLink to="/progress" className={(s) => `flex ${tab(s)}`}>Progress</NavLink>
@@ -85,19 +88,20 @@ export function Layout() {
             <AccountLink />
           </div>
         </div>
-        <div className="border-t border-line">
-          <p className="mx-auto flex max-w-6xl items-center gap-x-3 px-4 text-sm sm:px-6">
-            <span className="font-semibold">{exam}</span>
-            {/* A normal link, because each exam loads as its own site. */}
-            <a href="/" className="inline-flex min-h-11 items-center font-medium text-brand underline">Change exam</a>
-          </p>
-        </div>
       </header>
-      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 outline-none sm:px-6 sm:py-10">
+      {/* Scrolls away, to leave more room for the page. */}
+      <div className="border-b border-line bg-surface">
+        <p data-makes-room className="mx-auto flex max-w-6xl items-center gap-x-3 px-4 text-sm sm:px-6">
+          <span className="font-semibold">{exam}</span>
+          {/* A normal link, because each exam loads as its own site. */}
+          <a href="/" className="inline-flex min-h-11 items-center font-medium text-brand underline">Change exam</a>
+        </p>
+      </div>
+      <main id="main" tabIndex={-1} data-makes-room className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 outline-none sm:px-6 sm:py-10">
         <Outlet />
       </main>
       <footer className="border-t border-line">
-        <p className="mx-auto max-w-6xl px-4 py-5 text-sm text-muted sm:px-6">
+        <p data-makes-room className="mx-auto max-w-6xl px-4 py-5 text-sm text-muted sm:px-6">
           {user ? 'Your answers, saved questions and notes are kept in your account.' : 'Your answers, saved questions and notes are kept only in this browser.'} <Link to="/privacy" className="underline">Privacy</Link>. Level Up is an independent practice site and is not affiliated with {body}.
         </p>
       </footer>

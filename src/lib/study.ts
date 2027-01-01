@@ -70,6 +70,8 @@ function change(key: string, part: Part, entry: Entry) {
   if (state.owner) changeListeners.forEach((l) => l())
 }
 export const setNote = (key: string, n: string) => change(key, 'n', { n, nt: Date.now() })
+/** Notes being written and not saved yet, by sub-topic. In memory only. */
+export const drafts = new Map<string, string>()
 export const setRead = (key: string, r: boolean) => change(key, 'r', { r, rt: Date.now() })
 
 /* Used by account syncing (cloud.ts) */
@@ -139,4 +141,7 @@ export function markStudySaved(uid: string, sent: Record<string, Entry>) {
   update({ ...state, dirty })
 }
 
-export const forgetStudy = () => update(empty())
+export const forgetStudy = () => {
+  drafts.clear()
+  update(empty())
+}
