@@ -1,8 +1,12 @@
-import type { ReactNode } from 'react'
+import { useRef, type MouseEvent, type ReactNode } from 'react'
 import { Link } from 'react-router'
+import { AskAiButton } from './AskAiButton'
+import { useAskAi } from './BesideAi'
 import { InlineText, RichText } from './RichText'
+import { questionText } from '../lib/aiContext'
 import { minutesOf, type Question, type Topic } from '../lib/data'
 import type { Answer } from '../lib/store'
+import { studyKey } from '../lib/study'
 
 const LETTERS = 'ABCDEFGH'
 
@@ -28,6 +32,13 @@ function SaveButton({ number, saved, onSave }: { number: number; saved: boolean;
   )
 }
 
+/** Selecting an option's text with the mouse should not also choose that option. */
+function keepSelection(e: MouseEvent<HTMLLabelElement>) {
+  const selection = getSelection()
+  if (e.target instanceof HTMLInputElement || !selection || selection.isCollapsed) return
+  if (e.currentTarget.contains(selection.anchorNode)) e.preventDefault()
+}
+
 type Props = {
   q: Question
   number: number
@@ -46,6 +57,8 @@ type Props = {
 }
 
 export function QuestionCard({ q, number, topic, label, onOwnPage = false, saved = false, onSave, answer, onChange, mode = 'practice' }: Props) {
+  const card = useRef<HTMLElement>(null)
+  const askAi = useAskAi()
   const checked = answer?.c ?? false
   const right = checked && answer?.s === q.answer
   const blank = checked && answer?.s === -1
@@ -53,7 +66,7 @@ export function QuestionCard({ q, number, topic, label, onOwnPage = false, saved
   const article = detail && !onOwnPage && mode !== 'exam' && minutesOf(topic!.id, detail.id) ? `/study/${topic!.id}/${detail.id}` : undefined
 
   return (
-    <article id={`q${number}`} tabIndex={-1} aria-labelledby={`q${number}-title`} className="scroll-mt-4 rounded-lg border border-line bg-surface p-4 sm:p-6">
+    <article ref={card} id={`q${number}`} tabIndex={-1} aria-labelledby={`q${number}-title`} className="scroll-mt-4 rounded-lg border border-line bg-surface p-4 sm:p-6">
       <div className="flex items-start justify-between gap-x-4">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-4">
           <h2 id={`q${number}-title`} className="font-bold text-brand">Question {number}</h2>
@@ -92,7 +105,7 @@ export function QuestionCard({ q, number, topic, label, onOwnPage = false, saved
                 ? 'border-brand bg-brand text-on-brand'
                 : 'border-control text-muted'
           return (
-            <label key={i} className={`flex min-h-12 items-center gap-3 rounded-md border px-3 py-2 has-focus-visible:outline-3 has-focus-visible:outline-brand ${checked ? '' : 'cursor-pointer'} ${box}`}>
+            <label key={i} onClick={keepSelection} className={`flex min-h-12 items-center gap-3 rounded-md border px-3 py-2 has-focus-visible:outline-3 has-focus-visible:outline-brand ${checked ? '' : 'cursor-pointer'} ${box}`}>
               <input type="radio" name={q.id} checked={selected} onChange={() => onChange?.({ s: i, c: false, r: false })} className="sr-only" />
               <span aria-hidden className={`grid size-7 shrink-0 place-items-center rounded-full border-2 text-sm font-bold ${bubble}`}>{LETTERS[i]}</span>
               <span className="min-w-0 flex-1 space-y-2">
@@ -139,6 +152,12 @@ export function QuestionCard({ q, number, topic, label, onOwnPage = false, saved
           </div>
         )}
       </div>
+      {askAi && mode !== 'exam' && (
+        <AskAiButton
+          within={card}
+          onAsk={(passage) => askAi({ passage: { ...passage, about: detail && studyKey(topic!.id, detail.id), question: questionText(q, topic, checked ? answer!.s : undefined), checked }, explain: false })}
+        />
+      )}
     </article>
   )
 }

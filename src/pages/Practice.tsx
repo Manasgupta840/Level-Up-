@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router'
+import { BesideAi } from '../components/BesideAi'
 import { LevelMark } from '../components/LevelMark'
 import { Pager } from '../components/Pager'
 import { ResultBar } from '../components/ProgressChart'
@@ -79,6 +80,32 @@ function PracticeSet({ topic, level }: { topic: Topic; level: Level }) {
     .map((id) => ({ topic: topic.id, level, id, wrong: answers[id].c && answers[id].s !== known.get(id)?.answer }))
   const correct = checked.filter(({ q }) => answers[q.id].s === q.answer).length
 
+  const overview = (
+    <aside aria-label="Your progress" className="rounded-lg border border-line bg-surface p-4 ai-closed:sticky ai-closed:top-[calc(var(--header)+1rem)] ai-closed:order-last">
+      <p className="font-semibold tabular-nums">{checked.length} of {numbered.length} checked</p>
+      <ResultBar correct={correct} wrong={checked.length - correct} total={numbered.length} className="mt-2 h-2" />
+      <p className="mt-2 text-sm text-muted tabular-nums">{correct} correct, {checked.length - correct} wrong</p>
+
+      <nav aria-label="Questions on this page" className="mt-4 grid grid-cols-7 gap-1.5 sm:grid-cols-10 ai-closed:grid-cols-5">
+        {current.map(({ q, number }) => {
+          const a = answers[q.id]
+          const [style, text] = !a
+            ? ['border-control text-muted', 'not answered']
+            : !a.c
+              ? ['border-brand bg-brand-soft', 'selected, not checked']
+              : a.s === q.answer
+                ? ['border-correct bg-correct text-surface', 'correct']
+                : ['border-wrong bg-wrong text-surface', 'wrong']
+          return (
+            <a key={q.id} href={`#q${number}`} aria-label={`Question ${number}, ${text}`} className={`grid size-10 place-items-center rounded-full border-2 text-sm font-bold tabular-nums ${style}`}>
+              {number}
+            </a>
+          )
+        })}
+      </nav>
+    </aside>
+  )
+
   return (
     <>
       <Link to="/" className="inline-flex min-h-11 items-center font-medium text-brand hover:underline">All topics</Link>
@@ -113,73 +140,52 @@ function PracticeSet({ topic, level }: { topic: Topic; level: Level }) {
           <p className="text-muted">Try another level above, or <Link to="/" className="text-brand underline">choose another topic</Link>.</p>
         </div>
       ) : (
-        <div className="mt-6 items-start gap-8 lg:grid lg:grid-cols-[1fr_17rem]">
-          <aside aria-label="Your progress" className="rounded-lg border border-line bg-surface p-4 lg:sticky lg:top-4 lg:order-last">
-            <p className="font-semibold tabular-nums">{checked.length} of {numbered.length} checked</p>
-            <ResultBar correct={correct} wrong={checked.length - correct} total={numbered.length} className="mt-2 h-2" />
-            <p className="mt-2 text-sm text-muted tabular-nums">{correct} correct, {checked.length - correct} wrong</p>
-
-            <nav aria-label="Questions on this page" className="mt-4 grid grid-cols-7 gap-1.5 sm:grid-cols-10 lg:grid-cols-5">
-              {current.map(({ q, number }) => {
-                const a = answers[q.id]
-                const [style, text] = !a
-                  ? ['border-control text-muted', 'not answered']
-                  : !a.c
-                    ? ['border-brand bg-brand-soft', 'selected, not checked']
-                    : a.s === q.answer
-                      ? ['border-correct bg-correct text-surface', 'correct']
-                      : ['border-wrong bg-wrong text-surface', 'wrong']
-                return (
-                  <a key={q.id} href={`#q${number}`} aria-label={`Question ${number}, ${text}`} className={`grid size-10 place-items-center rounded-full border-2 text-sm font-bold tabular-nums ${style}`}>
-                    {number}
-                  </a>
-                )
-              })}
-            </nav>
-          </aside>
-
-          <div className="mt-6 min-w-0 lg:mt-0">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-muted tabular-nums">
-                Showing {(page - 1) * PAGE_SIZE + 1}–{(page - 1) * PAGE_SIZE + current.length} of {shown.length}
-              </p>
-              {details.length > 1 && (
-                <label className="flex max-w-full items-center gap-2">
-                  <span className="text-sm text-muted">Show</span>
-                  <select value={detail} onChange={(e) => go({ detail: e.target.value })} className="min-h-11 min-w-0 rounded-md border border-control bg-surface px-3">
-                    <option value="">All of this topic</option>
-                    {details.map((d) => <option key={d}>{d}</option>)}
-                  </select>
-                </label>
+        <BesideAi>
+          <div className="mt-6 items-start gap-8 ai-closed:grid ai-closed:grid-cols-[minmax(0,1fr)_17rem]">
+            {overview}
+            <div className="mt-6 min-w-0 ai-closed:mt-0">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-muted tabular-nums">
+                  Showing {(page - 1) * PAGE_SIZE + 1}–{(page - 1) * PAGE_SIZE + current.length} of {shown.length}
+                </p>
+                {details.length > 1 && (
+                  <label className="flex max-w-full items-center gap-2">
+                    <span className="text-sm text-muted">Show</span>
+                    <select value={detail} onChange={(e) => go({ detail: e.target.value })} className="min-h-11 min-w-0 rounded-md border border-control bg-surface px-3">
+                      <option value="">All of this topic</option>
+                      {details.map((d) => <option key={d}>{d}</option>)}
+                    </select>
+                  </label>
+                )}
+                <ResetAnswers answered={answered} from={`${detail || topic.name}, ${LEVEL_NAME[level]}`} onReset={() => go({ page: 1 })} />
+              </div>
+              {questions.some((q) => q.sample) && (
+                <p className="mb-4 rounded-md bg-brand-soft px-4 py-2 text-sm">These are sample questions for testing the site.</p>
               )}
-              <ResetAnswers answered={answered} from={`${detail || topic.name}, ${LEVEL_NAME[level]}`} onReset={() => go({ page: 1 })} />
+              {topic.note && (
+                <details className="mb-4 rounded-md border border-line bg-surface px-4">
+                  <summary className="min-h-11 cursor-pointer content-center font-semibold">{topic.noteTitle ?? 'About these questions'}</summary>
+                  <p className="max-w-[70ch] pb-3"><InlineText text={topic.note} /></p>
+                </details>
+              )}
+              <div className="space-y-5">
+                {current.map(({ q, number }) => (
+                  <QuestionCard
+                    key={q.id}
+                    q={q}
+                    number={number}
+                    topic={topic}
+                    answer={answers[q.id]}
+                    onChange={(a) => setAnswer(topic.id, level, q.id, a)}
+                    saved={bookmarks[q.id]?.b}
+                    onSave={(b) => setSaved(topic.id, level, q.id, b)}
+                  />
+                ))}
+              </div>
+              {pages > 1 && <Pager page={page} pages={pages} onGo={(p) => go({ page: p })} />}
             </div>
-            {questions.some((q) => q.sample) && (
-              <p className="mb-4 rounded-md bg-brand-soft px-4 py-2 text-sm">These are sample questions for testing the site.</p>
-            )}
-            {topic.note && (
-              <details className="mb-4 rounded-md border border-line bg-surface px-4">
-                <summary className="min-h-11 cursor-pointer content-center font-semibold">{topic.noteTitle ?? 'About these questions'}</summary>
-                <p className="max-w-[70ch] pb-3"><InlineText text={topic.note} /></p>
-              </details>
-            )}
-            <div className="space-y-5">
-              {current.map(({ q, number }) => (
-                <QuestionCard
-                  key={q.id}
-                  q={q}
-                  number={number}
-                  topic={topic}
-                  answer={answers[q.id]}
-                  onChange={(a) => setAnswer(topic.id, level, q.id, a)}
-                  saved={bookmarks[q.id]?.b}
-                  onSave={(b) => setSaved(topic.id, level, q.id, b)}
-                />
-              ))}
-            </div>
-            {pages > 1 && <Pager page={page} pages={pages} onGo={(p) => go({ page: p })} />}
           </div>
-        </div>
+        </BesideAi>
       )}
     </>
   )

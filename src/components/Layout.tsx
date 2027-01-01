@@ -64,8 +64,9 @@ export function Layout() {
   const aiVisible = useAiVisible()
   return (
     <div className="flex min-h-dvh flex-col">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-surface focus:p-3">Skip to content</a>
-      <header className="border-b border-line bg-surface">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-0 focus:z-30 focus:bg-surface focus:p-3">Skip to content</a>
+      {/* Its height is --header in index.css. */}
+      <header data-tabs className="sticky top-0 z-20 border-b border-line bg-surface [@media(height<30rem)]:static">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-4 py-1.5 sm:px-6">
           <Link to="/" className="flex min-h-11 items-center gap-2.5 text-lg font-bold">
             <img src="/favicon.svg" alt="" className="size-7" />
@@ -87,19 +88,20 @@ export function Layout() {
             <AccountLink />
           </div>
         </div>
-        <div className="border-t border-line">
-          <p className="mx-auto flex max-w-6xl items-center gap-x-3 px-4 text-sm sm:px-6">
-            <span className="font-semibold">{exam}</span>
-            {/* A normal link, because each exam loads as its own site. */}
-            <a href="/" className="inline-flex min-h-11 items-center font-medium text-brand underline">Change exam</a>
-          </p>
-        </div>
       </header>
-      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 outline-none sm:px-6 sm:py-10">
+      {/* Scrolls away, to leave more room for the page. */}
+      <div className="border-b border-line bg-surface">
+        <p data-makes-room className="mx-auto flex max-w-6xl items-center gap-x-3 px-4 text-sm sm:px-6">
+          <span className="font-semibold">{exam}</span>
+          {/* A normal link, because each exam loads as its own site. */}
+          <a href="/" className="inline-flex min-h-11 items-center font-medium text-brand underline">Change exam</a>
+        </p>
+      </div>
+      <main id="main" tabIndex={-1} data-makes-room className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 outline-none sm:px-6 sm:py-10">
         <Outlet />
       </main>
       <footer className="border-t border-line">
-        <p className="mx-auto max-w-6xl px-4 py-5 text-sm text-muted sm:px-6">
+        <p data-makes-room className="mx-auto max-w-6xl px-4 py-5 text-sm text-muted sm:px-6">
           {user ? 'Your answers, saved questions and notes are kept in your account.' : 'Your answers, saved questions and notes are kept only in this browser.'} <Link to="/privacy" className="underline">Privacy</Link>. Level Up is an independent practice site and is not affiliated with {body}.
         </p>
       </footer>

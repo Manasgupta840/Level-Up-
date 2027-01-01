@@ -1,8 +1,12 @@
+import type { Passage } from './aiContext'
+
 /* The conversation on the AI page. Kept in memory only, so it is gone after a reload or signing out. */
 
 /** One question and its answer. */
 export type Turn = {
   question: string
+  /** The part of an article it is about. */
+  passage?: Passage
   answer: string
   /** Sub-topics it is about, as "topic/sub-topic". */
   about: string[]

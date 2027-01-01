@@ -7,7 +7,7 @@ import { exams, topicCount } from '../lib/data'
 export function ExamsLayout() {
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="border-b border-line bg-surface">
+      <header className="sticky top-0 z-20 border-b border-line bg-surface [@media(height<30rem)]:static">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-1.5 sm:px-6">
           <Link to="/" className="flex min-h-11 items-center gap-2.5 text-lg font-bold">
             <img src="/favicon.svg" alt="" className="size-7" />
