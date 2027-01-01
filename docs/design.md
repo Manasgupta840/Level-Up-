@@ -1,12 +1,12 @@
 # Level Up design: Study, Leaderboard, AI, Analytics
 
-Updated 29 December 2026.
+Updated 1 January 2027.
 
 | Part | Status |
 |---|---|
 | 1. Study: articles, practice and notes per sub-topic | Built, with 94 SEBI articles, 50 IB articles and a progress bar. The articles and the IB questions still need a review by a person |
 | 2. Leaderboard | Built. It works once `firestore.rules` is published in Firebase |
-| 3. AI | To be discussed next |
+| 3. AI | Built, and tested with sample answers only. It shows on the live site once it is turned on as in `docs/firebase-setup.md` |
 | 4. Analytics | Built. Study time syncs once `firestore.rules` is published in Firebase |
 | Two exams: SEBI Grade A and IB ACIO | Built. The IB leaderboard works once the new `firestore.rules` is published |
 
@@ -146,16 +146,57 @@ To add another exam, add its `examId` to the leaderboard rule.
 
 Names are not checked for bad language. To remove one, delete that student's entry in `leaderboards/<exam id>` in the Firebase console.
 
-## 3. AI (later)
+## 3. AI
 
-Not designed yet. What Google's pages said on 25 December 2026:
+### What the student sees
 
-- The Gemini API has a free tier for some models, and Firebase AI Logic can use it on the Spark plan.
-- Limits are per project, so all students would share one allowance. The exact numbers are shown only in Google AI Studio.
-- Google may use free-tier content to improve its products, and people may read it. Students must be told not to enter personal information.
-- The terms require users to be 18 or older, and do not allow apps likely to be used by under-18s. They describe the API as for professional or business use, not consumer use. Users in the EEA, Switzerland and the UK need the paid tier.
+- **AI page** (`/ai`): a chat with suggested questions chosen from the student's results, such as "Which areas need improvement?" and "Explain <weakest sub-topic>". Under an answer are links to the article, its practice, and Google and YouTube searches.
+- **Explain** in articles: beside each heading, and for selected text. The answer opens in a panel over the article, and the student can ask more.
+- Guests see neither the AI tab nor the Explain buttons. Opening `/ai` directly asks them to sign in.
+- Students confirm once per device that they are 18 or older and not in the EEA, Switzerland or the UK.
+- It is not offered on mock test pages.
 
-Sources: [pricing](https://ai.google.dev/gemini-api/docs/pricing), [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits), [terms](https://ai.google.dev/gemini-api/terms), [Firebase AI Logic pricing](https://firebase.google.com/docs/ai-logic/pricing), [Firestore quotas](https://firebase.google.com/docs/firestore/quotas).
+### How it works
+
+Gemini through Firebase AI Logic, called from the browser. App Check shows Google that a request comes from our site. Nothing of this is downloaded until a student asks something.
+
+| Sent with each question | Limit |
+|---|---|
+| Instructions, paper pattern and syllabus of the open exam | |
+| Summary of results, from the Analytics formulas | |
+| Articles of sub-topics named in the question, or the chosen part of an article. Selected text goes with its whole article | 2 articles |
+| Earlier questions and answers | 4 |
+| The question | 1,000 characters |
+
+The model is Gemini 3.5 Flash-Lite. On 1 January 2027 the stronger Gemini 3.8 Flash failed 3 of 3 free requests because Google was overloaded, while Flash-Lite answered 3 of 3 in about 3 seconds. It is set to think little (`LOW`), which Google advises for speed. If it is silent for 30 seconds, the request is stopped and the student can try again.
+
+Names, emails and notes are never part of what the AI reads. The sign-in token, which holds the name and email, goes with the request for Firebase to check. Chats are kept in memory only, and are gone after a reload or signing out.
+
+The AI explains our numbers and is told never to calculate its own. Search links are made by our code, so the addresses are always real. It cannot search the web, so for recent events it sends students to our articles or the official website.
+
+### Where the code is
+
+| Part | File |
+|---|---|
+| What is sent, suggestions, links, and tidying answers | `src/lib/aiContext.ts` |
+| Model, App Check and error messages | `src/lib/ai.ts` |
+| The conversation and the 18+ choice | `src/lib/chat.ts` |
+| Chat and panel | `src/components/AiChat.tsx`, `src/components/ExplainPanel.tsx` |
+| Turning it on | `docs/firebase-setup.md` |
+
+### Limits and risks
+
+- **The per-student limit does not work yet.** On 1 January 2027 it was lowered from 100 to 5 requests a minute in every region, but 10 requests at once still got through about 10 minutes later. The quota is set by region, and the Gemini Developer API has no region, so it may not apply to us. Test it again before relying on it. Until then, one student could use up the allowance that everyone shares.
+
+Read on Google's pages on 31 December 2026:
+
+- All students share one free allowance per project. The exact numbers are shown only in Google AI Studio. It resets at midnight Pacific time.
+- On the free plan, Google may use the content to improve its products, and people may read it.
+- The terms require users to be 18 or older, and do not allow apps likely to be used by under-18s. They describe the API as for professional or business use, not consumer use. The 18+ step helps but does not remove this risk, which the owner accepted.
+- Users in the EEA, Switzerland and the UK need the paid plan.
+- **Web search is not on the free plan** for Gemini 3.8 Flash. It needs Blaze with a payment card: 5,000 free searches a month, then $14 per 1,000. Every answer is then billed too. Google also requires its sources and search suggestions to be shown.
+
+Sources: [pricing](https://ai.google.dev/gemini-api/docs/pricing), [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits), [terms](https://ai.google.dev/gemini-api/terms), [Firebase AI Logic pricing](https://firebase.google.com/docs/ai-logic/pricing), [web search](https://firebase.google.com/docs/ai-logic/grounding-google-search), [Firestore quotas](https://firebase.google.com/docs/firestore/quotas).
 
 ## 4. Analytics
 

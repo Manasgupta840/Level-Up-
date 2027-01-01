@@ -68,9 +68,22 @@ const LANGUAGE: Record<string, string> = { c: 'C', 'c++': 'C++', java: 'Java', p
 const BULLET = /^- /
 const NUMBER = /^\d+\. /
 
+/** Something to show beside a heading. It gets the heading's line, such as "## Explanation". */
+type HeadingAction = (line: string) => ReactNode
+
 /** Headings and lists. Kept to articles, so question text is never changed by accident. */
-function articleBlock(lines: string[], key: string): ReactNode {
+function articleBlock(lines: string[], key: string, action?: HeadingAction): ReactNode {
   const heading = lines.length === 1 && lines[0].match(/^(##|###) (.+)$/)
+  if (heading && action) {
+    const big = heading[1] === '##'
+    const Tag = big ? 'h2' : 'h3'
+    return (
+      <div key={key} data-heading={Tag} className={`flex items-baseline justify-between gap-3 first:mt-0 ${big ? 'mt-10 border-b border-line pb-2' : 'mt-7'}`}>
+        <Tag className={big ? 'text-2xl font-bold' : 'text-xl font-semibold'}>{inline(heading[2])}</Tag>
+        {action(lines[0])}
+      </div>
+    )
+  }
   if (heading)
     return heading[1] === '##' ? (
       <h2 key={key} className="mt-10 border-b border-line pb-2 text-2xl font-bold first:mt-0">{inline(heading[2])}</h2>
@@ -78,11 +91,11 @@ function articleBlock(lines: string[], key: string): ReactNode {
       <h3 key={key} className="mt-7 text-xl font-semibold">{inline(heading[2])}</h3>
     )
   if (lines.every((l) => BULLET.test(l))) return <ul key={key} className="list-disc space-y-1.5 pl-6">{lines.map((l, i) => <li key={i}>{inline(l.replace(BULLET, ''))}</li>)}</ul>
-  if (lines.every((l) => NUMBER.test(l))) return <ol key={key} className="list-decimal space-y-1.5 pl-6">{lines.map((l, i) => <li key={i}>{inline(l.replace(NUMBER, ''))}</li>)}</ol>
+  if (lines.every((l) => NUMBER.test(l))) return <ol key={key} start={parseInt(lines[0])} className="list-decimal space-y-1.5 pl-6">{lines.map((l, i) => <li key={i}>{inline(l.replace(NUMBER, ''))}</li>)}</ol>
   return null
 }
 
-export function RichText({ text, article = false }: { text: string; article?: boolean }) {
+export function RichText({ text, article = false, headingAction }: { text: string; article?: boolean; headingAction?: HeadingAction }) {
   const blocks: ReactNode[] = []
   // Splits into: text, language, code, text, language, code, ...
   const chunks = text.split(/```([a-z+]*)\n([\s\S]*?)\n?```/g)
@@ -102,11 +115,11 @@ export function RichText({ text, article = false }: { text: string; article?: bo
       if (!para.trim()) return
       const lines = para.replace(/^\n+|\n+$/g, '').split('\n')
       const key = `${i}-${j}`
-      const special = article && articleBlock(lines, key)
+      const special = article && articleBlock(lines, key, headingAction)
       if (special) blocks.push(special)
       else if (lines.length > 1 && lines.every((l) => l.trim().startsWith('|'))) blocks.push(<Table key={key} lines={lines} />)
       else blocks.push(<p key={key} className="whitespace-pre-line">{inline(lines.join('\n'))}</p>)
     })
   })
-  return <div className={article ? 'flow-root [&>*+*]:mt-4 [&>h2+h3]:mt-5' : 'space-y-3'}>{blocks}</div>
+  return <div className={article ? 'flow-root [&>*+*]:mt-4 [&>h2+h3]:mt-5 [&>[data-heading=h2]+[data-heading=h3]]:mt-5' : 'space-y-3'}>{blocks}</div>
 }

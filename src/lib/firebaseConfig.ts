@@ -19,3 +19,8 @@ export const firebaseConfig: FirebaseOptions | null = useEmulator
 
 /** False when there are no settings above. The site then works without accounts. */
 export const accountsEnabled = firebaseConfig !== null
+
+/** The public reCAPTCHA Enterprise key that App Check uses for the AI. See "Turning on the AI" in docs/firebase-setup.md. */
+export const aiSiteKey: string | null = '6Le4ClYuAAAAAOuWWFfNHTnSMNO5BQTwTcvmh05M'
+/** While developing, the AI also shows before it is set up. */
+export const aiEnabled = accountsEnabled && (!!aiSiteKey || import.meta.env.DEV)

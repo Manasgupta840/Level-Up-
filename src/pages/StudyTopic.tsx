@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router'
+import { ExplainPanel } from '../components/ExplainPanel'
 import { LevelMark } from '../components/LevelMark'
 import { Pager } from '../components/Pager'
 import { QuestionCard } from '../components/QuestionCard'
 import { ResetAnswers } from '../components/ResetAnswers'
 import { InlineText, RichText } from '../components/RichText'
-import { useAccount } from '../lib/account'
+import { useAccount, useAiVisible } from '../lib/account'
+import { SELECTION_LIMIT, sectionOf, type Passage } from '../lib/aiContext'
 import { LEVELS, LEVEL_NAME, loadArticle, loadQuestions, minutesOf, questionIds, topics, type Detail, type Level, type Question, type Topic } from '../lib/data'
 import { answersIn, bookmarksIn, setAnswer, setSaved, useProgress } from '../lib/store'
 import { NOTE_LIMIT, setNote, setRead, studyKey, useKept, useStudy } from '../lib/study'
@@ -78,12 +80,37 @@ function LoadFailed({ what }: { what: string }) {
   )
 }
 
+const short = (text: string) => {
+  const line = text.replace(/\s+/g, ' ')
+  return line.length > 60 ? `${line.slice(0, 60).trimEnd()}…` : line
+}
+
+/** The text the student has selected inside an element. */
+function useSelectionIn(ref: RefObject<HTMLElement | null>) {
+  const [selected, setSelected] = useState('')
+  useEffect(() => {
+    const update = () => {
+      const s = getSelection()
+      const inside = !!s?.rangeCount && !!ref.current?.contains(s.getRangeAt(0).commonAncestorContainer)
+      const text = inside ? s.toString().trim() : ''
+      setSelected(text.length > 2 ? text.slice(0, SELECTION_LIMIT) : '')
+    }
+    document.addEventListener('selectionchange', update)
+    return () => document.removeEventListener('selectionchange', update)
+  }, [ref])
+  return selected
+}
+
 function ArticlePart({ topic, detail, total }: { topic: Topic; detail: Detail; total: number }) {
   const [text, setText] = useState<string | null>(null)
   const [failed, setFailed] = useState(false)
   const key = studyKey(topic.id, detail.id)
   const read = useStudy()[key]?.r ?? false
   const { hash } = useLocation()
+  const [passage, setPassage] = useState<Passage | null>(null)
+  const body = useRef<HTMLDivElement>(null)
+  const selected = useSelectionIn(body)
+  const aiVisible = useAiVisible()
 
   useEffect(() => {
     let live = true
@@ -116,9 +143,28 @@ function ArticlePart({ topic, detail, total }: { topic: Topic; detail: Detail; t
         {practise}
       </div>
     )
+  const explain = (line: string) => {
+    const title = line === '## Explanation' ? detail.name : line.replace(/^#+ /, '').replace(/[`*]/g, '')
+    return (
+      <button type="button" aria-label={`Explain ${title} with AI`} onClick={() => setPassage({ title, text: sectionOf(text, line), about: key })} className="-my-2 min-h-11 shrink-0 rounded-md px-3 text-base font-medium text-brand select-none hover:bg-brand-soft">
+        Explain
+      </button>
+    )
+  }
   return (
     <article className="rounded-lg border border-line bg-surface p-4 sm:p-6">
-      <div className="max-w-[70ch] text-lg"><RichText text={text} article /></div>
+      <div ref={body} className="max-w-[70ch] text-lg"><RichText text={text} article headingAction={aiVisible ? explain : undefined} /></div>
+      {aiVisible && selected && !passage && (
+        <button
+          type="button"
+          onPointerDown={(e) => e.preventDefault()} // Keeps the text selected.
+          onClick={() => setPassage({ title: `“${short(selected)}”`, text: selected, about: key, article: text })}
+          className="fixed bottom-4 left-1/2 z-10 min-h-11 -translate-x-1/2 rounded-md bg-brand px-5 font-semibold whitespace-nowrap text-on-brand shadow-lg hover:opacity-90"
+        >
+          Explain selected text
+        </button>
+      )}
+      {passage && <ExplainPanel passage={passage} onClose={() => setPassage(null)} />}
       <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-line pt-5">
         {practise}
         <button type="button" aria-pressed={read} onClick={() => setRead(key, !read)} className={`min-h-11 rounded-md border px-5 font-semibold ${read ? 'border-brand bg-brand-soft text-brand' : 'border-control hover:bg-sunken'}`}>

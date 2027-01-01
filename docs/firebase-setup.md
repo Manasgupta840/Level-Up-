@@ -37,8 +37,21 @@ To publish by hand, open **Actions** on GitHub, choose **Firestore rules**, then
 
 Rules edited directly in the Firebase console are overwritten by the next publish, so always change `firestore.rules` instead. If the key may have leaked, delete it under **Keys** in Google Cloud and repeat steps 3 to 5.
 
+## Turning on the AI (one time)
+
+The AI page and the Explain buttons stay hidden on the live site until step 6. Stay on the **Spark** plan, so no card is needed. Read "Limits and risks" under AI in `docs/design.md` first.
+
+1. **Turn on AI Logic:** in Firebase, open **AI Services**, then **AI Logic**, and choose **Get started**. Pick the **Gemini Developer API**.
+2. **Create a reCAPTCHA key:** open https://console.cloud.google.com/security/recaptcha and select the same project. Turn on the reCAPTCHA Enterprise API if asked. Create a key of type **Web**, add the live site's address as the domain, and leave the checkbox challenge off. Never add `localhost`.
+3. **Connect the key:** in Firebase, open **Security**, then **App Check**, then **Apps**. Register the web app with that key.
+4. **Protect the AI:** under **App Check**, then **APIs**, open **Firebase AI Logic**. Baseline protection must be **Enforced**. Turn on replay protection too, because the site already supports it. Leave Firestore and Authentication unenforced.
+5. **Limit its use:** in the AI Logic settings, allow only signed-in users (authenticated-users mode). In Google Cloud, open the **Firebase AI Logic API**, then **Manage**, then **Quotas & System Limits**, filter by the name "Generate content requests per minute per project per user per minute per user per region", and lower every region from 100 to 5. In AI Logic's settings, also turn off **AI monitoring**, because the privacy page does not mention it.
+6. **Add the key to the site:** paste it into `src/lib/firebaseConfig.ts` as `aiSiteKey`, in place of `null`. This key is public.
+
+**To try the real AI on your computer:** run `npm run dev` and ask the AI something. The browser console prints an App Check debug token. Add it in Firebase under **App Check**, **Apps**, **Manage debug tokens**, then ask again. Keep the token private and never add it to this project.
+
 ## Testing without the real project
 
-With the Firebase command line tools and Java 25 or newer installed, run `firebase emulators:start --only auth,firestore --project demo-level-up` in one terminal and `npm run dev:emulator` in another. Then open http://localhost:5179.
+With the Firebase command line tools and Java 25 or newer installed, run `firebase emulators:start --only auth,firestore --project demo-level-up` in one terminal and `npm run dev:emulator` in another. Then open http://localhost:5179. The AI gives a fixed sample answer there and prints what it would send in the browser console at the Verbose level. A question with "test limit" or "test blocked" shows those problems.
 
 To test only the rules, run `firebase emulators:exec --only firestore --project demo-level-up "npm run test:rules"`. When a rule changes, add a check for it in `scripts/test-rules.mjs`.

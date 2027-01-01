@@ -7,7 +7,9 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 import { AccountProvider } from './lib/account'
 import { Layout } from './components/Layout'
 import { examInAddress, exams } from './lib/data'
+import { aiEnabled } from './lib/firebaseConfig'
 import { Account } from './pages/Account'
+import { Ai } from './pages/Ai'
 import { Analytics } from './pages/Analytics'
 import { Exams, ExamsLayout } from './pages/Exams'
 import { Home } from './pages/Home'
@@ -45,6 +47,7 @@ function ExamSite({ base }: { base: string }) {
           <Route path="study" element={<Study />} />
           <Route path="study/:topicId" element={<StudyTopic />} />
           <Route path="study/:topicId/:detailId" element={<StudyTopic />} />
+          {aiEnabled && <Route path="ai" element={<Ai />} />}
           <Route path="mock-test" element={<MockTest />} />
           <Route path="mock-test/:mockId" element={<MockPaper />} />
           <Route path="saved" element={<Saved />} />
