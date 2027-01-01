@@ -40,6 +40,29 @@ PIB is the Press Information Bureau. DD News and All India Radio are the public 
 | Climate and wetlands | [COP31, UNFCCC](https://unfccc.int/cop31), [Ramsar sites, PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2324120), [El Niño, WMO](https://wmo.int/media/press-release/record-breaking-el-nino-set-continue-until-least-march-2027), [World Environment Day](https://www.worldenvironmentday.global/2026/about/theme-and-host) |
 | Reports | [Human Development Report, UNDP](https://www.undp.org/india/news/india-enters-high-human-development-category-first-time-ranks-127-out-193-countries), [Global Hunger Index](https://www.globalhungerindex.org/india.html), [press freedom, RSF](https://rsf.org/en/country/india) |
 
+## Added on 1 January 2027
+
+60 questions were added: `easy-031` to `050`, `medium-051` to `080` and `hard-021` to `030`. The ten articles were extended with the same facts. The sources are below.
+
+| Used for | Source |
+|---|---|
+| Republic Day, Delhi–Dehradun corridor, sleeper train | [Republic Day](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2218449), [corridor](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2251855), [sleeper train, PMO](https://www.pmindia.gov.in/en/news_updates/pms-address-during-launch-of-multiple-rail-and-road-projects-from-malda-west-bengal/) |
+| Henna | [All India Radio](https://newsonair.gov.in/unesco-inscribes-henna-rituals-and-practices-on-representative-list-of-intangible-cultural-heritage-of-humanity/) |
+| SCO, APEC, New Zealand visit | [SCO, PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2305405), [APEC, Chinese foreign ministry](https://www.mfa.gov.cn/eng/xw/zyxw/202611/t20261119_12063280.html), [New Zealand, joint statement](https://www.pmindia.gov.in/en/news_updates/india-new-zealand-joint-statement-2/) |
+| Ebola, COP17, UN caretaker | [WHO](https://www.who.int/news/item/17-05-2026-epidemic-of-ebola-disease-in-the-democratic-republic-of-the-congo-and-uganda-determined-a-public-health-emergency-of-international-concern), [COP17, UNEP](https://www.unep.org/events/conference/unep-cbd-cop-17), [UN Secretary-General](https://www.un.org/sg/en) |
+| New base years | [GDP, PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2240616), [CPI and IIP, PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357005) |
+| IDBI Bank, October repo rate | [PRS review, October](https://prsindia.org/policy/monthly-policy-review/october-2026) |
+| Cabinet schemes | [BHAVYA, All India Radio](https://www.newsonair.gov.in/cabinet-approves-new-era-of-industrial-development-through-bharat-audyogik-vikas-yojna/), [Modified UDAN, All India Radio](https://newsonair.gov.in/cabinet-approves-modified-udan-with-%E2%82%B928840-crore-outlay/), [Samudra Manthan and Surya Sarovar, PIB](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc2026731939901.pdf) |
+| PRAHAAR, defence, home affairs | [PRAHAAR](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2298334), [Defence Ministry review](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357993), [Home Ministry review](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356366) |
+| Atomic energy, quantum, supercomputer | [Department of Atomic Energy review](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347810), [Department of Science and Technology review](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350311) |
+| Hockey, Asia Cup, Khelo India, yogasana | [Sports Ministry review](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350528) for the last two, [hockey, All India Radio](https://newsonair.gov.in/germany-retain-fih-mens-hockey-world-cup-title-with-1-0-win-over-spain/), [Asia Cup, DD News](https://ddnews.gov.in/en/india-thrash-sri-lanka-by-72-runs-to-win-record-extending-eighth-womens-asia-cup-title/) |
+| Abel, Pritzker, Magsaysay, Sahitya Akademi | [Abel](https://abelprize.no/node/458), [Pritzker](https://www.pritzkerprize.com/), [Magsaysay](https://www.rmaward.asia/), [Sahitya Akademi, All India Radio](https://www.newsonair.gov.in/sahitya-akademi-announces-winners-of-sahitya-akademi-awards-2025-in-24-indian-languages) |
+| Governors | [President of India, 5 March](https://presidentofindia.nic.in/press_releases/press-communique-32) |
+| NIA and BSF | [NIA order](https://ips.gov.in/Empanelment/Rakesh_15012026.pdf), [BSF order](https://ips.gov.in/Empanelment/Praveen_15012026.pdf) |
+| Bills of July and August | [Keralam](https://prsindia.org/billtrack/the-kerala-alteration-of-name-bill-2026), [tribunals](https://prsindia.org/billtrack/the-tribunals-reforms-bill-2026), [births and deaths](https://prsindia.org/billtrack/the-registration-of-births-and-deaths-amendment-bill-2026), [national song](https://prsindia.org/billtrack/the-prevention-of-insults-to-national-honour-amendment-bill-2026), [Supreme Court, PRS session wrap](https://prsindia.org/files/parliament/session_track/2026/session_wrap/Session_Wrap_MS_2026.pdf) |
+| Cheetahs, tiger reserves, climate target | [Environment Ministry review](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354870), [climate target, All India Radio](https://newsonair.gov.in/cabinet-approves-modified-udan-with-%E2%82%B928840-crore-outlay/) (same page as UDAN) |
+| Innovation, peace and terrorism indices | [WIPO](https://www.wipo.int/edocs/gii-ranking/2026/in.pdf), [Institute for Economics and Peace](https://www.visionofhumanity.org/) |
+
 ## Corrected in the check
 
 | Question | What changed |
@@ -67,10 +90,22 @@ These answers agree in several reports, but the check did not find or could not 
 - `medium-045`, Telangana: checked with [All India Radio](https://www.newsonair.gov.in/telangana-govt-declares-cancer-a-notifiable-disease-to-strengthen-surveillance), not the state order.
 - Articles only: the Happiness Report rank and the Indian Super League winner come from news reports. The World Health Organization says its governing bodies are still considering the exit of the United States.
 
+From the questions added on 1 January 2027:
+
+- `easy-032`, Keralam: PRS confirms the bill. The date of 25 August comes from news reports of the Home Ministry notification.
+- `easy-036`, Jio Platforms: the size and listing date come from a broker's page. That it was the largest comes from news reports.
+- `easy-042` and `medium-067`, chess and the Thomas Cup: the results come from news reports.
+- `easy-044`, International Booker Prize: the official site refused the request, so this was seen only in search results.
+- `medium-052`, the 12 km wildlife section: seen only in a search summary of a PIB release.
+- `medium-058`, October repo rate: PRS gives the change. The RBI site refused the request.
+- `medium-073`, RBI Deputy Governor: a PTI news report.
+- `medium-079`, Gender Gap Index, and the winners of the other indices: India's rank of 131st comes from news reports.
+- `hard-022`, the last interim UN leader: 1961 comes from UN Regional Information Centre pages seen in search results, and U Thant's name from general knowledge.
+
 ## Refreshing the set
 
 1. Pick the 12 months before the exam.
-2. Replace old questions in `src/data/questions/current-affairs/`. Keep 30 easy, 50 medium and 20 hard, and keep the month or year in each question.
+2. Replace old questions in `src/data/questions/current-affairs/`. Keep 50 easy, 80 medium and 30 hard, and keep the month or year in each question.
 3. Give a new question a **new id**. Saved answers use the id, so reusing one would attach an old answer to a new question.
 4. Update the ten articles in `src/data/articles/current-affairs/`, the note in `src/data/exams/ib-acio.json` and this file.
 5. Run `npm run validate`.

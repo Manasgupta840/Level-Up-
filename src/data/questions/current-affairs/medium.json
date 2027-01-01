@@ -1048,5 +1048,635 @@
     ],
     "answer": 0,
     "solution": "El Niño warms the central and eastern tropical Pacific. It often weakens India’s monsoon."
+  },
+  {
+    "id": "current-affairs-medium-051",
+    "detail": "National events",
+    "question": "India’s first Vande Bharat sleeper train, flagged off in January 2026, runs between Howrah and",
+    "options": [
+      {
+        "text": "New Delhi"
+      },
+      {
+        "text": "Guwahati"
+      },
+      {
+        "text": "Chennai"
+      },
+      {
+        "text": "Mumbai"
+      }
+    ],
+    "answer": 1,
+    "solution": "The Prime Minister flagged it off at Malda, West Bengal, on 17 January 2026. The Guwahati end is Kamakhya station."
+  },
+  {
+    "id": "current-affairs-medium-052",
+    "detail": "National events",
+    "question": "The Delhi–Dehradun Economic Corridor, opened in April 2026, has an elevated section of about 12 km. What is it for?",
+    "options": [
+      {
+        "text": "To cross the river Ganga"
+      },
+      {
+        "text": "To carry a metro line"
+      },
+      {
+        "text": "To avoid an airport"
+      },
+      {
+        "text": "To let wild animals pass below"
+      }
+    ],
+    "answer": 3,
+    "solution": "It was inaugurated on 14 April 2026. Animals can move safely under the raised road."
+  },
+  {
+    "id": "current-affairs-medium-053",
+    "detail": "National events",
+    "question": "Which tradition, shared by India and other countries, was added to UNESCO’s list of Intangible Cultural Heritage in December 2026?",
+    "options": [
+      {
+        "text": "Henna"
+      },
+      {
+        "text": "Kumbh Mela"
+      },
+      {
+        "text": "Garba"
+      },
+      {
+        "text": "Yoga"
+      }
+    ],
+    "answer": 0,
+    "solution": "It was India’s 17th element on the lists. The other three options had been added in earlier years."
+  },
+  {
+    "id": "current-affairs-medium-054",
+    "detail": "International events and summits",
+    "question": "In May 2026, the World Health Organization declared a public health emergency of international concern over an outbreak of",
+    "options": [
+      {
+        "text": "cholera"
+      },
+      {
+        "text": "polio"
+      },
+      {
+        "text": "Ebola"
+      },
+      {
+        "text": "mpox"
+      }
+    ],
+    "answer": 2,
+    "solution": "The outbreak was in the Democratic Republic of the Congo and Uganda. It was caused by the Bundibugyo virus."
+  },
+  {
+    "id": "current-affairs-medium-055",
+    "detail": "International events and summits",
+    "question": "In July 2026, an Indian Prime Minister visited a country for the first time in 40 years, and the two agreed on a Strategic Partnership. Which country was it?",
+    "options": [
+      {
+        "text": "Canada"
+      },
+      {
+        "text": "Fiji"
+      },
+      {
+        "text": "Philippines"
+      },
+      {
+        "text": "New Zealand"
+      }
+    ],
+    "answer": 3,
+    "solution": "The visit to Auckland was on 10 and 11 July 2026. The two countries also adopted a Roadmap to 2030."
+  },
+  {
+    "id": "current-affairs-medium-056",
+    "detail": "International events and summits",
+    "question": "COP17, the UN conference on biodiversity, was held in October 2026 in",
+    "options": [
+      {
+        "text": "Yerevan, Armenia"
+      },
+      {
+        "text": "Kunming, China"
+      },
+      {
+        "text": "Cali, Colombia"
+      },
+      {
+        "text": "Antalya, Türkiye"
+      }
+    ],
+    "answer": 0,
+    "solution": "The meeting in Antalya was COP31, on climate change. The two conventions count their meetings separately."
+  },
+  {
+    "id": "current-affairs-medium-057",
+    "detail": "Economy and business",
+    "question": "The new Consumer Price Index series released in 2026 uses which base year?",
+    "options": [
+      {
+        "text": "2012"
+      },
+      {
+        "text": "2018"
+      },
+      {
+        "text": "2024"
+      },
+      {
+        "text": "2022"
+      }
+    ],
+    "answer": 2,
+    "solution": "The old series had base year 2012. The new GDP series has a different base year, 2022-23."
+  },
+  {
+    "id": "current-affairs-medium-058",
+    "detail": "Economy and business",
+    "question": "In October 2026, the RBI changed the repo rate from 5.25% to",
+    "options": [
+      {
+        "text": "5.00%"
+      },
+      {
+        "text": "5.50%"
+      },
+      {
+        "text": "5.75%"
+      },
+      {
+        "text": "6.25%"
+      }
+    ],
+    "answer": 1,
+    "solution": "This was a rise of 25 basis points. In December 2026 the RBI raised it again, to 6.00%."
+  },
+  {
+    "id": "current-affairs-medium-059",
+    "detail": "Economy and business",
+    "question": "Samudra Manthan, a scheme approved by the Union Cabinet in July 2026, is about",
+    "options": [
+      {
+        "text": "building fishing harbours"
+      },
+      {
+        "text": "exploring for oil and gas at sea"
+      },
+      {
+        "text": "cleaning beaches"
+      },
+      {
+        "text": "making sea water drinkable"
+      }
+    ],
+    "answer": 1,
+    "solution": "It is the National Offshore Exploration Scheme, with an outlay of ₹84,084 crore."
+  },
+  {
+    "id": "current-affairs-medium-060",
+    "detail": "Defence and internal security",
+    "question": "In May 2026, DRDO tested an advanced Agni missile with MIRV. What does MIRV allow one missile to do?",
+    "options": [
+      {
+        "text": "Return to its base"
+      },
+      {
+        "text": "Fly under water"
+      },
+      {
+        "text": "Refuel in the air"
+      },
+      {
+        "text": "Hit several targets"
+      }
+    ],
+    "answer": 3,
+    "solution": "MIRV stands for Multiple Independently Targetable Re-entry Vehicle. The test was on 8 May 2026 from Abdul Kalam Island."
+  },
+  {
+    "id": "current-affairs-medium-061",
+    "detail": "Defence and internal security",
+    "question": "Kusha, tested for the first time in July 2026, is a",
+    "options": [
+      {
+        "text": "long-range surface-to-air missile"
+      },
+      {
+        "text": "light battle tank"
+      },
+      {
+        "text": "underwater drone"
+      },
+      {
+        "text": "anti-tank mine"
+      }
+    ],
+    "answer": 0,
+    "solution": "DRDO tested it on 23 July 2026. It hit an electronic target that copied a fast aircraft at great height."
+  },
+  {
+    "id": "current-affairs-medium-062",
+    "detail": "Defence and internal security",
+    "question": "The HTT-40, which the Indian Air Force inducted in December 2026 with the name Ankur, is used for",
+    "options": [
+      {
+        "text": "refuelling fighters"
+      },
+      {
+        "text": "dropping paratroopers"
+      },
+      {
+        "text": "training new pilots"
+      },
+      {
+        "text": "early warning"
+      }
+    ],
+    "answer": 2,
+    "solution": "HTT stands for Hindustan Turbo Trainer. Hindustan Aeronautics Limited designed and built it."
+  },
+  {
+    "id": "current-affairs-medium-063",
+    "detail": "Science, technology and space",
+    "question": "In November 2026, a new 700 MWe reactor, RAPP-8, reached first criticality. Where is it?",
+    "options": [
+      {
+        "text": "Kakrapar, Gujarat"
+      },
+      {
+        "text": "Kalpakkam, Tamil Nadu"
+      },
+      {
+        "text": "Kaiga, Karnataka"
+      },
+      {
+        "text": "Rawatbhata, Rajasthan"
+      }
+    ],
+    "answer": 3,
+    "solution": "RAPP stands for Rajasthan Atomic Power Project. It is a pressurised heavy water reactor designed in India."
+  },
+  {
+    "id": "current-affairs-medium-064",
+    "detail": "Science, technology and space",
+    "question": "PARAM PRAGYA, which the Prime Minister inaugurated in August 2026, is a",
+    "options": [
+      {
+        "text": "supercomputing facility"
+      },
+      {
+        "text": "research ship"
+      },
+      {
+        "text": "space telescope"
+      },
+      {
+        "text": "weather satellite"
+      }
+    ],
+    "answer": 0,
+    "solution": "It is at the Sonipat campus of IIT Delhi and is built for work on artificial intelligence."
+  },
+  {
+    "id": "current-affairs-medium-065",
+    "detail": "Science, technology and space",
+    "question": "In 2026, the Indian company QpiAI was noted for developing a 64-qubit chip. Qubits are used in",
+    "options": [
+      {
+        "text": "solar panels"
+      },
+      {
+        "text": "electric batteries"
+      },
+      {
+        "text": "quantum computers"
+      },
+      {
+        "text": "optical fibres"
+      }
+    ],
+    "answer": 2,
+    "solution": "A qubit is the basic unit of information in a quantum computer. The work is part of the National Quantum Mission."
+  },
+  {
+    "id": "current-affairs-medium-066",
+    "detail": "Sports",
+    "question": "Which country won the men’s Hockey World Cup in August 2026?",
+    "options": [
+      {
+        "text": "Spain"
+      },
+      {
+        "text": "Germany"
+      },
+      {
+        "text": "Netherlands"
+      },
+      {
+        "text": "Belgium"
+      }
+    ],
+    "answer": 1,
+    "solution": "Germany beat Spain 1–0 at Wavre, Belgium. It was Germany’s fourth title and its second in a row."
+  },
+  {
+    "id": "current-affairs-medium-067",
+    "detail": "Sports",
+    "question": "Which country won the Thomas Cup in badminton in May 2026?",
+    "options": [
+      {
+        "text": "Indonesia"
+      },
+      {
+        "text": "China"
+      },
+      {
+        "text": "Denmark"
+      },
+      {
+        "text": "India"
+      }
+    ],
+    "answer": 1,
+    "solution": "China beat France 3–1 in the final at Horsens, Denmark. South Korea won the Uber Cup for women."
+  },
+  {
+    "id": "current-affairs-medium-068",
+    "detail": "Sports",
+    "question": "Which city hosted the first World Yogasana Championship in June 2026?",
+    "options": [
+      {
+        "text": "Rishikesh"
+      },
+      {
+        "text": "Mysuru"
+      },
+      {
+        "text": "New Delhi"
+      },
+      {
+        "text": "Ahmedabad"
+      }
+    ],
+    "answer": 3,
+    "solution": "It was held from 4 to 8 June 2026, with athletes from more than 60 countries."
+  },
+  {
+    "id": "current-affairs-medium-069",
+    "detail": "Awards and honours",
+    "question": "Smiljan Radić Clarke of Chile won the Pritzker Prize in 2026. What is his field?",
+    "options": [
+      {
+        "text": "Architecture"
+      },
+      {
+        "text": "Journalism"
+      },
+      {
+        "text": "Music"
+      },
+      {
+        "text": "Chemistry"
+      }
+    ],
+    "answer": 0,
+    "solution": "The Pritzker Prize is the best-known international award for architects."
+  },
+  {
+    "id": "current-affairs-medium-070",
+    "detail": "Awards and honours",
+    "question": "Who among these won a Ramon Magsaysay Award in 2026?",
+    "options": [
+      {
+        "text": "Muhammad Yunus"
+      },
+      {
+        "text": "Sonam Wangchuk"
+      },
+      {
+        "text": "Runa Khan"
+      },
+      {
+        "text": "Ravish Kumar"
+      }
+    ],
+    "answer": 2,
+    "solution": "Runa Khan works for remote communities in Bangladesh. The other winners of 2026 were Tommy Koh of Singapore and Bo Kyi of Myanmar."
+  },
+  {
+    "id": "current-affairs-medium-071",
+    "detail": "Awards and honours",
+    "question": "In March 2026, Mamta Kalia was named for the Sahitya Akademi Award for 2025. In which language is her book?",
+    "options": [
+      {
+        "text": "Bengali"
+      },
+      {
+        "text": "Urdu"
+      },
+      {
+        "text": "Maithili"
+      },
+      {
+        "text": "Hindi"
+      }
+    ],
+    "answer": 3,
+    "solution": "The book is her memoir Jeete Jee Allahabad. The awards covered 24 languages."
+  },
+  {
+    "id": "current-affairs-medium-072",
+    "detail": "Appointments and people",
+    "question": "Who was appointed Lieutenant Governor of Delhi in March 2026?",
+    "options": [
+      {
+        "text": "Taranjit Singh Sandhu"
+      },
+      {
+        "text": "Vinai Kumar Saxena"
+      },
+      {
+        "text": "Kavinder Gupta"
+      },
+      {
+        "text": "Manoj Sinha"
+      }
+    ],
+    "answer": 0,
+    "solution": "He is a former ambassador to the United States. Vinai Kumar Saxena moved from Delhi to Ladakh."
+  },
+  {
+    "id": "current-affairs-medium-073",
+    "detail": "Appointments and people",
+    "question": "Who became a Deputy Governor of the Reserve Bank of India in May 2026?",
+    "options": [
+      {
+        "text": "T. Rabi Sankar"
+      },
+      {
+        "text": "Poonam Gupta"
+      },
+      {
+        "text": "Rohit Jain"
+      },
+      {
+        "text": "Sanjay Malhotra"
+      }
+    ],
+    "answer": 2,
+    "solution": "He followed T. Rabi Sankar. Sanjay Malhotra is the Governor of the RBI."
+  },
+  {
+    "id": "current-affairs-medium-074",
+    "detail": "Appointments and people",
+    "question": "Lieutenant General Syed Ata Hasnain (retired) was appointed in March 2026 as Governor of",
+    "options": [
+      {
+        "text": "Nagaland"
+      },
+      {
+        "text": "Bihar"
+      },
+      {
+        "text": "Telangana"
+      },
+      {
+        "text": "Maharashtra"
+      }
+    ],
+    "answer": 1,
+    "solution": "The President’s order of 5 March 2026 also sent Nand Kishore Yadav to Nagaland, Shiv Pratap Shukla to Telangana and Jishnu Dev Varma to Maharashtra."
+  },
+  {
+    "id": "current-affairs-medium-075",
+    "detail": "Government schemes and laws",
+    "question": "Under the amendment passed by Parliament in August 2026, who must order the registration of a birth reported after more than two years?",
+    "options": [
+      {
+        "text": "The Chief Medical Officer"
+      },
+      {
+        "text": "A Judicial Magistrate of the First Class"
+      },
+      {
+        "text": "The head of the village panchayat"
+      },
+      {
+        "text": "The Registrar General of India"
+      }
+    ],
+    "answer": 1,
+    "solution": "The Registration of Births and Deaths (Amendment) Bill, 2026 made late registration stricter."
+  },
+  {
+    "id": "current-affairs-medium-076",
+    "detail": "Government schemes and laws",
+    "question": "Modified UDAN, approved by the Union Cabinet in March 2026, aims to improve",
+    "options": [
+      {
+        "text": "rural roads"
+      },
+      {
+        "text": "kite making"
+      },
+      {
+        "text": "city bus services"
+      },
+      {
+        "text": "regional air travel"
+      }
+    ],
+    "answer": 3,
+    "solution": "It runs for ten years from 2026-27 with an outlay of ₹28,840 crore. It plans to develop 100 airports from unused airstrips."
+  },
+  {
+    "id": "current-affairs-medium-077",
+    "detail": "Government schemes and laws",
+    "question": "PM Surya Sarovar Yojana, approved in July 2026, supports solar panels that are placed",
+    "options": [
+      {
+        "text": "on water"
+      },
+      {
+        "text": "on railway tracks"
+      },
+      {
+        "text": "on house roofs"
+      },
+      {
+        "text": "on farm pumps"
+      }
+    ],
+    "answer": 0,
+    "solution": "The target is 5,000 MW of floating solar power. Panels on reservoirs need no extra land."
+  },
+  {
+    "id": "current-affairs-medium-078",
+    "detail": "Environment, reports and indices",
+    "question": "What was India’s rank in the Global Innovation Index of 2026?",
+    "options": [
+      {
+        "text": "28th"
+      },
+      {
+        "text": "48th"
+      },
+      {
+        "text": "38th"
+      },
+      {
+        "text": "63rd"
+      }
+    ],
+    "answer": 2,
+    "solution": "India kept its rank of 2025. The index covered 139 economies and is published by WIPO."
+  },
+  {
+    "id": "current-affairs-medium-079",
+    "detail": "Environment, reports and indices",
+    "question": "In 2026, India was ranked 131st in the Global Gender Gap Index. Who publishes it?",
+    "options": [
+      {
+        "text": "World Bank"
+      },
+      {
+        "text": "UNICEF"
+      },
+      {
+        "text": "Amnesty International"
+      },
+      {
+        "text": "World Economic Forum"
+      }
+    ],
+    "answer": 3,
+    "solution": "India’s rank was the same as in 2025. Iceland was first."
+  },
+  {
+    "id": "current-affairs-medium-080",
+    "detail": "Environment, reports and indices",
+    "question": "Which country was ranked first, meaning most affected, in the Global Terrorism Index of 2026?",
+    "options": [
+      {
+        "text": "Pakistan"
+      },
+      {
+        "text": "Burkina Faso"
+      },
+      {
+        "text": "Syria"
+      },
+      {
+        "text": "Afghanistan"
+      }
+    ],
+    "answer": 0,
+    "solution": "Burkina Faso was second and India was 13th. In this index, a rank near the top is bad."
   }
 ]

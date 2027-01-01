@@ -31,6 +31,18 @@ This note covers sport from January to December 2026.
 - **Bhubaneswar** will host the World Athletics Indoor Championships in 2028.
 - **Ahmedabad** will host the World Weightlifting Championships in 2029.
 
+### Hockey, badminton, chess and more
+
+| Event | Winner |
+| Men's Hockey World Cup | Germany, 1–0 over Spain |
+| Women's Asia Cup, cricket | India, by 72 runs over Sri Lanka |
+| Thomas Cup, badminton | China |
+| Uber Cup, badminton | South Korea |
+| World Chess Championship | Javokhir Sindarov, who beat D. Gukesh |
+
+- **Ahmedabad** hosted the first World Yogasana Championship in June.
+- **Chhattisgarh** held the first Khelo India Tribal Games in March. It is the permanent host.
+
 ## Worked example
 
 **At the 2026 Asian Games, India won 21 gold, 27 silver and 37 bronze medals. What share of the medals was gold?**
@@ -44,6 +56,7 @@ This note covers sport from January to December 2026.
 - **Two T20 World Cups:** India won the men's event in March and Australia won the women's event in July.
 - **Gold or total:** read whether the question asks for gold medals or all medals.
 - **FIFA World Cup:** 48 teams and three hosts, both for the first time.
+- **Thomas and Uber Cup:** the Thomas Cup is for men's teams and the Uber Cup is for women's teams.
 
 ## Quick revision points
 
@@ -51,3 +64,5 @@ This note covers sport from January to December 2026.
 - Spain: second FIFA World Cup title, after 2010.
 - Commonwealth Games 39 medals, Asian Games 85.
 - Ranji Trophy 2026: Jammu and Kashmir.
+- World chess champion: Javokhir Sindarov of Uzbekistan.
+- Women's Asia Cup: India's eighth title.

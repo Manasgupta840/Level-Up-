@@ -25,6 +25,20 @@ It replaced **MGNREGA** on 1 July 2026. The full name is Viksit Bharat – Guara
 - **UGC Equity Regulations, 2026:** stayed by the Supreme Court on 29 January.
 - **Telangana** made cancer a notifiable disease in April.
 
+### Bills passed in July and August
+
+| Subject | Main change |
+| Supreme Court | 37 judges besides the Chief Justice, up from 33 |
+| National song | Deliberately stopping the singing of Vande Mataram is punishable |
+| Births and deaths | After two years, a Judicial Magistrate of the First Class must order the registration |
+| Tribunals | A National Tribunals Commission will select members |
+
+### Schemes approved by the Cabinet
+
+- **Modified UDAN:** regional air travel, ten years from 2026-27, ₹28,840 crore.
+- **PM Surya Sarovar Yojana:** 5,000 MW of solar panels floating on water.
+- **BHAVYA:** 100 industrial parks, ₹33,660 crore.
+
 ## Worked example
 
 **A constitutional amendment bill gets 300 votes for and 200 against in a House of 543. Does it pass that House?**
@@ -41,6 +55,7 @@ This is the rule that stopped the 131st Amendment Bill.
 - **100 or 125 days:** 125 is the new law and 100 was MGNREGA.
 - **Year in the name:** the VB-G RAM G Act is of 2025, but it began on 1 July 2026.
 - **Stayed is not cancelled:** a stay only stops a rule for the time being.
+- **33, 37 and 38:** 37 leaves out the Chief Justice of India. The full strength is 38.
 
 ## Quick revision points
 
@@ -48,3 +63,5 @@ This is the rule that stopped the 131st Amendment Bill.
 - Special majority: Article 368.
 - Seats go up by 50 per cent, and state shares stay the same until 2051.
 - National Dental Commission: March 2026.
+- Supreme Court: 37 judges and the Chief Justice.
+- PM Surya Sarovar: floating solar power.

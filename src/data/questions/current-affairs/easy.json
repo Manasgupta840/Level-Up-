@@ -628,5 +628,425 @@
     ],
     "answer": 0,
     "solution": "UNDP is the United Nations Development Programme. The index uses health, education and income."
+  },
+  {
+    "id": "current-affairs-easy-031",
+    "detail": "National events",
+    "question": "Who were the chief guests at the Republic Day parade on 26 January 2026?",
+    "options": [
+      {
+        "text": "The President of France"
+      },
+      {
+        "text": "The Prime Minister of Japan"
+      },
+      {
+        "text": "The leaders of the European Union"
+      },
+      {
+        "text": "The President of Indonesia"
+      }
+    ],
+    "answer": 2,
+    "solution": "They were António Costa, President of the European Council, and Ursula von der Leyen, President of the European Commission."
+  },
+  {
+    "id": "current-affairs-easy-032",
+    "detail": "National events",
+    "question": "In August 2026, which state was officially renamed Keralam?",
+    "options": [
+      {
+        "text": "Kerala"
+      },
+      {
+        "text": "Karnataka"
+      },
+      {
+        "text": "Tamil Nadu"
+      },
+      {
+        "text": "Goa"
+      }
+    ],
+    "answer": 0,
+    "solution": "Parliament passed the Kerala (Alteration of Name) Bill in August, and the new name took effect on 25 August 2026."
+  },
+  {
+    "id": "current-affairs-easy-033",
+    "detail": "International events and summits",
+    "question": "Which city hosted the Shanghai Cooperation Organisation summit that ended on 1 September 2026?",
+    "options": [
+      {
+        "text": "Tashkent"
+      },
+      {
+        "text": "Astana"
+      },
+      {
+        "text": "Tianjin"
+      },
+      {
+        "text": "Bishkek"
+      }
+    ],
+    "answer": 3,
+    "solution": "Bishkek is the capital of Kyrgyzstan. It was the 26th summit, in the 25th year of the organisation."
+  },
+  {
+    "id": "current-affairs-easy-034",
+    "detail": "International events and summits",
+    "question": "Where did the leaders of APEC meet in November 2026?",
+    "options": [
+      {
+        "text": "Seoul, South Korea"
+      },
+      {
+        "text": "Shenzhen, China"
+      },
+      {
+        "text": "Lima, Peru"
+      },
+      {
+        "text": "Bangkok, Thailand"
+      }
+    ],
+    "answer": 1,
+    "solution": "They met on 18 and 19 November 2026. APEC stands for Asia-Pacific Economic Cooperation. India is not a member."
+  },
+  {
+    "id": "current-affairs-easy-035",
+    "detail": "Economy and business",
+    "question": "In February 2026, India released a new GDP series. What is its base year?",
+    "options": [
+      {
+        "text": "2011-12"
+      },
+      {
+        "text": "2022-23"
+      },
+      {
+        "text": "2017-18"
+      },
+      {
+        "text": "2024-25"
+      }
+    ],
+    "answer": 1,
+    "solution": "The new series replaced the one with base year 2011-12. It was released on 27 February 2026."
+  },
+  {
+    "id": "current-affairs-easy-036",
+    "detail": "Economy and business",
+    "question": "Which company’s share sale in October 2026 was the largest initial public offering in India up to then?",
+    "options": [
+      {
+        "text": "Hyundai Motor India"
+      },
+      {
+        "text": "Life Insurance Corporation"
+      },
+      {
+        "text": "Tata Capital"
+      },
+      {
+        "text": "Jio Platforms"
+      }
+    ],
+    "answer": 3,
+    "solution": "Jio Platforms raised about ₹30,000 crore and was listed on 28 October 2026. The earlier record was Hyundai Motor India’s offering of 2024."
+  },
+  {
+    "id": "current-affairs-easy-037",
+    "detail": "Defence and internal security",
+    "question": "PRAHAAR, released by the Ministry of Home Affairs in February 2026, is India’s first national policy on",
+    "options": [
+      {
+        "text": "counter-terrorism"
+      },
+      {
+        "text": "disaster management"
+      },
+      {
+        "text": "road safety"
+      },
+      {
+        "text": "cyber education"
+      }
+    ],
+    "answer": 0,
+    "solution": "It was released on 23 February 2026. It is built on seven pillars and is led by intelligence."
+  },
+  {
+    "id": "current-affairs-easy-038",
+    "detail": "Defence and internal security",
+    "question": "INS Taragiri, commissioned at Visakhapatnam in April 2026, is a",
+    "options": [
+      {
+        "text": "nuclear submarine"
+      },
+      {
+        "text": "aircraft carrier"
+      },
+      {
+        "text": "stealth frigate"
+      },
+      {
+        "text": "hospital ship"
+      }
+    ],
+    "answer": 2,
+    "solution": "It is the fourth ship of the Project 17A class and was built by Mazagon Dock Shipbuilders in Mumbai."
+  },
+  {
+    "id": "current-affairs-easy-039",
+    "detail": "Science, technology and space",
+    "question": "The two satellites of ISRO’s SpaDeX mission re-entered the atmosphere in October 2026. What had the mission demonstrated?",
+    "options": [
+      {
+        "text": "Landing on the Moon"
+      },
+      {
+        "text": "Taking astronauts to orbit"
+      },
+      {
+        "text": "Docking in space"
+      },
+      {
+        "text": "Studying the Sun"
+      }
+    ],
+    "answer": 2,
+    "solution": "SpaDeX is short for Space Docking Experiment. The two satellites joined and separated in orbit, and passed power between them."
+  },
+  {
+    "id": "current-affairs-easy-040",
+    "detail": "Science, technology and space",
+    "question": "Two reactors got a further 10 years of operation in 2026. They are the world’s oldest commercial nuclear power reactors still in use. Where are they?",
+    "options": [
+      {
+        "text": "Tarapur"
+      },
+      {
+        "text": "Kaiga"
+      },
+      {
+        "text": "Kudankulam"
+      },
+      {
+        "text": "Narora"
+      }
+    ],
+    "answer": 0,
+    "solution": "Units 1 and 2 of the Tarapur Atomic Power Station in Maharashtra were India’s first nuclear power reactors."
+  },
+  {
+    "id": "current-affairs-easy-041",
+    "detail": "Sports",
+    "question": "Which team won the Women’s Asia Cup in cricket in September 2026?",
+    "options": [
+      {
+        "text": "Sri Lanka"
+      },
+      {
+        "text": "Pakistan"
+      },
+      {
+        "text": "Bangladesh"
+      },
+      {
+        "text": "India"
+      }
+    ],
+    "answer": 3,
+    "solution": "India beat Sri Lanka by 72 runs in the final at Dubai. It was India’s eighth title."
+  },
+  {
+    "id": "current-affairs-easy-042",
+    "detail": "Sports",
+    "question": "Who beat D. Gukesh in December 2026 to become the world chess champion?",
+    "options": [
+      {
+        "text": "Fabiano Caruana"
+      },
+      {
+        "text": "Javokhir Sindarov"
+      },
+      {
+        "text": "Hikaru Nakamura"
+      },
+      {
+        "text": "R. Praggnanandhaa"
+      }
+    ],
+    "answer": 1,
+    "solution": "Sindarov, from Uzbekistan, won the match by 7½ to 5½."
+  },
+  {
+    "id": "current-affairs-easy-043",
+    "detail": "Awards and honours",
+    "question": "Gerd Faltings won the Abel Prize in 2026. This prize is given for work in",
+    "options": [
+      {
+        "text": "medicine"
+      },
+      {
+        "text": "mathematics"
+      },
+      {
+        "text": "literature"
+      },
+      {
+        "text": "architecture"
+      }
+    ],
+    "answer": 1,
+    "solution": "The Norwegian Academy of Science and Letters gives the prize. Faltings, a German, was honoured for his work in arithmetic geometry."
+  },
+  {
+    "id": "current-affairs-easy-044",
+    "detail": "Awards and honours",
+    "question": "Which book won the International Booker Prize in May 2026?",
+    "options": [
+      {
+        "text": "Heart Lamp"
+      },
+      {
+        "text": "Orbital"
+      },
+      {
+        "text": "Tomb of Sand"
+      },
+      {
+        "text": "Taiwan Travelogue"
+      }
+    ],
+    "answer": 3,
+    "solution": "Yáng Shuāng-zǐ wrote it and Lin King translated it into English. Heart Lamp won in 2025 and Tomb of Sand in 2022."
+  },
+  {
+    "id": "current-affairs-easy-045",
+    "detail": "Appointments and people",
+    "question": "In December 2026, who was appointed Caretaker Secretary-General of the United Nations?",
+    "options": [
+      {
+        "text": "Catherine Pollard"
+      },
+      {
+        "text": "Rebeca Grynspan"
+      },
+      {
+        "text": "Amina Mohammed"
+      },
+      {
+        "text": "Michelle Bachelet"
+      }
+    ],
+    "answer": 0,
+    "solution": "She was appointed from 1 January to 28 February 2027, because the Security Council had not agreed on a successor to António Guterres."
+  },
+  {
+    "id": "current-affairs-easy-046",
+    "detail": "Appointments and people",
+    "question": "In January 2026, Rakesh Aggarwal was appointed Director General of the",
+    "options": [
+      {
+        "text": "Central Reserve Police Force"
+      },
+      {
+        "text": "Narcotics Control Bureau"
+      },
+      {
+        "text": "National Investigation Agency"
+      },
+      {
+        "text": "National Security Guard"
+      }
+    ],
+    "answer": 2,
+    "solution": "The National Investigation Agency (NIA) investigates terrorism cases. He followed Sadanand Date."
+  },
+  {
+    "id": "current-affairs-easy-047",
+    "detail": "Government schemes and laws",
+    "question": "In August 2026, Parliament passed a bill to raise the number of Supreme Court judges, not counting the Chief Justice, from 33 to",
+    "options": [
+      {
+        "text": "35"
+      },
+      {
+        "text": "40"
+      },
+      {
+        "text": "37"
+      },
+      {
+        "text": "34"
+      }
+    ],
+    "answer": 2,
+    "solution": "With the Chief Justice of India, the full strength becomes 38. The bill replaced an ordinance of May 2026."
+  },
+  {
+    "id": "current-affairs-easy-048",
+    "detail": "Government schemes and laws",
+    "question": "In July 2026, Parliament passed a bill that punishes people who deliberately stop the singing of",
+    "options": [
+      {
+        "text": "Vande Mataram"
+      },
+      {
+        "text": "Saare Jahan Se Achha"
+      },
+      {
+        "text": "Ae Mere Watan Ke Logon"
+      },
+      {
+        "text": "Raghupati Raghav Raja Ram"
+      }
+    ],
+    "answer": 0,
+    "solution": "It amended the Prevention of Insults to National Honour Act, 1971 to cover the national song. The Act already covered the national anthem."
+  },
+  {
+    "id": "current-affairs-easy-049",
+    "detail": "Environment, reports and indices",
+    "question": "In February 2026, nine cheetahs were brought to India from",
+    "options": [
+      {
+        "text": "Kenya"
+      },
+      {
+        "text": "Iran"
+      },
+      {
+        "text": "Tanzania"
+      },
+      {
+        "text": "Botswana"
+      }
+    ],
+    "answer": 3,
+    "solution": "Earlier groups came from Namibia in 2022 and South Africa in 2023."
+  },
+  {
+    "id": "current-affairs-easy-050",
+    "detail": "Environment, reports and indices",
+    "question": "Which country was ranked the most peaceful in the Global Peace Index of 2026?",
+    "options": [
+      {
+        "text": "New Zealand"
+      },
+      {
+        "text": "Iceland"
+      },
+      {
+        "text": "Switzerland"
+      },
+      {
+        "text": "Ireland"
+      }
+    ],
+    "answer": 1,
+    "solution": "New Zealand was second. India was 127th. The Institute for Economics and Peace publishes the index."
   }
 ]

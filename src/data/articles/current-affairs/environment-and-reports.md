@@ -19,6 +19,21 @@ This note covers the environment and world reports from January to December 2026
 
 India's Human Development Index value was **0.700**, which put it in the high category for the first time.
 
+### Wildlife and climate targets
+
+- Nine **cheetahs** came from Botswana in February. India had 63 cheetahs at the end of the year, and 44 of them were born here.
+- Cheetahs were also released in **Nauradehi** Wildlife Sanctuary, Madhya Pradesh.
+- India has **58 tiger reserves**.
+- **New climate target:** cut the emissions intensity of GDP by **47%** by 2035, compared with 2005.
+
+### More reports
+
+| Report in 2026 | Published by | First place | India's rank |
+| Global Innovation Index | WIPO | Switzerland | 38th of 139 |
+| Global Gender Gap Index | World Economic Forum | Iceland | 131st |
+| Global Peace Index | Institute for Economics and Peace | Iceland | 127th |
+| Global Terrorism Index | Institute for Economics and Peace | Pakistan | 13th |
+
 ## Worked example
 
 **India was 102nd in the Global Hunger Index in 2025 and 100th in 2026. Its score went from 25.8 to 24.1. Did the position improve?**
@@ -33,6 +48,7 @@ India's Human Development Index value was **0.700**, which put it in the high ca
 - **Number of countries** changes every year. Learn the rank and the total together.
 - **COP30 and COP31:** Belém in 2025 and Antalya in 2026.
 - **El Niño and La Niña:** El Niño is the warming of the Pacific and La Niña is the cooling.
+- **First place is not always good:** first in the Global Terrorism Index means the most affected by terrorism.
 
 ## Quick revision points
 
@@ -40,3 +56,5 @@ India's Human Development Index value was **0.700**, which put it in the high ca
 - Ramsar sites: 103 in October 2026.
 - Human Development Index: 127th, 0.700, high category.
 - Hunger Index 100th, Press Freedom Index 157th.
+- Innovation Index 38th, Gender Gap 131st, Peace Index 127th.
+- Cheetahs came from Namibia, South Africa and Botswana.
