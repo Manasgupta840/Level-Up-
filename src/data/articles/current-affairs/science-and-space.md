@@ -26,6 +26,14 @@ ISRO now plans the first uncrewed Gaganyaan flight, G1, for early 2027.
 - The 500 MWe **Prototype Fast Breeder Reactor** at Kalpakkam reached first criticality on 6 April.
 - In October, countries voted to stop using leap seconds from May 2027.
 
+### More from Indian science
+
+- The two **SpaDeX** satellites, which had shown docking in space, re-entered the atmosphere on 12 October.
+- **RAPP-8** at Rawatbhata, Rajasthan, reached first criticality on 30 November. It is a 700 MWe heavy water reactor designed in India.
+- **Tarapur** units 1 and 2, the world's oldest commercial power reactors in use, got a further 10 years of operation.
+- **PARAM PRAGYA**, a supercomputing facility for artificial intelligence, opened at the Sonipat campus of IIT Delhi on 8 August.
+- Under the National Quantum Mission, QpiAI made a **64-qubit** chip. QNu Labs showed a 1,000 km network for sharing secret keys.
+
 ## Worked example
 
 **Which satellite launched by India in 2026 helps with navigation: EOS-N1, EOS-05 or NVS-03?**
@@ -40,6 +48,7 @@ ISRO now plans the first uncrewed Gaganyaan flight, G1, for early 2027.
 - **Artemis I and II:** the first had no crew in 2022. The second had a crew in 2026.
 - **Vikram-S and Vikram-1:** Vikram-S (2022) did not go into orbit. Vikram-1 (2026) did.
 - **Criticality** is the start of a controlled chain reaction. It does not mean an accident.
+- **Two reactors, two types:** Kalpakkam has the fast breeder reactor of 500 MWe. RAPP-8 is a heavy water reactor of 700 MWe.
 
 ## Quick revision points
 
@@ -47,3 +56,5 @@ ISRO now plans the first uncrewed Gaganyaan flight, G1, for early 2027.
 - EOS-05 by GSLV-F17, NVS-03 by GSLV-F18.
 - Vikram-1: Skyroot, 18 July 2026.
 - Fast breeder reactor: Kalpakkam, 500 MWe.
+- RAPP-8: Rawatbhata, November 2026.
+- PARAM PRAGYA: supercomputing at IIT Delhi.
