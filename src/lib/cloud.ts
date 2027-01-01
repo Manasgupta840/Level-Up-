@@ -10,6 +10,7 @@ import {
   serverTimestamp, setDoc, updateDoc, where, writeBatch,
 } from 'firebase/firestore/lite'
 import { claimBoard, forgetBoard, getBoard, nameProblem, scoreOf, setMembership, signatureOf, tidyName, type Entries } from './board'
+import { forgetChat } from './chat'
 import { examId, exams } from './data'
 import { firebaseConfig, useEmulator } from './firebaseConfig'
 import { claimMocks, forgetMocks } from './mocks'
@@ -18,7 +19,7 @@ import { claimStudy, forgetStudy, getStudy, hasUnsavedStudy, markStudySaved, mer
 import { PARTS, claimTime, flushTimer, forgetTime, getTime, markTimeSent, mergeTime, onGoalChange, unsentSeconds } from './time'
 
 if (!firebaseConfig) throw new Error('Firebase is not set up')
-const app = initializeApp(firebaseConfig)
+export const app = initializeApp(firebaseConfig)
 export const auth = getAuth(app)
 const db = getFirestore(app)
 if (useEmulator) {
@@ -323,6 +324,7 @@ export async function signOut(force = false) {
   forgetStudy()
   forgetBoard()
   forgetTime()
+  forgetChat()
   pulled = ''
   return true
 }
@@ -352,5 +354,6 @@ export async function deleteAccount() {
   forgetStudy()
   forgetBoard()
   forgetTime()
+  forgetChat()
   pulled = ''
 }

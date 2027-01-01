@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { SyncStatus } from './cloud'
-import { accountsEnabled } from './firebaseConfig'
+import { accountsEnabled, aiEnabled } from './firebaseConfig'
 import { getState } from './store'
 
 type Cloud = typeof import('./cloud')
@@ -55,3 +55,6 @@ export function useAccount() {
   if (!account) throw new Error('useAccount needs AccountProvider')
   return account
 }
+
+/** Whether to show the AI. Guests never see it. A returning student sees it at once, so the tabs do not move after sign-in. */
+export const useAiVisible = () => useAccount().status !== 'guest' && aiEnabled

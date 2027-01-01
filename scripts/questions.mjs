@@ -13,7 +13,7 @@ const FIELDS = ['id', 'detail', 'question', 'image', 'imageAlt', 'options', 'ans
 /** Every article has these parts, in this order. */
 const PARTS = ['Explanation', 'Worked example', 'Common exam traps', 'Quick revision points']
 /** Addresses the site uses itself, so no topic or exam may have them. */
-const PAGES = ['sign-in', 'study', 'mock-test', 'saved', 'progress', 'analytics', 'leaderboard', 'account', 'privacy']
+const PAGES = ['sign-in', 'study', 'ai', 'mock-test', 'saved', 'progress', 'analytics', 'leaderboard', 'account', 'privacy']
 const WORDS_PER_MINUTE = 160
 
 export function loadQuestions() {

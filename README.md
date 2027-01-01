@@ -1,6 +1,6 @@
 # Level Up
 
-Free topic-wise practice questions with solutions for SEBI Grade A (IT) and IB ACIO. The student picks an exam, and then every page shows only that exam. React, Vite, TypeScript and Tailwind CSS. Signing in with Google is optional and saves progress with Firebase. See `docs/firebase-setup.md`.
+Free topic-wise practice questions with solutions for SEBI Grade A (IT) and IB ACIO. The student picks an exam, and then every page shows only that exam. React, Vite, TypeScript and Tailwind CSS. Signing in with Google is optional and saves progress with Firebase. An optional AI study helper uses Google Gemini. See `docs/firebase-setup.md`.
 
 ```bash
 npm install
@@ -92,5 +92,6 @@ Build command `npm run build`, output folder `dist`.
 - `src/lib/time.ts`: study time and the daily goal in the browser.
 - `src/lib/insights.ts`: gathers the results that Analytics and Home use.
 - `src/lib/analytics.ts`: the formulas behind the Analytics page, explained in `docs/design.md`.
+- `src/lib/ai.ts`, `src/lib/aiContext.ts` and `src/lib/chat.ts`: the AI study helper. What it may send is explained in `docs/design.md`.
 - `src/lib/cloud.ts`: sign-in and syncing. Downloaded only when needed.
 - `firestore.rules`: lets each student reach only their own progress, notes and study time, and change only their own leaderboard entry. GitHub tests it and publishes it to Firebase when a change reaches `main`. See `docs/firebase-setup.md`.

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
-import { useAccount } from '../lib/account'
+import { useAccount, useAiVisible } from '../lib/account'
 import { body, exam } from '../lib/data'
 import { accountsEnabled } from '../lib/firebaseConfig'
 
@@ -31,7 +31,7 @@ export function ThemeToggle() {
           <path d="M10 6.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM10 1.5v1.5M10 17v1.5M1.5 10H3M17 10h1.5M4 4l1 1M15 15l1 1M4 16l1-1M15 5l1-1" />
         )}
       </svg>
-      <span className="hidden sm:inline">{next === 'dark' ? 'Dark theme' : 'Light theme'}</span>
+      <span className="hidden sm:inline lg:hidden">{next === 'dark' ? 'Dark theme' : 'Light theme'}</span>
     </button>
   )
 }
@@ -61,6 +61,7 @@ const tab = ({ isActive }: { isActive: boolean }) =>
 
 export function Layout() {
   const { user } = useAccount()
+  const aiVisible = useAiVisible()
   return (
     <div className="flex min-h-dvh flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-surface focus:p-3">Skip to content</a>
@@ -74,6 +75,7 @@ export function Layout() {
           <nav aria-label="Main" className="order-last flex w-full items-center justify-between overflow-x-auto sm:justify-start sm:gap-1 lg:order-none lg:mr-1 lg:ml-auto lg:w-auto">
             <NavLink to="/" end className={(s) => `hidden sm:flex ${tab(s)}`}>Home</NavLink>
             <NavLink to="/study" className={(s) => `flex ${tab(s)}`}>Study</NavLink>
+            {aiVisible && <NavLink to="/ai" className={(s) => `flex ${tab(s)}`}>AI</NavLink>}
             <NavLink to="/mock-test" aria-label="Mock test" className={(s) => `flex ${tab(s)}`}>Mock<span className="hidden sm:inline">&nbsp;test</span></NavLink>
             <NavLink to="/saved" className={(s) => `flex ${tab(s)}`}>Saved</NavLink>
             <NavLink to="/progress" className={(s) => `flex ${tab(s)}`}>Progress</NavLink>
